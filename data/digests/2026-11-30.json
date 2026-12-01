@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "versions": [
+    "2.1.333"
+  ],
+  "tldr": "大幅扩展 mod 能力，修复大量卡死与内存问题，并调整部分 CLI 参数与内置 plugin 行为。",
+  "highlights": [
+    {
+      "title": "mod 能力大幅扩展",
+      "category": "新功能",
+      "detail": "新增会话加载、状态、流式模型与 HTTP、文件比较并设置、UI 渲染位置、按键接管等大量 mod API，插件可深度介入终端交互与工作流。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.333-added-25",
+        "2.1.333-added-29",
+        "2.1.333-added-37",
+        "2.1.333-added-30",
+        "2.1.333-added-18"
+      ],
+      "version": "2.1.333"
+    },
+    {
+      "title": "多值工具列表将阻止启动",
+      "category": "破坏性变更",
+      "detail": "`--allowedTools` 和 `--tools` 以多个值给出的某些列表现在会阻止启动，需改为单个逗号分隔值。",
+      "action": "将工具列表合并为一个值，例如 --allowedTools \"Read,Edit,Write\"",
+      "example": {
+        "lang": "bash",
+        "code": "--allowedTools \"Read,Edit,Write\"",
+        "caption": "将列表放在一个值中"
+      },
+      "item_ids": [
+        "2.1.333-changed-55"
+      ],
+      "version": "2.1.333"
+    },
+    {
+      "title": "SDK 后台任务随宿主结束",
+      "category": "破坏性变更",
+      "detail": "宿主消失且无 subagent 运行时，后台命令、监控和唤醒会被结束；stream-json 新增 keep_alive 行。",
+      "action": "如需保留旧行为，设置 CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0",
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0",
+        "caption": "退出新的后台结束行为"
+      },
+      "item_ids": [
+        "2.1.333-changed-54"
+      ],
+      "version": "2.1.333"
+    },
+    {
+      "title": "内置 plugin 化影响显示",
+      "category": "破坏性变更",
+      "detail": "进度条、spinner 提示、示例 prompt、标签标题标记等移入内置 plugin，需其运行才显示，可在 /plugin 中开关。",
+      "action": "如需这些界面元素，请在 /plugin 中确认对应内置 plugin 已启用",
+      "example": {
+        "lang": "bash",
+        "code": "/radio",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.333-changed-63",
+        "2.1.333-changed-64",
+        "2.1.333-changed-68"
+      ],
+      "version": "2.1.333"
+    },
+    {
+      "title": "修复多处长时间卡死",
+      "category": "修复",
+      "detail": "修复 git status 缓慢、token 计数无响应、HTTP MCP 断流、语言服务器静默等导致 5 至 10 分钟卡住的问题。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "git status",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.333-fixes-107",
+        "2.1.333-fixes-108",
+        "2.1.333-fixes-109",
+        "2.1.333-fixes-112"
+      ],
+      "version": "2.1.333"
+    },
+    {
+      "title": "修复内存与 CPU 暴涨",
+      "category": "修复",
+      "detail": "修复 Linux 大仓库文件增删、OpenTelemetry 内容日志、语言服务器诊断重发、文件监视等场景下内存增长数 GB 或 CPU 满载的问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.333-fixes-110",
+        "2.1.333-fixes-147",
+        "2.1.333-fixes-148",
+        "2.1.333-fixes-140"
+      ],
+      "version": "2.1.333"
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "a3d1c88549d5f22a7eb0590e65ad53ff5f78d16e2d64c863629bb846f1f55925"
+}
