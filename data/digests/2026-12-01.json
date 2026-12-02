@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-01",
+  "versions": [
+    "2.1.334"
+  ],
+  "tldr": "新增模型搜索、自动压缩窗口与大量 VSCode 新外观改进，并修复众多问题。",
+  "highlights": [
+    {
+      "title": "模型列表新增搜索",
+      "category": "新功能",
+      "detail": "当模型超过 25 个时，/model 提供搜索框，可按名称和模型 ID 匹配，便于在长列表中快速定位。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/model",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.334-added-1"
+      ],
+      "version": "2.1.334"
+    },
+    {
+      "title": "自动压缩窗口可配置",
+      "category": "新功能",
+      "detail": "/config 新增自动压缩窗口行，可直接查看并修改 /autocompact 的大小；按模型自动设置改为在多数 1M 模型上接近 400K。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/config",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.334-added-3",
+        "2.1.334-changed-30"
+      ],
+      "version": "2.1.334"
+    },
+    {
+      "title": "VSCode 新外观增强",
+      "category": "改进",
+      "detail": "新增 Mermaid 图表、重试按钮、引用与侧边提问、变更行数统计和审查 Session 变更命令，并改进失败与工作状态显示。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.334-added-11",
+        "2.1.334-added-12",
+        "2.1.334-added-14",
+        "2.1.334-added-15",
+        "2.1.334-improvements-53"
+      ],
+      "version": "2.1.334"
+    },
+    {
+      "title": "网关与定价配置扩展",
+      "category": "新功能",
+      "detail": "新增 gateway --check config 可在不启动时校验配置；modelPricing 与 pricing.overrides 新增缓存写入和长 prompt 键，旧键仍可用。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude gateway --config <file> --check config",
+        "caption": "启动前检查网关配置文件"
+      },
+      "item_ids": [
+        "2.1.334-added-6",
+        "2.1.334-added-8"
+      ],
+      "version": "2.1.334"
+    },
+    {
+      "title": "VSCode 打开文件自动附加",
+      "category": "改进",
+      "detail": "VS Code 启动或重载后，打开文件的路径会随下一条消息发送，而不再需要点击；可用 claudeCode.attachOpenFile 关闭。",
+      "action": "如需恢复旧行为，将 claudeCode.attachOpenFile 设为 false。",
+      "example": null,
+      "item_ids": [
+        "2.1.334-changed-41"
+      ],
+      "version": "2.1.334"
+    },
+    {
+      "title": "多项稳定性修复",
+      "category": "修复",
+      "detail": "修复思考关闭导致请求失败、worktree 分支错误、plugin 二次启动不加载、Code Mode 多项异常及 MCP 重连内存增长等问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.334-fixes-83",
+        "2.1.334-fixes-85",
+        "2.1.334-fixes-88",
+        "2.1.334-fixes-128",
+        "2.1.334-fixes-131"
+      ],
+      "version": "2.1.334"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "4464d3cbca539de5c3d05ac7bb1c6715f787a58cb0e605cab2cea08793733891"
+}
