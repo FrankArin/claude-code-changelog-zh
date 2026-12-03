@@ -1,0 +1,525 @@
+{
+  "schema_version": 1,
+  "version": "2.1.98",
+  "date": "2026-04-09",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "aad02c9ca80139697aa961feb00ed6556c0c4c54b229224eeff67df86f4bf927",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:50:57+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.98-added-1",
+          "en": "Added interactive Google Vertex AI setup wizard accessible from the login screen when selecting \"3rd-party platform\", guiding you through GCP authentication, project and region configuration, credential verification, and model pinning",
+          "zh": "新增交互式 Google Vertex AI 设置向导，在登录界面选择“3rd-party platform”时可进入，引导完成 GCP 认证、项目与区域配置、凭据验证以及模型固定",
+          "hash": "f4dc4b0f1d34b59c019457d8c4b432dba3fe14f19ed20ba9c692bb990fe455b6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-added-2",
+          "en": "Added `CLAUDE_CODE_PERFORCE_MODE` env var: when set, Edit/Write/NotebookEdit fail on read-only files with a `p4 edit` hint instead of silently overwriting them",
+          "zh": "新增 `CLAUDE_CODE_PERFORCE_MODE` 环境变量：设置后，Edit/Write/NotebookEdit 在只读文件上会失败并提示 `p4 edit`，而不是静默覆盖",
+          "hash": "f8bf5c562a2e747f658ff02bf1c5697b76e64b83d11bcf382f0ef95db8f763bd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-added-3",
+          "en": "Added Monitor tool for streaming events from background scripts",
+          "zh": "新增 Monitor 工具，用于从后台脚本流式接收事件",
+          "hash": "9626b87b52d9709a9de9a13f16b8f2fea897ed8e594fc83720f4f6a27ea6dbf8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-added-4",
+          "en": "Added subprocess sandboxing with PID namespace isolation on Linux when `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` is set, and `CLAUDE_CODE_SCRIPT_CAPS` env var to limit per-session script invocations",
+          "zh": "新增子进程沙箱：在 Linux 上设置 `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` 时启用 PID 命名空间隔离；新增 `CLAUDE_CODE_SCRIPT_CAPS` 环境变量，用于限制每个 session 的脚本调用次数",
+          "hash": "8af10c1c5409562ad2e2c957b0dd8d096095c7e9f0aac38fbd95dbe3d42a7f7d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-added-5",
+          "en": "Added `--exclude-dynamic-system-prompt-sections` flag to print mode for improved cross-user prompt caching",
+          "zh": "为 print 模式新增 `--exclude-dynamic-system-prompt-sections` 标志，以改进跨用户的 prompt 缓存",
+          "hash": "a2094d5241485f48350657907cf32dc4e3b7ddfb57a226a6fde9b42e65648b59",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-added-6",
+          "en": "Added `workspace.git_worktree` to the status line JSON input, set whenever the current directory is inside a linked git worktree",
+          "zh": "在状态栏 JSON 输入中新增 `workspace.git_worktree`，当前目录位于关联的 git worktree 内时设置",
+          "hash": "8908a3be365218e85d070caa277d58ee718507eb1f610e8731c2124fa424d533",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-added-7",
+          "en": "Added W3C `TRACEPARENT` env var to Bash tool subprocesses when OTEL tracing is enabled, so child-process spans correctly parent to Claude Code's trace tree",
+          "zh": "启用 OTEL 追踪时，为 Bash 工具子进程新增 W3C `TRACEPARENT` 环境变量，使子进程的 span 正确挂到 Claude Code 的追踪树下",
+          "hash": "b926b45c6cf7963788cd70c63c2e1d24a373ebf267b2e8cee16d63a3cd459397",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.98-changed-8",
+          "en": "LSP: Claude Code now identifies itself to language servers via `clientInfo` in the initialize request",
+          "zh": "LSP：Claude Code 现在通过 initialize 请求中的 `clientInfo` 向语言服务器标识自身",
+          "hash": "311adeef0f3acd661a0ab85455376ce4bade92a6fbe505e1ca1c84e352d350bd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-changed-9",
+          "en": "Updated the `/claude-api` skill to cover Managed Agents alongside Claude API",
+          "zh": "更新 `/claude-api` skill，使其除 Claude API 外也涵盖 Managed Agents",
+          "hash": "bcdd741f909b676d76eac9c1b70583d3ea246bd5a6e6fadde351a42228ee8e67",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-changed-10",
+          "en": "Dropped `/compact` hints when `DISABLE_COMPACT` is set.",
+          "zh": "设置 `DISABLE_COMPACT` 时不再显示 `/compact` 提示。",
+          "hash": "f9c1e8b931220ed1141ed01a87d427fa1710f3b4154f3e452a9c139e49f4a806",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "9 improvements",
+      "heading_zh": "9 项改进",
+      "items": [
+        {
+          "id": "2.1.98-improvements-11",
+          "en": "Improved `/resume` filter hint labels and added project/worktree/branch names in the filter indicator",
+          "zh": "改进 `/resume` 的筛选提示标签，并在筛选指示器中新增项目/worktree/分支名称",
+          "hash": "3c346d4891d6cad6fe32d8159a77bfc150fbd18ebb3297adb5830eee94efef37",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-improvements-12",
+          "en": "Improved footer indicators (Focus, notifications) to stay on the mode-indicator row instead of wrapping at narrow terminal widths",
+          "zh": "改进底部指示器（Focus、通知），在窄终端宽度下保持在模式指示行内而不换行",
+          "hash": "a094a77006564eaabb4e9a5af2bd8688f8cba5ac11762531e992e5d201277bc3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-improvements-13",
+          "en": "Improved `/agents` with a tabbed layout: a Running tab shows live subagents, and the Library tab adds Run agent and View running instance actions",
+          "zh": "改进 `/agents`，采用标签页布局：Running 标签页显示正在运行的 subagent，Library 标签页新增 Run agent 和 View running instance 操作",
+          "hash": "e8a53c788a5f2f101d610f315d227b1d37dc9d6ab12766295d4e5daf45fb5228",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-improvements-14",
+          "en": "Improved `/reload-plugins` to pick up plugin-provided skills without requiring a restart",
+          "zh": "改进 `/reload-plugins`，无需重启即可加载 plugin 提供的 skill",
+          "hash": "425f295b6b211732d6726ced4e669abb64e976e6b5959cf164d05bd225e608a7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-improvements-15",
+          "en": "Improved Accept Edits mode to auto-approve filesystem commands prefixed with safe env vars or process wrappers",
+          "zh": "改进 Accept Edits 模式，自动批准带有安全环境变量前缀或进程包装器前缀的文件系统命令",
+          "hash": "fda984892c55718af590492d909782241592feca11ed113bef718c00ca6dcc44",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-improvements-16",
+          "en": "Improved Vim mode: `j`/`k` in NORMAL mode now navigate history and select the footer pill at the input boundary",
+          "zh": "改进 Vim 模式：NORMAL 模式下 `j`/`k` 现在可浏览历史，并在输入边界处选中底部胶囊",
+          "hash": "62ecb6b37a3519338feac65e829271d8c7a6f76d45ade62a28c1e785954ec905",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-improvements-17",
+          "en": "Improved hook errors in the transcript to include the first line of stderr for self-diagnosis without `--debug`",
+          "zh": "改进对话记录中的 hook 错误，包含 stderr 首行，便于在不用 `--debug` 的情况下自行诊断",
+          "hash": "e8bcda46d9e0dd442abaff33155e3c11829421d592151c9c0bda071a8bd88962",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-improvements-18",
+          "en": "Improved OTEL tracing: interaction spans now correctly wrap full turns under concurrent SDK calls, and headless turns end spans per-turn",
+          "zh": "改进 OTEL 追踪：并发 SDK 调用下交互 span 现在能正确包裹完整轮次，无头轮次按轮结束 span",
+          "hash": "b0e3dc84a7e55406254ba363df00b1c4d148b881f974ea4d31f1ccbdff03a035",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-improvements-19",
+          "en": "Improved transcript entries to carry final token usage instead of streaming placeholders",
+          "zh": "改进对话记录条目，携带最终 token 用量而非流式占位符",
+          "hash": "d9395597cf00a5e730388f1789741ef5c42332804f5cd763c73b6a98b7c99e45",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "38 bug fixes",
+      "heading_zh": "38 项修复",
+      "items": [
+        {
+          "id": "2.1.98-fixes-20",
+          "en": "Fixed a Bash tool permission bypass where a backslash-escaped flag could be auto-allowed as read-only and lead to arbitrary code execution",
+          "zh": "修复 Bash 工具权限绕过问题：反斜杠转义的标志可能被当作只读自动放行，进而导致任意代码执行",
+          "hash": "572188343737b7816ebb97d62d21e3f678ba6db29295dab643a0e54de97d98ff",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-fixes-21",
+          "en": "Fixed compound Bash commands bypassing forced permission prompts for safety checks and explicit ask rules in auto and bypass-permissions modes",
+          "zh": "修复复合 Bash 命令在自动模式和 bypass-permissions 模式下绕过安全检查及显式 ask 规则所触发的强制权限提示的问题",
+          "hash": "c1f9dd2f5e302715dc078364fa160e4d917cf9513712bd201d0f7b58d81c8b39",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-fixes-22",
+          "en": "Fixed read-only commands with env-var prefixes not prompting unless the var is known-safe (`LANG`, `TZ`, `NO_COLOR`, etc.)",
+          "zh": "修复带环境变量前缀的只读命令未触发权限提示的问题；现在除非该变量已知安全（`LANG`、`TZ`、`NO_COLOR` 等），否则会提示",
+          "hash": "5a6fe1f8616a39051fcd734d9fd0c651ab4e6f041ee7db0abf97373d358cfd41",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-fixes-23",
+          "en": "Fixed redirects to `/dev/tcp/...` or `/dev/udp/...` not prompting instead of auto-allowing",
+          "zh": "修复重定向到 `/dev/tcp/...` 或 `/dev/udp/...` 时未触发权限提示、而是被自动放行的问题",
+          "hash": "91ac083af4e9465b6afe8b47e5a50aca289da1f88f54ad39ae7a0412596e1530",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-fixes-24",
+          "en": "Fixed stalled streaming responses timing out instead of falling back to non-streaming mode",
+          "zh": "修复流式响应卡住时直接超时、而未回退到非流式模式的问题",
+          "hash": "7b28db93b4c71e711b6337747784893cbd7d9916a40ebef74159c8693952ee7b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-fixes-25",
+          "en": "Fixed 429 retries burning all attempts in \\~13s when the server returns a small `Retry-After` — exponential backoff now applies as a minimum",
+          "zh": "修复服务器返回较小的 `Retry-After` 时，429 重试在约 13 秒内耗尽全部尝试次数的问题——现在指数退避作为最小等待时间生效",
+          "hash": "078af920ec43768a9bc98a8a3c6469aba98269a8ed1365ba412ad8503f373927",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-fixes-26",
+          "en": "Fixed MCP OAuth `oauth.authServerMetadataUrl` config override not being honored on token refresh after restart, affecting ADFS and similar IdPs",
+          "zh": "修复 MCP OAuth 的 `oauth.authServerMetadataUrl` 配置覆盖在重启后刷新 token 时未生效的问题，该问题影响 ADFS 及类似 IdP",
+          "hash": "cd8f96dc5c0a0ad2d00d26788f542ba8b1ae928c511518968e34872e848c79bc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-fixes-27",
+          "en": "Fixed capital letters being dropped to lowercase on xterm and VS Code integrated terminal when the kitty keyboard protocol is active",
+          "zh": "修复启用 kitty 键盘协议时，xterm 和 VS Code 集成终端中的大写字母被转为小写的问题",
+          "hash": "bc104f1904f2ee432c73c4360d4ea06e6665f294bd12e1948b451836eb33a663",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-fixes-28",
+          "en": "Fixed macOS text replacements deleting the trigger word instead of inserting the substitution",
+          "zh": "修复 macOS 文本替换删除触发词、而非插入替换内容的问题",
+          "hash": "fd846be986d7da268c049ec68003f406ad4b08b0236238e74fe86ec721bdd450",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-fixes-29",
+          "en": "Fixed `--dangerously-skip-permissions` being silently downgraded to accept-edits mode after approving a write to a protected path via Bash",
+          "zh": "修复通过 Bash 批准对受保护路径的写入后，`--dangerously-skip-permissions` 被静默降级为 accept-edits 模式的问题",
+          "hash": "81d6608b6b02bbb6d593a471b38562348b0222855491ea99e7fb85927a284d97",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-fixes-30",
+          "en": "Fixed managed-settings allow rules remaining active after an admin removed them, until process restart",
+          "zh": "修复管理员移除 managed-settings 允许规则后，这些规则在进程重启前仍然生效的问题",
+          "hash": "d64881fef9cb0a3ced211f8c74a8ed047599355b75013ccf13f3502adb0aad88",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-fixes-31",
+          "en": "Fixed `permissions.additionalDirectories` changes not applying mid-session — removed directories lose access immediately and added ones work without restart",
+          "zh": "修复 `permissions.additionalDirectories` 的变更无法在 session 中途生效的问题——移除的目录立即失去访问权限，新增的目录无需重启即可使用",
+          "hash": "b9ef752356ab0072c9d1e1c85cfa5525dd9958722c70a5aa88c26811f95f32fb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-fixes-32",
+          "en": "Fixed removing a directory from `additionalDirectories` revoking access to the same directory passed via `--add-dir`",
+          "zh": "修复从 `additionalDirectories` 中移除某个目录时，会连带撤销通过 `--add-dir` 传入的同一目录访问权限的问题",
+          "hash": "8d5ca40d60b8dde6249cfc226455c146ca4b4bd741159a015b63dd0fa80f7db0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-fixes-33",
+          "en": "Fixed `Bash(cmd:*)` and `Bash(git commit *)` wildcard permission rules failing to match commands with extra spaces or tabs",
+          "zh": "修复 `Bash(cmd:*)` 和 `Bash(git commit *)` 通配符权限规则无法匹配含多余空格或制表符的命令的问题",
+          "hash": "5bb8862e9de064f77ea61b5551cf49570db7da746dbaf2f07aadda2b2c72829f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-fixes-34",
+          "en": "Fixed `Bash(...)` deny rules being downgraded to a prompt for piped commands that mix `cd` with other segments",
+          "zh": "修复 `Bash(...)` 拒绝规则对混合了 `cd` 与其他片段的管道命令被降级为权限提示的问题",
+          "hash": "6d8f94f1a77f93f90c79d1dd7ca727d9125a72079e7ad5ab6b606689e9feca6e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-fixes-35",
+          "en": "Fixed false Bash permission prompts for `cut -d /`, `paste -d /`, `column -s /`, `awk '{print $1}' file`, and filenames containing `%`",
+          "zh": "修复 `cut -d /`、`paste -d /`、`column -s /`、`awk '{print $1}' file` 以及文件名包含 `%` 时误触发 Bash 权限提示的问题",
+          "hash": "d9da130c880d449181428a63a6717ad433aaf1f34967088f2973d2a1a1011dfd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-fixes-36",
+          "en": "Fixed permission rules with names matching JavaScript prototype properties (e.g. `toString`) causing `settings.json` to be silently ignored",
+          "zh": "修复名称与 JavaScript 原型属性（如 `toString`）相同的权限规则导致 `settings.json` 被静默忽略的问题",
+          "hash": "5219020ce0b9e871d3ca2bf80360ae609c46f65a29d18468ae9a387bda5eaae2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-fixes-37",
+          "en": "Fixed agent team members not inheriting the leader's permission mode when using `--dangerously-skip-permissions`",
+          "zh": "修复使用 `--dangerously-skip-permissions` 时，agent 团队成员未继承 leader 的权限模式的问题",
+          "hash": "ee72884823632e0d65e8423cba11e43e0191aec79099e2b8c9fc63a68d304785",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-fixes-38",
+          "en": "Fixed a crash in fullscreen mode when hovering over MCP tool results",
+          "zh": "修复全屏模式下悬停在 MCP 工具结果上时崩溃的问题",
+          "hash": "c6dec58788ee4909fc5dc8d067af7ed3ac50cbcd5f342e328b343a4d283b0930",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-fixes-39",
+          "en": "Fixed copying wrapped URLs in fullscreen mode inserting spaces at line breaks",
+          "zh": "修复全屏模式下复制换行显示的 URL 时在换行处插入空格的问题",
+          "hash": "6deabe08b61fe0fac1ca4278413e95d4f9bc11898f2f9465cb262c5ba829fad0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-fixes-40",
+          "en": "Fixed file-edit diffs disappearing from the UI on `--resume` when the edited file was larger than 10KB",
+          "zh": "修复使用 `--resume` 时，被编辑文件大于 10KB 的情况下文件编辑 diff 从界面消失的问题",
+          "hash": "7ff70805f463624cfb80715e97b5b3eb2cfb5f28c614ec11c25af7445cfea5ab",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-fixes-41",
+          "en": "Fixed several `/resume` picker issues: `--resume <name>` opening uneditable, filter reload wiping search state, empty list swallowing arrow keys, cross-project staleness, and transient task-status text replacing conversation summaries",
+          "zh": "修复了 `/resume` 选择器的多个问题：`--resume <name>` 打开后无法编辑、筛选条件重新加载会清空搜索状态、空列表会吞掉方向键、跨项目状态陈旧，以及临时任务状态文本替换对话摘要",
+          "hash": "b311a66aca37061f6fec898f7e6bed364802ff4b14779b49aa82f9f379a7c5bd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-fixes-42",
+          "en": "Fixed `/export` not honoring absolute paths and `~`, and silently rewriting user-supplied extensions to `.txt`",
+          "zh": "修复了 `/export` 不遵循绝对路径和 `~`，以及静默将用户提供的扩展名改写为 `.txt` 的问题",
+          "hash": "0295be062aa2990488f5c6ddb9e0654a850f2c04b1cb3b10cbf7d0fb56f055ab",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-fixes-43",
+          "en": "Fixed `/effort max` being denied for unknown or future model IDs",
+          "zh": "修复了未知或未来模型 ID 下 `/effort max` 被拒绝的问题",
+          "hash": "519e7f6d58dea852b071887e05382eb9122cf9bb77b5cbe41dd8dfedc8399f57",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-fixes-44",
+          "en": "Fixed slash command picker breaking when a plugin's frontmatter `name` is a YAML boolean keyword",
+          "zh": "修复了当 plugin 的 frontmatter `name` 是 YAML 布尔关键字时斜杠命令选择器出错的问题",
+          "hash": "8a9f4ec85423e9fd786c9922be60530912283cb5000355f9f43b4f487474b7b4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-fixes-45",
+          "en": "Fixed rate-limit upsell text being hidden after message remounts",
+          "zh": "修复了消息重新挂载后速率限制升级提示文本被隐藏的问题",
+          "hash": "6d366977f6f852dc76c8d61e12f16770285d9fd59d380a69ac1dc78708d90bd9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-fixes-46",
+          "en": "Fixed MCP tools with `_meta[\"anthropic/maxResultSizeChars\"]` not bypassing the token-based persist layer",
+          "zh": "修复了带有 `_meta[\"anthropic/maxResultSizeChars\"]` 的 MCP 工具未绕过基于 token 的持久化层的问题",
+          "hash": "23a425de633890cbc85dccfb14bf59594873d481ea842d6003ebb69e632e8c63",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-fixes-47",
+          "en": "Fixed voice mode leaking dozens of space characters into the input when re-holding the push-to-talk key while the previous transcript is still processing",
+          "zh": "修复了语音模式下，在上一次转录仍在处理时再次按住按键说话键，导致数十个空格字符泄漏到输入框的问题",
+          "hash": "1986b65d93deaf13db1a208d49d2a8955e962690d6353f195115a4ca03a31312",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-fixes-48",
+          "en": "Fixed `DISABLE_AUTOUPDATER` not fully suppressing the npm registry version check and symlink modification on npm-based installs",
+          "zh": "修复了 `DISABLE_AUTOUPDATER` 在基于 npm 的安装中未完全抑制 npm 注册表版本检查和符号链接修改的问题",
+          "hash": "a7520f6f56054f2fca82c3e3fa7d00b4ab18fad0771c2380abd9e2742c933970",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-fixes-49",
+          "en": "Fixed a memory leak where Remote Control permission handler entries were retained for the lifetime of the session",
+          "zh": "修复了远程控制权限处理程序条目在 session 生命周期内一直被保留的内存泄漏问题",
+          "hash": "911ae52b995f4571d3c7432df6b75578f3298127a7b41202853f848fe912ad39",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-fixes-50",
+          "en": "Fixed background subagents that fail with an error not reporting partial progress to the parent agent",
+          "zh": "修复了后台 subagent 出错失败时未向父 agent 报告部分进度的问题",
+          "hash": "aa3b9a635417562a61d48e375e982336750ba44989242523710661699f4b1704",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-fixes-51",
+          "en": "Fixed prompt-type Stop/SubagentStop hooks failing on long sessions, and hook evaluator API errors showing \"JSON validation failed\" instead of the real message",
+          "zh": "修复了 prompt 类型的 Stop/SubagentStop hook 在长 session 中失败的问题，以及 hook 评估器 API 错误显示“JSON validation failed”而非真实消息的问题",
+          "hash": "c0e67f77430b441eeee703d7c52f6f4f07ec86750e956746aa91da1dc03ed3cf",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-fixes-52",
+          "en": "Fixed feedback survey rendering when dismissed",
+          "zh": "修复了反馈调查在关闭时仍渲染的问题",
+          "hash": "53348ab2b9c28dc21c260ec3b77010f83dad1bc6ab8e85963f36c310e04682dd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-fixes-53",
+          "en": "Fixed Bash `grep -f FILE` / `rg -f FILE` not prompting when reading a pattern file outside the working directory",
+          "zh": "修复了 Bash `grep -f FILE` / `rg -f FILE` 在读取工作目录之外的模式文件时未触发权限提示的问题",
+          "hash": "a6fb286221da74759b63c5be316956bb0cb824abab2381192d0919630f9e1fc6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-fixes-54",
+          "en": "Fixed stale subagent worktree cleanup removing worktrees that contain untracked files",
+          "zh": "修复了陈旧的 subagent worktree 清理会删除包含未跟踪文件的 worktree 的问题",
+          "hash": "085ee10ea8c82c359ed6770aceb381fbeb568aad7819fd76e7c80e573b54aea2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-fixes-55",
+          "en": "Fixed `sandbox.network.allowMachLookup` not taking effect on macOS",
+          "zh": "修复了 `sandbox.network.allowMachLookup` 在 macOS 上不生效的问题",
+          "hash": "82b5ace494f54980b9788e93159f571a5ab149d547e826f37f3bd6e2cda18b98",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-fixes-56",
+          "en": "\\[VSCode] Fixed false-positive \"requires git-bash\" error on Windows when `CLAUDE_CODE_GIT_BASH_PATH` is set or Git is installed at a default location",
+          "zh": "\\[VSCode] 修复了 Windows 上在设置了 `CLAUDE_CODE_GIT_BASH_PATH` 或 Git 安装在默认位置时误报“requires git-bash”错误的问题",
+          "hash": "dd69e758a99071065157fb4e2160417232831356450f8645692aae3f923251a9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.98-fixes-57",
+          "en": "Fixed `CLAUDE_CODE_MAX_CONTEXT_TOKENS` to honor `DISABLE_COMPACT` when it is set.",
+          "zh": "修复了 `CLAUDE_CODE_MAX_CONTEXT_TOKENS` 在设置了 `DISABLE_COMPACT` 时未遵循它的问题。",
+          "hash": "07e814c84bb591fcf9d6c3a0ab5e0e527ea89565076012052220591b75a2d82c",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "修复多项 Bash 权限绕过安全问题，新增 Vertex AI 向导与沙箱能力。",
+    "highlights": [
+      {
+        "title": "修复 Bash 权限绕过漏洞",
+        "category": "安全",
+        "detail": "反斜杠转义标志、复合命令、/dev/tcp 重定向、grep -f 外部文件等场景此前可绕过权限检查，可能导致任意代码执行，现已全部收紧。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/dev/tcp/...",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.98-fixes-20",
+          "2.1.98-fixes-21",
+          "2.1.98-fixes-23",
+          "2.1.98-fixes-53"
+        ]
+      },
+      {
+        "title": "环境变量前缀命令需确认",
+        "category": "安全",
+        "detail": "带环境变量前缀的只读命令不再自动放行，除非变量属于 LANG、TZ、NO_COLOR 等已知安全集合，否则会弹出权限提示。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.98-fixes-22"
+        ]
+      },
+      {
+        "title": "新增 Vertex AI 设置向导",
+        "category": "新功能",
+        "detail": "在登录界面选择 3rd-party platform 即可进入交互式向导，完成 GCP 认证、项目与区域配置、凭据验证及模型固定。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.98-added-1"
+        ]
+      },
+      {
+        "title": "新增 Perforce 与沙箱开关",
+        "category": "新功能",
+        "detail": "CLAUDE_CODE_PERFORCE_MODE 让编辑只读文件时提示 p4 edit 而非静默覆盖；CLAUDE_CODE_SUBPROCESS_ENV_SCRUB 在 Linux 启用 PID 命名空间隔离。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_PERFORCE_MODE",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.98-added-2",
+          "2.1.98-added-4"
+        ]
+      },
+      {
+        "title": "/agents 改为标签页布局",
+        "category": "改进",
+        "detail": "Running 标签页展示运行中的 subagent，Library 标签页新增 Run agent 与 View running instance 操作，管理更直观。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/agents",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.98-improvements-13"
+        ]
+      },
+      {
+        "title": "修复 429 重试过早耗尽",
+        "category": "修复",
+        "detail": "服务器返回较小 Retry-After 时重试会在约 13 秒内用尽，现在指数退避作为最小等待时间生效。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.98-fixes-25"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

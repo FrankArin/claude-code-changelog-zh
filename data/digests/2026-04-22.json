@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "date": "2026-04-22",
+  "versions": [
+    "2.1.117"
+  ],
+  "tldr": "提升搜索与 MCP 启动性能，修复 OAuth、WebFetch 及 Opus 4.7 上下文计算等问题。",
+  "highlights": [
+    {
+      "title": "原生构建搜索提速",
+      "category": "改进",
+      "detail": "macOS/Linux 原生构建中 Glob 与 Grep 改由 Bash 内嵌的 bfs/ugrep 执行，减少工具往返；Windows 与 npm 构建不受影响。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.117-changed-11"
+      ],
+      "version": "2.1.117"
+    },
+    {
+      "title": "Opus 4.7 上下文修复",
+      "category": "修复",
+      "detail": "此前按 200K 窗口计算，导致 /context 百分比虚高并过早触发自动压缩；现按原生 1M 窗口计算。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/context",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.117-fixes-28"
+      ],
+      "version": "2.1.117"
+    },
+    {
+      "title": "OAuth 会话不再中断",
+      "category": "修复",
+      "detail": "访问令牌中途过期时不再因“Please run /login”终止会话，改为在 401 时响应式刷新；同时修复过期 CLAUDE_CODE_OAUTH_TOKEN 下 /login 失效。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/login",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.117-fixes-15",
+        "2.1.117-fixes-18"
+      ],
+      "version": "2.1.117"
+    },
+    {
+      "title": "默认 effort 提升为 high",
+      "category": "改进",
+      "detail": "Pro/Max 订阅用户在 Opus 4.6 与 Sonnet 4.6 上的默认 effort 由 medium 升为 high，输出更深入但可能更慢、消耗更多。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.117-changed-13"
+      ],
+      "version": "2.1.117"
+    },
+    {
+      "title": "插件依赖与市场策略",
+      "category": "改进",
+      "detail": "安装已装插件时会补齐缺失依赖，marketplace add 自动解析依赖；托管设置中的 blockedMarketplaces 与 strictKnownMarketplaces 在安装、更新、刷新时强制执行。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude plugin marketplace add",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.117-changed-5",
+        "2.1.117-changed-6",
+        "2.1.117-changed-7"
+      ],
+      "version": "2.1.117"
+    },
+    {
+      "title": "WebFetch 与稳定性修复",
+      "category": "修复",
+      "detail": "超大 HTML 页面先截断再转 markdown 以避免挂起；代理返回 204 时显示清晰错误；另修复撤销、NO_PROXY、后台任务重渲染等问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.117-fixes-16",
+        "2.1.117-fixes-17",
+        "2.1.117-fixes-19",
+        "2.1.117-fixes-20",
+        "2.1.117-fixes-26"
+      ],
+      "version": "2.1.117"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "ffd5a3d745609457e9852db0ddaf8ec60290563a2b33dcf057d6f01a2d690168"
+}

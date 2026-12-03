@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "version": "2.1.86",
+  "date": "2026-03-27",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "5d3d1b24bd448e93e44c82b81dd34491e8ae8d5cefc99c8ec948d5ddf630099a",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:52:24+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.86-added-1",
+          "en": "Added `X-Claude-Code-Session-Id` header to API requests so proxies can aggregate requests by session without parsing the body",
+          "zh": "在 API 请求中新增 `X-Claude-Code-Session-Id` 请求头，使代理无需解析请求体即可按 session 聚合请求",
+          "hash": "5dea50c52acb22f9262c64623d80651b6596726ad95e05ff1120c20a0804407e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.86-added-2",
+          "en": "Added `.jj` and `.sl` to VCS directory exclusion lists so Grep and file autocomplete don't descend into Jujutsu or Sapling metadata",
+          "zh": "在 VCS 目录排除列表中新增 `.jj` 和 `.sl`，使 Grep 和文件自动补全不会进入 Jujutsu 或 Sapling 的元数据目录",
+          "hash": "74beb9f0abbac9f56752e0d64953380911fb7c1e95c528648421ae24e5fbe840",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.86-changed-3",
+          "en": "Reduced startup event-loop stalls when many claude.ai MCP connectors are configured (macOS keychain cache extended from 5s to 30s)",
+          "zh": "减少配置大量 claude.ai MCP connector 时启动阶段的事件循环阻塞（macOS 钥匙串缓存从 5 秒延长到 30 秒）",
+          "hash": "bcbf8d1febfc2525ffa0b0f6abb2f7a6648cd6292a681595be8c94097dc83bc9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.86-changed-4",
+          "en": "Reduced token overhead when mentioning files with `@` — raw string content no longer JSON-escaped",
+          "zh": "减少用 `@` 提及文件时的 token 开销——原始字符串内容不再进行 JSON 转义",
+          "hash": "526330db3fe2d9876d2ac229373a9af2927d997b03b229adb186394f74286202",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.86-changed-5",
+          "en": "Memory filenames in the \"Saved N memories\" notice now highlight on hover and open on click",
+          "zh": "“Saved N memories” 提示中的记忆文件名现在悬停时高亮、点击时打开",
+          "hash": "935415d97394103bbfe23cc00ca1509025f6a322266a1b8c4ae112c3e8a825e2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.86-changed-6",
+          "en": "Skill descriptions in the `/skills` listing are now capped at 250 characters to reduce context usage",
+          "zh": "`/skills` 列表中的 skill 描述现在限制为 250 个字符，以减少上下文占用",
+          "hash": "ca795ba294b695d211fb08d883e5fe354370f7aac4179c337ff724be4480ce67",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.86-changed-7",
+          "en": "Changed `/skills` menu to sort alphabetically for easier scanning",
+          "zh": "`/skills` 菜单改为按字母排序，便于浏览",
+          "hash": "8c8f07ee49d40c3d5244f0fdae3b4979ef4260cb9378ffb2a2aff5e061f066d6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.86-changed-8",
+          "en": "Auto mode now shows \"unavailable for your plan\" when disabled by plan restrictions (was \"temporarily unavailable\")",
+          "zh": "自动模式因套餐限制被禁用时现在显示 “unavailable for your plan”（原为 “temporarily unavailable”）",
+          "hash": "a9c77419baf006553a7c3e1a4fa1cd321695e0ddbadd45c6e30fb7792edb3603",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.86-changed-9",
+          "en": "Read tool now uses compact line-number format and deduplicates unchanged re-reads, reducing token usage",
+          "zh": "Read 工具现在使用紧凑的行号格式，并对未变更的重复读取去重，减少 token 用量",
+          "hash": "803bd6f14857654fc78f2dd9275f004c08373a2bffa5835fe2683728cad886e8",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.86-improvements-10",
+          "en": "Improved prompt cache hit rate for Bedrock, Vertex, and Foundry users by removing dynamic content from tool descriptions",
+          "zh": "通过从工具描述中移除动态内容，提升 Bedrock、Vertex 和 Foundry 用户的 prompt 缓存命中率",
+          "hash": "c3f82c607b2ac880301b680d2d49637a71577b2739ba6c224fe833589a8b8e7e",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "16 bug fixes",
+      "heading_zh": "16 项修复",
+      "items": [
+        {
+          "id": "2.1.86-fixes-11",
+          "en": "Fixed `--resume` failing with \"tool\\_use ids were found without tool\\_result blocks\" on sessions created before v2.1.85",
+          "zh": "修复在 v2.1.85 之前创建的 session 上 `--resume` 报 “tool\\_use ids were found without tool\\_result blocks” 而失败的问题",
+          "hash": "bbaf9dc4ba6358419dc5052e7f5410d1a4edb200557765565ec3ad7badac0dcc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.86-fixes-12",
+          "en": "Fixed Write/Edit/Read failing on files outside the project root (e.g., `~/.claude/CLAUDE.md`) when conditional skills or rules are configured",
+          "zh": "修复配置了条件 skill 或规则时，Write/Edit/Read 对项目根目录之外的文件（如 `~/.claude/CLAUDE.md`）失败的问题",
+          "hash": "a67d5e6fb51e06c037ed1608ad0bb226e06761b82845c014652fa2e9de727486",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.86-fixes-13",
+          "en": "Fixed unnecessary config disk writes on every skill invocation that could cause performance issues and config corruption on Windows",
+          "zh": "修复每次调用 skill 时不必要的配置磁盘写入，该问题可能导致性能问题以及 Windows 上的配置损坏",
+          "hash": "5cc6574d6299fd6b53abaf71cf853b41cda44f4cc9cc1ccf3b275adeed48e7aa",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.86-fixes-14",
+          "en": "Fixed potential out-of-memory crash when using `/feedback` on very long sessions with large transcript files",
+          "zh": "修复在超长 session 且转录文件很大时使用 `/feedback` 可能导致的内存耗尽崩溃",
+          "hash": "20e4f7bfe5a97a31c1cc2814e214e2017bfdb1e515c1d89d944b433c001c13a3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.86-fixes-15",
+          "en": "Fixed `--bare` mode dropping MCP tools in interactive sessions and silently discarding messages enqueued mid-turn",
+          "zh": "修复 `--bare` 模式在交互式 session 中丢弃 MCP 工具、并静默丢弃轮次中途入队的消息的问题",
+          "hash": "1af9ce7d1ca7b2ef41823ac8c785ac9778745d9620c90d0e921ab78a84f4f656",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.86-fixes-16",
+          "en": "Fixed the `c` shortcut copying only \\~20 characters of the OAuth login URL instead of the full URL",
+          "zh": "修复 `c` 快捷键只复制 OAuth 登录 URL 约 20 个字符而非完整 URL 的问题",
+          "hash": "31acf63351de1895f6e9fd5ec6f24162dcb79779b40fc579b86a1c52143cad73",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.86-fixes-17",
+          "en": "Fixed masked input (e.g., OAuth code paste) leaking the start of the token when wrapping across multiple lines on narrow terminals",
+          "zh": "修复在窄终端中换行显示时，掩码输入（如粘贴 OAuth 验证码）泄露 token 开头部分的问题",
+          "hash": "f0c81bc2a4f316086916132763eda3f4aa101ea04f7f131add1a852f3e5b3b71",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.86-fixes-18",
+          "en": "Fixed official marketplace plugin scripts failing with \"Permission denied\" on macOS/Linux since v2.1.83",
+          "zh": "修复自 v2.1.83 起官方 marketplace plugin 脚本在 macOS/Linux 上因 “Permission denied” 失败的问题",
+          "hash": "9d12c0b2bf2ca33a657b766892950cfdd1c6c068cb4ef68d23d28e4858fb558e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.86-fixes-19",
+          "en": "Fixed statusline showing another session's model when running multiple Claude Code instances and using `/model` in one of them",
+          "zh": "修复同时运行多个 Claude Code 实例并在其中一个使用 `/model` 时，状态栏显示其他 session 模型的问题",
+          "hash": "35f1b552517093c7f0f63d8a045cf41ff5484f918885fc8aa5f1ab94fd7872bb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.86-fixes-20",
+          "en": "Fixed scroll not following new messages after wheel scroll or click-to-select at the bottom of a long conversation",
+          "zh": "修复在长对话底部滚轮滚动或点击选中后，滚动不再跟随新消息的问题",
+          "hash": "d26de00afbdfd0b2d53c5b14bb3fd153ab8a670b1aa13951594a0b02b9a72b66",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.86-fixes-21",
+          "en": "Fixed `/plugin` uninstall dialog: pressing `n` now correctly uninstalls the plugin while preserving its data directory",
+          "zh": "修复 `/plugin` 卸载对话框：按 `n` 现在会正确卸载 plugin，同时保留其数据目录",
+          "hash": "ca5ea4e35004c29421d3f6a25614f5924fa00d23545cbc497915a545f54431e2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.86-fixes-22",
+          "en": "Fixed a regression where pressing Enter after clicking could leave the transcript blank until the response arrived",
+          "zh": "修复一个回归问题：点击后按 Enter 可能导致对话记录空白，直到响应到达",
+          "hash": "4750aabe84da5629bbc89c0cf1d45ba0127f7bd9a58e216daa135e377f045299",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.86-fixes-23",
+          "en": "Fixed `ultrathink` hint lingering after deleting the keyword",
+          "zh": "修复删除关键词后 `ultrathink` 提示残留的问题",
+          "hash": "edb345899210116707e18d2a077c62ed10c0aebf6dd8ba0cf610cd74dca03856",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.86-fixes-24",
+          "en": "Fixed memory growth in long sessions from markdown/highlight render caches retaining full content strings",
+          "zh": "修复长时间 session 中因 markdown/高亮渲染缓存保留完整内容字符串而导致的内存增长",
+          "hash": "1d76c92437d52326cb155110a16df9c45d8202e130f12b75a50dbc85d05a6eef",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.86-fixes-25",
+          "en": "\\[VSCode] Fixed extension incorrectly showing \"Not responding\" during long-running operations",
+          "zh": "\\[VSCode] 修复扩展在长时间运行操作期间错误显示“Not responding”的问题",
+          "hash": "ab63fe06e65dbf17a2663fd72182e12005c05e361ea078a1d4b0f7ac3eda3731",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.86-fixes-26",
+          "en": "\\[VSCode] Fixed extension defaulting Max plan users to Sonnet after the OAuth token refreshes (8 hours after login)",
+          "zh": "\\[VSCode] 修复扩展在 OAuth token 刷新后（登录 8 小时后）将 Max 套餐用户默认设为 Sonnet 的问题",
+          "hash": "7174e09de68e6b6fa4b24e045d1e1d40ce620309748f8015794c3736bc758cb0",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "修复多项回归与内存问题，降低 token 开销，并新增 session 请求头。",
+    "highlights": [
+      {
+        "title": "修复旧 session 恢复失败",
+        "category": "修复",
+        "detail": "修复 v2.1.85 之前创建的 session 使用 --resume 时因 tool_use 缺少 tool_result 而报错的问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.86-fixes-11"
+        ]
+      },
+      {
+        "title": "修复 skill 配置写入与损坏",
+        "category": "修复",
+        "detail": "消除每次调用 skill 时不必要的配置磁盘写入，避免性能问题及 Windows 上的配置损坏。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.86-fixes-13"
+        ]
+      },
+      {
+        "title": "降低 token 与内存占用",
+        "category": "改进",
+        "detail": "Read 工具改用紧凑行号并去重重复读取，@ 提及文件不再 JSON 转义，同时修复长会话渲染缓存导致的内存增长。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.86-changed-4",
+          "2.1.86-changed-9",
+          "2.1.86-fixes-24"
+        ]
+      },
+      {
+        "title": "新增 session 请求头",
+        "category": "新功能",
+        "detail": "API 请求新增 X-Claude-Code-Session-Id 头，代理无需解析请求体即可按 session 聚合请求。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.86-added-1"
+        ]
+      },
+      {
+        "title": "修复 OAuth 与掩码泄露",
+        "category": "安全",
+        "detail": "修复 c 快捷键只复制部分 OAuth URL，以及窄终端换行时掩码输入泄露 token 开头的问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.86-fixes-16",
+          "2.1.86-fixes-17"
+        ]
+      },
+      {
+        "title": "提升 prompt 缓存命中",
+        "category": "改进",
+        "detail": "从工具描述中移除动态内容，提升 Bedrock、Vertex 和 Foundry 用户的 prompt 缓存命中率。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.86-improvements-10"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

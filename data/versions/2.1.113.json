@@ -1,0 +1,385 @@
+{
+  "schema_version": 1,
+  "version": "2.1.113",
+  "date": "2026-04-17",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "6801aff7ba8eb193be127d6eb452e5e575fe9b5046c5f3e0e2b05580c13747b8",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:49:21+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.113-added-1",
+          "en": "Added `sandbox.network.deniedDomains` setting to block specific domains even when a broader `allowedDomains` wildcard would otherwise permit them",
+          "zh": "新增 `sandbox.network.deniedDomains` 设置，即使更宽泛的 `allowedDomains` 通配符本会放行，也能屏蔽特定域名",
+          "hash": "4652f94e11c7e88fcd842a8573a4c43d028e004d28402acffcb349a0e7e6499e",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.113-changed-2",
+          "en": "Changed the CLI to spawn a native Claude Code binary (via a per-platform optional dependency) instead of bundled JavaScript",
+          "zh": "CLI 改为启动原生 Claude Code 二进制文件（通过按平台划分的可选依赖），不再使用打包的 JavaScript",
+          "hash": "c32f34b7d7b054333bfc84bcca18dbe6c7e5fd7ec8f1334483b327deb9526f4f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.113-changed-3",
+          "en": "Fullscreen mode: Shift+↑/↓ now scrolls the viewport when extending a selection past the visible edge",
+          "zh": "全屏模式：将选区扩展到可见边缘之外时，Shift+↑/↓ 现在会滚动视口",
+          "hash": "c978ecfc5a3042650e465338c77d6d8eed1f16043d24f9515169e8e58baa7b0a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.113-changed-4",
+          "en": "`Ctrl+A` and `Ctrl+E` now move to the start/end of the current logical line in multiline input, matching readline behavior",
+          "zh": "`Ctrl+A` 和 `Ctrl+E` 现在在多行输入中移动到当前逻辑行的开头/结尾，与 readline 行为一致",
+          "hash": "05f574d9435a90f37f103269ed78472c8ad663aa4c7c50fc13ccfe1772e462b2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.113-changed-5",
+          "en": "Windows: `Ctrl+Backspace` now deletes the previous word",
+          "zh": "Windows：`Ctrl+Backspace` 现在删除前一个单词",
+          "hash": "eb9e3e116a74a35463546c3b8af9fbcd2bb48f9eda1528cc05f471864aabc5a7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.113-changed-6",
+          "en": "Long URLs in responses and bash output stay clickable when they wrap across lines (in terminals with OSC 8 hyperlinks)",
+          "zh": "响应和 bash 输出中的长 URL 跨行换行时仍可点击（在支持 OSC 8 超链接的终端中）",
+          "hash": "4b4fd6acd35c5d74ae81a72e0220089ef53b9797eddd708198324c21b98bbb32",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.113-changed-7",
+          "en": "`/extra-usage` now works from Remote Control (mobile/web) clients",
+          "zh": "`/extra-usage` 现在可从远程控制（移动端/网页版）客户端使用",
+          "hash": "dfd97180dc365051aeceb19ea2b826547fc0ad0b656f44fb31ebdd036d9fb15e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.113-changed-8",
+          "en": "Remote Control clients can now query `@`-file autocomplete suggestions",
+          "zh": "远程控制客户端现在可以查询 `@` 文件自动补全建议",
+          "hash": "554ccb271d852bf64c971abb9a80f4f59a0565bad1fc1ecac884fbdd96f83c7d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.113-changed-9",
+          "en": "Subagents that stall mid-stream now fail with a clear error after 10 minutes instead of hanging silently",
+          "zh": "流式传输中途卡住的 subagent 现在会在 10 分钟后以明确错误失败，而不是静默挂起",
+          "hash": "316bc860480339d1a853a72f56fb17f2120ffe3f22e5ba43bd18f2fef5c2380f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.113-changed-10",
+          "en": "Bash tool: multi-line commands whose first line is a comment now show the full command in the transcript, closing a UI-spoofing vector",
+          "zh": "Bash 工具：首行为注释的多行命令现在会在记录中显示完整命令，堵住了一个 UI 欺骗途径",
+          "hash": "3456858420580a4acfaf4218043332ca865160ea5e5bd5573f7eac35a1f1d3a3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.113-changed-11",
+          "en": "Running `cd <current-directory> && git …` no longer triggers a permission prompt when the `cd` is a no-op",
+          "zh": "运行 `cd <current-directory> && git …` 时，如果 `cd` 是空操作，不再触发权限提示",
+          "hash": "953cca53148508f16dab92d30c4a9f88c45031af08d73f07e439a892290aca0d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.113-changed-12",
+          "en": "Security: on macOS, `/private/{etc,var,tmp,home}` paths are now treated as dangerous removal targets under `Bash(rm:*)` allow rules",
+          "zh": "安全：在 macOS 上，`/private/{etc,var,tmp,home}` 路径现在在 `Bash(rm:*)` 允许规则下被视为危险的删除目标",
+          "hash": "88e9a582a5322cb12f6151d5c5ec5a3400d2e9a4634a2b7100e2603bf94a75b8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.113-changed-13",
+          "en": "Security: Bash deny rules now match commands wrapped in `env`/`sudo`/`watch`/`ionice`/`setsid` and similar exec wrappers",
+          "zh": "安全：Bash 拒绝规则现在会匹配被 `env`/`sudo`/`watch`/`ionice`/`setsid` 及类似 exec 包装器包裹的命令",
+          "hash": "4a092fe0ab725cc251ebd078fd3dca4d659c4f555f89c1902e56bd8c6b851414",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.113-changed-14",
+          "en": "Security: `Bash(find:*)` allow rules no longer auto-approve `find -exec`/`-delete`",
+          "zh": "安全：`Bash(find:*)` 允许规则不再自动批准 `find -exec`/`-delete`",
+          "hash": "32e74136ab4d9c946cef45b28abb48ee0f5fd039ee9a360787e8d83423a3393e",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.113-improvements-15",
+          "en": "Improved `/loop`: pressing Esc now cancels pending wakeups, and wakeups display as \"Claude resuming /loop wakeup\" for clarity",
+          "zh": "改进 `/loop`：按 Esc 现在会取消待处理的唤醒，唤醒会显示为“Claude resuming /loop wakeup”以便辨认",
+          "hash": "a320d0c97ea062ea3c2ffe15b670e2dabf6888f02c0e86f0391d125b87f48528",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.113-improvements-16",
+          "en": "Improved `/ultrareview`: faster launch with parallelized checks, diffstat in the launch dialog, and animated launching state",
+          "zh": "改进 `/ultrareview`：并行检查加快启动，启动对话框中显示 diffstat，并新增启动动画状态",
+          "hash": "7cd540100851e0dd1e7e2874e112cb89ee043abebbbfac0d411959348e86127d",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "22 bug fixes",
+      "heading_zh": "22 项修复",
+      "items": [
+        {
+          "id": "2.1.113-fixes-17",
+          "en": "Fixed MCP concurrent-call timeout handling where a message for one tool call could silently disarm another call's watchdog",
+          "zh": "修复 MCP 并发调用超时处理问题：某个工具调用的消息可能静默解除另一个调用的看门狗",
+          "hash": "790bdde2d4dc5f69a57b2997e94836669d62d5c0fc0f38ecaca0a19cf5af18f4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.113-fixes-18",
+          "en": "Fixed Cmd-backspace / `Ctrl+U` to once again delete from the cursor to the start of the line",
+          "zh": "修复 Cmd-backspace / `Ctrl+U`，使其重新从光标删除到行首",
+          "hash": "426a25844721237391d139c657789c7f4f60b6a66120a497e81eaa5cc0da65ea",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.113-fixes-19",
+          "en": "Fixed markdown tables breaking when a cell contains an inline code span with a pipe character",
+          "zh": "修复单元格包含带竖线字符的行内代码片段时 Markdown 表格错乱的问题",
+          "hash": "b2f7f58e84d969ae1d43732fc53223fff0606a1bf5eab570680ed5037c54d596",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.113-fixes-20",
+          "en": "Fixed session recap auto-firing while composing unsent text in the prompt",
+          "zh": "修复在 prompt 中撰写未发送文本时 session 摘要自动触发的问题",
+          "hash": "f36d734f2ca5880ec73833ddd861a1449e95ee280a4e4c8784c4141cb93bd4ca",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.113-fixes-21",
+          "en": "Fixed `/copy` \"Full response\" not aligning markdown table columns for pasting into GitHub, Notion, or Slack",
+          "zh": "修复 `/copy` 的“完整响应”在粘贴到 GitHub、Notion 或 Slack 时未对齐 markdown 表格列的问题",
+          "hash": "a773d7261034d6ffcf337242d40db200b74633e6081ecc940d3f1de3472953f1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.113-fixes-22",
+          "en": "Fixed messages typed while viewing a running subagent being hidden from its transcript and misattributed to the parent AI",
+          "zh": "修复查看运行中的 subagent 时输入的消息未显示在其对话记录中、并被错误归属到父 AI 的问题",
+          "hash": "3130e6a4d6421badd45ad5faf6f8f8b8794c6443c995a9c8a258c5854f911196",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.113-fixes-23",
+          "en": "Fixed Bash `dangerouslyDisableSandbox` running commands outside the sandbox without a permission prompt",
+          "zh": "修复 Bash `dangerouslyDisableSandbox` 在无权限提示的情况下于沙箱外运行命令的问题",
+          "hash": "566c0a63fff5a6189819c56f50ac918968f85722ea0d11a98cfcd2dd7b1ec530",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.113-fixes-24",
+          "en": "Fixed `/effort auto` confirmation — now says \"Effort level set to max\" to match the status bar label",
+          "zh": "修复 `/effort auto` 的确认提示——现在显示“Effort level set to max”，与状态栏标签一致",
+          "hash": "9180b3d188110d661e1558a94b40175963f38ead19420731e0b96b7e2620a588",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.113-fixes-25",
+          "en": "Fixed the \"copied N chars\" toast overcounting emoji and other multi-code-unit characters",
+          "zh": "修复“copied N chars”提示会多计 emoji 及其他多码元字符的问题",
+          "hash": "2e5c5e1cddb4bc83affbbbd42879134290bf671c354758b7759c50fadb3f1e60",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.113-fixes-26",
+          "en": "Fixed `/insights` crashing with `EBUSY` on Windows",
+          "zh": "修复 `/insights` 在 Windows 上因 `EBUSY` 崩溃的问题",
+          "hash": "6c342ae6db146545810bb2815d64bbba1e0efcca4c4d6f48ecc336ce2e77f3f9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.113-fixes-27",
+          "en": "Fixed exit confirmation dialog mislabeling one-shot scheduled tasks as recurring — now shows a countdown",
+          "zh": "修复退出确认对话框将一次性计划任务误标为重复任务的问题——现在显示倒计时",
+          "hash": "ad52b188888b6c5b4e696e5cf3a0880737fa3fa1840da24d2ce69ab4cb521cfe",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.113-fixes-28",
+          "en": "Fixed slash/@ completion menu not sitting flush against the prompt border in fullscreen mode",
+          "zh": "修复全屏模式下斜杠/@ 补全菜单未紧贴 prompt 边框的问题",
+          "hash": "81a9afdc305435044fbf568e8f3d385b1df3b94d7a73e853682903a7896a5778",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.113-fixes-29",
+          "en": "Fixed `CLAUDE_CODE_EXTRA_BODY` `output_config.effort` causing 400 errors on subagent calls to models that don't support effort and on Vertex AI",
+          "zh": "修复 `CLAUDE_CODE_EXTRA_BODY` 的 `output_config.effort` 在向不支持 effort 的模型发起 subagent 调用时以及在 Vertex AI 上导致 400 错误的问题",
+          "hash": "32dc5154cbda45f4bf687732b4b75721879cdfb90de844678330dc60ca4811ea",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.113-fixes-30",
+          "en": "Fixed prompt cursor disappearing when `NO_COLOR` is set",
+          "zh": "修复设置 `NO_COLOR` 时 prompt 光标消失的问题",
+          "hash": "4511623fcfceef9c647ac0f69f58f3f52e9fce0450c71d7a9f02174575a9361e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.113-fixes-31",
+          "en": "Fixed `ToolSearch` ranking so pasted MCP tool names surface the actual tool instead of description-matching siblings",
+          "zh": "修复 `ToolSearch` 的排序问题，使粘贴的 MCP 工具名称能定位到实际工具，而非描述匹配的同级工具",
+          "hash": "35323f950f26a2a8db600f4385dd1ade1d7b61d4eb72ebb9f3a7e89b7213d697",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.113-fixes-32",
+          "en": "Fixed compacting a resumed long-context session failing with \"Extra usage is required for long context requests\"",
+          "zh": "修复对恢复的长上下文 session 进行上下文压缩时因“Extra usage is required for long context requests”而失败的问题",
+          "hash": "44b1049b6290eb5c7f2a8ec1a78178028ad7f652bd340cf6aeebcabb11e628b6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.113-fixes-33",
+          "en": "Fixed `plugin install` succeeding when a dependency version conflicts with an already-installed plugin — now reports `range-conflict`",
+          "zh": "修复当依赖版本与已安装的 plugin 冲突时 `plugin install` 仍成功的问题——现在会报告 `range-conflict`",
+          "hash": "595fa5749f43de359af51852f5a94f7aa17f044f03a9250c7ff204b8e3a96f06",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.113-fixes-34",
+          "en": "Fixed \"Refine with Ultraplan\" not showing the remote session URL in the transcript",
+          "zh": "修复“Refine with Ultraplan”未在对话记录中显示远程 session URL 的问题",
+          "hash": "4db5cd34fb621c5c763bee29e832f27ec06ca7bf6d97448027871dd3e172ce9e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.113-fixes-35",
+          "en": "Fixed SDK image content blocks that fail to process crashing the session — now degrade to a text placeholder",
+          "zh": "修复 SDK 图像内容块处理失败导致 session 崩溃的问题——现在会降级为文本占位符",
+          "hash": "7646defa21aa9bcfdab1307dadfb6d9004285211d37c11cdb1009c5ea44f6dae",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.113-fixes-36",
+          "en": "Fixed Remote Control sessions not streaming subagent transcripts",
+          "zh": "修复 Remote Control session 不流式传输 subagent 对话记录的问题",
+          "hash": "9eea4e5ad0d1cc4dbffee358e830918438d11154e1a76bf1070b8602613b30fa",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.113-fixes-37",
+          "en": "Fixed Remote Control sessions not being archived when Claude Code exits",
+          "zh": "修复 Claude Code 退出时 Remote Control session 未被归档的问题",
+          "hash": "0948b901ff3d354cf2719fde3daf02224180e64425a74bd8243eefe2a7d1512c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.113-fixes-38",
+          "en": "Fixed `thinking.type.enabled is not supported` 400 error when using Opus 4.7 via a Bedrock Application Inference Profile ARN",
+          "zh": "修复通过 Bedrock Application Inference Profile ARN 使用 Opus 4.7 时出现 `thinking.type.enabled is not supported` 400 错误的问题",
+          "hash": "ee84a0ce350e51114344cbdc73a7006b81f910900b17364fa14b0052b1632965",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "改用原生二进制启动，新增域名拒绝设置，并修复多项安全与稳定性问题。",
+    "highlights": [
+      {
+        "title": "CLI 改用原生二进制",
+        "category": "改进",
+        "detail": "CLI 启动时改为运行按平台分发的原生二进制文件，不再使用打包的 JavaScript，启动方式发生变化。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.113-changed-2"
+        ]
+      },
+      {
+        "title": "新增域名拒绝设置",
+        "category": "新功能",
+        "detail": "新增 sandbox.network.deniedDomains，可屏蔽特定域名，即使更宽泛的 allowedDomains 通配符本会放行。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.113-added-1"
+        ]
+      },
+      {
+        "title": "收紧 Bash 权限规则",
+        "category": "安全",
+        "detail": "拒绝规则现在会匹配被 env、sudo、watch 等包装器包裹的命令；Bash(find:*) 不再自动批准 -exec 和 -delete；macOS 上 /private 路径被视为危险删除目标。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/private/{etc,var,tmp,home}",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.113-changed-12",
+          "2.1.113-changed-13",
+          "2.1.113-changed-14"
+        ]
+      },
+      {
+        "title": "修复沙箱绕过问题",
+        "category": "安全",
+        "detail": "修复 Bash 的 dangerouslyDisableSandbox 在无权限提示的情况下于沙箱外运行命令的问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.113-fixes-23"
+        ]
+      },
+      {
+        "title": "修复 subagent 卡死与超时",
+        "category": "修复",
+        "detail": "流式传输中途卡住的 subagent 现在会在 10 分钟后以明确错误失败；同时修复 MCP 并发调用中一个调用静默解除另一个看门狗的问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.113-changed-9",
+          "2.1.113-fixes-17"
+        ]
+      },
+      {
+        "title": "输入与显示体验改进",
+        "category": "改进",
+        "detail": "Ctrl+A/E 按 readline 行为在逻辑行首尾跳转，Windows 上 Ctrl+Backspace 删除前一个单词，长 URL 换行后仍可点击。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.113-changed-4",
+          "2.1.113-changed-5",
+          "2.1.113-changed-6"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

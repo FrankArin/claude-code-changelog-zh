@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "date": "2026-04-15",
+  "versions": [
+    "2.1.110",
+    "2.1.109"
+  ],
+  "tldr": "2.1.110 新增 /tui 全屏渲染与推送通知，Ctrl+O 行为变更需改用 /focus，遥测禁用用户默认开启 session 摘要需主动关闭，并修复多处挂起与安全问题；2.1.109 改进思考指示器。",
+  "highlights": [
+    {
+      "title": "Ctrl+O 行为变更",
+      "category": "破坏性变更",
+      "detail": "Ctrl+O 现在只在普通与详细记录间切换，聚焦视图改由新增的 /focus 命令单独切换，习惯旧快捷键的用户需改用 /focus。",
+      "action": "如需聚焦视图，请改用 /focus 命令而非 Ctrl+O。",
+      "example": {
+        "lang": "bash",
+        "code": "/focus",
+        "caption": "命令示例"
+      },
+      "version": "2.1.110",
+      "item_ids": [
+        "2.1.110-changed-5"
+      ]
+    },
+    {
+      "title": "遥测禁用用户默认开启摘要",
+      "category": "破坏性变更",
+      "detail": "session 摘要现对 Bedrock、Vertex、Foundry 及 DISABLE_TELEMETRY 用户默认启用，可能产生额外请求，需主动退出。",
+      "action": "如需关闭，请在 /config 中禁用或设置 CLAUDE_CODE_ENABLE_AWAY_SUMMARY=0。",
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_ENABLE_AWAY_SUMMARY=0",
+        "caption": "关闭 session 摘要"
+      },
+      "version": "2.1.110",
+      "item_ids": [
+        "2.1.110-changed-11"
+      ]
+    },
+    {
+      "title": "新增 /tui 全屏渲染",
+      "category": "新功能",
+      "detail": "可用 /tui fullscreen 在同一对话中切换到无闪烁全屏渲染，并新增 autoScrollEnabled 控制自动滚动。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/tui",
+        "caption": "命令示例"
+      },
+      "version": "2.1.110",
+      "item_ids": [
+        "2.1.110-added-1",
+        "2.1.110-added-3"
+      ]
+    },
+    {
+      "title": "推送通知与远程控制增强",
+      "category": "新功能",
+      "detail": "启用远程控制和“Push when Claude decides”后 Claude 可发移动端推送；/context、/exit、/reload-plugins 也可在移动端/网页使用。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/context",
+        "caption": "命令示例"
+      },
+      "version": "2.1.110",
+      "item_ids": [
+        "2.1.110-added-2",
+        "2.1.110-changed-7"
+      ]
+    },
+    {
+      "title": "编辑器打开命令注入加固",
+      "category": "安全",
+      "detail": "加固“在编辑器中打开”操作，防止不可信文件名导致的命令注入；同时修复 hook 更新未复核 deny 规则的问题。",
+      "action": null,
+      "example": null,
+      "version": "2.1.110",
+      "item_ids": [
+        "2.1.110-changed-12",
+        "2.1.110-fixes-26"
+      ]
+    },
+    {
+      "title": "修复多处挂起与回归",
+      "category": "修复",
+      "detail": "修复 MCP 工具调用无限挂起、API 不可达时非流式重试长时间挂起，以及 stdio MCP server 遇杂散输出即断开的回归。",
+      "action": null,
+      "example": null,
+      "version": "2.1.110",
+      "item_ids": [
+        "2.1.110-fixes-15",
+        "2.1.110-fixes-16",
+        "2.1.110-fixes-28"
+      ]
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "c47c83f28a4eab1b929c6818dabf1129c755ffb0380c3168425f379fc70a0d2c"
+}

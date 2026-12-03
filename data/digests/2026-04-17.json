@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "date": "2026-04-17",
+  "versions": [
+    "2.1.113"
+  ],
+  "tldr": "改用原生二进制启动，新增域名拒绝设置，并修复多项安全与稳定性问题。",
+  "highlights": [
+    {
+      "title": "CLI 改用原生二进制",
+      "category": "改进",
+      "detail": "CLI 启动时改为运行按平台分发的原生二进制文件，不再使用打包的 JavaScript，启动方式发生变化。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.113-changed-2"
+      ],
+      "version": "2.1.113"
+    },
+    {
+      "title": "新增域名拒绝设置",
+      "category": "新功能",
+      "detail": "新增 sandbox.network.deniedDomains，可屏蔽特定域名，即使更宽泛的 allowedDomains 通配符本会放行。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.113-added-1"
+      ],
+      "version": "2.1.113"
+    },
+    {
+      "title": "收紧 Bash 权限规则",
+      "category": "安全",
+      "detail": "拒绝规则现在会匹配被 env、sudo、watch 等包装器包裹的命令；Bash(find:*) 不再自动批准 -exec 和 -delete；macOS 上 /private 路径被视为危险删除目标。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/private/{etc,var,tmp,home}",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.113-changed-12",
+        "2.1.113-changed-13",
+        "2.1.113-changed-14"
+      ],
+      "version": "2.1.113"
+    },
+    {
+      "title": "修复沙箱绕过问题",
+      "category": "安全",
+      "detail": "修复 Bash 的 dangerouslyDisableSandbox 在无权限提示的情况下于沙箱外运行命令的问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.113-fixes-23"
+      ],
+      "version": "2.1.113"
+    },
+    {
+      "title": "修复 subagent 卡死与超时",
+      "category": "修复",
+      "detail": "流式传输中途卡住的 subagent 现在会在 10 分钟后以明确错误失败；同时修复 MCP 并发调用中一个调用静默解除另一个看门狗的问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.113-changed-9",
+        "2.1.113-fixes-17"
+      ],
+      "version": "2.1.113"
+    },
+    {
+      "title": "输入与显示体验改进",
+      "category": "改进",
+      "detail": "Ctrl+A/E 按 readline 行为在逻辑行首尾跳转，Windows 上 Ctrl+Backspace 删除前一个单词，长 URL 换行后仍可点击。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.113-changed-4",
+        "2.1.113-changed-5",
+        "2.1.113-changed-6"
+      ],
+      "version": "2.1.113"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "3219e894ce19f9a6481bf885fb79e32cd3fc614b401299b31e3ae7e8c38c2951"
+}

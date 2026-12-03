@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "version": "2.1.91",
+  "date": "2026-04-02",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "f68be57c5f88fa292414e6bda8d4d4bb0b1afe5acc0419c3b348c49d4e1e92cd",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:51:45+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.91-added-1",
+          "en": "Added MCP tool result persistence override via `_meta[\"anthropic/maxResultSizeChars\"]` annotation (up to 500K), allowing larger results like DB schemas to pass through without truncation",
+          "zh": "新增通过 `_meta[\"anthropic/maxResultSizeChars\"]` 注解覆盖 MCP 工具结果持久化大小上限（最高 500K），使数据库 schema 等较大结果可完整传递而不被截断",
+          "hash": "2b9824e8d00bb8c3ed19cbaa51a360816f63caf18f75e6a2fccc0204e31ace97",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.91-added-2",
+          "en": "Added `disableSkillShellExecution` setting to disable inline shell execution in skills, custom slash commands, and plugin commands",
+          "zh": "新增 `disableSkillShellExecution` 设置，用于禁用 skill、自定义斜杠命令和 plugin 命令中的内联 shell 执行",
+          "hash": "3c2036f267b3952e990ba227a1c15a96f1239c996b422bbb05734330078b4af7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.91-added-3",
+          "en": "Added support for multi-line prompts in `claude-cli://open?q=` deep links (encoded newlines `%0A` no longer rejected)",
+          "zh": "新增对 `claude-cli://open?q=` 深链接中多行 prompt 的支持（编码换行符 `%0A` 不再被拒绝）",
+          "hash": "cbb1ae4d386cc3cf120c1be86b2df9fd9f3f3681a1b5f365ce1092b0b3396ec7",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.91-changed-4",
+          "en": "Plugins can now ship executables under `bin/` and invoke them as bare commands from the Bash tool",
+          "zh": "plugin 现在可在 `bin/` 下提供可执行文件，并在 Bash 工具中以裸命令形式调用",
+          "hash": "2191d050730360286331fa8d17f5110da15637f330144261ff9401e85225c29a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.91-changed-5",
+          "en": "`/feedback` now explains why it's unavailable instead of disappearing from the slash menu",
+          "zh": "`/feedback` 现在会说明不可用的原因，而不再从斜杠菜单中消失",
+          "hash": "41f2fc4d28a9ebea61dbd820e911d9a05aec81239c74a1a352d7baafcd190fd5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.91-changed-6",
+          "en": "Edit tool now uses shorter `old_string` anchors, reducing output tokens",
+          "zh": "Edit 工具现在使用更短的 `old_string` 锚点，减少输出 token",
+          "hash": "379e97758bba5e4cc10016f3b0cc51f48fcc4f9fe6e6b4d5fe821bd2fe880632",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.91-improvements-7",
+          "en": "Improved `/claude-api` skill guidance for agent design patterns including tool surface decisions, context management, and caching strategy",
+          "zh": "改进 `/claude-api` skill 中关于 agent 设计模式的指导，包括工具面决策、上下文管理和缓存策略",
+          "hash": "90e0a3836e3f7294d76cf510aa0c1bb7cf3c40fbb1dd23f354c80cf2b300140f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.91-improvements-8",
+          "en": "Improved performance: faster `stripAnsi` on Bun by routing through `Bun.stripANSI`",
+          "zh": "改进性能：在 Bun 上通过 `Bun.stripANSI` 实现更快的 `stripAnsi`",
+          "hash": "9f35d9c6ed37800764426c097de15e4d2b9573b21183bd9278146100cf5a7ac2",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "5 bug fixes",
+      "heading_zh": "5 项修复",
+      "items": [
+        {
+          "id": "2.1.91-fixes-9",
+          "en": "Fixed transcript chain breaks on `--resume` that could lose conversation history when async transcript writes fail silently",
+          "zh": "修复 `--resume` 时 transcript 链断裂的问题，该问题可能在异步 transcript 写入静默失败时丢失对话历史",
+          "hash": "3096f8e557bf124e9360e09d49932c48e0f024278ff14fbb6dab9dda784de687",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.91-fixes-10",
+          "en": "Fixed `cmd+delete` not deleting to start of line on iTerm2, kitty, WezTerm, Ghostty, and Windows Terminal",
+          "zh": "修复在 iTerm2、kitty、WezTerm、Ghostty 和 Windows Terminal 上 `cmd+delete` 无法删除至行首的问题",
+          "hash": "a79e3ddde11b0fd98a81178964b0825d7d2eeaae8c6f9f87b929d1b9d9073c97",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.91-fixes-11",
+          "en": "Fixed plan mode in remote sessions losing track of the plan file after a container restart, which caused permission prompts on plan edits and an empty plan-approval modal",
+          "zh": "修复远程 session 中的计划模式在容器重启后丢失计划文件跟踪的问题，该问题会导致编辑计划时出现权限提示以及计划审批弹窗为空",
+          "hash": "e7596086d137aabbdd29d2e7c839c492633d65613c58a128d8796d5a30b05f2c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.91-fixes-12",
+          "en": "Fixed JSON schema validation for `permissions.defaultMode: \"auto\"` in settings.json",
+          "zh": "修复 settings.json 中 `permissions.defaultMode: \"auto\"` 的 JSON schema 校验",
+          "hash": "c1cc2d4a714a2ea3ec962cf9c5be84bfbda89560a7f3d183dbc3b646561df55f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.91-fixes-13",
+          "en": "Fixed Windows version cleanup not protecting the active version's rollback copy",
+          "zh": "修复 Windows 版本清理未保护活动版本回滚副本的问题",
+          "hash": "84eec57a3b9ba67356304a083b652d0197e0bfae1208bcf6e331e2e2218ce75e",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 MCP 结果大小上限覆盖与禁用 skill shell 执行设置，并修复 resume 历史丢失等问题。",
+    "highlights": [
+      {
+        "title": "MCP 结果大小上限可覆盖",
+        "category": "新功能",
+        "detail": "可通过 _meta 注解将 MCP 工具结果持久化上限提升至 500K，数据库 schema 等大结果不再被截断。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.91-added-1"
+        ]
+      },
+      {
+        "title": "新增禁用 skill shell 执行设置",
+        "category": "新功能",
+        "detail": "disableSkillShellExecution 可关闭 skill、自定义斜杠命令和 plugin 命令中的内联 shell 执行，降低执行风险。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.91-added-2"
+        ]
+      },
+      {
+        "title": "修复 resume 丢失对话历史",
+        "category": "修复",
+        "detail": "修复 --resume 时 transcript 链断裂导致异步写入静默失败、对话历史丢失的问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.91-fixes-9"
+        ]
+      },
+      {
+        "title": "plugin 可提供可执行文件",
+        "category": "改进",
+        "detail": "plugin 可在 bin/ 下提供可执行文件，并在 Bash 工具中以裸命令直接调用。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.91-changed-4"
+        ]
+      },
+      {
+        "title": "Edit 工具输出更省 token",
+        "category": "改进",
+        "detail": "Edit 工具改用更短的 old_string 锚点，减少输出 token 消耗。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.91-changed-6"
+        ]
+      },
+      {
+        "title": "多项终端与配置修复",
+        "category": "修复",
+        "detail": "修复 cmd+delete 删除至行首、远程计划模式跟踪、permissions.defaultMode 校验及 Windows 版本清理等问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.91-fixes-10",
+          "2.1.91-fixes-11",
+          "2.1.91-fixes-12",
+          "2.1.91-fixes-13"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

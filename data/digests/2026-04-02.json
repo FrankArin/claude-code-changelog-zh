@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "date": "2026-04-02",
+  "versions": [
+    "2.1.91"
+  ],
+  "tldr": "新增 MCP 结果大小上限覆盖与禁用 skill shell 执行设置，并修复 resume 历史丢失等问题。",
+  "highlights": [
+    {
+      "title": "MCP 结果大小上限可覆盖",
+      "category": "新功能",
+      "detail": "可通过 _meta 注解将 MCP 工具结果持久化上限提升至 500K，数据库 schema 等大结果不再被截断。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.91-added-1"
+      ],
+      "version": "2.1.91"
+    },
+    {
+      "title": "新增禁用 skill shell 执行设置",
+      "category": "新功能",
+      "detail": "disableSkillShellExecution 可关闭 skill、自定义斜杠命令和 plugin 命令中的内联 shell 执行，降低执行风险。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.91-added-2"
+      ],
+      "version": "2.1.91"
+    },
+    {
+      "title": "修复 resume 丢失对话历史",
+      "category": "修复",
+      "detail": "修复 --resume 时 transcript 链断裂导致异步写入静默失败、对话历史丢失的问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.91-fixes-9"
+      ],
+      "version": "2.1.91"
+    },
+    {
+      "title": "plugin 可提供可执行文件",
+      "category": "改进",
+      "detail": "plugin 可在 bin/ 下提供可执行文件，并在 Bash 工具中以裸命令直接调用。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.91-changed-4"
+      ],
+      "version": "2.1.91"
+    },
+    {
+      "title": "Edit 工具输出更省 token",
+      "category": "改进",
+      "detail": "Edit 工具改用更短的 old_string 锚点，减少输出 token 消耗。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.91-changed-6"
+      ],
+      "version": "2.1.91"
+    },
+    {
+      "title": "多项终端与配置修复",
+      "category": "修复",
+      "detail": "修复 cmd+delete 删除至行首、远程计划模式跟踪、permissions.defaultMode 校验及 Windows 版本清理等问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.91-fixes-10",
+        "2.1.91-fixes-11",
+        "2.1.91-fixes-12",
+        "2.1.91-fixes-13"
+      ],
+      "version": "2.1.91"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "b4b89770ced48864b462dcf2e5b80b7b34bf8f3086e78b3c019b1ff6ae6a56ef"
+}

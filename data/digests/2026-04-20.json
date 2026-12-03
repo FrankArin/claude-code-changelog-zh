@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "date": "2026-04-20",
+  "versions": [
+    "2.1.116"
+  ],
+  "tldr": "提升大 session 恢复与 MCP 启动性能，修复终端输入与渲染问题，并加固沙箱安全。",
+  "highlights": [
+    {
+      "title": "沙箱危险路径检查加固",
+      "category": "安全",
+      "detail": "沙箱自动允许不再绕过对 `/`、`$HOME` 等关键目录的 `rm`/`rmdir` 危险路径检查，避免误删系统文件。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.116-changed-12"
+      ],
+      "version": "2.1.116"
+    },
+    {
+      "title": "大 session 恢复提速",
+      "category": "改进",
+      "detail": "40MB 以上 session 的 `/resume` 最高快 67%，并修复大文件静默显示空对话、`/branch` 拒绝超 50MB 转录的问题。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/resume",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.116-changed-1",
+        "2.1.116-fixes-22",
+        "2.1.116-fixes-23"
+      ],
+      "version": "2.1.116"
+    },
+    {
+      "title": "终端快捷键与渲染修复",
+      "category": "修复",
+      "detail": "修复 Kitty 协议终端中 Ctrl+- 撤销、Cmd+Left/Right 跳转失效，以及 Ctrl+Z 卡死、回滚缓冲重复等问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.116-fixes-15",
+        "2.1.116-fixes-16",
+        "2.1.116-fixes-17",
+        "2.1.116-fixes-18"
+      ],
+      "version": "2.1.116"
+    },
+    {
+      "title": "MCP 与插件启动优化",
+      "category": "改进",
+      "detail": "多 stdio 服务器时 MCP 启动更快，`resources/templates/list` 延迟到首次 `@` 提及；插件更新会自动补装缺失依赖。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/reload-plugins",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.116-changed-2",
+        "2.1.116-changed-7"
+      ],
+      "version": "2.1.116"
+    },
+    {
+      "title": "下载域名迁移",
+      "category": "改进",
+      "detail": "Claude Code 与安装器改用 downloads.claude.ai 分发地址，旧 storage.googleapis.com 地址不再使用。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.116-changed-13"
+      ],
+      "version": "2.1.116"
+    },
+    {
+      "title": "API 400 与用量显示修复",
+      "category": "修复",
+      "detail": "修复缓存控制 TTL 排序导致的间歇性 API 400 错误；用量标签页立即显示 5 小时与每周用量且限流时不再失败。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.116-fixes-21",
+        "2.1.116-changed-9"
+      ],
+      "version": "2.1.116"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "cb7b11cd44d3fb5d21f6a0a00b9e2337e5bf0e5ec73dc1dccc138c7f19e873ef"
+}

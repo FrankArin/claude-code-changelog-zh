@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "version": "2.1.96",
+  "date": "2026-04-08",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "7327fcbfacc925da790e119aada07ac3e68821c28ab85e90728aee50ecff72c5",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:51:18+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.96-other-1",
+          "en": "Fixed Bedrock requests failing with `403 \"Authorization header is missing\"` when using `AWS_BEARER_TOKEN_BEDROCK` or `CLAUDE_CODE_SKIP_BEDROCK_AUTH` (regression in 2.1.94)",
+          "zh": "修复使用 `AWS_BEARER_TOKEN_BEDROCK` 或 `CLAUDE_CODE_SKIP_BEDROCK_AUTH` 时 Bedrock 请求失败并报 `403 \"Authorization header is missing\"` 的问题（2.1.94 引入的回归）",
+          "hash": "0a862f2ee064e382ce02bf956f94bcb849781aab30690e4d66b7b14d63b49441",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "修复 2.1.94 引入的 Bedrock 认证回归，使用 Bearer Token 或跳过认证时不再报 403。",
+    "highlights": [
+      {
+        "title": "修复 Bedrock 认证 403 回归",
+        "category": "修复",
+        "detail": "2.1.94 引入的回归导致设置 AWS_BEARER_TOKEN_BEDROCK 或 CLAUDE_CODE_SKIP_BEDROCK_AUTH 时请求失败并报 403 \"Authorization header is missing\"，现已恢复。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_SKIP_BEDROCK_AUTH",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.96-other-1"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

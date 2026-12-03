@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "version": "2.1.116",
+  "date": "2026-04-20",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "8e6f49790a606a3daf9add7224eed102e739e8495b6bbdbbbf3294c4beaf3268",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:49:05+00:00"
+  },
+  "groups": [
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.116-changed-1",
+          "en": "`/resume` on large sessions is significantly faster (up to 67% on 40MB+ sessions) and handles sessions with many dead-fork entries more efficiently",
+          "zh": "大型 session 的 `/resume` 显著加快（40MB 以上的 session 最高提升 67%），并能更高效地处理包含大量失效 fork 条目的 session",
+          "hash": "77a22614bb20d6c06075a884eef232c87913e9ec208cb81d726b84f90e82c6fd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.116-changed-2",
+          "en": "Faster MCP startup when multiple stdio servers are configured; `resources/templates/list` is now deferred to first `@`-mention",
+          "zh": "配置多个 stdio 服务器时 MCP 启动更快；`resources/templates/list` 现在推迟到首次 `@` 提及时才执行",
+          "hash": "f4fa088fb5d388ed9c94ef7685c5010d1c6b5c54054b2d969d0d742ebfafdd4c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.116-changed-3",
+          "en": "Smoother fullscreen scrolling in VS Code, Cursor, and Windsurf terminals — `/terminal-setup` now configures the editor's scroll sensitivity",
+          "zh": "VS Code、Cursor 和 Windsurf 终端中的全屏滚动更流畅——`/terminal-setup` 现在会配置编辑器的滚动灵敏度",
+          "hash": "ae8a545f89bdead10cedcda1ca47d17583f76a7d6232644b25912211442f016b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.116-changed-4",
+          "en": "Thinking spinner now shows progress inline (\"still thinking\", \"thinking more\", \"almost done thinking\"), replacing the separate hint row",
+          "zh": "思考指示器现在内联显示进度（“still thinking”、“thinking more”、“almost done thinking”），取代了单独的一行提示",
+          "hash": "a53e901c57c7050b9a823f9d6b5b987ac8b9be6807bcac5df93142cbd60aef4b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.116-changed-5",
+          "en": "`/config` search now matches option values (e.g. searching \"vim\" finds the Editor mode setting)",
+          "zh": "`/config` 搜索现在会匹配选项值（例如搜索“vim”可找到编辑器模式设置）",
+          "hash": "23a62e3044b0a6bf6320a1cc787ce0de91d02ab806508e047e6276262900b447",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.116-changed-6",
+          "en": "`/doctor` can now be opened while Claude is responding, without waiting for the current turn to finish",
+          "zh": "现在可以在 Claude 回复期间打开 `/doctor`，无需等待当前轮次结束",
+          "hash": "c1693ebb23439bcc1262c0d0aec0832a9f7b5a62a7f648e83c8473ccb0b16d30",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.116-changed-7",
+          "en": "`/reload-plugins` and background plugin auto-update now auto-install missing plugin dependencies from marketplaces you've already added",
+          "zh": "`/reload-plugins` 和后台 plugin 自动更新现在会从你已添加的 marketplace 自动安装缺失的 plugin 依赖",
+          "hash": "168513ba8e7815cac37349380c4d17c3407f166ad3956e4059e27fe840f3e89b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.116-changed-8",
+          "en": "Bash tool now surfaces a hint when `gh` commands hit GitHub's API rate limit, so agents can back off instead of retrying",
+          "zh": "当 `gh` 命令触发 GitHub 的 API 速率限制时，Bash 工具现在会给出提示，让 agent 退避等待而不是反复重试",
+          "hash": "42d45c52b046b92ee5a90b5dac245c2c69d8839a2c984954cde8e7b45ba39cfa",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.116-changed-9",
+          "en": "The Usage tab in Settings now shows your 5-hour and weekly usage immediately and no longer fails when the usage endpoint is rate-limited",
+          "zh": "设置中的用量标签页现在会立即显示你的 5 小时和每周用量，并且在用量端点受到速率限制时不再失败",
+          "hash": "e288fdc2f04132e20ac03a50ebbd73c80a6fff73917365ab2b0ced2d366b7f0a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.116-changed-10",
+          "en": "Agent frontmatter `hooks:` now fire when running as a main-thread agent via `--agent`",
+          "zh": "agent frontmatter 中的 `hooks:` 现在通过 `--agent` 作为主线程 agent 运行时也会触发",
+          "hash": "e6f8ad7505f07516b5bf98842718ace2ab53411cb2292337a256e7a04a07d205",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.116-changed-11",
+          "en": "Slash command menu now shows \"No commands match\" when your filter has zero results, instead of disappearing",
+          "zh": "当筛选结果为零时，斜杠命令菜单现在会显示“No commands match”，而不是直接消失",
+          "hash": "e98741834e6dd630855766bd7637b7713ec2a592278cd222bf0d387d2fd8e678",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.116-changed-12",
+          "en": "Security: sandbox auto-allow no longer bypasses the dangerous-path safety check for `rm`/`rmdir` targeting `/`, `$HOME`, or other critical system directories",
+          "zh": "安全：沙箱自动允许不再绕过针对 `/`、`$HOME` 或其他关键系统目录的 `rm`/`rmdir` 危险路径安全检查",
+          "hash": "1100f57034e16b98d3a67804d41f5bd086145063cdd81d420d376d72ec2736c2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.116-changed-13",
+          "en": "Claude Code and installer now use `https://downloads.claude.ai/claude-code-releases` instead of `https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases`",
+          "zh": "Claude Code 和安装器现在使用 `https://downloads.claude.ai/claude-code-releases`，不再使用 `https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases`",
+          "hash": "c277b999c2f19c54812e05e485de69df73733cdebcae49beae67dfbab70b4ace",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "12 bug fixes",
+      "heading_zh": "12 项修复",
+      "items": [
+        {
+          "id": "2.1.116-fixes-14",
+          "en": "Fixed Devanagari and other Indic scripts rendering with broken column alignment in the terminal UI",
+          "zh": "修复了天城文及其他印度文字在终端 UI 中渲染时列对齐错乱的问题",
+          "hash": "03afe6935f4b3bfb60c1e124273d07eb674e07dd39e8d118691c62471b647bfe",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.116-fixes-15",
+          "en": "Fixed Ctrl+- not triggering undo in terminals using the Kitty keyboard protocol (iTerm2, Ghostty, kitty, WezTerm, Windows Terminal)",
+          "zh": "修复了在使用 Kitty 键盘协议的终端（iTerm2、Ghostty、kitty、WezTerm、Windows Terminal）中 Ctrl+- 无法触发撤销的问题",
+          "hash": "093b5ec6fceeee74b3a26d2aa9f043311807ee5c719536ccc33417818a244cc6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.116-fixes-16",
+          "en": "Fixed Cmd+Left/Right not jumping to line start/end in terminals that use the Kitty keyboard protocol (Warp fullscreen, kitty, Ghostty, WezTerm)",
+          "zh": "修复了在使用 Kitty 键盘协议的终端（Warp 全屏、kitty、Ghostty、WezTerm）中 Cmd+Left/Right 无法跳转到行首/行尾的问题",
+          "hash": "0f005b27d9b4eaaf3e8f1ab82cdecb6f80c4eccdcb2082ffa5af12fdbbe4b72c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.116-fixes-17",
+          "en": "Fixed Ctrl+Z hanging the terminal when Claude Code is launched via a wrapper process (e.g. `npx`, `bun run`)",
+          "zh": "修复了通过包装进程（如 `npx`、`bun run`）启动 Claude Code 时 Ctrl+Z 导致终端卡死的问题",
+          "hash": "2c36425ec529da214cf837f3e537700e652622ca1d63a80de37e116da086934c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.116-fixes-18",
+          "en": "Fixed scrollback duplication in inline mode where resizing the terminal or large output bursts would repeat earlier conversation history",
+          "zh": "修复了内联模式下回滚缓冲区重复的问题：调整终端大小或大量输出突发时会重复显示更早的对话历史",
+          "hash": "68975399c6ca5b68434e6bda1065fa17b43798a78dbf23b03e5d3118c939812f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.116-fixes-19",
+          "en": "Fixed modal search dialogs overflowing the screen at short terminal heights, hiding the search box and keyboard hints",
+          "zh": "修复了终端高度较小时模态搜索对话框溢出屏幕、遮挡搜索框和键盘提示的问题",
+          "hash": "f691dff2cffac0bd452c0296b884a9a7b3d94310a7403d0a013e0e2645b175e4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.116-fixes-20",
+          "en": "Fixed scattered blank cells and disappearing composer chrome in the VS Code integrated terminal during scrolling",
+          "zh": "修复了 VS Code 集成终端滚动时出现零散空白单元格和输入框边框消失的问题",
+          "hash": "93351582f2dbbc3aa19f8bcf552ff80872833a6c86fd9c2799e0e5a25179042c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.116-fixes-21",
+          "en": "Fixed an intermittent API 400 error related to cache control TTL ordering that could occur when a parallel request completed during request setup",
+          "zh": "修复了与缓存控制 TTL 排序相关的间歇性 API 400 错误：当并行请求在请求建立期间完成时可能触发该错误",
+          "hash": "34bca04b1124cedc859805b14727e55d394cca1bdeaed2fad9ea2ad1b736f115",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.116-fixes-22",
+          "en": "Fixed `/branch` rejecting conversations with transcripts larger than 50MB",
+          "zh": "修复了 `/branch` 拒绝转录超过 50MB 的对话的问题",
+          "hash": "d467ca9e5fb0ed36e553f9c6500acc3ceb21c567bae416197accd9a875c6c404",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.116-fixes-23",
+          "en": "Fixed `/resume` silently showing an empty conversation on large session files instead of reporting the load error",
+          "zh": "修复了 `/resume` 在较大的 session 文件上静默显示空对话、而不报告加载错误的问题",
+          "hash": "03e88e79b1fb9d23e06722ab742129a5dfeb0a3705e627cf43a8cc534bcb5663",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.116-fixes-24",
+          "en": "Fixed `/plugin` Installed tab showing the same item twice when it appears under Needs attention or Favorites",
+          "zh": "修复了 `/plugin` 的 Installed 标签页在条目同时出现在 Needs attention 或 Favorites 下时重复显示同一项的问题",
+          "hash": "682ea99b900e499cf6f529c3bc9fe59b23f000b079a741f9121caec45361c3a0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.116-fixes-25",
+          "en": "Fixed `/update` and `/tui` not working after entering a worktree mid-session",
+          "zh": "修复了在 session 中途进入 worktree 后 `/update` 和 `/tui` 无法使用的问题",
+          "hash": "9a8e565325f3895ac7374564618c412e5d232e0530b57d1620433f48504ac01b",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "提升大 session 恢复与 MCP 启动性能，修复终端输入与渲染问题，并加固沙箱安全。",
+    "highlights": [
+      {
+        "title": "沙箱危险路径检查加固",
+        "category": "安全",
+        "detail": "沙箱自动允许不再绕过对 `/`、`$HOME` 等关键目录的 `rm`/`rmdir` 危险路径检查，避免误删系统文件。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.116-changed-12"
+        ]
+      },
+      {
+        "title": "大 session 恢复提速",
+        "category": "改进",
+        "detail": "40MB 以上 session 的 `/resume` 最高快 67%，并修复大文件静默显示空对话、`/branch` 拒绝超 50MB 转录的问题。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/resume",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.116-changed-1",
+          "2.1.116-fixes-22",
+          "2.1.116-fixes-23"
+        ]
+      },
+      {
+        "title": "终端快捷键与渲染修复",
+        "category": "修复",
+        "detail": "修复 Kitty 协议终端中 Ctrl+- 撤销、Cmd+Left/Right 跳转失效，以及 Ctrl+Z 卡死、回滚缓冲重复等问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.116-fixes-15",
+          "2.1.116-fixes-16",
+          "2.1.116-fixes-17",
+          "2.1.116-fixes-18"
+        ]
+      },
+      {
+        "title": "MCP 与插件启动优化",
+        "category": "改进",
+        "detail": "多 stdio 服务器时 MCP 启动更快，`resources/templates/list` 延迟到首次 `@` 提及；插件更新会自动补装缺失依赖。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/reload-plugins",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.116-changed-2",
+          "2.1.116-changed-7"
+        ]
+      },
+      {
+        "title": "下载域名迁移",
+        "category": "改进",
+        "detail": "Claude Code 与安装器改用 downloads.claude.ai 分发地址，旧 storage.googleapis.com 地址不再使用。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.116-changed-13"
+        ]
+      },
+      {
+        "title": "API 400 与用量显示修复",
+        "category": "修复",
+        "detail": "修复缓存控制 TTL 排序导致的间歇性 API 400 错误；用量标签页立即显示 5 小时与每周用量且限流时不再失败。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.116-fixes-21",
+          "2.1.116-changed-9"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

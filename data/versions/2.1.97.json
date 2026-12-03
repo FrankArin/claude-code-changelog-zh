@@ -1,0 +1,454 @@
+{
+  "schema_version": 1,
+  "version": "2.1.97",
+  "date": "2026-04-08",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "0f411438cbcaa7d2f61adec39c7a53ce74469c97208e3fb3a7c9b5ca48d02dd6",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:51:14+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.97-added-1",
+          "en": "Added focus view toggle (`Ctrl+O`) in `NO_FLICKER` mode showing prompt, one-line tool summary with edit diffstats, and final response",
+          "zh": "新增 `NO_FLICKER` 模式下的聚焦视图切换（`Ctrl+O`），显示 prompt、带编辑 diffstats 的单行工具摘要和最终响应",
+          "hash": "0b07c53d2a7d4b13d184e2e0a0e517353ff9a87057d1b88a616ff3922d5045fb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-added-2",
+          "en": "Added `refreshInterval` status line setting to re-run the status line command every N seconds",
+          "zh": "新增 `refreshInterval` 状态栏设置，每 N 秒重新运行状态栏命令",
+          "hash": "510529990906eacc8eee3a58993829cbdd26fd08e06e1db72a7d52e0fbf0b048",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-added-3",
+          "en": "Added `workspace.git_worktree` to the status line JSON input, set when the current directory is inside a linked git worktree",
+          "zh": "在状态栏 JSON 输入中新增 `workspace.git_worktree`，当前目录位于关联的 git worktree 内时设置",
+          "hash": "b4616b23c3b3a7d1c432d81f734147b1b9377f181418c3e768cc1091a4e6c301",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-added-4",
+          "en": "Added `● N running` indicator in `/agents` next to agent types with live subagent instances",
+          "zh": "在 `/agents` 中为存在活跃 subagent 实例的 agent 类型新增 `● N running` 指示器",
+          "hash": "d1221e405e68d8b828613ef744884be53ab28f958457fd58b036cda72aa38321",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-added-5",
+          "en": "Added syntax highlighting for Cedar policy files (`.cedar`, `.cedarpolicy`)",
+          "zh": "新增 Cedar 策略文件（`.cedar`、`.cedarpolicy`）的语法高亮",
+          "hash": "66b0f5d6dbb27f0a1d291652ccaa90b17f651bef5aa7b00b879042b0de1dcbf4",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.97-changed-6",
+          "en": "Updated `/claude-api` skill to cover Managed Agents alongside the Claude API",
+          "zh": "更新 `/claude-api` skill，使其除 Claude API 外也涵盖 Managed Agents",
+          "hash": "4f8d6b47171a472421d409c298dcbad47dcb843b4bf73eaf9660a2d69444447b",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "12 improvements",
+      "heading_zh": "12 项改进",
+      "items": [
+        {
+          "id": "2.1.97-improvements-7",
+          "en": "Improved Accept Edits mode to auto-approve filesystem commands prefixed with safe env vars or process wrappers (e.g. `LANG=C rm foo`, `timeout 5 mkdir out`)",
+          "zh": "改进 Accept Edits 模式，自动批准以安全环境变量或进程包装器为前缀的文件系统命令（例如 `LANG=C rm foo`、`timeout 5 mkdir out`）",
+          "hash": "43548eb021688b057dda8e6c04718d0a89b08ed3e7b7aeb8ab7598c3ba68e801",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-improvements-8",
+          "en": "Improved auto mode and bypass-permissions mode to auto-approve sandbox network access prompts",
+          "zh": "改进自动模式和 bypass-permissions 模式，自动批准沙箱网络访问的权限提示",
+          "hash": "3e97a496242423aeffb904119d09900ab921473a7d9d6293c5ee5766f56d2645",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-improvements-9",
+          "en": "Improved sandbox: `sandbox.network.allowMachLookup` now takes effect on macOS",
+          "zh": "改进沙箱：`sandbox.network.allowMachLookup` 现已在 macOS 上生效",
+          "hash": "a1176807ea31912ffbc3c70e5bfc9ee1a44ea80dabfc3991bfafc657e275b198",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-improvements-10",
+          "en": "Improved image handling: pasted and attached images are now compressed to the same token budget as images read via the Read tool",
+          "zh": "改进图片处理：粘贴和附加的图片现在会压缩到与通过 Read 工具读取的图片相同的 token 预算",
+          "hash": "a238ce907bbdea32673eb7e246edc8533ed0acfda77ccc7cfca0c579a803b080",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-improvements-11",
+          "en": "Improved slash command and `@`-mention completion to trigger after CJK sentence punctuation, so Japanese/Chinese input no longer requires a space before `/` or `@`",
+          "zh": "改进斜杠命令和 `@` 提及补全，在 CJK 句子标点后触发，因此日文/中文输入不再需要在 `/` 或 `@` 前加空格",
+          "hash": "05ddaf9fd0c2504a1056ab20e2ca9d4fb1a27303312d235157f58ede84475840",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-improvements-12",
+          "en": "Improved Bridge sessions to show the local git repo, branch, and working directory on the claude.ai session card",
+          "zh": "改进 Bridge session，在 claude.ai 的 session 卡片上显示本地 git 仓库、分支和工作目录",
+          "hash": "0fcd9441403c47c3c02b2bbac93f4d6c6007b83d2d38aa04dae56f4e86da480a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-improvements-13",
+          "en": "Improved footer layout: indicators (Focus, notifications) now stay on the mode-indicator row instead of wrapping below",
+          "zh": "改进页脚布局：指示器（Focus、通知）现在保持在模式指示器行，不再换行到下方",
+          "hash": "df3dc7ecb559c7ba8484f857f15f86770fc116d0320680db744353948dd4e35b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-improvements-14",
+          "en": "Improved context-low warning to show as a transient footer notification instead of a persistent row",
+          "zh": "改进上下文不足警告，改为短暂的页脚通知显示，不再占用常驻行",
+          "hash": "21f40c4085537451ca6831173a49cb1d7bfb4141739372a7c5945399894b44ed",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-improvements-15",
+          "en": "Improved markdown blockquotes to show a continuous left bar across wrapped lines",
+          "zh": "改进 markdown 引用块，在换行处显示连续的左侧竖线",
+          "hash": "219495cc98b799a1346fab82a55e3bad8c173f19a0325a8a27c085513b643604",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-improvements-16",
+          "en": "Improved session transcript size by skipping empty hook entries and capping stored pre-edit file copies",
+          "zh": "改进 session 记录大小：跳过空的 hook 条目，并限制存储的编辑前文件副本数量",
+          "hash": "8210cb3309df3ddecba206fefdcccbe56632c305a85e7b50504b3c133e053bed",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-improvements-17",
+          "en": "Improved transcript accuracy: per-block entries now carry the final token usage instead of the streaming placeholder",
+          "zh": "改进记录准确性：按块条目现在携带最终的 token 用量，而非流式占位值",
+          "hash": "11b9cdc8266d1629e331f5d6dc38c0388818a6c57dec63620916f426fc7e757f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-improvements-18",
+          "en": "Improved Bash tool OTEL tracing: subprocesses now inherit a W3C `TRACEPARENT` env var when tracing is enabled",
+          "zh": "改进 Bash 工具的 OTEL 追踪：启用追踪时，子进程现在会继承 W3C `TRACEPARENT` 环境变量",
+          "hash": "5565c492070de94081078deec2db5adb2028dd7d95df46565ceeb62c9163050d",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "28 bug fixes",
+      "heading_zh": "28 项修复",
+      "items": [
+        {
+          "id": "2.1.97-fixes-19",
+          "en": "Fixed `--dangerously-skip-permissions` being silently downgraded to accept-edits mode after approving a write to a protected path",
+          "zh": "修复 `--dangerously-skip-permissions` 在批准对受保护路径的写入后被静默降级为 accept-edits 模式的问题",
+          "hash": "b4a6d59d396e4282e0a4888e100c4f20bcdcb0ce49f4941922a2854b107a4313",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-fixes-20",
+          "en": "Fixed and hardened Bash tool permissions, tightening checks around env-var prefixes and network redirects, and reducing false prompts on common commands",
+          "zh": "修复并加固 Bash 工具权限，收紧对环境变量前缀和网络重定向的检查，并减少常见命令上的误报权限提示",
+          "hash": "d1089b2fb2ae94c506e1bcfb56dee73ef5cf0f50c0160a4d2bfc53fc0a19c22b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-fixes-21",
+          "en": "Fixed permission rules with names matching JavaScript prototype properties (e.g. `toString`) causing `settings.json` to be silently ignored",
+          "zh": "修复名称与 JavaScript 原型属性（如 `toString`）相同的权限规则导致 `settings.json` 被静默忽略的问题",
+          "hash": "5219020ce0b9e871d3ca2bf80360ae609c46f65a29d18468ae9a387bda5eaae2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-fixes-22",
+          "en": "Fixed managed-settings allow rules remaining active after an admin removed them until process restart",
+          "zh": "修复管理员移除托管设置中的允许规则后，这些规则在进程重启前仍保持生效的问题",
+          "hash": "7daa40a40e14e73521a019f71430297fff83089c96bb02d0871ea05aacb347e1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-fixes-23",
+          "en": "Fixed `permissions.additionalDirectories` changes in settings not applying mid-session",
+          "zh": "修复设置中 `permissions.additionalDirectories` 的变更无法在 session 中途生效的问题",
+          "hash": "d118b0b3e79c99dd8b86f9e77ddd8329ac8b54bc96e4a3e8a17cd68128d7bee9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-fixes-24",
+          "en": "Fixed removing a directory from `settings.permissions.additionalDirectories` revoking access to the same directory passed via `--add-dir`",
+          "zh": "修复从 `settings.permissions.additionalDirectories` 中移除某个目录时，会同时撤销通过 `--add-dir` 传入的同一目录访问权限的问题",
+          "hash": "4ca5ffbb6e4675f1534feda8b76cecff651e674e33be887adf5be205bc757bfa",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-fixes-25",
+          "en": "Fixed MCP HTTP/SSE connections accumulating \\~50 MB/hr of unreleased buffers when servers reconnect",
+          "zh": "修复 MCP HTTP/SSE 连接在服务器重连时累积约 50 MB/小时未释放缓冲区的问题",
+          "hash": "93507ccec6747ce6130232618e95d156d9b0b9950177b9e5483a5d7d8a7ad290",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-fixes-26",
+          "en": "Fixed MCP OAuth `oauth.authServerMetadataUrl` not being honored on token refresh after restart, fixing ADFS and similar IdPs",
+          "zh": "修复重启后刷新 token 时未遵循 MCP OAuth 的 `oauth.authServerMetadataUrl` 的问题，解决 ADFS 及类似 IdP 的兼容问题",
+          "hash": "670a99e739d78033b8afee2ded4c9b0261042b80df2713e8a34686b4ec9e1dfe",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-fixes-27",
+          "en": "Fixed 429 retries burning all attempts in \\~13 seconds when the server returns a small `Retry-After` — exponential backoff now applies as a minimum",
+          "zh": "修复服务器返回较小的 `Retry-After` 时，429 重试在约 13 秒内耗尽全部尝试次数的问题——现在指数退避作为最低等待时间生效",
+          "hash": "1857aa285a4a13fd92d342a19b5d49b4794b26b2535b585ba4214298d290c37c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-fixes-28",
+          "en": "Fixed rate-limit upgrade options disappearing after context compaction",
+          "zh": "修复上下文压缩后速率限制升级选项消失的问题",
+          "hash": "235b21540fadb021bb8943103a937ab2d345f427b22c4f551b792761ca6e0dd9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-fixes-29",
+          "en": "Fixed several `/resume` picker issues: `--resume <name>` opening uneditable, Ctrl+A reload wiping search, empty list swallowing navigation, task-status text replacing conversation summary, and cross-project staleness",
+          "zh": "修复 `/resume` 选择器的多个问题：`--resume <name>` 打开后无法编辑、Ctrl+A 重新加载会清空搜索、空列表吞掉导航操作、任务状态文本替换了对话摘要，以及跨项目时数据陈旧",
+          "hash": "2604a4b21ef10bddd0f5cee79218effa56a14a94eaef65a2e0183ddc1e2a98c7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-fixes-30",
+          "en": "Fixed file-edit diffs disappearing on `--resume` when the edited file was larger than 10KB",
+          "zh": "修复 `--resume` 时被编辑文件大于 10KB 的情况下文件编辑差异消失的问题",
+          "hash": "54e2e239b847ee5452fb71b5f10d8f13172d7412434298168359ff31d2ebbe9a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-fixes-31",
+          "en": "Fixed `--resume` cache misses and lost mid-turn input from attachment messages not being saved to the transcript",
+          "zh": "修复 `--resume` 缓存未命中，以及附件消息中的中途输入未保存到转录记录而丢失的问题",
+          "hash": "218cea9fc1e9560c0454d5d546e60dd0c199d8ac53643d15e3971a5e74aaf069",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-fixes-32",
+          "en": "Fixed messages typed while Claude is working not being persisted to the transcript",
+          "zh": "修复 Claude 工作期间输入的消息未持久化到转录记录的问题",
+          "hash": "b8417d2c2e9c727d311958106746aa9b3d0c302f622b81d9bb466b434ebeb0a3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-fixes-33",
+          "en": "Fixed prompt-type `Stop`/`SubagentStop` hooks failing on long sessions, and hook evaluator API errors displaying \"JSON validation failed\" instead of the actual message",
+          "zh": "修复 prompt 类型的 `Stop`/`SubagentStop` hook 在长 session 中失败的问题，以及 hook 评估器 API 错误显示“JSON validation failed”而非实际消息的问题",
+          "hash": "eefba76d927a680a69bdc0e41790ec1cd59c3b178b15aaa4bd488ce6d788f580",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-fixes-34",
+          "en": "Fixed subagents with worktree isolation or `cwd:` override leaking their working directory back to the parent session's Bash tool",
+          "zh": "修复使用 worktree 隔离或 `cwd:` 覆盖的 subagent 将其工作目录泄漏回父 session 的 Bash 工具的问题",
+          "hash": "6cafa6f752f2f6c34d17f055268d1c81295b22e5698dd7cf313987934d06bcb4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-fixes-35",
+          "en": "Fixed compaction writing duplicate multi-MB subagent transcript files on prompt-too-long retries",
+          "zh": "修复上下文压缩在 prompt 过长重试时写入重复的多 MB subagent 转录文件的问题",
+          "hash": "92f4566d9c853cd66ebb15d10cd29f38991bce5e9c7fca95b18a0f1d4c1fcfa1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-fixes-36",
+          "en": "Fixed `claude plugin update` reporting \"already at the latest version\" for git-based marketplace plugins when the remote had newer commits",
+          "zh": "修复远程仓库有更新提交时，`claude plugin update` 对基于 git 的 marketplace plugin 报告“already at the latest version”的问题",
+          "hash": "59674b2ff0cf1441326f25066f28534421b531c2a4bdf9d02e773444b4def84d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-fixes-37",
+          "en": "Fixed slash command picker breaking when a plugin's frontmatter `name` is a YAML boolean keyword",
+          "zh": "修复了当 plugin 的 frontmatter `name` 是 YAML 布尔关键字时斜杠命令选择器出错的问题",
+          "hash": "8a9f4ec85423e9fd786c9922be60530912283cb5000355f9f43b4f487474b7b4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-fixes-38",
+          "en": "Fixed copying wrapped URLs in `NO_FLICKER` mode inserting spaces at line breaks",
+          "zh": "修复 `NO_FLICKER` 模式下复制换行 URL 时在换行处插入空格的问题",
+          "hash": "be7d5a3aed119080e200acfc692afdadb028e95482d43492c65637430c0dfaa0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-fixes-39",
+          "en": "Fixed scroll rendering artifacts in `NO_FLICKER` mode when running inside zellij",
+          "zh": "修复在 zellij 中运行时 `NO_FLICKER` 模式下滚动渲染异常的问题",
+          "hash": "beb7c770420d27c2a4d1f33fa36364ed152222efb32997acd5d025c3981595e6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-fixes-40",
+          "en": "Fixed a crash in `NO_FLICKER` mode when hovering over MCP tool results",
+          "zh": "修复 `NO_FLICKER` 模式下悬停在 MCP 工具结果上时崩溃的问题",
+          "hash": "b4085b4007d72d1ef29e4e1e85232767e4ee60108748fd8386f6647a69e2a6c3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-fixes-41",
+          "en": "Fixed a `NO_FLICKER` mode memory leak where API retries left stale streaming state",
+          "zh": "修复 `NO_FLICKER` 模式下 API 重试遗留过期流式状态导致的内存泄漏",
+          "hash": "a9284486232a447cb3c2ebe1930647fba9fcd6d5e0f21338deaa106724c94c31",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-fixes-42",
+          "en": "Fixed slow mouse-wheel scrolling in `NO_FLICKER` mode on Windows Terminal",
+          "zh": "修复 Windows Terminal 上 `NO_FLICKER` 模式下鼠标滚轮滚动缓慢的问题",
+          "hash": "48f38f1ededd8548a80109ce83376cd2d99d3d2292d6bbe5dbd44fe0319499a7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-fixes-43",
+          "en": "Fixed custom status line not displaying in `NO_FLICKER` mode on terminals shorter than 24 rows",
+          "zh": "修复在少于 24 行的终端上，自定义状态栏在 `NO_FLICKER` 模式下不显示的问题",
+          "hash": "bb9d72aa6321d57bdae72ffea446c714d09f88b39862c893a744c2c8cb786bef",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-fixes-44",
+          "en": "Fixed Shift+Enter and Alt/Cmd+arrow shortcuts not working in Warp with `NO_FLICKER` mode",
+          "zh": "修复在 Warp 中使用 `NO_FLICKER` 模式时，Shift+Enter 和 Alt/Cmd+方向键快捷键不生效的问题",
+          "hash": "bb1fe94f1cbe97beb6d72e95919941debdccb2eabf6c186822caaee79ff12386",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-fixes-45",
+          "en": "Fixed Korean/Japanese/Unicode text becoming garbled when copied in no-flicker mode on Windows",
+          "zh": "修复在 Windows 上无闪烁模式下复制韩文/日文/Unicode 文本时出现乱码的问题",
+          "hash": "72b8bf316930dea729ac3dfebae0029c770c0cef913250d35bb355844b52a970",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.97-fixes-46",
+          "en": "Fixed Bedrock SigV4 authentication failing when `AWS_BEARER_TOKEN_BEDROCK` or `ANTHROPIC_BEDROCK_BASE_URL` are set to empty strings (as GitHub Actions does for unset inputs)",
+          "zh": "修复当 `AWS_BEARER_TOKEN_BEDROCK` 或 `ANTHROPIC_BEDROCK_BASE_URL` 被设为空字符串时（例如 GitHub Actions 对未设置的输入所做的处理），Bedrock SigV4 认证失败的问题",
+          "hash": "05dbdd3be607d27db602890f25d94747bf4ec5f8b85485bd982bf38d0e485a1e",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增聚焦视图、状态栏刷新与多项权限修复，并修复大量 NO_FLICKER 模式问题。",
+    "highlights": [
+      {
+        "title": "聚焦视图与状态栏增强",
+        "category": "新功能",
+        "detail": "NO_FLICKER 模式支持 Ctrl+O 切换聚焦视图；状态栏新增 refreshInterval 定时刷新和 git_worktree 字段。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.97-added-1",
+          "2.1.97-added-2",
+          "2.1.97-added-3"
+        ]
+      },
+      {
+        "title": "权限与安全加固",
+        "category": "安全",
+        "detail": "修复 --dangerously-skip-permissions 被静默降级、原型属性名规则导致设置被忽略，并收紧 Bash 环境变量前缀与网络重定向检查。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.97-fixes-19",
+          "2.1.97-fixes-20",
+          "2.1.97-fixes-21"
+        ]
+      },
+      {
+        "title": "设置变更即时生效",
+        "category": "修复",
+        "detail": "托管设置移除的允许规则、permissions.additionalDirectories 变更现在无需重启即可生效，且不再误撤销 --add-dir 目录。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.97-fixes-22",
+          "2.1.97-fixes-23",
+          "2.1.97-fixes-24"
+        ]
+      },
+      {
+        "title": "CJK 输入与图片优化",
+        "category": "改进",
+        "detail": "斜杠命令和 @ 补全可在 CJK 标点后触发；粘贴图片压缩到与 Read 工具一致的 token 预算。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.97-improvements-11",
+          "2.1.97-improvements-10"
+        ]
+      },
+      {
+        "title": "NO_FLICKER 多项修复",
+        "category": "修复",
+        "detail": "修复 zellij 滚动、MCP 结果悬停崩溃、内存泄漏、Windows 复制乱码及 Warp 快捷键失效等问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.97-fixes-39",
+          "2.1.97-fixes-40",
+          "2.1.97-fixes-41",
+          "2.1.97-fixes-45",
+          "2.1.97-fixes-44"
+        ]
+      },
+      {
+        "title": "连接与重试修复",
+        "category": "修复",
+        "detail": "修复 MCP HTTP/SSE 缓冲区累积、OAuth 元数据 URL 未遵循、429 重试过快耗尽及 Bedrock 空环境变量认证失败。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "ANTHROPIC_BEDROCK_BASE_URL",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.97-fixes-25",
+          "2.1.97-fixes-26",
+          "2.1.97-fixes-27",
+          "2.1.97-fixes-46"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

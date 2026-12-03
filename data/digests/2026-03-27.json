@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "date": "2026-03-27",
+  "versions": [
+    "2.1.86"
+  ],
+  "tldr": "修复多项回归与内存问题，降低 token 开销，并新增 session 请求头。",
+  "highlights": [
+    {
+      "title": "修复旧 session 恢复失败",
+      "category": "修复",
+      "detail": "修复 v2.1.85 之前创建的 session 使用 --resume 时因 tool_use 缺少 tool_result 而报错的问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.86-fixes-11"
+      ],
+      "version": "2.1.86"
+    },
+    {
+      "title": "修复 skill 配置写入与损坏",
+      "category": "修复",
+      "detail": "消除每次调用 skill 时不必要的配置磁盘写入，避免性能问题及 Windows 上的配置损坏。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.86-fixes-13"
+      ],
+      "version": "2.1.86"
+    },
+    {
+      "title": "降低 token 与内存占用",
+      "category": "改进",
+      "detail": "Read 工具改用紧凑行号并去重重复读取，@ 提及文件不再 JSON 转义，同时修复长会话渲染缓存导致的内存增长。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.86-changed-4",
+        "2.1.86-changed-9",
+        "2.1.86-fixes-24"
+      ],
+      "version": "2.1.86"
+    },
+    {
+      "title": "新增 session 请求头",
+      "category": "新功能",
+      "detail": "API 请求新增 X-Claude-Code-Session-Id 头，代理无需解析请求体即可按 session 聚合请求。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.86-added-1"
+      ],
+      "version": "2.1.86"
+    },
+    {
+      "title": "修复 OAuth 与掩码泄露",
+      "category": "安全",
+      "detail": "修复 c 快捷键只复制部分 OAuth URL，以及窄终端换行时掩码输入泄露 token 开头的问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.86-fixes-16",
+        "2.1.86-fixes-17"
+      ],
+      "version": "2.1.86"
+    },
+    {
+      "title": "提升 prompt 缓存命中",
+      "category": "改进",
+      "detail": "从工具描述中移除动态内容，提升 Bedrock、Vertex 和 Foundry 用户的 prompt 缓存命中率。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.86-improvements-10"
+      ],
+      "version": "2.1.86"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "d6125506e697c8b51b8d426b8870616ea52c4f5ccad6e2a009a488f49a85955d"
+}

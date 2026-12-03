@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "date": "2026-04-07",
+  "versions": [
+    "2.1.94"
+  ],
+  "tldr": "新增 Bedrock Mantle 支持与 Slack 链接，默认 effort 提升为 high，并修复大量稳定性问题。",
+  "highlights": [
+    {
+      "title": "默认 effort 提升为 high",
+      "category": "改进",
+      "detail": "API-key、Bedrock/Vertex/Foundry、Team 与 Enterprise 用户的默认 effort 级别由 medium 改为 high，输出更深入但可能更慢更耗 token。",
+      "action": "如需保持原行为，可用 /effort 调回 medium。",
+      "example": {
+        "lang": "bash",
+        "code": "/effort",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.94-changed-6"
+      ],
+      "version": "2.1.94"
+    },
+    {
+      "title": "新增 Bedrock Mantle 支持",
+      "category": "新功能",
+      "detail": "可通过环境变量启用由 Mantle 提供支持的 Amazon Bedrock 接入。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_USE_MANTLE=1",
+        "caption": "启用 Mantle 支持的 Bedrock"
+      },
+      "item_ids": [
+        "2.1.94-added-1"
+      ],
+      "version": "2.1.94"
+    },
+    {
+      "title": "插件 skill 命名与 hooks 修复",
+      "category": "修复",
+      "detail": "通过目录声明的 plugin skills 改用 frontmatter name 作为调用名；同时修复 YAML 中定义的 skill hooks 被忽略、CLAUDE_PLUGIN_ROOT 未设置报错及解析到源目录等问题。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_PLUGIN_ROOT",
+        "caption": "相关环境变量"
+      },
+      "item_ids": [
+        "2.1.94-changed-7",
+        "2.1.94-fixes-12",
+        "2.1.94-fixes-13",
+        "2.1.94-fixes-14"
+      ],
+      "version": "2.1.94"
+    },
+    {
+      "title": "限流与登录错误不再静默",
+      "category": "修复",
+      "detail": "429 长 Retry-After 不再让 agent 看似卡住，macOS Console 登录失败也会显示错误而非误报未登录。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude doctor",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.94-fixes-10",
+        "2.1.94-fixes-11"
+      ],
+      "version": "2.1.94"
+    },
+    {
+      "title": "多字节文本与流式修复",
+      "category": "修复",
+      "detail": "修复 stream-json 分块拆分 UTF-8 导致 CJK 文本损坏为 U+FFFD，以及 SDK/print 模式中断时丢失部分响应的问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.94-fixes-24",
+        "2.1.94-fixes-23"
+      ],
+      "version": "2.1.94"
+    },
+    {
+      "title": "终端渲染与交互修复",
+      "category": "修复",
+      "detail": "修复回滚缓冲区重复 diff、多行 prompt 缩进、Shift+Space 输入、tmux 超链接双开、alt-screen 幽灵行及 VSCode 下拉选中错误等显示问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.94-fixes-15",
+        "2.1.94-fixes-17",
+        "2.1.94-fixes-18",
+        "2.1.94-fixes-19",
+        "2.1.94-fixes-25"
+      ],
+      "version": "2.1.94"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "0fcb5ec30106b48e128c25968a80dea92abae74a853d45964405733f7261f036"
+}

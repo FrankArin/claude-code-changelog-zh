@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "date": "2026-04-16",
+  "versions": [
+    "2.1.112",
+    "2.1.111"
+  ],
+  "tldr": "2.1.111 为 Opus 4.7 新增 xhigh 努力级别与 /ultrareview、/less-permission-prompts，并变更 Ctrl+U 行为；2.1.112 修复 Opus 4.7 误报不可用。",
+  "highlights": [
+    {
+      "title": "Ctrl+U 行为变更",
+      "category": "破坏性变更",
+      "detail": "Ctrl+U 现在清空整个输入缓冲区，而非仅删除到行首；误清空可按 Ctrl+Y 恢复，习惯旧行为的用户需调整。",
+      "action": "若依赖 Ctrl+U 删除到行首，请改用其他方式或按 Ctrl+Y 恢复误清空内容。",
+      "example": null,
+      "version": "2.1.111",
+      "item_ids": [
+        "2.1.111-changed-15"
+      ]
+    },
+    {
+      "title": "Opus 4.7 新增 xhigh 级别",
+      "category": "新功能",
+      "detail": "在 high 与 max 之间新增 xhigh 努力级别，可通过 /effort、--effort 和模型选择器使用；其他模型会回退到 high。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/effort",
+        "caption": "命令示例"
+      },
+      "version": "2.1.111",
+      "item_ids": [
+        "2.1.111-added-1",
+        "2.1.111-changed-6"
+      ]
+    },
+    {
+      "title": "新增 /ultrareview 云端审查",
+      "category": "新功能",
+      "detail": "使用并行多 agent 在云端做全面代码审查；不带参数审查当前分支，带 PR 编号则拉取并审查指定 GitHub PR。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/ultrareview",
+        "caption": "命令示例"
+      },
+      "version": "2.1.111",
+      "item_ids": [
+        "2.1.111-added-4"
+      ]
+    },
+    {
+      "title": "新增权限白名单建议 skill",
+      "category": "新功能",
+      "detail": "/less-permission-prompts 扫描对话记录中常见的只读 Bash 与 MCP 调用，为 .claude/settings.json 生成按优先级排序的允许列表。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/less-permission-prompts",
+        "caption": "命令示例"
+      },
+      "version": "2.1.111",
+      "item_ids": [
+        "2.1.111-added-3"
+      ]
+    },
+    {
+      "title": "自动模式无需额外开关",
+      "category": "改进",
+      "detail": "自动模式不再需要 --enable-auto-mode；Max 订阅用户使用 Opus 4.7 时也可使用自动模式。",
+      "action": null,
+      "example": null,
+      "version": "2.1.111",
+      "item_ids": [
+        "2.1.111-changed-9",
+        "2.1.111-changed-7"
+      ]
+    },
+    {
+      "title": "修复 Opus 4.7 误报不可用",
+      "category": "修复",
+      "detail": "自动模式不再错误提示 claude-opus-4-7 临时不可用，模型可正常调用。",
+      "action": null,
+      "example": null,
+      "version": "2.1.112",
+      "item_ids": [
+        "2.1.112-other-1"
+      ]
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "a96f02ae90168bcf3ca7ddaab071e3a210a4f8296c91031ea2a41c36d4b48596"
+}

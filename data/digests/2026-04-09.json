@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "date": "2026-04-09",
+  "versions": [
+    "2.1.98"
+  ],
+  "tldr": "修复多项 Bash 权限绕过安全问题，新增 Vertex AI 向导与沙箱能力。",
+  "highlights": [
+    {
+      "title": "修复 Bash 权限绕过漏洞",
+      "category": "安全",
+      "detail": "反斜杠转义标志、复合命令、/dev/tcp 重定向、grep -f 外部文件等场景此前可绕过权限检查，可能导致任意代码执行，现已全部收紧。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/dev/tcp/...",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.98-fixes-20",
+        "2.1.98-fixes-21",
+        "2.1.98-fixes-23",
+        "2.1.98-fixes-53"
+      ],
+      "version": "2.1.98"
+    },
+    {
+      "title": "环境变量前缀命令需确认",
+      "category": "安全",
+      "detail": "带环境变量前缀的只读命令不再自动放行，除非变量属于 LANG、TZ、NO_COLOR 等已知安全集合，否则会弹出权限提示。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.98-fixes-22"
+      ],
+      "version": "2.1.98"
+    },
+    {
+      "title": "新增 Vertex AI 设置向导",
+      "category": "新功能",
+      "detail": "在登录界面选择 3rd-party platform 即可进入交互式向导，完成 GCP 认证、项目与区域配置、凭据验证及模型固定。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.98-added-1"
+      ],
+      "version": "2.1.98"
+    },
+    {
+      "title": "新增 Perforce 与沙箱开关",
+      "category": "新功能",
+      "detail": "CLAUDE_CODE_PERFORCE_MODE 让编辑只读文件时提示 p4 edit 而非静默覆盖；CLAUDE_CODE_SUBPROCESS_ENV_SCRUB 在 Linux 启用 PID 命名空间隔离。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_PERFORCE_MODE",
+        "caption": "相关环境变量"
+      },
+      "item_ids": [
+        "2.1.98-added-2",
+        "2.1.98-added-4"
+      ],
+      "version": "2.1.98"
+    },
+    {
+      "title": "/agents 改为标签页布局",
+      "category": "改进",
+      "detail": "Running 标签页展示运行中的 subagent，Library 标签页新增 Run agent 与 View running instance 操作，管理更直观。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/agents",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.98-improvements-13"
+      ],
+      "version": "2.1.98"
+    },
+    {
+      "title": "修复 429 重试过早耗尽",
+      "category": "修复",
+      "detail": "服务器返回较小 Retry-After 时重试会在约 13 秒内用尽，现在指数退避作为最小等待时间生效。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.98-fixes-25"
+      ],
+      "version": "2.1.98"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "44e79774474ffa4084c8ad72bc1fae94c4485abf19c175015f1b75d0fa5ae3c2"
+}

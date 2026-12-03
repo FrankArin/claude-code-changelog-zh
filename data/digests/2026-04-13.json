@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "date": "2026-04-13",
+  "versions": [
+    "2.1.105"
+  ],
+  "tldr": "新增 PreCompact hook 与插件监控，修复大量输入、MCP 与终端显示问题。",
+  "highlights": [
+    {
+      "title": "PreCompact hook 可阻止压缩",
+      "category": "新功能",
+      "detail": "hook 可通过退出码 2 或返回 {\"decision\":\"block\"} 阻止上下文压缩，便于保留关键上下文。",
+      "action": null,
+      "example": {
+        "lang": "json",
+        "code": "{\"decision\":\"block\"}",
+        "caption": "配置示例"
+      },
+      "item_ids": [
+        "2.1.105-added-2"
+      ],
+      "version": "2.1.105"
+    },
+    {
+      "title": "EnterWorktree 支持 path 参数",
+      "category": "新功能",
+      "detail": "可直接切换到当前仓库已有的 worktree，无需重新创建。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.105-added-1"
+      ],
+      "version": "2.1.105"
+    },
+    {
+      "title": "插件后台监控",
+      "category": "新功能",
+      "detail": "通过顶层 monitors 清单键配置，在会话启动或调用 skill 时自动启用。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.105-added-3"
+      ],
+      "version": "2.1.105"
+    },
+    {
+      "title": "API 流停滞不再无限挂起",
+      "category": "改进",
+      "detail": "流 5 分钟无数据即中止并改为非流式重试；连接错误立即提示重试。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.105-improvements-5",
+        "2.1.105-improvements-6"
+      ],
+      "version": "2.1.105"
+    },
+    {
+      "title": "修复输入与显示回归",
+      "category": "修复",
+      "detail": "修复 alt+enter/Ctrl+J 无法换行（2.1.100 回归）、长对话输入换行后屏幕空白、排队消息图片丢失等问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.105-fixes-19",
+        "2.1.105-fixes-15",
+        "2.1.105-fixes-14"
+      ],
+      "version": "2.1.105"
+    },
+    {
+      "title": "MCP 与插件安装修复",
+      "category": "修复",
+      "detail": "stdio MCP 输出非 JSON 时快速失败；无头会话首轮补齐 MCP 工具；marketplace 插件自动安装依赖并避免更新损坏。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.105-fixes-28",
+        "2.1.105-fixes-29",
+        "2.1.105-fixes-24",
+        "2.1.105-fixes-25"
+      ],
+      "version": "2.1.105"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "abf99e7c23be95cc364063a0562d062b3504872a063c6e15aa0bebf8db1215fe"
+}

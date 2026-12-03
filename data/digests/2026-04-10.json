@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "date": "2026-04-10",
+  "versions": [
+    "2.1.101"
+  ],
+  "tldr": "新增团队上手指南命令与系统 CA 信任，修复命令注入、内存泄漏及多项恢复问题。",
+  "highlights": [
+    {
+      "title": "修复命令注入漏洞",
+      "category": "安全",
+      "detail": "LSP 二进制检测的 POSIX which 回退存在命令注入风险，已修复，建议尽快升级。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.101-fixes-16"
+      ],
+      "version": "2.1.101"
+    },
+    {
+      "title": "默认信任系统 CA 证书",
+      "category": "新功能",
+      "detail": "企业 TLS 代理无需额外配置即可使用；如需仅用内置 CA，可设置 CLAUDE_CODE_CERT_STORE=bundled。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_CERT_STORE=bundled",
+        "caption": "仅使用内置 CA 证书"
+      },
+      "item_ids": [
+        "2.1.101-added-2"
+      ],
+      "version": "2.1.101"
+    },
+    {
+      "title": "新增 /team-onboarding 命令",
+      "category": "新功能",
+      "detail": "根据本地使用情况生成队友上手指南，便于团队快速接入。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/team-onboarding",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.101-added-1"
+      ],
+      "version": "2.1.101"
+    },
+    {
+      "title": "修复恢复丢失上下文",
+      "category": "修复",
+      "detail": "--resume/--continue 在大型 session 中曾锚定错误分支导致丢失对话，现已修复。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.101-fixes-18",
+        "2.1.101-fixes-19",
+        "2.1.101-fixes-20"
+      ],
+      "version": "2.1.101"
+    },
+    {
+      "title": "修复超时与权限问题",
+      "category": "修复",
+      "detail": "移除硬编码 5 分钟超时，慢速后端不再被中止；permissions.deny 现可覆盖 hook 的 ask 决策。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.101-fixes-21",
+        "2.1.101-fixes-22"
+      ],
+      "version": "2.1.101"
+    },
+    {
+      "title": "修复内存泄漏",
+      "category": "修复",
+      "detail": "长时间 session 不再在虚拟滚动器中保留大量消息列表历史副本。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.101-fixes-17"
+      ],
+      "version": "2.1.101"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "da26e64e886eafbcc76218c5dd4adf602e3d30263ab48350e155b64a3592f1cd"
+}

@@ -1,0 +1,339 @@
+{
+  "schema_version": 1,
+  "version": "2.1.85",
+  "date": "2026-03-26",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "cda73a134a2639eef293065bf313a1f28ac4df20ad5160f5e98b9c4ffb2520f4",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:52:36+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.85-added-1",
+          "en": "Added `CLAUDE_CODE_MCP_SERVER_NAME` and `CLAUDE_CODE_MCP_SERVER_URL` environment variables to MCP `headersHelper` scripts, allowing one helper to serve multiple servers",
+          "zh": "新增 `CLAUDE_CODE_MCP_SERVER_NAME` 和 `CLAUDE_CODE_MCP_SERVER_URL` 环境变量，供 MCP `headersHelper` 脚本使用，使一个 helper 可服务多个服务器",
+          "hash": "a036124db64445f7697dea110993c7f953bf7662e7a6ed17366e7a1ac84451b7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.85-added-2",
+          "en": "Added conditional `if` field for hooks using permission rule syntax (e.g., `Bash(git *)`) to filter when they run, reducing process spawning overhead",
+          "zh": "为 hooks 新增条件 `if` 字段，使用权限规则语法（如 `Bash(git *)`）筛选其运行时机，减少进程启动开销",
+          "hash": "168de4fca8393b60ff64359fca50cd70af84cc60a257aaf608295689e2325c7f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.85-added-3",
+          "en": "Added timestamp markers in transcripts when scheduled tasks (`/loop`, `CronCreate`) fire",
+          "zh": "当定时任务（`/loop`、`CronCreate`）触发时，在对话记录中添加时间戳标记",
+          "hash": "17c82895a760fd63708f9ec6a6b9d19244fc7bce6374c69387bd6668b20df533",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.85-added-4",
+          "en": "Added trailing space after `[Image #N]` placeholder when pasting images",
+          "zh": "粘贴图片时在 `[Image #N]` 占位符后添加尾随空格",
+          "hash": "fdf2572b7e4f07b23b3615da01a8716b5594cd3bd972800df7790a4d0041c954",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.85-changed-5",
+          "en": "Deep link queries (`claude-cli://open?q=…`) now support up to 5,000 characters, with a \"scroll to review\" warning for long pre-filled prompts",
+          "zh": "深链接查询（`claude-cli://open?q=…`）现支持最多 5,000 个字符，对过长的预填 prompt 会显示“滚动查看”警告",
+          "hash": "17170a6a23ca3d69f575dfaf59583f2511c49690a6923d52b320e04ecc75e55d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.85-changed-6",
+          "en": "MCP OAuth now follows RFC 9728 Protected Resource Metadata discovery to find the authorization server",
+          "zh": "MCP OAuth 现遵循 RFC 9728 受保护资源元数据发现机制来查找授权服务器",
+          "hash": "d3836f136c600763041f68b6db240a2fabb4adcdb71b0d2844b009c901b07241",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.85-changed-7",
+          "en": "Plugins blocked by organization policy (`managed-settings.json`) can no longer be installed or enabled, and are hidden from marketplace views",
+          "zh": "被组织策略（`managed-settings.json`）阻止的 plugins 无法再安装或启用，并在 marketplace 视图中隐藏",
+          "hash": "fd075b631e346298cf7362b8d74fcbc0bcfd506f726fbb40ebeab94abbbc8489",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.85-changed-8",
+          "en": "PreToolUse hooks can now satisfy `AskUserQuestion` by returning `updatedInput` alongside `permissionDecision: \"allow\"`, enabling headless integrations that collect answers via their own UI",
+          "zh": "PreToolUse hooks 现可通过在返回 `permissionDecision: \"allow\"` 的同时返回 `updatedInput` 来满足 `AskUserQuestion`，从而支持通过自有 UI 收集答案的无头集成",
+          "hash": "ce8d1fbbcb5795e3351f970f3277b8487d8c62d56729b9b27cbc5838f2eea16c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.85-changed-9",
+          "en": "`tool_parameters` in OpenTelemetry tool\\_result events are now gated behind `OTEL_LOG_TOOL_DETAILS=1`",
+          "zh": "OpenTelemetry tool\\_result 事件中的 `tool_parameters` 现需设置 `OTEL_LOG_TOOL_DETAILS=1` 才会输出",
+          "hash": "b2e7ac38abb5a4494367a89062336abd98d69734a084fb7d0174b2fc80bdeee5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.85-changed-10",
+          "en": "Reduced UI stutter when compaction triggers on large sessions",
+          "zh": "减少大型 sessions 触发上下文压缩时的 UI 卡顿",
+          "hash": "695725fac0faffdbbd9c7fe4924cfdaa1f0dfc4440fc8cf75529be6f441ad234",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.85-improvements-11",
+          "en": "Improved @-mention file autocomplete performance on large repositories",
+          "zh": "改进大型仓库中 @ 提及文件自动补全的性能",
+          "hash": "363f58808b201cc71ee67798b8507fbedf3c4ea0aa488ec1bc8eb6959f93b183",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.85-improvements-12",
+          "en": "Improved PowerShell dangerous command detection",
+          "zh": "改进 PowerShell 危险命令检测",
+          "hash": "dfdf1353bf6bccce86eb4b2dc4cb7aef455d370ad4073626af15b7c8d88a8c42",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.85-improvements-13",
+          "en": "Improved scroll performance with large transcripts by replacing WASM yoga-layout with a pure TypeScript implementation",
+          "zh": "用纯 TypeScript 实现替换 WASM yoga-layout，改进大型对话记录的滚动性能",
+          "hash": "c1551afdc28467594e3d6217eb14b13baebfe336dd6545a3d311a2a89247e71c",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "17 bug fixes",
+      "heading_zh": "17 项修复",
+      "items": [
+        {
+          "id": "2.1.85-fixes-14",
+          "en": "Fixed `/compact` failing with \"context exceeded\" when the conversation has grown too large for the compact request itself to fit",
+          "zh": "修复当对话过大、压缩请求本身无法容纳时 `/compact` 报“context exceeded”失败的问题",
+          "hash": "30bf5fcca8b3ddefb6b3fcbde3f1bc1186d24272fceae81d52f10c80e0bf5e91",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.85-fixes-15",
+          "en": "Fixed `/plugin enable` and `/plugin disable` failing when a plugin's install location differs from where it's declared in settings",
+          "zh": "修复当 plugin 的安装位置与 settings 中声明的位置不一致时 `/plugin enable` 和 `/plugin disable` 失败的问题",
+          "hash": "5ba05cec11fd4f2ae82e7c82ccb45e169ac19f057f2ceb7cdfbe0e96de48220a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.85-fixes-16",
+          "en": "Fixed `--worktree` exiting with an error in non-git repositories before the `WorktreeCreate` hook could run",
+          "zh": "修复在非 git 仓库中 `--worktree` 在 `WorktreeCreate` hook 运行前就报错退出的问题",
+          "hash": "bd6ffbf291f3d34004e6613b8092119ee90b3e9d7102804b8fb08a14f75a40bd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.85-fixes-17",
+          "en": "Fixed `deniedMcpServers` setting not blocking claude.ai MCP servers",
+          "zh": "修复 `deniedMcpServers` 设置无法阻止 claude.ai MCP 服务器的问题",
+          "hash": "13fdedbf6801aa1772dfe1cf128f650ed306b3ebdff86baed83f10b787ff9887",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.85-fixes-18",
+          "en": "Fixed `switch_display` in the computer-use tool returning \"not available in this session\" on multi-monitor setups",
+          "zh": "修复在多显示器环境下 computer-use 工具中的 `switch_display` 返回“not available in this session”的问题",
+          "hash": "438d0af3ae2dba1d21c0b1667088bc57fc50134c12ceeffe10ffb432649b37af",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.85-fixes-19",
+          "en": "Fixed crash when `OTEL_LOGS_EXPORTER`, `OTEL_METRICS_EXPORTER`, or `OTEL_TRACES_EXPORTER` is set to `none`",
+          "zh": "修复当 `OTEL_LOGS_EXPORTER`、`OTEL_METRICS_EXPORTER` 或 `OTEL_TRACES_EXPORTER` 设为 `none` 时崩溃的问题",
+          "hash": "5ace11268dc1da9fe5bac6a132e3d8de0873e9f0ed68017587aa9dab06736167",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.85-fixes-20",
+          "en": "Fixed diff syntax highlighting not working in non-native builds",
+          "zh": "修复非原生构建中 diff 语法高亮不生效的问题",
+          "hash": "072b0219493e04339e29af00d74dd90ad9b6fe9d0debd3044ca241ec002dfc29",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.85-fixes-21",
+          "en": "Fixed MCP step-up authorization failing when a refresh token exists — servers requesting elevated scopes via `403 insufficient_scope` now correctly trigger the re-authorization flow",
+          "zh": "修复存在刷新 token 时 MCP 升级授权失败的问题——通过 `403 insufficient_scope` 请求更高权限范围的服务器现在会正确触发重新授权流程",
+          "hash": "85df52ba9ac350221d1d89cb251b00f10a8a4c264ae3ac9defe6cfae516c827b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.85-fixes-22",
+          "en": "Fixed memory leak in remote sessions when a streaming response is interrupted",
+          "zh": "修复流式响应中断时远程 session 中的内存泄漏",
+          "hash": "aeddf70b7a688dbdbbaedefe81fed1f4831d651eb7aaeaef82312809de6d30be",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.85-fixes-23",
+          "en": "Fixed persistent ECONNRESET errors during edge connection churn by using a fresh TCP connection on retry",
+          "zh": "修复边缘连接频繁变动期间持续出现的 ECONNRESET 错误，重试时改用新的 TCP 连接",
+          "hash": "ea8b2a1dfdc9f58197bc376ce5d6bbe3ece440242f3a2e71fb20f8609568bce5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.85-fixes-24",
+          "en": "Fixed prompts getting stuck in the queue after running certain slash commands, with up-arrow unable to retrieve them",
+          "zh": "修复运行某些斜杠命令后 prompt 卡在队列中、按上箭头无法取回的问题",
+          "hash": "0c77a7d1513ec66620c286ee96dc5b61ecf4c20dbb2adb3e652b2186e53486e8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.85-fixes-25",
+          "en": "Fixed Python Agent SDK: `type:'sdk'` MCP servers passed via `--mcp-config` are no longer dropped during startup",
+          "zh": "修复 Python Agent SDK：通过 `--mcp-config` 传入的 `type:'sdk'` MCP 服务器不再在启动时被丢弃",
+          "hash": "5582aa0875dddb01ecf85f592b7843041d92a0651be8518834ab4ef3a4635459",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.85-fixes-26",
+          "en": "Fixed raw key sequences appearing in the prompt when running over SSH or in the VS Code integrated terminal",
+          "zh": "修复通过 SSH 或在 VS Code 集成终端中运行时，prompt 中出现原始按键序列的问题",
+          "hash": "d8a4b84cb18d7ade7235dcadd27382ac55b896453739834f66207f65452c7235",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.85-fixes-27",
+          "en": "Fixed Remote Control session status staying stuck on \"Requires Action\" after a permission is resolved",
+          "zh": "修复权限解决后 Remote Control session 状态仍停留在“Requires Action”的问题",
+          "hash": "5874fd3a164da9bb3fb2cd4c490c8590c0be5b7c52e5d496b1b1597c0bdebd8c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.85-fixes-28",
+          "en": "Fixed shift+enter and meta+enter being intercepted by typeahead suggestions instead of inserting newlines",
+          "zh": "修复 shift+enter 和 meta+enter 被自动补全建议拦截、无法插入换行的问题",
+          "hash": "9c343664f15d4770510f1c6592f4ff5a948d1ed244bf01108afa981dc593f64b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.85-fixes-29",
+          "en": "Fixed stale content bleeding through when scrolling up during streaming",
+          "zh": "修复流式输出期间向上滚动时旧内容透出的问题",
+          "hash": "7e7109023b9f95be381c65d4bb19c59c1daf92e417babad981df7143cf586466",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.85-fixes-30",
+          "en": "Fixed terminal left in enhanced keyboard mode after exit in Ghostty, Kitty, WezTerm, and other terminals supporting the Kitty keyboard protocol — Ctrl+C and Ctrl+D now work correctly after quitting",
+          "zh": "修复在 Ghostty、Kitty、WezTerm 及其他支持 Kitty 键盘协议的终端中退出后，终端仍停留在增强键盘模式的问题——退出后 Ctrl+C 和 Ctrl+D 现在可正常工作",
+          "hash": "3974fd2d1af6a75a03b7be1bf963e90af43b9991b9f96ad106672c4e5a3916d2",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 hooks 条件字段与 MCP 环境变量，并修复压缩、插件、终端键盘等多项问题。",
+    "highlights": [
+      {
+        "title": "hooks 支持条件筛选",
+        "category": "新功能",
+        "detail": "hooks 新增 `if` 字段，可用权限规则语法筛选触发时机，减少不必要的进程启动开销。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.85-added-2"
+        ]
+      },
+      {
+        "title": "MCP helper 环境变量",
+        "category": "新功能",
+        "detail": "新增服务器名与 URL 环境变量，使单个 headersHelper 脚本可服务多个 MCP 服务器。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_MCP_SERVER_NAME",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.85-added-1"
+        ]
+      },
+      {
+        "title": "OTEL 工具参数需显式开启",
+        "category": "破坏性变更",
+        "detail": "OpenTelemetry tool_result 事件的 tool_parameters 默认不再输出，依赖该字段的监控需手动开启。",
+        "action": "如需继续采集工具参数，请设置 OTEL_LOG_TOOL_DETAILS=1",
+        "example": {
+          "lang": "bash",
+          "code": "OTEL_LOG_TOOL_DETAILS=1",
+          "caption": "开启 tool_parameters 输出"
+        },
+        "item_ids": [
+          "2.1.85-changed-9"
+        ]
+      },
+      {
+        "title": "插件策略与启用修复",
+        "category": "修复",
+        "detail": "被组织策略阻止的插件无法安装或启用并在市场隐藏；同时修复安装位置不一致导致启用/禁用失败的问题。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/plugin enable",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.85-changed-7",
+          "2.1.85-fixes-15"
+        ]
+      },
+      {
+        "title": "压缩与内存问题修复",
+        "category": "修复",
+        "detail": "修复超大对话下 /compact 报 context exceeded、流式中断的内存泄漏，并减少压缩时的 UI 卡顿。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/compact",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.85-fixes-14",
+          "2.1.85-fixes-22",
+          "2.1.85-changed-10"
+        ]
+      },
+      {
+        "title": "终端键盘模式修复",
+        "category": "修复",
+        "detail": "修复在 Kitty 协议终端退出后仍停留在增强键盘模式的问题，退出后 Ctrl+C 和 Ctrl+D 恢复正常。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.85-fixes-30"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

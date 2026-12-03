@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "version": "2.1.90",
+  "date": "2026-04-01",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "2731fabfe8c6e69d55de3f538f6a5ad00aedb066141f2fd5503af27d57541d85",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:51:53+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.90-added-1",
+          "en": "Added `/powerup` — interactive lessons teaching Claude Code features with animated demos",
+          "zh": "新增 `/powerup` — 通过动画演示讲解 Claude Code 功能的交互式课程",
+          "hash": "f1bafaba7271122ef3d8841f0fe736833b6ef687968c971f1f97a23f834da594",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.90-added-2",
+          "en": "Added `CLAUDE_CODE_PLUGIN_KEEP_MARKETPLACE_ON_FAILURE` env var to keep the existing marketplace cache when `git pull` fails, useful in offline environments",
+          "zh": "新增 `CLAUDE_CODE_PLUGIN_KEEP_MARKETPLACE_ON_FAILURE` 环境变量，在 `git pull` 失败时保留现有 marketplace 缓存，适用于离线环境",
+          "hash": "a210d4a9e5c46354e5d0b8928911bdb0d915395ea250db7251f119e11b0ad493",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.90-added-3",
+          "en": "Added `.husky` to protected directories (acceptEdits mode)",
+          "zh": "将 `.husky` 加入受保护目录（acceptEdits 模式）",
+          "hash": "79ffe3db518303465eb4ec6a657f61e0b3ed7adddc6d011612fab6fa91be6fa8",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.90-changed-4",
+          "en": "Hardened PowerShell tool permission checks: fixed trailing `&` background job bypass, `-ErrorAction Break` debugger hang, archive-extraction TOCTOU, and parse-fail fallback deny-rule degradation",
+          "zh": "强化 PowerShell 工具权限检查：修复末尾 `&` 后台任务绕过、`-ErrorAction Break` 调试器挂起、归档解压 TOCTOU 以及解析失败回退时拒绝规则降级的问题",
+          "hash": "c1ef4bf6cc5296b91026415288b2a0cbde1d11b8f22e781753d19385d11cf254",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.90-changed-5",
+          "en": "Changed `--resume` picker to no longer show sessions created by `claude -p` or SDK invocations",
+          "zh": "变更 `--resume` 选择器，不再显示由 `claude -p` 或 SDK 调用创建的 session",
+          "hash": "15e038ad1ca704c2910201ee3b92348ec4145bcf8e52f7b4758ad9c4def8730f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.90-changed-6",
+          "en": "Removed `Get-DnsClientCache` and `ipconfig /displaydns` from auto-allow (DNS cache privacy)",
+          "zh": "从自动允许中移除 `Get-DnsClientCache` 和 `ipconfig /displaydns`（DNS 缓存隐私）",
+          "hash": "775c6621a2ce59f37e3e3971d22d828ff8029923a219a829820f70de07ed1d50",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.90-improvements-7",
+          "en": "Improved performance: eliminated per-turn JSON.stringify of MCP tool schemas on cache-key lookup",
+          "zh": "改进性能：在缓存键查找时不再对 MCP 工具 schema 逐轮执行 JSON.stringify",
+          "hash": "792ff4a69d4a1e6d28a8e728f811b7d474457f0098c61fc1d00c11daa55bfed3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.90-improvements-8",
+          "en": "Improved performance: SSE transport now handles large streamed frames in linear time (was quadratic)",
+          "zh": "改进性能：SSE 传输现在以线性时间处理大型流式帧（此前为二次方复杂度）",
+          "hash": "10935703f91cd1b80d52c10dd0555373114947c6b05dad3a5cc1b83fdee46107",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.90-improvements-9",
+          "en": "Improved performance: SDK sessions with long conversations no longer slow down quadratically on transcript writes",
+          "zh": "改进性能：长对话的 SDK session 在写入 transcript 时不再出现二次方级变慢",
+          "hash": "d6f8deba42f53cd31925bb9e129fe98933be35fbfcef916fab6fbe4aceef4bc7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.90-improvements-10",
+          "en": "Improved `/resume` all-projects view to load project sessions in parallel, improving load times for users with many projects",
+          "zh": "改进 `/resume` 全项目视图，并行加载项目 session，缩短项目较多用户的加载时间",
+          "hash": "4bc269146b08bb9f9355bfe32e5ad2991020d8f888b435982e30424c3c68cfb1",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "9 bug fixes",
+      "heading_zh": "9 项修复",
+      "items": [
+        {
+          "id": "2.1.90-fixes-11",
+          "en": "Fixed an infinite loop where the rate-limit options dialog would repeatedly auto-open after hitting your usage limit, eventually crashing the session",
+          "zh": "修复一个无限循环问题：达到用量限制后，速率限制选项对话框会反复自动打开，最终导致 session 崩溃",
+          "hash": "b37e5a5d07d8302394ce12663560e136c06ea5dd8a2663cad49047ac86ae1dc3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.90-fixes-12",
+          "en": "Fixed `--resume` causing a full prompt-cache miss on the first request for users with deferred tools, MCP servers, or custom agents (regression since v2.1.69)",
+          "zh": "修复 `--resume` 导致使用延迟工具、MCP 服务器或自定义 agent 的用户在首次请求时出现完整 prompt 缓存未命中的问题（自 v2.1.69 起的回归）",
+          "hash": "63edc738e32dbf627023ffd62f45a54357493cb08c10f427c25c0cb2e895b895",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.90-fixes-13",
+          "en": "Fixed `Edit`/`Write` failing with \"File content has changed\" when a PostToolUse format-on-save hook rewrites the file between consecutive edits",
+          "zh": "修复当 PostToolUse 保存时格式化 hook 在连续编辑之间重写文件时，`Edit`/`Write` 报错“File content has changed”的问题",
+          "hash": "e8cbe157bd7bafe57a23b74a001e6a08be5845919378f3bd876403fd934e3514",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.90-fixes-14",
+          "en": "Fixed `PreToolUse` hooks that emit JSON to stdout and exit with code 2 not correctly blocking the tool call",
+          "zh": "修复向 stdout 输出 JSON 并以退出码 2 退出的 `PreToolUse` hook 未能正确阻止工具调用的问题",
+          "hash": "9228d7c1f55d4601c42f6d9066ce825923e9e8d7949dafd73ee57b1c8fdbae94",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.90-fixes-15",
+          "en": "Fixed collapsed search/read summary badge appearing multiple times in fullscreen scrollback when a CLAUDE.md file auto-loads during a tool call",
+          "zh": "修复当 CLAUDE.md 文件在工具调用期间自动加载时，折叠的搜索/读取摘要徽章在全屏回滚中多次出现的问题",
+          "hash": "2535fdd017d77c26c1e5368535923a2904f4ca05876dbfb5b815ee837694cbc1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.90-fixes-16",
+          "en": "Fixed auto mode not respecting explicit user boundaries (\"don't push\", \"wait for X before Y\") even when the action would otherwise be allowed",
+          "zh": "修复自动模式不遵守用户明确边界（“不要 push”、“先等 X 再做 Y”）的问题，即使该操作本来会被允许",
+          "hash": "ae84d4636e2470cd39ad3a1dbaf5890a6ce29c89eeb15a3e270af31d83c0bf1f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.90-fixes-17",
+          "en": "Fixed click-to-expand hover text being nearly invisible on light terminal themes",
+          "zh": "修复点击展开的悬停文本在浅色终端主题下几乎不可见的问题",
+          "hash": "a5d742eb85c4e9c48f04d44ba60acf4a32b1005996cc0fb5441591ecfab89784",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.90-fixes-18",
+          "en": "Fixed UI crash when malformed tool input reached the permission dialog",
+          "zh": "修复格式错误的工具输入进入权限对话框时导致 UI 崩溃的问题",
+          "hash": "e127a3197f7da785fd25d1202eca4fe7004767c4139f03ed9deec50ec0460a8a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.90-fixes-19",
+          "en": "Fixed headers disappearing when scrolling `/model`, `/config`, and other selection screens",
+          "zh": "修复滚动 `/model`、`/config` 及其他选择界面时表头消失的问题",
+          "hash": "19835eff001012e21d621e8274aaaee953051776ae034b36e8256f41ea844e25",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 /powerup 交互课程，强化 PowerShell 权限检查，修复多项崩溃与性能问题。",
+    "highlights": [
+      {
+        "title": "新增 /powerup 交互课程",
+        "category": "新功能",
+        "detail": "通过动画演示讲解 Claude Code 功能的交互式课程，帮助新用户快速上手。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/powerup",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.90-added-1"
+        ]
+      },
+      {
+        "title": "强化 PowerShell 权限检查",
+        "category": "安全",
+        "detail": "修复末尾 & 后台任务绕过、调试器挂起、归档解压 TOCTOU 及解析失败时拒绝规则降级等权限漏洞。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.90-changed-4"
+        ]
+      },
+      {
+        "title": "DNS 命令移出自动允许",
+        "category": "安全",
+        "detail": "Get-DnsClientCache 和 ipconfig /displaydns 不再自动允许，避免 DNS 缓存隐私泄露。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.90-changed-6"
+        ]
+      },
+      {
+        "title": "修复用量限制无限循环",
+        "category": "修复",
+        "detail": "达到用量限制后速率限制对话框反复自动打开并导致 session 崩溃的问题已修复。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.90-fixes-11"
+        ]
+      },
+      {
+        "title": "修复 --resume 缓存未命中",
+        "category": "修复",
+        "detail": "修复自 v2.1.69 起使用延迟工具、MCP 或自定义 agent 时首次请求完整 prompt 缓存未命中的回归。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.90-fixes-12"
+        ]
+      },
+      {
+        "title": "多项性能优化",
+        "category": "改进",
+        "detail": "MCP schema 缓存键、SSE 大帧处理、长对话 transcript 写入及 /resume 并行加载均显著提速。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/resume",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.90-improvements-7",
+          "2.1.90-improvements-8",
+          "2.1.90-improvements-9",
+          "2.1.90-improvements-10"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

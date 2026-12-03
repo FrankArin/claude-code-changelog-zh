@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "version": "2.1.92",
+  "date": "2026-04-04",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "d9f41d7ae3bf4b53a9f56d132576e84a7f77ea89177a9d693f01bba1b81b2270",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:51:39+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.92-added-1",
+          "en": "Added `forceRemoteSettingsRefresh` policy setting: when set, the CLI blocks startup until remote managed settings are freshly fetched, and exits if the fetch fails (fail-closed)",
+          "zh": "新增 `forceRemoteSettingsRefresh` 策略设置：启用后，CLI 会阻止启动，直到重新获取远程托管设置；若获取失败则退出（fail-closed）",
+          "hash": "5a81c54057991cb2695d4fd0f51c408ef92650d5cea93e2aaaa5732b59841bdb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.92-added-2",
+          "en": "Added interactive Bedrock setup wizard accessible from the login screen when selecting \"3rd-party platform\" — guides you through AWS authentication, region configuration, credential verification, and model pinning",
+          "zh": "新增交互式 Bedrock 设置向导，可在登录界面选择“3rd-party platform”时进入——引导完成 AWS 认证、区域配置、凭据验证和模型固定",
+          "hash": "cc6d1eb3b913a9e14d25d56b09ade548dd25c6e621b88438158f4e68770ad8fb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.92-added-3",
+          "en": "Added per-model and cache-hit breakdown to `/cost` for subscription users",
+          "zh": "为订阅用户新增 `/cost` 中的按模型和缓存命中明细",
+          "hash": "1614cc46da02bf0808fb2427e1f6c9fa51bc4fec351ca93bf9fe56c25b572893",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.92-changed-4",
+          "en": "`/release-notes` is now an interactive version picker",
+          "zh": "`/release-notes` 现在是交互式版本选择器",
+          "hash": "07bac64d15d5043cc4972bfec54b08a54c9bc8b88e93b3a157636864ce26a48e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.92-changed-5",
+          "en": "Remote Control session names now use your hostname as the default prefix (e.g. `myhost-graceful-unicorn`), overridable with `--remote-control-session-name-prefix`",
+          "zh": "远程控制 session 名称现在默认以主机名作为前缀（例如 `myhost-graceful-unicorn`），可通过 `--remote-control-session-name-prefix` 覆盖",
+          "hash": "2f8884c20ec496ec3a971fa5d68e2bcd875e5b51fcf43e0d50416a313e86f5e8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.92-changed-6",
+          "en": "Pro users now see a footer hint when returning to a session after the prompt cache has expired, showing roughly how many tokens the next turn will send uncached",
+          "zh": "Pro 用户在 prompt 缓存过期后返回 session 时，现在会看到页脚提示，大致显示下一轮将以未缓存方式发送多少 tokens",
+          "hash": "3164ebf3bd682bf778995e6218cd0c37389c9c04653b0fc53ad55c6a8894688c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.92-changed-7",
+          "en": "Removed `/tag` command",
+          "zh": "移除 `/tag` 命令",
+          "hash": "380753f1a75795289bfa0ba75f5ca0de75841135a74614566ebe1dd4db24b3f6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.92-changed-8",
+          "en": "Removed `/vim` command (toggle vim mode via `/config` → Editor mode)",
+          "zh": "移除 `/vim` 命令（可通过 `/config` → Editor mode 切换 vim 模式）",
+          "hash": "872e2467878b249d3cf6742af5a3b3d5abb411194c1e5602b73353cbe85c663b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.92-changed-9",
+          "en": "Linux sandbox now ships the `apply-seccomp` helper in both npm and native builds, restoring unix-socket blocking for sandboxed commands",
+          "zh": "Linux 沙箱现在在 npm 和原生构建中均附带 `apply-seccomp` 辅助程序，恢复对沙箱命令的 unix socket 阻止",
+          "hash": "4dc3e83d568e10adafd47a088a3a21656b50c0ee00e03c6b84dad841e1841141",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.92-improvements-10",
+          "en": "Improved Write tool diff computation speed for large files (60% faster on files with tabs/`&`/`$`)",
+          "zh": "改进 Write 工具对大文件的 diff 计算速度（含制表符/`&`/`$` 的文件快 60%）",
+          "hash": "64f97d0f2b3776a5fc7ee0486c1a95c1e1894a0f89432ec617ba9a8b4d0f8449",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "11 bug fixes",
+      "heading_zh": "11 项修复",
+      "items": [
+        {
+          "id": "2.1.92-fixes-11",
+          "en": "Fixed subagent spawning permanently failing with \"Could not determine pane count\" after tmux windows are killed or renumbered during a long-running session",
+          "zh": "修复长时间运行的 session 中 tmux 窗口被杀死或重新编号后，subagent 生成因“Could not determine pane count”而永久失败的问题",
+          "hash": "506e581ec7d0e48c9d5f1702c446836a27c7b75d7c55ff95959205905c56f427",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.92-fixes-12",
+          "en": "Fixed prompt-type Stop hooks incorrectly failing when the small fast model returns `ok:false`, and restored `preventContinuation:true` semantics for non-Stop prompt-type hooks",
+          "zh": "修复 prompt 类型 Stop hooks 在小快模型返回 `ok:false` 时错误失败的问题，并恢复非 Stop prompt 类型 hooks 的 `preventContinuation:true` 语义",
+          "hash": "1bae126217d5bda2cbffcdaaebec70cc456c94f2f92fddfe53bc16dc83447b90",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.92-fixes-13",
+          "en": "Fixed tool input validation failures when streaming emits array/object fields as JSON-encoded strings",
+          "zh": "修复流式输出将数组/对象字段以 JSON 编码字符串发出时导致的工具输入验证失败",
+          "hash": "cb72d64894399e05ac7ce1fce388c036cdce5a3f6432f169faa542b76d3ab23c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.92-fixes-14",
+          "en": "Fixed an API 400 error that could occur when extended thinking produced a whitespace-only text block alongside real content",
+          "zh": "修复扩展思考在真实内容旁生成仅含空白的文本块时可能出现的 API 400 错误",
+          "hash": "18c0335c23da25b061c5ac5dd37eb47523f12c053269cfd337007c248a293888",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.92-fixes-15",
+          "en": "Fixed accidental feedback survey submissions from auto-pilot keypresses and consecutive-prompt digit collisions",
+          "zh": "修复自动导航按键和连续 prompt 数字冲突导致的意外反馈调查提交",
+          "hash": "3ab4c001e7359d6e7cf7dad7eaa998a2422283fecb0e3ca35d7e935e7e5cbcc1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.92-fixes-16",
+          "en": "Fixed misleading \"esc to interrupt\" hint appearing alongside \"esc to clear\" when a text selection exists in fullscreen mode during processing",
+          "zh": "修复处理过程中全屏模式存在文本选择时，误导性的“esc to interrupt”提示与“esc to clear”同时出现的问题",
+          "hash": "21112c43d545bac5b0da2b5a0d0b3a00967c2e9e9c7b9778844b9a4959b6399e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.92-fixes-17",
+          "en": "Fixed Homebrew install update prompts to use the cask's release channel (`claude-code` → stable, `claude-code@latest` → latest)",
+          "zh": "修复 Homebrew 安装更新提示，使其使用 cask 的发布频道（`claude-code` → stable，`claude-code@latest` → latest）",
+          "hash": "c685ed3a1fd3312f70d79f0ea2d18d0a50e5314724e0327b934467304b547caa",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.92-fixes-18",
+          "en": "Fixed `ctrl+e` jumping to the end of the next line when already at end of line in multiline prompts",
+          "zh": "修复多行 prompt 中已在行尾时 `ctrl+e` 跳到下一行行尾的问题",
+          "hash": "c43088a4f700cc8306ef95d2272f4cc78663fa23bd96b9de1d52d9d6bd5b55b2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.92-fixes-19",
+          "en": "Fixed an issue where the same message could appear at two positions when scrolling up in fullscreen mode (iTerm2, Ghostty, and other terminals with DEC 2026 support)",
+          "zh": "修复全屏模式向上滚动时同一条消息可能出现在两个位置的问题（iTerm2、Ghostty 及其他支持 DEC 2026 的终端）",
+          "hash": "77d15dadfb7c568dd50019cf94a31c493d5cb718e51afa3f04b59de84ff9fe04",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.92-fixes-20",
+          "en": "Fixed idle-return \"/clear to save X tokens\" hint showing cumulative session tokens instead of current context size",
+          "zh": "修复空闲返回时“/clear to save X tokens”提示显示累计 session tokens 而非当前上下文大小的问题",
+          "hash": "b41cbac87975716a9ba2e29fbb03e4114b4eb0f8b4ea122797d349737a83e21d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.92-fixes-21",
+          "en": "Fixed plugin MCP servers stuck \"connecting\" on session start when they duplicate a claude.ai connector that is unauthenticated",
+          "zh": "修复 plugin MCP 服务器在 session 启动时卡在“connecting”状态的问题：当这些服务器与一个未认证的 claude.ai connector 重复时会出现该问题",
+          "hash": "96ffadc5a58b0b3cd5a487fe7b9cc0df219abf71e5246640be1a9b7114549ddb",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增远程设置强制刷新与 Bedrock 向导，移除 /tag、/vim，并修复多项问题。",
+    "highlights": [
+      {
+        "title": "移除 /tag 与 /vim 命令",
+        "category": "破坏性变更",
+        "detail": "两个斜杠命令被删除，依赖它们的脚本或习惯需调整；vim 模式改由 /config 的 Editor mode 切换。",
+        "action": "改用 /config → Editor mode 开启 vim 模式，并停止使用 /tag。",
+        "example": {
+          "lang": "bash",
+          "code": "/tag",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.92-changed-7",
+          "2.1.92-changed-8"
+        ]
+      },
+      {
+        "title": "远程设置强制刷新策略",
+        "category": "新功能",
+        "detail": "启用 forceRemoteSettingsRefresh 后 CLI 会先重新拉取远程托管设置，失败则拒绝启动，适合强合规场景。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.92-added-1"
+        ]
+      },
+      {
+        "title": "Bedrock 交互式设置向导",
+        "category": "新功能",
+        "detail": "登录界面选择 3rd-party platform 即可进入，引导完成 AWS 认证、区域、凭据校验与模型固定。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.92-added-2"
+        ]
+      },
+      {
+        "title": "/cost 增加模型与缓存明细",
+        "category": "新功能",
+        "detail": "订阅用户可看到按模型及缓存命中拆分的费用明细，便于定位成本来源。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/cost",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.92-added-3"
+        ]
+      },
+      {
+        "title": "远程控制会话名加主机前缀",
+        "category": "改进",
+        "detail": "会话名默认带主机名前缀便于区分多机，可用 --remote-control-session-name-prefix 覆盖。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.92-changed-5"
+        ]
+      },
+      {
+        "title": "修复多项稳定性问题",
+        "category": "修复",
+        "detail": "涵盖 tmux 下 subagent 永久失败、流式工具输入校验、扩展思考 400 错误、全屏滚动重复消息及 Homebrew 更新提示等。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.92-fixes-11",
+          "2.1.92-fixes-13",
+          "2.1.92-fixes-14",
+          "2.1.92-fixes-19",
+          "2.1.92-fixes-17"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

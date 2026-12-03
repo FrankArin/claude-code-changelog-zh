@@ -1,0 +1,362 @@
+{
+  "schema_version": 1,
+  "version": "2.1.110",
+  "date": "2026-04-15",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "2cfdda27942e6eed5667c72a46884ef9ca8adce30c6a5af0615a1131ec378f1b",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:49:51+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.110-added-1",
+          "en": "Added `/tui` command and `tui` setting — run `/tui fullscreen` to switch to flicker-free rendering in the same conversation",
+          "zh": "新增 `/tui` 命令和 `tui` 设置——运行 `/tui fullscreen` 可在同一对话中切换到无闪烁渲染",
+          "hash": "109649621a881074ff96c1e36cbb11ba79639182938e5eb624c57cc1e2648d8d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.110-added-2",
+          "en": "Added push notification tool — Claude can send mobile push notifications when Remote Control and \"Push when Claude decides\" config are enabled",
+          "zh": "新增推送通知工具——启用远程控制和“Push when Claude decides”配置后，Claude 可发送移动端推送通知",
+          "hash": "58c397e7c21f84ea7d799256f5e99f99dad5b61100daaa5af3acddddd278f3a6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.110-added-3",
+          "en": "Added `autoScrollEnabled` config to disable conversation auto-scroll in fullscreen mode",
+          "zh": "新增 `autoScrollEnabled` 配置，可在全屏模式下禁用对话自动滚动",
+          "hash": "8eddfaf0bede3ad7a7b9970da539f66b476a2e1198487afff820faee216ed6c9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.110-added-4",
+          "en": "Added option to show Claude's last response as commented context in the `Ctrl+G` external editor (enable via `/config`)",
+          "zh": "新增选项，可在 `Ctrl+G` 外部编辑器中以注释形式显示 Claude 的上一条回复（通过 `/config` 启用）",
+          "hash": "b686c26db994120f5a92f167daee919b2e89bb80f3f795c313f78f69c4e075b9",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.110-changed-5",
+          "en": "Changed `Ctrl+O` to toggle between normal and verbose transcript only; focus view is now toggled separately with the new `/focus` command",
+          "zh": "`Ctrl+O` 改为仅在普通和详细记录之间切换；聚焦视图现由新增的 `/focus` 命令单独切换",
+          "hash": "736d1ad14c2832f9b17f122eeae9773635d2c7b5e30c1631f6b24b0b59bd0ae9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.110-changed-6",
+          "en": "`--resume`/`--continue` now resurrects unexpired scheduled tasks",
+          "zh": "`--resume`/`--continue` 现在会恢复未过期的定时任务",
+          "hash": "95bc397c801672afb060403b5b5b714c900dc0509547265104c1fd6e35d030db",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.110-changed-7",
+          "en": "`/context`, `/exit`, and `/reload-plugins` now work from Remote Control (mobile/web) clients",
+          "zh": "`/context`、`/exit` 和 `/reload-plugins` 现在可从远程控制（移动端/网页版）客户端使用",
+          "hash": "17fd8e6afa1c0de181de665a205c1a7ae5b104d4057156389cd696508f450139",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.110-changed-8",
+          "en": "Write tool now informs the model when you edit the proposed content in the IDE diff before accepting",
+          "zh": "当你在接受前于 IDE diff 中编辑建议内容时，Write 工具现在会告知模型",
+          "hash": "e10289230f7502941a8f0bd3a5b6e6f25a64ad74c5475ccfd901d41ea2272f63",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.110-changed-9",
+          "en": "Bash tool now enforces the documented maximum timeout instead of accepting arbitrarily large values",
+          "zh": "Bash 工具现在强制执行文档规定的最大超时，而不再接受任意大的值",
+          "hash": "4cce96b4424f87467193552c0c26d8c79edf27caaa3add1764c4300298266b0c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.110-changed-10",
+          "en": "SDK/headless sessions now read `TRACEPARENT`/`TRACESTATE` from the environment for distributed trace linking",
+          "zh": "SDK/无头 session 现在从环境读取 `TRACEPARENT`/`TRACESTATE`，用于分布式链路追踪关联",
+          "hash": "c6dc5efd55712410e2a7dc74b9238b6bed3276696c5806ad7117a2431564a03f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.110-changed-11",
+          "en": "Session recap is now enabled for users with telemetry disabled (Bedrock, Vertex, Foundry, `DISABLE_TELEMETRY`). Opt out via `/config` or `CLAUDE_CODE_ENABLE_AWAY_SUMMARY=0`.",
+          "zh": "session 摘要现在对禁用遥测的用户（Bedrock、Vertex、Foundry、`DISABLE_TELEMETRY`）启用。可通过 `/config` 或 `CLAUDE_CODE_ENABLE_AWAY_SUMMARY=0` 退出。",
+          "hash": "e2c185bb582139b1af5982eb535f078479cf12b6f98d115d1f22e2adb02b2297",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.110-changed-12",
+          "en": "Hardened \"Open in editor\" actions against command injection from untrusted filenames",
+          "zh": "加固“在编辑器中打开”操作，防止来自不可信文件名的命令注入",
+          "hash": "5d6cf65eab3a7d5838b441dd9b9df5aaf59801b4244700cdf789057acdf6b37e",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.110-improvements-13",
+          "en": "Improved `/plugin` Installed tab — items needing attention and favorites appear at the top, disabled items are hidden behind a fold, and `f` favorites the selected item",
+          "zh": "改进 `/plugin` 的已安装标签页——需关注的条目和收藏项显示在顶部，禁用项折叠隐藏，按 `f` 可收藏选中项",
+          "hash": "28e7ee63b2bde7bd97608b6c67fe933af92b91d7f29a2224460645f781104fe4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.110-improvements-14",
+          "en": "Improved `/doctor` to warn when an MCP server is defined in multiple config scopes with different endpoints",
+          "zh": "改进 `/doctor`，当 MCP 服务器在多个配置作用域中以不同端点定义时会发出警告",
+          "hash": "7823e2effcbe70bad11a23ed44b9fbb0aa416dde1083c42771e62d9d96191b2d",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "19 bug fixes",
+      "heading_zh": "19 项修复",
+      "items": [
+        {
+          "id": "2.1.110-fixes-15",
+          "en": "Fixed MCP tool calls hanging indefinitely when the server connection drops mid-response on SSE/HTTP transports",
+          "zh": "修复在 SSE/HTTP 传输下服务器连接在响应中途断开时，MCP 工具调用无限挂起的问题",
+          "hash": "7019f39e030d9fae928f1e8bb7e52a176355cd03f0dd1e05d295c7b3d2df91ad",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.110-fixes-16",
+          "en": "Fixed non-streaming fallback retries causing multi-minute hangs when the API is unreachable",
+          "zh": "修复 API 不可达时非流式回退重试导致数分钟挂起的问题",
+          "hash": "a738626297f5039c1495f57204d69e939fd8ffb4c021ce8b3fb2a678ee5437f1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.110-fixes-17",
+          "en": "Fixed session recap, local slash-command output, and other system status lines not appearing in focus mode",
+          "zh": "修复 session 摘要、本地斜杠命令输出及其他系统状态行在聚焦模式下不显示的问题",
+          "hash": "57a60ed9d5bf293aa59f5ce9598dea455342828166af13a986fc0008d10532d4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.110-fixes-18",
+          "en": "Fixed high CPU usage in fullscreen when text is selected while a tool is running",
+          "zh": "修复工具运行期间选中文本时全屏模式 CPU 占用过高的问题",
+          "hash": "ea55c194faf7f9607b2366f5ac953ecefdde6ff98c2b855ab844c007e0ac5d3e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.110-fixes-19",
+          "en": "Fixed plugin install not honoring dependencies declared in `plugin.json` when the marketplace entry omits them; `/plugin` install now lists auto-installed dependencies",
+          "zh": "修复当 marketplace 条目省略依赖时，plugin 安装不遵循 `plugin.json` 中声明的依赖的问题；`/plugin` 安装现在会列出自动安装的依赖",
+          "hash": "c9620e14d335c5093af9c9e49749a996ea06801eae5340e354a2ed040b8b00e8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.110-fixes-20",
+          "en": "Fixed skills with `disable-model-invocation: true` failing when invoked via `/<skill>` mid-message",
+          "zh": "修复带有 `disable-model-invocation: true` 的 skill 在消息中途通过 `/<skill>` 调用时失败的问题",
+          "hash": "f31a51619ac18f45616db852c0c868b2e6b8ad396c3daaceba9887555ced397d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.110-fixes-21",
+          "en": "Fixed `--resume` sometimes showing the first prompt instead of the `/rename` name for sessions still running or exited uncleanly",
+          "zh": "修复 `--resume` 有时对仍在运行或未正常退出的 session 显示首个 prompt 而非 `/rename` 名称的问题",
+          "hash": "5d69a1922dd81fbca440252874514602844d379da6c49012b35ad85ec748472a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.110-fixes-22",
+          "en": "Fixed queued messages briefly appearing twice during multi-tool-call turns",
+          "zh": "修复多工具调用轮次中排队消息短暂重复出现的问题",
+          "hash": "62e1631a4f1c5a0ed4cc16da5e11b22379dc1608aa0bc8357d03c179ec3aa7c0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.110-fixes-23",
+          "en": "Fixed session cleanup not removing the full session directory including subagent transcripts",
+          "zh": "修复 session 清理未删除包含 subagent 记录在内的完整 session 目录的问题",
+          "hash": "781ed4823c5954a09b1966386a993d90c1806442b2e566e21e7dae0b4d796cd0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.110-fixes-24",
+          "en": "Fixed dropped keystrokes after the CLI relaunches (e.g. `/tui`, provider setup wizards)",
+          "zh": "修复 CLI 重新启动后（如 `/tui`、提供商设置向导）按键丢失的问题",
+          "hash": "b1819e481857b4a6faeb13280d8da538e1e85f5d115b37c70ad5de7ade5d0b00",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.110-fixes-25",
+          "en": "Fixed garbled startup rendering in macOS Terminal.app and other terminals that don't support synchronized output",
+          "zh": "修复在 macOS Terminal.app 及其他不支持同步输出的终端中启动渲染乱码的问题",
+          "hash": "f26d260c37ffd2f2a9c14774282ff16249cf3af7474991fe453d4d81012fa5ca",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.110-fixes-26",
+          "en": "Fixed `PermissionRequest` hooks returning `updatedInput` not being re-checked against `permissions.deny` rules; `setMode:'bypassPermissions'` updates now respect `disableBypassPermissionsMode`",
+          "zh": "修复 `PermissionRequest` hook 返回 `updatedInput` 时未重新对照 `permissions.deny` 规则检查的问题；`setMode:'bypassPermissions'` 更新现在会遵循 `disableBypassPermissionsMode`",
+          "hash": "c3366546654aa13b2de5716f622cd25d39ce4cc7747510a41867cca1e61fd70d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.110-fixes-27",
+          "en": "Fixed `PreToolUse` hook `additionalContext` being dropped when the tool call fails",
+          "zh": "修复工具调用失败时 `PreToolUse` hook 的 `additionalContext` 被丢弃的问题",
+          "hash": "48caa81f79b2ea24645c8460706b36e813d22e05e5cea608e1652a13e8af1ebf",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.110-fixes-28",
+          "en": "Fixed stdio MCP servers that print stray non-JSON lines to stdout being disconnected on the first stray line (regression in 2.1.105)",
+          "zh": "修复向 stdout 打印杂散非 JSON 行的 stdio MCP server 在遇到第一行杂散内容时即被断开的问题（2.1.105 中的回归）",
+          "hash": "1b957040cb3e27fc82933aaaf4e16f32527839b086e3ca6b81c9e56b9b12cb1a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.110-fixes-29",
+          "en": "Fixed headless/SDK session auto-title firing an extra Haiku request when `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` or `CLAUDE_CODE_DISABLE_TERMINAL_TITLE` is set",
+          "zh": "修复在设置 `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` 或 `CLAUDE_CODE_DISABLE_TERMINAL_TITLE` 时，headless/SDK session 自动标题仍额外发起一次 Haiku 请求的问题",
+          "hash": "c46316b15eb4370e751600e167a64089ac4449ffc7c45fd34afe976feee739b9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.110-fixes-30",
+          "en": "Fixed potential excessive memory allocation when piped (non-TTY) Ink output contains a single very wide line",
+          "zh": "修复管道（非 TTY）Ink 输出包含单行超宽内容时可能过度分配内存的问题",
+          "hash": "4bf9ea7d4a21a5ef78e92ba03ba55a48178ed6672920e87bf99bff67d049b040",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.110-fixes-31",
+          "en": "Fixed `/skills` menu not scrolling when the list overflows the modal in fullscreen mode",
+          "zh": "修复全屏模式下 `/skills` 菜单列表超出弹窗时无法滚动的问题",
+          "hash": "2855736f7c89939006a2c854f2e721800b4843767097c0717bfa03284ee06fdc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.110-fixes-32",
+          "en": "Fixed Remote Control sessions showing a generic error instead of prompting for re-login when the session is too old",
+          "zh": "修复 Remote Control session 过旧时显示通用错误而非提示重新登录的问题",
+          "hash": "c39cb39119837a3128c80e4fa0cf46655bd58b928b17851d43dc2ec7fa8c92d6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.110-fixes-33",
+          "en": "Fixed Remote Control session renames from claude.ai not persisting the title to the local CLI session",
+          "zh": "修复从 claude.ai 重命名 Remote Control session 时标题未持久化到本地 CLI session 的问题",
+          "hash": "6f88064588aece826f5c05f3643905f8bcd5effde89297bf72d0e0bc00342d12",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 /tui 全屏渲染与推送通知，Ctrl+O 行为调整，修复多项挂起与安全问题。",
+    "highlights": [
+      {
+        "title": "新增 /tui 全屏渲染",
+        "category": "新功能",
+        "detail": "可用 /tui fullscreen 在同一对话中切换到无闪烁全屏渲染，并新增 autoScrollEnabled 控制自动滚动。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/tui",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.110-added-1",
+          "2.1.110-added-3"
+        ]
+      },
+      {
+        "title": "Ctrl+O 行为变更",
+        "category": "破坏性变更",
+        "detail": "Ctrl+O 现在只在普通与详细记录间切换，聚焦视图改由新增的 /focus 命令单独切换，习惯旧快捷键的用户需改用 /focus。",
+        "action": "如需聚焦视图，请改用 /focus 命令而非 Ctrl+O。",
+        "example": {
+          "lang": "bash",
+          "code": "/focus",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.110-changed-5"
+        ]
+      },
+      {
+        "title": "推送通知与远程控制增强",
+        "category": "新功能",
+        "detail": "启用远程控制和“Push when Claude decides”后 Claude 可发移动端推送；/context、/exit、/reload-plugins 也可在移动端/网页使用。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/context",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.110-added-2",
+          "2.1.110-changed-7"
+        ]
+      },
+      {
+        "title": "遥测禁用用户默认开启摘要",
+        "category": "破坏性变更",
+        "detail": "session 摘要现对 Bedrock、Vertex、Foundry 及 DISABLE_TELEMETRY 用户默认启用，可能产生额外请求，需主动退出。",
+        "action": "如需关闭，请在 /config 中禁用或设置 CLAUDE_CODE_ENABLE_AWAY_SUMMARY=0。",
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_ENABLE_AWAY_SUMMARY=0",
+          "caption": "关闭 session 摘要"
+        },
+        "item_ids": [
+          "2.1.110-changed-11"
+        ]
+      },
+      {
+        "title": "编辑器打开命令注入加固",
+        "category": "安全",
+        "detail": "加固“在编辑器中打开”操作，防止不可信文件名导致的命令注入；同时修复 hook 更新未复核 deny 规则的问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.110-changed-12",
+          "2.1.110-fixes-26"
+        ]
+      },
+      {
+        "title": "修复多处挂起与回归",
+        "category": "修复",
+        "detail": "修复 MCP 工具调用无限挂起、API 不可达时非流式重试长时间挂起，以及 stdio MCP server 遇杂散输出即断开的回归。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.110-fixes-15",
+          "2.1.110-fixes-16",
+          "2.1.110-fixes-28"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

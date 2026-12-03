@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "date": "2026-04-08",
+  "versions": [
+    "2.1.97",
+    "2.1.96"
+  ],
+  "tldr": "2.1.97 带来聚焦视图、状态栏定时刷新与多项权限/安全加固，并修复大量 NO_FLICKER 模式问题；2.1.96 修复 2.1.94 引入的 Bedrock 认证 403 回归。",
+  "highlights": [
+    {
+      "title": "修复 Bedrock 认证 403 回归",
+      "category": "修复",
+      "detail": "2.1.94 引入的回归导致设置 AWS_BEARER_TOKEN_BEDROCK 或 CLAUDE_CODE_SKIP_BEDROCK_AUTH 时请求失败并报 403 \"Authorization header is missing\"，现已恢复。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_SKIP_BEDROCK_AUTH",
+        "caption": "相关环境变量"
+      },
+      "version": "2.1.96",
+      "item_ids": [
+        "2.1.96-other-1"
+      ]
+    },
+    {
+      "title": "权限与安全加固",
+      "category": "安全",
+      "detail": "修复 --dangerously-skip-permissions 被静默降级、原型属性名规则导致设置被忽略，并收紧 Bash 环境变量前缀与网络重定向检查。",
+      "action": null,
+      "example": null,
+      "version": "2.1.97",
+      "item_ids": [
+        "2.1.97-fixes-19",
+        "2.1.97-fixes-20",
+        "2.1.97-fixes-21"
+      ]
+    },
+    {
+      "title": "设置变更即时生效",
+      "category": "修复",
+      "detail": "托管设置移除的允许规则、permissions.additionalDirectories 变更现在无需重启即可生效，且不再误撤销 --add-dir 目录。",
+      "action": null,
+      "example": null,
+      "version": "2.1.97",
+      "item_ids": [
+        "2.1.97-fixes-22",
+        "2.1.97-fixes-23",
+        "2.1.97-fixes-24"
+      ]
+    },
+    {
+      "title": "聚焦视图与状态栏增强",
+      "category": "新功能",
+      "detail": "NO_FLICKER 模式支持 Ctrl+O 切换聚焦视图；状态栏新增 refreshInterval 定时刷新和 git_worktree 字段。",
+      "action": null,
+      "example": null,
+      "version": "2.1.97",
+      "item_ids": [
+        "2.1.97-added-1",
+        "2.1.97-added-2",
+        "2.1.97-added-3"
+      ]
+    },
+    {
+      "title": "连接与重试修复",
+      "category": "修复",
+      "detail": "修复 MCP HTTP/SSE 缓冲区累积、OAuth 元数据 URL 未遵循、429 重试过快耗尽及 Bedrock 空环境变量认证失败。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "ANTHROPIC_BEDROCK_BASE_URL",
+        "caption": "相关环境变量"
+      },
+      "version": "2.1.97",
+      "item_ids": [
+        "2.1.97-fixes-25",
+        "2.1.97-fixes-26",
+        "2.1.97-fixes-27",
+        "2.1.97-fixes-46"
+      ]
+    },
+    {
+      "title": "NO_FLICKER 多项修复",
+      "category": "修复",
+      "detail": "修复 zellij 滚动、MCP 结果悬停崩溃、内存泄漏、Windows 复制乱码及 Warp 快捷键失效等问题。",
+      "action": null,
+      "example": null,
+      "version": "2.1.97",
+      "item_ids": [
+        "2.1.97-fixes-39",
+        "2.1.97-fixes-40",
+        "2.1.97-fixes-41",
+        "2.1.97-fixes-45",
+        "2.1.97-fixes-44"
+      ]
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "064697e691f44272d8bdcdc9c68589e03da4beec056107d7a914d02167011f76"
+}

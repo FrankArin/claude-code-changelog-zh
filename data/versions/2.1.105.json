@@ -1,0 +1,379 @@
+{
+  "schema_version": 1,
+  "version": "2.1.105",
+  "date": "2026-04-13",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "3ba788b1089dfe219f3fb6ea718888b67909dc49671e6a519f5f6d722ce12a01",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:50:20+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.105-added-1",
+          "en": "Added `path` parameter to the `EnterWorktree` tool to switch into an existing worktree of the current repository",
+          "zh": "为 `EnterWorktree` 工具新增 `path` 参数，可切换到当前仓库已有的 worktree",
+          "hash": "e0f9bfc6aa394450794249e2344840f9de5799b6bbdac1dbf791c2af75dd7a37",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.105-added-2",
+          "en": "Added PreCompact hook support: hooks can now block compaction by exiting with code 2 or returning `{\"decision\":\"block\"}`",
+          "zh": "新增 PreCompact hook 支持：hook 现在可通过以退出码 2 退出或返回 `{\"decision\":\"block\"}` 来阻止上下文压缩",
+          "hash": "5884665f0018871acb0da4be5305c3f3efa56e59126de53c66c3f5712f597ef6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.105-added-3",
+          "en": "Added background monitor support for plugins via a top-level `monitors` manifest key that auto-arms at session start or on skill invoke",
+          "zh": "新增 plugin 后台监控支持：通过顶层 `monitors` 清单键配置，在 session 启动时或调用 skill 时自动启用",
+          "hash": "ca49f2845f68f7074857215b2d34250f326c8008662f3affe06cbd76c1186a13",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.105-changed-4",
+          "en": "`/proactive` is now an alias for `/loop`",
+          "zh": "`/proactive` 现在是 `/loop` 的别名",
+          "hash": "4b92ba575699acddb6eb4ed030a8df893605ce9a06f2a9224b97b838c5b9c549",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "9 improvements",
+      "heading_zh": "9 项改进",
+      "items": [
+        {
+          "id": "2.1.105-improvements-5",
+          "en": "Improved stalled API stream handling: streams now abort after 5 minutes of no data and retry non-streaming instead of hanging indefinitely",
+          "zh": "改进 API 流停滞处理：流在 5 分钟无数据后中止，并改为非流式重试，不再无限挂起",
+          "hash": "ee2d0d4a04b298d3159ea841315c3b3a5c77b074b396f620c2c2b5f3b2c39e50",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.105-improvements-6",
+          "en": "Improved network error messages: connection errors now show a retry message immediately instead of a silent spinner",
+          "zh": "改进网络错误提示：连接错误现在立即显示重试提示，不再静默转圈",
+          "hash": "79b122af498194f6eeada2c317b54242b713150bdf1796fc3e850592adbcf6ba",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.105-improvements-7",
+          "en": "Improved file write display: long single-line writes (e.g. minified JSON) are now truncated in the UI instead of paginating across many screens",
+          "zh": "改进文件写入显示：较长的单行写入（如压缩后的 JSON）现在在 UI 中截断显示，不再分页占满多屏",
+          "hash": "4848e0f9561da5b6aad961e2a1f6d19d665f9623cb9b9f89c92b0247cb6421a9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.105-improvements-8",
+          "en": "Improved `/doctor` layout with status icons; press `f` to have Claude fix reported issues",
+          "zh": "改进 `/doctor` 布局并加入状态图标；按 `f` 可让 Claude 修复报告的问题",
+          "hash": "d146c1f4bf585b90d63d453f42e9314815028899a0cc4fbe076c595d5e2cf650",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.105-improvements-9",
+          "en": "Improved `/config` labels and descriptions for clarity",
+          "zh": "改进 `/config` 的标签和描述，使其更清晰",
+          "hash": "04de474e618d1c469a7aa275a27dcd970116f916334f7a60a687fc9e10103a98",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.105-improvements-10",
+          "en": "Improved skill description handling: raised the listing cap from 250 to 1,536 characters and added a startup warning when descriptions are truncated",
+          "zh": "改进 skill 描述处理：列表上限从 250 字符提高到 1,536 字符，并在描述被截断时于启动时给出警告",
+          "hash": "e6aac8c450695106ebc0711b037da55ba279368ceb4cf9b3e13d6ca514fa40ce",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.105-improvements-11",
+          "en": "Improved `WebFetch` to strip `<style>` and `<script>` contents from fetched pages so CSS-heavy pages no longer exhaust the content budget before reaching actual text",
+          "zh": "改进 `WebFetch`：从抓取的页面中移除 `<style>` 和 `<script>` 内容，使 CSS 较多的页面不再在读到正文前耗尽内容预算",
+          "hash": "eba0d1290fe5a76a0b37abf613d33801c68d0b5ba59900ced4c9f13b8457ee41",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.105-improvements-12",
+          "en": "Improved stale agent worktree cleanup to remove worktrees whose PR was squash-merged instead of keeping them indefinitely",
+          "zh": "改进过期 agent worktree 清理：PR 已被 squash 合并的 worktree 会被移除，不再无限期保留",
+          "hash": "ecf6e1f306559647f4c3810e62d7fa1d8c7c9bcad433730885199ea32e2c44e8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.105-improvements-13",
+          "en": "Improved MCP large-output truncation prompt to give format-specific recipes (e.g. `jq` for JSON, computed Read chunk sizes for text)",
+          "zh": "改进 MCP 大输出截断提示：提供针对具体格式的处理方法（如 JSON 用 `jq`，文本给出计算好的 Read 分块大小）",
+          "hash": "bad78f6648965c8012bdbf2fd6ad7eafdfe94379fd31159d00e1319a33274fb8",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "24 bug fixes",
+      "heading_zh": "24 项修复",
+      "items": [
+        {
+          "id": "2.1.105-fixes-14",
+          "en": "Fixed images attached to queued messages (sent while Claude is working) being dropped",
+          "zh": "修复附加到排队消息（在 Claude 工作时发送）的图片被丢弃的问题",
+          "hash": "c53d753b9b4657854d817fa5f958e876cd636e3f74d6be6c00b186bfb094b0c3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.105-fixes-15",
+          "en": "Fixed screen going blank when the prompt input wraps to a second line in long conversations",
+          "zh": "修复长对话中 prompt 输入换行到第二行时屏幕变空白的问题",
+          "hash": "a3222d2b33f5babd124c712e51a43a3fe07e4bd5c4d6d9677f5f5abdccd297ad",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.105-fixes-16",
+          "en": "Fixed leading whitespace getting copied when selecting multi-line assistant responses in fullscreen mode",
+          "zh": "修复全屏模式下选中多行助手回复时复制内容带上前导空白的问题",
+          "hash": "6c20c8b1b878c01d5225e421c46dc73903cf3638b3a89e9ec9b3179d13954bda",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.105-fixes-17",
+          "en": "Fixed leading whitespace being trimmed from assistant messages, breaking ASCII art and indented diagrams",
+          "zh": "修复助手消息的前导空白被裁剪、导致 ASCII 艺术和缩进图表错乱的问题",
+          "hash": "17f3dd9fe558d6426200dd11ae8e1e3423a396f16d84b22934863ec9a0605495",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.105-fixes-18",
+          "en": "Fixed garbled bash output when commands print clickable file links (e.g. Python `rich`/`loguru` logging)",
+          "zh": "修复命令输出可点击文件链接时 bash 输出乱码的问题（如 Python `rich`/`loguru` 日志）",
+          "hash": "b114ba01fa47a99cb6d558a3e28897d8b18db6dd21923f5f28294ea1494f257d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.105-fixes-19",
+          "en": "Fixed alt+enter not inserting a newline in terminals using ESC-prefix alt encoding, and Ctrl+J not inserting a newline (regression in 2.1.100)",
+          "zh": "修复在使用 ESC 前缀 alt 编码的终端中 alt+enter 无法插入换行，以及 Ctrl+J 无法插入换行的问题（2.1.100 中的回归）",
+          "hash": "ffd808050b60d1f06a4a8086e7fd53a1c031e9c0964596b1be64ba6ea082dfc2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.105-fixes-20",
+          "en": "Fixed duplicate \"Creating worktree\" text in EnterWorktree/ExitWorktree tool display",
+          "zh": "修复 EnterWorktree/ExitWorktree 工具显示中重复出现“Creating worktree”文本的问题",
+          "hash": "73551612c57f7927421ad3e5e55528512f725accfe0fdf2be4fd5e82c4e3ada8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.105-fixes-21",
+          "en": "Fixed queued user prompts disappearing from focus mode",
+          "zh": "修复了排队中的用户 prompt 从聚焦模式中消失的问题",
+          "hash": "deb9d2ddc7618d8ec64052abbd2e7434de4dfdf2a381a6f5c8a38860e57e4b93",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.105-fixes-22",
+          "en": "Fixed one-shot scheduled tasks re-firing repeatedly when the file watcher missed the post-fire cleanup",
+          "zh": "修复了一次性计划任务在文件监视器错过触发后清理时反复重新触发的问题",
+          "hash": "08364c346fba98d942228aff04c4e5998a86333757d09bb69416b5b64302a6f1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.105-fixes-23",
+          "en": "Fixed inbound channel notifications being silently dropped after the first message for Team/Enterprise users",
+          "zh": "修复了 Team/Enterprise 用户在收到第一条消息后，入站频道通知被静默丢弃的问题",
+          "hash": "79e701e227cc03c1f93544946a3bbe66c7598f74f87ae6b0d1310bf411b98a3c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.105-fixes-24",
+          "en": "Fixed marketplace plugins with `package.json` and lockfile not having dependencies installed automatically after install/update",
+          "zh": "修复了带有 `package.json` 和 lockfile 的 marketplace plugin 在安装/更新后未自动安装依赖的问题",
+          "hash": "c8062b2a89584580349a18e865716ae95c6b8822d914d4d4ae0e677b15ffcd93",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.105-fixes-25",
+          "en": "Fixed marketplace auto-update leaving the official marketplace in a broken state when a plugin process holds files open during the update",
+          "zh": "修复了 marketplace 自动更新时，若 plugin 进程在更新期间占用文件，导致官方 marketplace 处于损坏状态的问题",
+          "hash": "2853d44849e40a7a651e654d9445679ddadacf4e4b468bd4b64d3b79ed39f6b7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.105-fixes-26",
+          "en": "Fixed \"Resume this session with...\" hint not printing on exit after `/resume`, `--worktree`, or `/branch`",
+          "zh": "修复了在执行 `/resume`、`--worktree` 或 `/branch` 后退出时未打印“Resume this session with...”提示的问题",
+          "hash": "1ac59e2efc03cc8d3ebced809825fcc0a1a4b2f593b509a2b4bed3f779d54acb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.105-fixes-27",
+          "en": "Fixed feedback survey shortcut keys firing when typed at the end of a longer prompt",
+          "zh": "修复了在较长 prompt 末尾输入时误触发反馈调查快捷键的问题",
+          "hash": "5b922c67653d1e8a15d5fc48ff6528c1a582b04654c44a268624f959d99778ec",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.105-fixes-28",
+          "en": "Fixed stdio MCP server emitting malformed (non-JSON) output hanging the session instead of failing fast with \"Connection closed\"",
+          "zh": "修复了 stdio MCP server 输出格式错误（非 JSON）时挂起 session 而非快速失败并提示“Connection closed”的问题",
+          "hash": "6cd725230f88a8a6af5dd70737ea1afe043263f6a88aed3c79e3b80bb9187b44",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.105-fixes-29",
+          "en": "Fixed MCP tools missing on the first turn of headless/remote-trigger sessions when MCP servers connect asynchronously",
+          "zh": "修复了 MCP server 异步连接时，无头/远程触发 session 首轮缺少 MCP 工具的问题",
+          "hash": "ecebc89b5347eac3d53b46f0a634b263a243a4bbca11e5c3cd8617602873667e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.105-fixes-30",
+          "en": "Fixed `/model` picker on AWS Bedrock in non-US regions persisting invalid `us.*` model IDs to `settings.json` when inference profile discovery is still in-flight",
+          "zh": "修复了在非美国区域的 AWS Bedrock 上，当推理配置文件发现仍在进行中时，`/model` 选择器将无效的 `us.*` 模型 ID 持久化到 `settings.json` 的问题",
+          "hash": "b253cc2e4e1457edf8965be7176cbb8ea6fa40b016b35ae9517840f3b973a2ca",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.105-fixes-31",
+          "en": "Fixed 429 rate-limit errors showing a raw JSON dump instead of a clean message for API-key, Bedrock, and Vertex users",
+          "zh": "修复了 API-key、Bedrock 和 Vertex 用户遇到 429 速率限制错误时显示原始 JSON 转储而非清晰消息的问题",
+          "hash": "e6ce363a7bae70bd82fb61fc010770a53312aea1761b96971cb043ab42442045",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.105-fixes-32",
+          "en": "Fixed crash on resume when session contains malformed text blocks",
+          "zh": "修复了 session 包含格式错误的文本块时恢复崩溃的问题",
+          "hash": "b5dc87c3d4cf3b025d98a140a1ca7cacaf4c37f1c2997491a1edef197f64a2bc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.105-fixes-33",
+          "en": "Fixed `/help` dropping the tab bar, Shortcuts heading, and footer at short terminal heights",
+          "zh": "修复了在终端高度较小时 `/help` 丢失标签栏、Shortcuts 标题和页脚的问题",
+          "hash": "75422e696f583e1c4cf79aba22271835783dfe786c71ee7ed0f61feea2ec6c9f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.105-fixes-34",
+          "en": "Fixed malformed keybinding entry values in `keybindings.json` being silently loaded instead of rejected with a clear error",
+          "zh": "修复了 `keybindings.json` 中格式错误的键位绑定条目值被静默加载而非以清晰错误拒绝的问题",
+          "hash": "79a03590718309baafc6740dfc19637f13d3ae704b9d82f3bba005f4a9a3a102",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.105-fixes-35",
+          "en": "Fixed `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` in one project's settings permanently disabling usage metrics for all projects on the machine",
+          "zh": "修复了某个项目设置中的 `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` 永久禁用该机器上所有项目用量指标的问题",
+          "hash": "f4fa4492a33bf48c5e78db2510dca6ff143d904f060050f40414f18cb78284b5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.105-fixes-36",
+          "en": "Fixed washed-out 16-color palette when using Ghostty, Kitty, Alacritty, WezTerm, foot, rio, or Contour over SSH/mosh",
+          "zh": "修复了通过 SSH/mosh 使用 Ghostty、Kitty、Alacritty、WezTerm、foot、rio 或 Contour 时 16 色调色板发白的问题",
+          "hash": "b83d7dd29baa6a9cab8e86e7677277a169f22de7043e867429c77333965f272f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.105-fixes-37",
+          "en": "Fixed Bash tool suggesting `acceptEdits` permission mode when exiting plan mode would downgrade from a higher permission level",
+          "zh": "修复了退出计划模式会从更高权限级别降级时，Bash 工具仍建议 `acceptEdits` 权限模式的问题",
+          "hash": "1887acca1ec404754164028258eb8cdfdb7ab212b108163b1be805a820600932",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 PreCompact hook 与插件监控，修复大量输入、MCP 与终端显示问题。",
+    "highlights": [
+      {
+        "title": "PreCompact hook 可阻止压缩",
+        "category": "新功能",
+        "detail": "hook 可通过退出码 2 或返回 {\"decision\":\"block\"} 阻止上下文压缩，便于保留关键上下文。",
+        "action": null,
+        "example": {
+          "lang": "json",
+          "code": "{\"decision\":\"block\"}",
+          "caption": "配置示例"
+        },
+        "item_ids": [
+          "2.1.105-added-2"
+        ]
+      },
+      {
+        "title": "EnterWorktree 支持 path 参数",
+        "category": "新功能",
+        "detail": "可直接切换到当前仓库已有的 worktree，无需重新创建。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.105-added-1"
+        ]
+      },
+      {
+        "title": "插件后台监控",
+        "category": "新功能",
+        "detail": "通过顶层 monitors 清单键配置，在会话启动或调用 skill 时自动启用。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.105-added-3"
+        ]
+      },
+      {
+        "title": "API 流停滞不再无限挂起",
+        "category": "改进",
+        "detail": "流 5 分钟无数据即中止并改为非流式重试；连接错误立即提示重试。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.105-improvements-5",
+          "2.1.105-improvements-6"
+        ]
+      },
+      {
+        "title": "修复输入与显示回归",
+        "category": "修复",
+        "detail": "修复 alt+enter/Ctrl+J 无法换行（2.1.100 回归）、长对话输入换行后屏幕空白、排队消息图片丢失等问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.105-fixes-19",
+          "2.1.105-fixes-15",
+          "2.1.105-fixes-14"
+        ]
+      },
+      {
+        "title": "MCP 与插件安装修复",
+        "category": "修复",
+        "detail": "stdio MCP 输出非 JSON 时快速失败；无头会话首轮补齐 MCP 工具；marketplace 插件自动安装依赖并避免更新损坏。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.105-fixes-28",
+          "2.1.105-fixes-29",
+          "2.1.105-fixes-24",
+          "2.1.105-fixes-25"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "version": "2.1.108",
+  "date": "2026-04-14",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "aa9b4d06829771e08212a57ba994f3eb12a2a1b18b7783923641841f39becd7b",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:50:05+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.108-added-1",
+          "en": "Added `ENABLE_PROMPT_CACHING_1H` env var to opt into 1-hour prompt cache TTL on API key, Bedrock, Vertex, and Foundry (`ENABLE_PROMPT_CACHING_1H_BEDROCK` is deprecated but still honored), and `FORCE_PROMPT_CACHING_5M` to force 5-minute TTL",
+          "zh": "新增 `ENABLE_PROMPT_CACHING_1H` 环境变量，可在 API key、Bedrock、Vertex 和 Foundry 上启用 1 小时 prompt 缓存 TTL（`ENABLE_PROMPT_CACHING_1H_BEDROCK` 已弃用但仍生效）；新增 `FORCE_PROMPT_CACHING_5M` 用于强制 5 分钟 TTL",
+          "hash": "33abc7e47bcc18f202ba1a0cce5a3d05d1a7834470aa814dd78beaae96174e55",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.108-added-2",
+          "en": "Added recap feature to provide context when returning to a session, configurable in `/config` and manually invocable with `/recap`; force with `CLAUDE_CODE_ENABLE_AWAY_SUMMARY` if telemetry disabled.",
+          "zh": "新增回顾功能，在返回 session 时提供上下文，可在 `/config` 中配置，也可用 `/recap` 手动调用；若遥测已禁用，可用 `CLAUDE_CODE_ENABLE_AWAY_SUMMARY` 强制启用。",
+          "hash": "71b9997af27e5e431a0f18458a7a0d28cba0373fad27f32e0de23acf0372d7c6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.108-added-3",
+          "en": "Added \"verbose\" indicator when viewing the detailed transcript (`Ctrl+O`)",
+          "zh": "查看详细转录记录（`Ctrl+O`）时新增“verbose”指示器",
+          "hash": "23fbe200f16601ac8212a7bb2bf016351ce88d429a20bd227be2f6034eac903b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.108-added-4",
+          "en": "Added a warning at startup when prompt caching is disabled via `DISABLE_PROMPT_CACHING*` environment variables",
+          "zh": "当通过 `DISABLE_PROMPT_CACHING*` 环境变量禁用 prompt 缓存时，启动时新增警告",
+          "hash": "96d95a55bde79934fab4d50db8f68ce67daf84f6ee63f79eb727b1ab20298376",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.108-changed-5",
+          "en": "The model can now discover and invoke built-in slash commands like `/init`, `/review`, and `/security-review` via the Skill tool",
+          "zh": "模型现在可以通过 Skill 工具发现并调用内置斜杠命令，如 `/init`、`/review` 和 `/security-review`",
+          "hash": "9a6ab3b4a9594e8ffeace2aa4fdd54a296fd760372db818cb8b28b745cee3a21",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.108-changed-6",
+          "en": "`/undo` is now an alias for `/rewind`",
+          "zh": "`/undo` 现在是 `/rewind` 的别名",
+          "hash": "c925840d6c33c238f4fcbed40c745a0967f172de93c25fd104d28187fc0e29c4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.108-changed-7",
+          "en": "Reduced memory footprint for file reads, edits, and syntax highlighting by loading language grammars on demand",
+          "zh": "通过按需加载语言语法，降低了文件读取、编辑和语法高亮的内存占用",
+          "hash": "704bd051c24c438e73ac0f2b18cccf11b080091f8ddf76998ac0e5ba61ecb83c",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.108-improvements-8",
+          "en": "Improved `/model` to warn before switching models mid-conversation, since the next response re-reads the full history uncached",
+          "zh": "改进 `/model`：在对话中途切换模型前会先警告，因为下一次响应会以非缓存方式重新读取完整历史",
+          "hash": "eb03294d91ec0dbbd9c1d3432e98e11b140f2d8d6c425d1b312f8f6bdb41554c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.108-improvements-9",
+          "en": "Improved `/resume` picker to default to sessions from the current directory; press `Ctrl+A` to show all projects",
+          "zh": "改进 `/resume` 选择器：默认显示当前目录的 session；按 `Ctrl+A` 显示所有项目",
+          "hash": "a4ba70930ca74552cd5b9165a5c1715363a992ed0534877ca3c1c6baccb26cb7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.108-improvements-10",
+          "en": "Improved error messages: server rate limits are now distinguished from plan usage limits; 5xx/529 errors show a link to status.claude.com; unknown slash commands suggest the closest match",
+          "zh": "改进错误消息：服务器速率限制现在与套餐用量限制区分开；5xx/529 错误会显示指向 status.claude.com 的链接；未知斜杠命令会提示最接近的匹配项",
+          "hash": "299e1f6fb4686e6931e6fc73b059e215d519bf80b76c05a386965676d4f9d184",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "14 bug fixes",
+      "heading_zh": "14 项修复",
+      "items": [
+        {
+          "id": "2.1.108-fixes-11",
+          "en": "Fixed paste not working in the `/login` code prompt (regression in 2.1.105)",
+          "zh": "修复在 `/login` 验证码提示中无法粘贴的问题（2.1.105 中的回归）",
+          "hash": "aea0bb9f1526a52252b4f3437299d4c0c184f2ff8e5a8f96a030ac18763d514d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.108-fixes-12",
+          "en": "Fixed subscribers who set `DISABLE_TELEMETRY` falling back to 5-minute prompt cache TTL instead of 1 hour",
+          "zh": "修复设置了 `DISABLE_TELEMETRY` 的订阅用户回退到 5 分钟 prompt 缓存 TTL 而非 1 小时的问题",
+          "hash": "9070d2fc2c837666c017678008debc17c6d685ba01e11b18ca0334e1ecfcc9f9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.108-fixes-13",
+          "en": "Fixed Agent tool prompting for permission in auto mode when the safety classifier's transcript exceeded its context window",
+          "zh": "修复在自动模式下，当安全分类器的转录记录超出其上下文窗口时，Agent 工具仍请求权限的问题",
+          "hash": "080c92cde0500798ea9e0fb9bc69cdc1842e6e242a73e4c2a21cc5fe2af70890",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.108-fixes-14",
+          "en": "Fixed Bash tool producing no output when `CLAUDE_ENV_FILE` (e.g. `~/.zprofile`) ends with a `#` comment line",
+          "zh": "修复当 `CLAUDE_ENV_FILE`（例如 `~/.zprofile`）以 `#` 注释行结尾时，Bash 工具不产生输出的问题",
+          "hash": "29f4550575bd4fe0aea76d9ed104c314b4c1cfbcbd9e955d4f8284af03108844",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.108-fixes-15",
+          "en": "Fixed `claude --resume <session-id>` losing the session's custom name and color set via `/rename`",
+          "zh": "修复 `claude --resume <session-id>` 丢失通过 `/rename` 设置的 session 自定义名称和颜色的问题",
+          "hash": "5ec4c915ec0542a7a6b5b7bb265b4eb796c755a4499f1fa7c525c5a58c0c0687",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.108-fixes-16",
+          "en": "Fixed session titles showing placeholder example text when the first message is a short greeting",
+          "zh": "修复当第一条消息是简短问候时，session 标题显示占位示例文本的问题",
+          "hash": "5dbb2bde6c1922534323acad92558c657ad3cf0472da059451e48f014bfcaeb6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.108-fixes-17",
+          "en": "Fixed terminal escape codes appearing as garbage text in the prompt input after `--teleport`",
+          "zh": "修复在 `--teleport` 之后，prompt 输入框中出现终端转义码乱码文本的问题",
+          "hash": "6366c09b61712a34a091bd1b86ad0f2deaacd343e721ae53d59fe528c06c2d70",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.108-fixes-18",
+          "en": "Fixed `/feedback` retry: pressing Enter to resubmit after a failure now works without first editing the description",
+          "zh": "修复 `/feedback` 重试：失败后按 Enter 重新提交现在无需先编辑描述即可生效",
+          "hash": "1e63a2d5bfdcd4981cb7e9122b761d0d295a393d37ef8e706fa4bd0e2158c37e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.108-fixes-19",
+          "en": "Fixed `--teleport` and `--resume <id>` precondition errors (e.g. dirty git tree, session not found) exiting silently instead of showing the error message",
+          "zh": "修复 `--teleport` 和 `--resume <id>` 的前置条件错误（例如 git 工作区有未提交改动、session 未找到）静默退出而不显示错误消息的问题",
+          "hash": "bccc1182c176306d399a111f56ad9503795bae637ae293cc899f4fd631bc7a2f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.108-fixes-20",
+          "en": "Fixed Remote Control session titles set in the web UI being overwritten by auto-generated titles after the third message",
+          "zh": "修复在网页版 UI 中设置的远程控制 session 标题在第三条消息后被自动生成的标题覆盖的问题",
+          "hash": "873b5f4decf216feb78925f5007c4fd7faa2a3e17c659deabb725b51fb64dea3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.108-fixes-21",
+          "en": "Fixed `--resume` truncating sessions when the transcript contained a self-referencing message",
+          "zh": "修复了当转录内容包含自引用消息时，`--resume` 会截断 session 的问题",
+          "hash": "4037c0642474d10f74adf416391a40bee3cb184fd11c2d8bbcf9f6f6b10c7ed7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.108-fixes-22",
+          "en": "Fixed transcript write failures (e.g., disk full) being silently dropped instead of being logged",
+          "zh": "修复了转录写入失败（例如磁盘已满）被静默丢弃、未记录日志的问题",
+          "hash": "f68d714cb81f9437b883605af408ef59845c2bb42f57b8fc21754077d26c0e68",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.108-fixes-23",
+          "en": "Fixed diacritical marks (accents, umlauts, cedillas) being dropped from responses when the `language` setting is configured",
+          "zh": "修复了配置 `language` 设置后，回复中的变音符号（重音、元音变音、软音符）被丢弃的问题",
+          "hash": "38779550c84cc9f095ddefc2acead8c7e527992d3c307b40f57f6e1182514210",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.108-fixes-24",
+          "en": "Fixed policy-managed plugins never auto-updating when running from a different project than where they were first installed",
+          "zh": "修复了策略管理的 plugin 在与首次安装时不同的项目中运行时从不自动更新的问题",
+          "hash": "8ffd23d904180e4e118cc7d54698dc5e1059d0eec410540a3c2d978cb114aa13",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 1 小时 prompt 缓存与回顾功能，模型可调用内置斜杠命令，并修复多项回归问题。",
+    "highlights": [
+      {
+        "title": "新增 1 小时 prompt 缓存",
+        "category": "新功能",
+        "detail": "新增 ENABLE_PROMPT_CACHING_1H 环境变量，支持 API key、Bedrock、Vertex 和 Foundry；原 BEDROCK 专用变量已弃用但仍生效。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.108-added-1"
+        ]
+      },
+      {
+        "title": "新增回顾功能",
+        "category": "新功能",
+        "detail": "返回 session 时提供上下文，可在 /config 配置或用 /recap 手动调用；遥测禁用时可用 CLAUDE_CODE_ENABLE_AWAY_SUMMARY 强制启用。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/config",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.108-added-2"
+        ]
+      },
+      {
+        "title": "模型可调用内置命令",
+        "category": "改进",
+        "detail": "模型现在能通过 Skill 工具发现并调用 /init、/review、/security-review 等内置斜杠命令，扩展自动化能力。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/init",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.108-changed-5"
+        ]
+      },
+      {
+        "title": "/undo 成为 /rewind 别名",
+        "category": "改进",
+        "detail": "习惯使用 /undo 的用户可继续使用，行为与 /rewind 一致。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/undo",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.108-changed-6"
+        ]
+      },
+      {
+        "title": "修复登录验证码粘贴回归",
+        "category": "修复",
+        "detail": "修复 2.1.105 引入的 /login 验证码提示无法粘贴问题，恢复正常登录流程。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/login",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.108-fixes-11"
+        ]
+      },
+      {
+        "title": "修复缓存 TTL 回退问题",
+        "category": "修复",
+        "detail": "设置 DISABLE_TELEMETRY 的订阅用户此前会回退到 5 分钟缓存 TTL，现已正确使用 1 小时。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.108-fixes-12"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

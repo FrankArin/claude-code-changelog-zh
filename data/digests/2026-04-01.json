@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "date": "2026-04-01",
+  "versions": [
+    "2.1.90",
+    "2.1.89"
+  ],
+  "tldr": "2026-04-01 发布 2.1.90 与 2.1.89：新增 /powerup 交互课程、hook 权限决策与无闪烁渲染；2.1.89 含破坏性变更（思考摘要默认关闭、cleanupPeriodDays: 0 被拒），并修复多项安全与稳定性问题。",
+  "highlights": [
+    {
+      "title": "思考摘要默认关闭",
+      "category": "破坏性变更",
+      "detail": "交互式 session 不再默认生成思考摘要，需要该内容的用户须手动开启。",
+      "action": "在 settings.json 中设置 showThinkingSummaries: true 以恢复思考摘要。",
+      "example": null,
+      "version": "2.1.89",
+      "item_ids": [
+        "2.1.89-changed-10"
+      ]
+    },
+    {
+      "title": "cleanupPeriodDays: 0 被拒",
+      "category": "破坏性变更",
+      "detail": "此前该值会静默禁用对话记录持久化，现在会作为校验错误被拒绝，相关配置需调整。",
+      "action": "从 settings.json 中移除 cleanupPeriodDays: 0 或改为正整数。",
+      "example": null,
+      "version": "2.1.89",
+      "item_ids": [
+        "2.1.89-changed-9"
+      ]
+    },
+    {
+      "title": "新增 /powerup 交互课程",
+      "category": "新功能",
+      "detail": "通过动画演示讲解 Claude Code 功能的交互式课程，帮助新用户快速上手。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/powerup",
+        "caption": "命令示例"
+      },
+      "version": "2.1.90",
+      "item_ids": [
+        "2.1.90-added-1"
+      ]
+    },
+    {
+      "title": "新增 defer 权限决策与 PermissionDenied hook",
+      "category": "新功能",
+      "detail": "PreToolUse hook 可返回 defer，让无头 session 在工具调用处暂停，之后用 -p --resume 恢复并由 hook 重新评估；PermissionDenied hook 在自动模式分类器拒绝后触发，返回 {retry: true} 可告知模型重试。",
+      "action": null,
+      "example": {
+        "lang": "json",
+        "code": "{retry: true}",
+        "caption": "配置示例"
+      },
+      "version": "2.1.89",
+      "item_ids": [
+        "2.1.89-added-1",
+        "2.1.89-added-3",
+        "2.1.89-changed-6"
+      ]
+    },
+    {
+      "title": "强化 PowerShell 权限检查与 DNS 命令移出自动允许",
+      "category": "安全",
+      "detail": "修复末尾 & 后台任务绕过、调试器挂起、归档解压 TOCTOU 及解析失败时拒绝规则降级等权限漏洞；Get-DnsClientCache 和 ipconfig /displaydns 不再自动允许，避免 DNS 缓存隐私泄露。",
+      "action": null,
+      "example": null,
+      "version": "2.1.90",
+      "item_ids": [
+        "2.1.90-changed-4",
+        "2.1.90-changed-6"
+      ]
+    },
+    {
+      "title": "修复 --resume 缓存未命中与用量限制无限循环",
+      "category": "修复",
+      "detail": "修复自 v2.1.69 起使用延迟工具、MCP 或自定义 agent 时首次请求完整 prompt 缓存未命中的回归；达到用量限制后速率限制对话框反复自动打开并导致 session 崩溃的问题已修复。",
+      "action": null,
+      "example": null,
+      "version": "2.1.90",
+      "item_ids": [
+        "2.1.90-fixes-11",
+        "2.1.90-fixes-12"
+      ]
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "f8f944911cf6902f46ee98e9a5476ddf1be305f421da43a51ee08e8693cb988d"
+}

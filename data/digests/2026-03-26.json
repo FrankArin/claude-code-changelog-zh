@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "date": "2026-03-26",
+  "versions": [
+    "2.1.85"
+  ],
+  "tldr": "新增 hooks 条件字段与 MCP 环境变量，并修复压缩、插件、终端键盘等多项问题。",
+  "highlights": [
+    {
+      "title": "hooks 支持条件筛选",
+      "category": "新功能",
+      "detail": "hooks 新增 `if` 字段，可用权限规则语法筛选触发时机，减少不必要的进程启动开销。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.85-added-2"
+      ],
+      "version": "2.1.85"
+    },
+    {
+      "title": "MCP helper 环境变量",
+      "category": "新功能",
+      "detail": "新增服务器名与 URL 环境变量，使单个 headersHelper 脚本可服务多个 MCP 服务器。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_MCP_SERVER_NAME",
+        "caption": "相关环境变量"
+      },
+      "item_ids": [
+        "2.1.85-added-1"
+      ],
+      "version": "2.1.85"
+    },
+    {
+      "title": "OTEL 工具参数需显式开启",
+      "category": "破坏性变更",
+      "detail": "OpenTelemetry tool_result 事件的 tool_parameters 默认不再输出，依赖该字段的监控需手动开启。",
+      "action": "如需继续采集工具参数，请设置 OTEL_LOG_TOOL_DETAILS=1",
+      "example": {
+        "lang": "bash",
+        "code": "OTEL_LOG_TOOL_DETAILS=1",
+        "caption": "开启 tool_parameters 输出"
+      },
+      "item_ids": [
+        "2.1.85-changed-9"
+      ],
+      "version": "2.1.85"
+    },
+    {
+      "title": "插件策略与启用修复",
+      "category": "修复",
+      "detail": "被组织策略阻止的插件无法安装或启用并在市场隐藏；同时修复安装位置不一致导致启用/禁用失败的问题。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/plugin enable",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.85-changed-7",
+        "2.1.85-fixes-15"
+      ],
+      "version": "2.1.85"
+    },
+    {
+      "title": "压缩与内存问题修复",
+      "category": "修复",
+      "detail": "修复超大对话下 /compact 报 context exceeded、流式中断的内存泄漏，并减少压缩时的 UI 卡顿。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/compact",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.85-fixes-14",
+        "2.1.85-fixes-22",
+        "2.1.85-changed-10"
+      ],
+      "version": "2.1.85"
+    },
+    {
+      "title": "终端键盘模式修复",
+      "category": "修复",
+      "detail": "修复在 Kitty 协议终端退出后仍停留在增强键盘模式的问题，退出后 Ctrl+C 和 Ctrl+D 恢复正常。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.85-fixes-30"
+      ],
+      "version": "2.1.85"
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "cc1d80fa2f85fe2d9228d8505eebc5464052f2f19d5fc47784336d5a9b8569bd"
+}

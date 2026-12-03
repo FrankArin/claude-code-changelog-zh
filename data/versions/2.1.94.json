@@ -1,0 +1,310 @@
+{
+  "schema_version": 1,
+  "version": "2.1.94",
+  "date": "2026-04-07",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "4c0631102c0b1c8922f308d0ca11bf03f8b8822188f71c7e08ae214f85c49b81",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:51:28+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.94-added-1",
+          "en": "Added support for Amazon Bedrock powered by Mantle, set `CLAUDE_CODE_USE_MANTLE=1`",
+          "zh": "新增对由 Mantle 提供支持的 Amazon Bedrock 的支持，设置 `CLAUDE_CODE_USE_MANTLE=1`",
+          "hash": "7050bcebc3d7792d90b399fa71b44fe319f77db84df182b5d09449d98d2d3334",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.94-added-2",
+          "en": "Added compact `Slacked #channel` header with a clickable channel link for Slack MCP send-message tool calls",
+          "zh": "新增紧凑的 `Slacked #channel` 标题，并为 Slack MCP 发送消息工具调用提供可点击的频道链接",
+          "hash": "b08aa6bdb486fc61027b719da37e678122068459774a5203d69c0015c833e9d7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.94-added-3",
+          "en": "Added `keep-coding-instructions` frontmatter field support for plugin output styles",
+          "zh": "新增对 plugin 输出样式的 `keep-coding-instructions` frontmatter 字段支持",
+          "hash": "471610f4b9f147c1ff902750edb72a39999e6be764d7300909cc437e76ed7b16",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.94-added-4",
+          "en": "Added `hookSpecificOutput.sessionTitle` to `UserPromptSubmit` hooks for setting the session title",
+          "zh": "为 `UserPromptSubmit` hooks 新增 `hookSpecificOutput.sessionTitle`，用于设置 session 标题",
+          "hash": "9eafaa90b518e1d56a656fe3269f61c72751bd58d4ed4f3b739328c3c96b7f84",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.94-added-5",
+          "en": "\\[VSCode] Added a warning banner when `settings.json` files fail to parse, so users know their permission rules are not being applied",
+          "zh": "\\[VSCode] 新增警告横幅：当 `settings.json` 文件解析失败时显示，让用户知道其权限规则未被应用",
+          "hash": "4c8729f2cf67a0c9a72b97c810cc10b3471946c0df54ae2520e4f99198135afe",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.94-changed-6",
+          "en": "Changed default effort level from medium to high for API-key, Bedrock/Vertex/Foundry, Team, and Enterprise users (control this with `/effort`)",
+          "zh": "将 API-key、Bedrock/Vertex/Foundry、Team 和 Enterprise 用户的默认 effort 级别从 medium 改为 high（可通过 `/effort` 控制）",
+          "hash": "f11c1649987a40d82e3e362bee8250c85d2d2914dedb6d974bdb36e4aacdb7c8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.94-changed-7",
+          "en": "Plugin skills declared via `\"skills\": [\"./\"]` now use the skill's frontmatter `name` for the invocation name instead of the directory basename, giving a stable name across install methods",
+          "zh": "通过 `\"skills\": [\"./\"]` 声明的 plugin skills 现在使用 skill 的 frontmatter `name` 作为调用名称，而非目录基名，从而在不同安装方式下保持名称稳定",
+          "hash": "db85e07f1de057f9c11f29177237ac4af178ee3082b7a3e758e853e3a164239f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.94-changed-8",
+          "en": "\\[VSCode] Reduced cold-open subprocess work on starting a session",
+          "zh": "\\[VSCode] 减少了启动 session 时的冷启动子进程开销",
+          "hash": "76e84d6569856bee15d1d668495a93313bc3279c0704d2c4b15a982a06df1de0",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.94-improvements-9",
+          "en": "Improved `--resume` to resume sessions from other worktrees of the same repo directly instead of printing a `cd` command",
+          "zh": "改进 `--resume`：可直接从同一仓库的其他 worktrees 恢复 sessions，而不再打印 `cd` 命令",
+          "hash": "968b1376670dca0aaf61d9b99de8ccfce3fed3f8b36182e78bd13304ae2b5425",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "16 bug fixes",
+      "heading_zh": "16 项修复",
+      "items": [
+        {
+          "id": "2.1.94-fixes-10",
+          "en": "Fixed agents appearing stuck after a 429 rate-limit response with a long Retry-After header — the error now surfaces immediately instead of silently waiting",
+          "zh": "修复 agents 在收到带较长 Retry-After 头的 429 限流响应后看似卡住的问题——现在错误会立即显示，而不是静默等待",
+          "hash": "5fba60668e22d51430e90be28fb1a67280bf17a7bab418f32af8327c974aeb1c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.94-fixes-11",
+          "en": "Fixed Console login on macOS silently failing with \"Not logged in\" when the login keychain is locked or its password is out of sync — the error is now surfaced and `claude doctor` diagnoses the fix",
+          "zh": "修复 macOS 上 Console 登录在登录钥匙串被锁定或其密码不同步时静默失败并提示“Not logged in”的问题——现在会显示错误，且 `claude doctor` 可诊断修复方法",
+          "hash": "42a85d283d0de21849410abb590380979949bbb91e960767acc5d95391e0dd81",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.94-fixes-12",
+          "en": "Fixed plugin skill hooks defined in YAML frontmatter being silently ignored",
+          "zh": "修复在 YAML frontmatter 中定义的 plugin skill hooks 被静默忽略的问题",
+          "hash": "6ecb78f68d243cc05cdc90be01a5b2ab8efb3f5a652ef261fee406fce6a3dc63",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.94-fixes-13",
+          "en": "Fixed plugin hooks failing with \"No such file or directory\" when `CLAUDE_PLUGIN_ROOT` was not set",
+          "zh": "修复未设置 `CLAUDE_PLUGIN_ROOT` 时 plugin hooks 报“No such file or directory”失败的问题",
+          "hash": "4bc0380f53b8994f3c4ec925b0adfae730c8ab601d290651b174987b934252a1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.94-fixes-14",
+          "en": "Fixed `${CLAUDE_PLUGIN_ROOT}` resolving to the marketplace source directory instead of the installed cache for local-marketplace plugins on startup",
+          "zh": "修复启动时本地 marketplace plugins 的 `${CLAUDE_PLUGIN_ROOT}` 解析为 marketplace 源目录而非已安装缓存的问题",
+          "hash": "c0a7a01265108771df277f779381207062fa1c744c17e1b7d95a723bbb7963d2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.94-fixes-15",
+          "en": "Fixed scrollback showing the same diff repeated and blank pages in long-running sessions",
+          "zh": "修复长时间运行的 sessions 中回滚缓冲区显示重复的同一 diff 和空白页的问题",
+          "hash": "d26d2f50ecedd369ec73053ed6fdb67098dadccbcb1116dd37e0e33cb5b2e3e4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.94-fixes-16",
+          "en": "Fixed multiline user prompts in the transcript indenting wrapped lines under the `❯` caret instead of under the text",
+          "zh": "修复对话记录中多行用户 prompts 的换行行缩进到 `❯` 光标下而非文本下方的问题",
+          "hash": "91019afd3d44ab9d5451e5a34632fc11ee6dc1c0063dcec1887704857f1086ba",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.94-fixes-17",
+          "en": "Fixed Shift+Space inserting the literal word \"space\" instead of a space character in search inputs",
+          "zh": "修复在搜索输入中按 Shift+Space 插入字面单词“space”而非空格字符的问题",
+          "hash": "d368c8af8736df95fdc85adf2a6a904629ee80f0fd7764dc33e678db9aa798c6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.94-fixes-18",
+          "en": "Fixed hyperlinks opening two browser tabs when clicked inside tmux running in an xterm.js-based terminal (VS Code, Hyper, Tabby)",
+          "zh": "修复在基于 xterm.js 的终端（VS Code、Hyper、Tabby）中运行的 tmux 内点击超链接时打开两个浏览器标签页的问题",
+          "hash": "985b479b122a07a1f3fba2f14a954d34c5f72e76e28dde02b4aaebdc28b5b025",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.94-fixes-19",
+          "en": "Fixed an alt-screen rendering bug where content height changes mid-scroll could leave compounding ghost lines",
+          "zh": "修复 alt-screen 渲染 bug：滚动过程中内容高度变化可能留下不断累积的幽灵行",
+          "hash": "4639cea43b17f7d1d36aab799bcf9f730298bcaafadf05f4691bf30ace8248fb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.94-fixes-20",
+          "en": "Fixed `FORCE_HYPERLINK` environment variable being ignored when set via `settings.json` `env`",
+          "zh": "修复通过 `settings.json` 的 `env` 设置 `FORCE_HYPERLINK` 环境变量时被忽略的问题",
+          "hash": "858a6076083da58b4c2c4dff305157c5f7b06104ce8139c0e42c158fa388a66e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.94-fixes-21",
+          "en": "Fixed native terminal cursor not tracking the selected tab in dialogs, so screen readers and magnifiers can follow tab navigation",
+          "zh": "修复原生终端光标在对话框中未跟随所选标签页的问题，使屏幕阅读器和放大镜能够跟随标签页导航",
+          "hash": "b00b64c6714f53d73a010ac05523e5748c1f829f777f5bb1bc593ecb9574f8a1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.94-fixes-22",
+          "en": "Fixed Bedrock invocation of Sonnet 3.5 v2 by using the `us.` inference profile ID",
+          "zh": "修复 Bedrock 调用 Sonnet 3.5 v2 的问题，改用 `us.` 推理配置文件 ID",
+          "hash": "70ba3872c1750019ba34c90d803000814272e1f86993fb4d2cecb9fa6a20a910",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.94-fixes-23",
+          "en": "Fixed SDK/print mode not preserving the partial assistant response in conversation history when interrupted mid-stream",
+          "zh": "修复 SDK/print 模式在流式传输中途被中断时，未在对话历史中保留部分 assistant 响应的问题",
+          "hash": "e13e46d9f7b91e0798ff457499480ebec29263ac2b032cb18c7bf2f5d10a405b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.94-fixes-24",
+          "en": "Fixed CJK and other multibyte text being corrupted with U+FFFD in stream-json input/output when chunk boundaries split a UTF-8 sequence",
+          "zh": "修复当分块边界拆分 UTF-8 序列时，stream-json 输入/输出中的 CJK 及其他多字节文本被损坏为 U+FFFD 的问题",
+          "hash": "fae65f175a101b868baf69e99f29a880a7d405698b65b6128d3f208481c00ffe",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.94-fixes-25",
+          "en": "\\[VSCode] Fixed dropdown menus selecting the wrong item when the mouse was over the list while typing or using arrow keys",
+          "zh": "\\[VSCode] 修复在输入或使用方向键时鼠标位于列表上方，下拉菜单选中错误项的问题",
+          "hash": "6fbb3bd8c64a20314b8abe7774c3e901dcab1f01366e1ad29f06eb596259737c",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 Bedrock Mantle 支持与 Slack 链接，默认 effort 提升为 high，并修复大量稳定性问题。",
+    "highlights": [
+      {
+        "title": "默认 effort 提升为 high",
+        "category": "改进",
+        "detail": "API-key、Bedrock/Vertex/Foundry、Team 与 Enterprise 用户的默认 effort 级别由 medium 改为 high，输出更深入但可能更慢更耗 token。",
+        "action": "如需保持原行为，可用 /effort 调回 medium。",
+        "example": {
+          "lang": "bash",
+          "code": "/effort",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.94-changed-6"
+        ]
+      },
+      {
+        "title": "新增 Bedrock Mantle 支持",
+        "category": "新功能",
+        "detail": "可通过环境变量启用由 Mantle 提供支持的 Amazon Bedrock 接入。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_USE_MANTLE=1",
+          "caption": "启用 Mantle 支持的 Bedrock"
+        },
+        "item_ids": [
+          "2.1.94-added-1"
+        ]
+      },
+      {
+        "title": "插件 skill 命名与 hooks 修复",
+        "category": "修复",
+        "detail": "通过目录声明的 plugin skills 改用 frontmatter name 作为调用名；同时修复 YAML 中定义的 skill hooks 被忽略、CLAUDE_PLUGIN_ROOT 未设置报错及解析到源目录等问题。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_PLUGIN_ROOT",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.94-changed-7",
+          "2.1.94-fixes-12",
+          "2.1.94-fixes-13",
+          "2.1.94-fixes-14"
+        ]
+      },
+      {
+        "title": "限流与登录错误不再静默",
+        "category": "修复",
+        "detail": "429 长 Retry-After 不再让 agent 看似卡住，macOS Console 登录失败也会显示错误而非误报未登录。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude doctor",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.94-fixes-10",
+          "2.1.94-fixes-11"
+        ]
+      },
+      {
+        "title": "多字节文本与流式修复",
+        "category": "修复",
+        "detail": "修复 stream-json 分块拆分 UTF-8 导致 CJK 文本损坏为 U+FFFD，以及 SDK/print 模式中断时丢失部分响应的问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.94-fixes-24",
+          "2.1.94-fixes-23"
+        ]
+      },
+      {
+        "title": "终端渲染与交互修复",
+        "category": "修复",
+        "detail": "修复回滚缓冲区重复 diff、多行 prompt 缩进、Shift+Space 输入、tmux 超链接双开、alt-screen 幽灵行及 VSCode 下拉选中错误等显示问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.94-fixes-15",
+          "2.1.94-fixes-17",
+          "2.1.94-fixes-18",
+          "2.1.94-fixes-19",
+          "2.1.94-fixes-25"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "date": "2026-04-04",
+  "versions": [
+    "2.1.92"
+  ],
+  "tldr": "新增远程设置强制刷新与 Bedrock 向导，移除 /tag、/vim，并修复多项问题。",
+  "highlights": [
+    {
+      "title": "移除 /tag 与 /vim 命令",
+      "category": "破坏性变更",
+      "detail": "两个斜杠命令被删除，依赖它们的脚本或习惯需调整；vim 模式改由 /config 的 Editor mode 切换。",
+      "action": "改用 /config → Editor mode 开启 vim 模式，并停止使用 /tag。",
+      "example": {
+        "lang": "bash",
+        "code": "/tag",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.92-changed-7",
+        "2.1.92-changed-8"
+      ],
+      "version": "2.1.92"
+    },
+    {
+      "title": "远程设置强制刷新策略",
+      "category": "新功能",
+      "detail": "启用 forceRemoteSettingsRefresh 后 CLI 会先重新拉取远程托管设置，失败则拒绝启动，适合强合规场景。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.92-added-1"
+      ],
+      "version": "2.1.92"
+    },
+    {
+      "title": "Bedrock 交互式设置向导",
+      "category": "新功能",
+      "detail": "登录界面选择 3rd-party platform 即可进入，引导完成 AWS 认证、区域、凭据校验与模型固定。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.92-added-2"
+      ],
+      "version": "2.1.92"
+    },
+    {
+      "title": "/cost 增加模型与缓存明细",
+      "category": "新功能",
+      "detail": "订阅用户可看到按模型及缓存命中拆分的费用明细，便于定位成本来源。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/cost",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.92-added-3"
+      ],
+      "version": "2.1.92"
+    },
+    {
+      "title": "远程控制会话名加主机前缀",
+      "category": "改进",
+      "detail": "会话名默认带主机名前缀便于区分多机，可用 --remote-control-session-name-prefix 覆盖。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.92-changed-5"
+      ],
+      "version": "2.1.92"
+    },
+    {
+      "title": "修复多项稳定性问题",
+      "category": "修复",
+      "detail": "涵盖 tmux 下 subagent 永久失败、流式工具输入校验、扩展思考 400 错误、全屏滚动重复消息及 Homebrew 更新提示等。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.92-fixes-11",
+        "2.1.92-fixes-13",
+        "2.1.92-fixes-14",
+        "2.1.92-fixes-19",
+        "2.1.92-fixes-17"
+      ],
+      "version": "2.1.92"
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "f06638bd7cdcbb5756b389f3d82069c0d15f63419225485bc3a47908f18c4c5a"
+}

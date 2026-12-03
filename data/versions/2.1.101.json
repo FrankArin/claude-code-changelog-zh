@@ -1,0 +1,443 @@
+{
+  "schema_version": 1,
+  "version": "2.1.101",
+  "date": "2026-04-10",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "be842336b26b8b81db3b5b9d51992bbf55b3eaa6f2515886c4abce4f8e8824f3",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:50:38+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.101-added-1",
+          "en": "Added `/team-onboarding` command to generate a teammate ramp-up guide from your local Claude Code usage",
+          "zh": "新增 `/team-onboarding` 命令，可根据本地 Claude Code 使用情况生成队友上手指南",
+          "hash": "55b52396f9efd80b094e87287eb2d2da9c5824a60c6e71f8b9aba9ea233f9d00",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-added-2",
+          "en": "Added OS CA certificate store trust by default, so enterprise TLS proxies work without extra setup (set `CLAUDE_CODE_CERT_STORE=bundled` to use only bundled CAs)",
+          "zh": "新增默认信任操作系统 CA 证书存储，企业 TLS 代理无需额外配置即可使用（设置 `CLAUDE_CODE_CERT_STORE=bundled` 可仅使用内置 CA）",
+          "hash": "ce0eb679b228e2c989a25e42ddb8b706cb7d351871188f35c9e9a8b382f8ba7f",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.101-changed-3",
+          "en": "`/ultraplan` and other remote-session features now auto-create a default cloud environment instead of requiring web setup first",
+          "zh": "`/ultraplan` 及其他远程 session 功能现在会自动创建默认云环境，无需先在网页版中配置",
+          "hash": "202152d7a32abcffa45cdda50ac1546835448ee09237a73aaf57c3be891d7292",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "12 improvements",
+      "heading_zh": "12 项改进",
+      "items": [
+        {
+          "id": "2.1.101-improvements-4",
+          "en": "Improved brief mode to retry once when Claude responds with plain text instead of a structured message",
+          "zh": "改进简洁模式：当 Claude 返回纯文本而非结构化消息时重试一次",
+          "hash": "79ac1763c9ae91b057225fa0147083ccfd2a17c7b81357555f65e77c1f371848",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-improvements-5",
+          "en": "Improved focus mode: Claude now writes more self-contained summaries since it knows you only see its final message",
+          "zh": "改进专注模式：Claude 现在会写出更自包含的摘要，因为它知道你只能看到它的最终消息",
+          "hash": "7800a485312f79b66d6fc3310576278844e9756c2bfa94167d275e880a25e107",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-improvements-6",
+          "en": "Improved tool-not-available errors to explain why and how to proceed when the model calls a tool that exists but isn't available in the current context",
+          "zh": "改进工具不可用错误：当模型调用一个存在但在当前上下文中不可用的工具时，会说明原因及后续处理方式",
+          "hash": "7bc0a1a5878fce080d60cabbf4b0ea1afb319508bcf495638a5e086eff08600d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-improvements-7",
+          "en": "Improved rate-limit retry messages to show which limit was hit and when it resets instead of an opaque seconds countdown",
+          "zh": "改进速率限制重试消息：显示触发了哪项限制以及何时重置，而非难以理解的秒数倒计时",
+          "hash": "d8e79764db09e4f2420744ba8939647c95d401356c0318e112d2671d2c853c51",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-improvements-8",
+          "en": "Improved refusal error messages to include the API-provided explanation when available",
+          "zh": "改进拒绝错误消息：在可用时包含 API 提供的说明",
+          "hash": "24901bb18d392cdd08d737e0747345933d194a95bdc038727bf8a2703ef4ddc3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-improvements-9",
+          "en": "Improved `claude -p --resume <name>` to accept session titles set via `/rename` or `--name`",
+          "zh": "改进 `claude -p --resume <name>`：现在接受通过 `/rename` 或 `--name` 设置的 session 标题",
+          "hash": "bbc71a9a2fb55cb7264719c964f11942a1df6bfb73f4b12d38f4ba56fc8d500e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-improvements-10",
+          "en": "Improved settings resilience: an unrecognized hook event name in `settings.json` no longer causes the entire file to be ignored",
+          "zh": "改进设置容错：`settings.json` 中无法识别的 hook 事件名不再导致整个文件被忽略",
+          "hash": "5f93464f7a4a26405ab042df19af28ce99a81635a1262963675de77cc264dadb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-improvements-11",
+          "en": "Improved plugin hooks from plugins force-enabled by managed settings to run when `allowManagedHooksOnly` is set",
+          "zh": "改进由托管设置强制启用的 plugin 中的 plugin hook：在设置 `allowManagedHooksOnly` 时也会运行",
+          "hash": "6fd2ae04891ca6cd6c87092c6a0cb0ef6adb9ae740a5a0123168d80e571c250d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-improvements-12",
+          "en": "Improved `/plugin` and `claude plugin update` to show a warning when the marketplace could not be refreshed, instead of silently reporting a stale version",
+          "zh": "改进 `/plugin` 和 `claude plugin update`：当 marketplace 无法刷新时显示警告，而非静默报告过期版本",
+          "hash": "c0a1897dc17646b1aebce7ee75ca54cd7c5751d5b2c989b2423746526e5ae04f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-improvements-13",
+          "en": "Improved plan mode to hide the \"Refine with Ultraplan\" option when the user's org or auth setup can't reach Claude Code on the web",
+          "zh": "改进计划模式：当用户的组织或认证配置无法访问 Claude Code 网页版时，隐藏“Refine with Ultraplan”选项",
+          "hash": "5c46a8adaa0779d5ba2c7614143f882b60559cb7cc5203ba58f4e6e164e1ab35",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-improvements-14",
+          "en": "Improved beta tracing to honor `OTEL_LOG_USER_PROMPTS`, `OTEL_LOG_TOOL_DETAILS`, and `OTEL_LOG_TOOL_CONTENT`; sensitive span attributes are no longer emitted unless opted in",
+          "zh": "改进 beta 追踪：遵循 `OTEL_LOG_USER_PROMPTS`、`OTEL_LOG_TOOL_DETAILS` 和 `OTEL_LOG_TOOL_CONTENT`；除非主动启用，否则不再输出敏感的 span 属性",
+          "hash": "90e3b5e5172ce88906fca0b95904e258ce73bddda86c06ee8f3bc9528eca7d56",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-improvements-15",
+          "en": "Improved SDK `query()` to clean up subprocess and temp files when consumers `break` from `for await` or use `await using`",
+          "zh": "改进 SDK `query()`：当调用方从 `for await` 中 `break` 或使用 `await using` 时，清理子进程和临时文件",
+          "hash": "a69a2f6115f9936978732ffb1c4363cfc637fb6d98428fcd0d3ba372a176c109",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "31 bug fixes",
+      "heading_zh": "31 项修复",
+      "items": [
+        {
+          "id": "2.1.101-fixes-16",
+          "en": "Fixed a command injection vulnerability in the POSIX `which` fallback used by LSP binary detection",
+          "zh": "修复 LSP 二进制检测所用 POSIX `which` 回退中的命令注入漏洞",
+          "hash": "9f471cbedfc4d2b5d968ca480e5f1bf43253229e2207beb03df08724b3aabe64",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-fixes-17",
+          "en": "Fixed a memory leak where long sessions retained dozens of historical copies of the message list in the virtual scroller",
+          "zh": "修复内存泄漏：长时间 session 会在虚拟滚动器中保留数十份消息列表的历史副本",
+          "hash": "00fe52b88bc5e0de9a2eaff66e1e4a704c4cee2f2fae508b4c3dcb88b27dd0f1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-fixes-18",
+          "en": "Fixed `--resume`/`--continue` losing conversation context on large sessions when the loader anchored on a dead-end branch instead of the live conversation",
+          "zh": "修复 `--resume`/`--continue` 在大型 session 中丢失对话上下文的问题：加载器此前会锚定到死胡同分支而非当前对话",
+          "hash": "22f0afdc06cf29143f49a64a8b73468a2eec330fa3dab21d7160805e8675b5ee",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-fixes-19",
+          "en": "Fixed `--resume` chain recovery bridging into an unrelated subagent conversation when a subagent message landed near a main-chain write gap",
+          "zh": "修复 `--resume` 链恢复问题：当 subagent 消息落在主链写入间隙附近时，恢复链会桥接到无关的 subagent 对话",
+          "hash": "0c71502a9e4f2d215ee4b7115f171f0e30cd09f8f3cee0ab012f29cb041d540f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-fixes-20",
+          "en": "Fixed a crash on `--resume` when a persisted Edit/Write tool result was missing its `file_path`",
+          "zh": "修复 `--resume` 时因持久化的 Edit/Write 工具结果缺少 `file_path` 而崩溃的问题",
+          "hash": "ddb24e148c3c6a625f817aa333649eb2f278a373cd112ca099ae4b76c061cbf7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-fixes-21",
+          "en": "Fixed a hardcoded 5-minute request timeout that aborted slow backends (local LLMs, extended thinking, slow gateways) regardless of `API_TIMEOUT_MS`",
+          "zh": "修复了硬编码的 5 分钟请求超时问题：该超时会导致慢速后端（本地 LLM、扩展思考、慢速网关）被中止，且不受 `API_TIMEOUT_MS` 影响",
+          "hash": "88e18791a98d9f9028ae232a541308f1bdc14599ed394fbf8ce6020316912546",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-fixes-22",
+          "en": "Fixed `permissions.deny` rules not overriding a PreToolUse hook's `permissionDecision: \"ask\"` — previously the hook could downgrade a deny into a prompt",
+          "zh": "修复了 `permissions.deny` 规则无法覆盖 PreToolUse hook 的 `permissionDecision: \"ask\"` 的问题——此前该 hook 可将拒绝降级为权限提示",
+          "hash": "b590937343e7e4a9eb0120fcf2d24459c1389f5ab454ecca8a1bb4fd13acbbab",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-fixes-23",
+          "en": "Fixed `--setting-sources` without `user` causing background cleanup to ignore `cleanupPeriodDays` and delete conversation history older than 30 days",
+          "zh": "修复了 `--setting-sources` 未包含 `user` 时导致后台清理忽略 `cleanupPeriodDays` 并删除超过 30 天的对话历史的问题",
+          "hash": "60462ba5f48170694e94a2b1cb5e2122c62feeda212bfce64328fa566edac29a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-fixes-24",
+          "en": "Fixed Bedrock SigV4 authentication failing with 403 when `ANTHROPIC_AUTH_TOKEN`, `apiKeyHelper`, or `ANTHROPIC_CUSTOM_HEADERS` set an Authorization header",
+          "zh": "修复了当 `ANTHROPIC_AUTH_TOKEN`、`apiKeyHelper` 或 `ANTHROPIC_CUSTOM_HEADERS` 设置 Authorization 头时，Bedrock SigV4 认证因 403 失败的问题",
+          "hash": "fcdf8e7ee50af746509ca7cf09825ea3ecd3d861fbdbc66b769718bb20b5c3e5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-fixes-25",
+          "en": "Fixed `claude -w <name>` failing with \"already exists\" after a previous session's worktree cleanup left a stale directory",
+          "zh": "修复了之前 session 的 worktree 清理遗留过期目录后，`claude -w <name>` 报“已存在”错误的问题",
+          "hash": "85b75648e5fbb2a4a39d6f5b3f83e8475939a6de4dd668593e23afb8c534aa9e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-fixes-26",
+          "en": "Fixed subagents not inheriting MCP tools from dynamically-injected servers",
+          "zh": "修复了 subagents 无法从动态注入的服务器继承 MCP 工具的问题",
+          "hash": "08cb3d2bb2d6800e79a4791f6c42705d2cccaa2df0ba65750b8b873f30266023",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-fixes-27",
+          "en": "Fixed sub-agents running in isolated worktrees being denied Read/Edit access to files inside their own worktree",
+          "zh": "修复了在隔离 worktree 中运行的 subagents 被拒绝访问其自身 worktree 内文件的 Read/Edit 权限的问题",
+          "hash": "c4d64b205ba83698c87715766cf5877ec82e1bde178cf99e2b9a0b9228224256",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-fixes-28",
+          "en": "Fixed sandboxed Bash commands failing with `mktemp: No such file or directory` after a fresh boot",
+          "zh": "修复了沙箱化 Bash 命令在全新启动后报 `mktemp: No such file or directory` 失败的问题",
+          "hash": "154b8a4f124614be1fb4fb1b2a4341a89e845a6783c5dfb30cc4afb8f33b069c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-fixes-29",
+          "en": "Fixed `claude mcp serve` tool calls failing with \"Tool execution failed\" in MCP clients that validate `outputSchema`",
+          "zh": "修复了 `claude mcp serve` 工具调用在验证 `outputSchema` 的 MCP 客户端中报“Tool execution failed”失败的问题",
+          "hash": "1c91a060427c4fba3f8f72473068bd991fef72041f6f7e00e60249eeaffe862f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-fixes-30",
+          "en": "Fixed `RemoteTrigger` tool's `run` action sending an empty body and being rejected by the server",
+          "zh": "修复了 `RemoteTrigger` 工具的 `run` 操作发送空请求体并被服务器拒绝的问题",
+          "hash": "ce99b516e0b833179b3c41a3da1e0b8f89e32534f3f51fc782be80d0d2196e43",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-fixes-31",
+          "en": "Fixed several `/resume` picker issues: narrow default view hiding sessions from other projects, unreachable preview on Windows Terminal, incorrect cwd in worktrees, session-not-found errors not surfacing in stderr, terminal title not being set, and resume hint overlapping the prompt input",
+          "zh": "修复了多个 `/resume` 选择器问题：窄默认视图隐藏其他项目的 sessions、Windows Terminal 中预览无法访问、worktrees 中 cwd 不正确、session 未找到错误未输出到 stderr、终端标题未设置，以及恢复提示与 prompt 输入重叠",
+          "hash": "da99d7e8a4adf0be89136fdcbfc9072846fc1b6238b46c2eccbf6e1255c1f0b5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-fixes-32",
+          "en": "Fixed Grep tool ENOENT when the embedded ripgrep binary path becomes stale (VS Code extension auto-update, macOS App Translocation); now falls back to system `rg` and self-heals mid-session",
+          "zh": "修复了 Grep 工具在嵌入式 ripgrep 二进制路径失效时（VS Code 扩展自动更新、macOS App Translocation）报 ENOENT 的问题；现在会回退到系统 `rg` 并在 session 中途自愈",
+          "hash": "ae77f3c73142998ae90da5421f6b3deb1b0cd3c734a95f424647aef4b771e3bb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-fixes-33",
+          "en": "Fixed `/btw` writing a copy of the entire conversation to disk on every use",
+          "zh": "修复了 `/btw` 每次使用都将整个对话副本写入磁盘的问题",
+          "hash": "7758bb49dc208ce3e58f3e3288e67dc88611058e5a9138465f61168e52209c28",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-fixes-34",
+          "en": "Fixed `/context` Free space and Messages breakdown disagreeing with the header percentage",
+          "zh": "修复了 `/context` 中可用空间和消息明细与头部百分比不一致的问题",
+          "hash": "96da3e1eac43734cd61693b1716c0327e6d47b8ca3bb6709dec9d462847b01bf",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-fixes-35",
+          "en": "Fixed several plugin issues: slash commands resolving to the wrong plugin with duplicate `name:` frontmatter, `/plugin update` failing with `ENAMETOOLONG`, Discover showing already-installed plugins, directory-source plugins loading from a stale version cache, and skills not honoring `context: fork` and `agent` frontmatter fields",
+          "zh": "修复了多个 plugin 问题：重复 `name:` frontmatter 导致斜杠命令解析到错误的 plugin、`/plugin update` 报 `ENAMETOOLONG` 失败、Discover 显示已安装的 plugins、目录来源 plugins 从过期的版本缓存加载，以及 skills 未遵循 `context: fork` 和 `agent` frontmatter 字段",
+          "hash": "d471a3f2e4c189091fafc6953b8f1c62cdc8191a4d598ef34bd16d77b98cf4de",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-fixes-36",
+          "en": "Fixed the `/mcp` menu offering OAuth-specific actions for MCP servers configured with `headersHelper`; Reconnect is now offered instead to re-invoke the helper script",
+          "zh": "修复了 `/mcp` 菜单为配置了 `headersHelper` 的 MCP 服务器提供 OAuth 专属操作的问题；现在改为提供 Reconnect 以重新调用辅助脚本",
+          "hash": "1c81eb1035f370a70410769e7b2c83b1ead78a54aa421bfb107ad0e10ffd11a4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-fixes-37",
+          "en": "Fixed `ctrl+]`, `ctrl+\\`, and `ctrl+^` keybindings not firing in terminals that send raw C0 control bytes (Terminal.app, default iTerm2, xterm)",
+          "zh": "修复了 `ctrl+]`、`ctrl+\\` 和 `ctrl+^` 键绑定在发送原始 C0 控制字节的终端（Terminal.app、默认 iTerm2、xterm）中不触发的问题",
+          "hash": "26e73f2968245c03d568528c27a68c6fbec0030a57f52ef3073c204f4f72593a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-fixes-38",
+          "en": "Fixed `/login` OAuth URL rendering with padding that prevented clean mouse selection",
+          "zh": "修复了 `/login` OAuth URL 渲染带有填充导致无法干净地用鼠标选择的问题",
+          "hash": "6e56dbbf640ebf981de6e391a9ba30757b6c62d0af8b751ecd61ab85869d66c9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-fixes-39",
+          "en": "Fixed rendering issues: flicker in non-fullscreen mode when content above the visible area changed, terminal scrollback being wiped during long sessions in non-fullscreen mode, and mouse-scroll escape sequences occasionally leaking into the prompt as text",
+          "zh": "修复了渲染问题：非全屏模式下可见区域上方内容变化时闪烁、非全屏模式长 session 中终端回滚缓冲区被清空，以及鼠标滚动转义序列偶尔作为文本泄漏到 prompt 中",
+          "hash": "6561a688e21291fa85ead0daf1fabdfda3b2972058cc57ed1b124df58723691f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-fixes-40",
+          "en": "Fixed crash when `settings.json` env values are numbers instead of strings",
+          "zh": "修复了 `settings.json` 环境变量值为数字而非字符串时崩溃的问题",
+          "hash": "8739660b78ab9c397625b1c64ab867eb0aeda212814e58358ad8739005af2d64",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-fixes-41",
+          "en": "Fixed in-app settings writes (e.g. `/add-dir --remember`, `/config`) not refreshing the in-memory snapshot, preventing removed directories from being revoked mid-session",
+          "zh": "修复应用内设置写入（例如 `/add-dir --remember`、`/config`）未刷新内存快照，导致已移除的目录在 session 中途无法被撤销的问题",
+          "hash": "2dbf5e6637a2a1524c4fc931cda4e6e8da5d98bfcad9812b3e93c213a897b62a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-fixes-42",
+          "en": "Fixed custom keybindings (`~/.claude/keybindings.json`) not loading on Bedrock, Vertex, and other third-party providers",
+          "zh": "修复自定义快捷键绑定（`~/.claude/keybindings.json`）在 Bedrock、Vertex 及其他第三方提供商上无法加载的问题",
+          "hash": "ad373b3ed1ed8020cd356b8c5053536cf8741ae41aadc092ee0ac61961d24cb0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-fixes-43",
+          "en": "Fixed `claude --continue -p` not correctly continuing sessions created by `-p` or the SDK",
+          "zh": "修复 `claude --continue -p` 无法正确继续由 `-p` 或 SDK 创建的 session 的问题",
+          "hash": "c3d3979ed49709a0ac8eb4ed7fd58b93b936b40241b09e4efe65557716e39c24",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-fixes-44",
+          "en": "Fixed several Remote Control issues: worktrees removed on session crash, connection failures not persisting in the transcript, spurious \"Disconnected\" indicator in brief mode for local sessions, and `/remote-control` failing over SSH when only `CLAUDE_CODE_ORGANIZATION_UUID` is set",
+          "zh": "修复若干远程控制问题：session 崩溃时 worktree 被移除、连接失败未记录到对话记录中、本地 session 在简要模式下误显示“已断开”指示，以及仅设置 `CLAUDE_CODE_ORGANIZATION_UUID` 时 `/remote-control` 通过 SSH 失败",
+          "hash": "3f6f98296732025ff8e6c4b98fa439b0841893292a471689afbadfaee016a9b4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-fixes-45",
+          "en": "Fixed `/insights` sometimes omitting the report file link from its response",
+          "zh": "修复 `/insights` 有时在响应中遗漏报告文件链接的问题",
+          "hash": "9553ef3c6fc05c4be34ee0ee808be3b83a62dce74f93dafcf04ace5e8649fa3c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.101-fixes-46",
+          "en": "\\[VSCode] Fixed the file attachment below the chat input not clearing when the last editor tab is closed",
+          "zh": "\\[VSCode] 修复关闭最后一个编辑器标签页时，聊天输入框下方的文件附件未清除的问题",
+          "hash": "9fb98d8f28f0cf7e4c3174a1b6594d9dd9f9cc6333e60b31231fae51d548e197",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增团队上手指南命令与系统 CA 信任，修复命令注入、内存泄漏及多项恢复问题。",
+    "highlights": [
+      {
+        "title": "修复命令注入漏洞",
+        "category": "安全",
+        "detail": "LSP 二进制检测的 POSIX which 回退存在命令注入风险，已修复，建议尽快升级。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.101-fixes-16"
+        ]
+      },
+      {
+        "title": "默认信任系统 CA 证书",
+        "category": "新功能",
+        "detail": "企业 TLS 代理无需额外配置即可使用；如需仅用内置 CA，可设置 CLAUDE_CODE_CERT_STORE=bundled。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_CERT_STORE=bundled",
+          "caption": "仅使用内置 CA 证书"
+        },
+        "item_ids": [
+          "2.1.101-added-2"
+        ]
+      },
+      {
+        "title": "新增 /team-onboarding 命令",
+        "category": "新功能",
+        "detail": "根据本地使用情况生成队友上手指南，便于团队快速接入。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/team-onboarding",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.101-added-1"
+        ]
+      },
+      {
+        "title": "修复恢复丢失上下文",
+        "category": "修复",
+        "detail": "--resume/--continue 在大型 session 中曾锚定错误分支导致丢失对话，现已修复。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.101-fixes-18",
+          "2.1.101-fixes-19",
+          "2.1.101-fixes-20"
+        ]
+      },
+      {
+        "title": "修复超时与权限问题",
+        "category": "修复",
+        "detail": "移除硬编码 5 分钟超时，慢速后端不再被中止；permissions.deny 现可覆盖 hook 的 ask 决策。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.101-fixes-21",
+          "2.1.101-fixes-22"
+        ]
+      },
+      {
+        "title": "修复内存泄漏",
+        "category": "修复",
+        "detail": "长时间 session 不再在虚拟滚动器中保留大量消息列表历史副本。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.101-fixes-17"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

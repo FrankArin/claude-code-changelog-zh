@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "date": "2026-04-14",
+  "versions": [
+    "2.1.108",
+    "2.1.107"
+  ],
+  "tldr": "2.1.108 新增 1 小时 prompt 缓存与回顾功能，模型可调用内置斜杠命令，并修复登录验证码粘贴与缓存 TTL 回退问题；2.1.107 提前显示思考提示。",
+  "highlights": [
+    {
+      "title": "新增 1 小时 prompt 缓存",
+      "category": "新功能",
+      "detail": "新增 ENABLE_PROMPT_CACHING_1H 环境变量，支持 API key、Bedrock、Vertex 和 Foundry；原 BEDROCK 专用变量已弃用但仍生效。",
+      "action": null,
+      "example": null,
+      "version": "2.1.108",
+      "item_ids": [
+        "2.1.108-added-1"
+      ]
+    },
+    {
+      "title": "新增回顾功能",
+      "category": "新功能",
+      "detail": "返回 session 时提供上下文，可在 /config 配置或用 /recap 手动调用；遥测禁用时可用 CLAUDE_CODE_ENABLE_AWAY_SUMMARY 强制启用。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/config",
+        "caption": "命令示例"
+      },
+      "version": "2.1.108",
+      "item_ids": [
+        "2.1.108-added-2"
+      ]
+    },
+    {
+      "title": "模型可调用内置命令",
+      "category": "改进",
+      "detail": "模型现在能通过 Skill 工具发现并调用 /init、/review、/security-review 等内置斜杠命令，扩展自动化能力。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/init",
+        "caption": "命令示例"
+      },
+      "version": "2.1.108",
+      "item_ids": [
+        "2.1.108-changed-5"
+      ]
+    },
+    {
+      "title": "修复登录验证码粘贴回归",
+      "category": "修复",
+      "detail": "修复 2.1.105 引入的 /login 验证码提示无法粘贴问题，恢复正常登录流程。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/login",
+        "caption": "命令示例"
+      },
+      "version": "2.1.108",
+      "item_ids": [
+        "2.1.108-fixes-11"
+      ]
+    },
+    {
+      "title": "修复缓存 TTL 回退问题",
+      "category": "修复",
+      "detail": "设置 DISABLE_TELEMETRY 的订阅用户此前会回退到 5 分钟缓存 TTL，现已正确使用 1 小时。",
+      "action": null,
+      "example": null,
+      "version": "2.1.108",
+      "item_ids": [
+        "2.1.108-fixes-12"
+      ]
+    },
+    {
+      "title": "提前显示思考提示",
+      "category": "改进",
+      "detail": "长时间操作期间会提前显示思考提示，让用户更早了解处理进度，减少等待时的不确定感。",
+      "action": null,
+      "example": null,
+      "version": "2.1.107",
+      "item_ids": [
+        "2.1.107-other-1"
+      ]
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "e31fea05a71d4f0c67c813f789d908e78e8aebc642d89fb289d8e96ad8de4630"
+}

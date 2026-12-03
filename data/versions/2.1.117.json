@@ -1,0 +1,318 @@
+{
+  "schema_version": 1,
+  "version": "2.1.117",
+  "date": "2026-04-22",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "e366084c2859949dd8279388814e31b4972020b5b23fc3dde38df21d80443e89",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:48:54+00:00"
+  },
+  "groups": [
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.117-changed-1",
+          "en": "Forked subagents can now be enabled on external builds by setting `CLAUDE_CODE_FORK_SUBAGENT=1`",
+          "zh": "现在可通过设置 `CLAUDE_CODE_FORK_SUBAGENT=1` 在外部构建中启用分叉 subagents",
+          "hash": "30a0ca0d5451b02eff87dd263af8c1614eea9c297cda738dc90a2b59fa0635d8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.117-changed-2",
+          "en": "Agent frontmatter `mcpServers` are now loaded for main-thread agent sessions via `--agent`",
+          "zh": "通过 `--agent` 启动的主线程 agent sessions 现在会加载 agent frontmatter 中的 `mcpServers`",
+          "hash": "07a35168bc556865289c0f776db08a1f9a2b3f840cc30cf8b8d96d482044e8ca",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.117-changed-3",
+          "en": "The `/resume` command now offers to summarize stale, large sessions before re-reading them, matching the existing `--resume` behavior",
+          "zh": "`/resume` 命令现在会在重新读取陈旧的大型 sessions 前提示进行总结，与现有 `--resume` 行为一致",
+          "hash": "3e8dd9289aef09987a248a52b4e372cf617a9332c5077f7c204e365d9a03d6cc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.117-changed-4",
+          "en": "Faster startup when both local and claude.ai MCP servers are configured (concurrent connect now default)",
+          "zh": "同时配置本地和 claude.ai MCP servers 时启动更快（并发连接现为默认）",
+          "hash": "460be7a89d951b4a6d2b78ba041d0681bdb6400a24f4ee22c14109fc624626c5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.117-changed-5",
+          "en": "`plugin install` on an already-installed plugin now installs any missing dependencies instead of stopping at \"already installed\"",
+          "zh": "对已安装的 plugin 执行 `plugin install` 时，现在会安装缺失的依赖，而不是停在“已安装”",
+          "hash": "b84dd943d28c1c14804863790dcb4d4d2033bce64b9623fe88d0f45ca3e6a625",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.117-changed-6",
+          "en": "Plugin dependency errors now say \"not installed\" with an install hint, and `claude plugin marketplace add` now auto-resolves missing dependencies from configured marketplaces",
+          "zh": "Plugin 依赖错误现在会显示“未安装”并附带安装提示，`claude plugin marketplace add` 现在会从已配置的 marketplaces 自动解析缺失的依赖",
+          "hash": "3581133dcd41cb1c9b56155ad77519aa7940216578af5ed1982c38d0c9597558",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.117-changed-7",
+          "en": "Managed-settings `blockedMarketplaces` and `strictKnownMarketplaces` are now enforced on plugin install, update, refresh, and autoupdate",
+          "zh": "托管设置中的 `blockedMarketplaces` 和 `strictKnownMarketplaces` 现在会在 plugin 安装、更新、刷新和自动更新时强制执行",
+          "hash": "ae68c9e277c30f016872e49c07eb6fe5d24f9f2025cc9d208a7d4e094a6fb9d4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.117-changed-8",
+          "en": "Advisor Tool (experimental): dialog now carries an \"experimental\" label, learn-more link, and startup notification when enabled; sessions no longer get stuck with \"Advisor tool result content could not be processed\" errors on every prompt and `/compact`",
+          "zh": "Advisor Tool（实验性）：启用时对话框现在带有“实验性”标签、了解更多链接和启动通知；sessions 不再因每次 prompt 和 `/compact` 都出现“Advisor tool result content could not be processed”错误而卡住",
+          "hash": "64abb54ba5d8c50b6c4ed171a8ca288aca974e3019bb3374012643a7eff8d4b2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.117-changed-9",
+          "en": "The `cleanupPeriodDays` retention sweep now also covers `~/.claude/tasks/`, `~/.claude/shell-snapshots/`, and `~/.claude/backups/`",
+          "zh": "`cleanupPeriodDays` 保留清理现在也覆盖 `~/.claude/tasks/`、`~/.claude/shell-snapshots/` 和 `~/.claude/backups/`",
+          "hash": "3474b4b3319100d925444573674fcd0c4a4ae276d686fd1aaefb86f293e8fb7f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.117-changed-10",
+          "en": "OpenTelemetry: `user_prompt` events now include `command_name` and `command_source` for slash commands; `cost.usage`, `token.usage`, `api_request`, and `api_error` now include an `effort` attribute when the model supports effort levels. Custom/MCP command names are redacted unless `OTEL_LOG_TOOL_DETAILS=1` is set",
+          "zh": "OpenTelemetry：`user_prompt` 事件现在为斜杠命令包含 `command_name` 和 `command_source`；`cost.usage`、`token.usage`、`api_request` 和 `api_error` 现在在模型支持 effort 级别时包含 `effort` 属性。除非设置 `OTEL_LOG_TOOL_DETAILS=1`，否则自定义/MCP 命令名称会被脱敏",
+          "hash": "5a6e9441b49259e82f894885189d0bb9637ecc17bc8ecbff5e84a61d5d1fcb87",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.117-changed-11",
+          "en": "Native builds on macOS and Linux: the `Glob` and `Grep` tools are replaced by embedded `bfs` and `ugrep` available through the Bash tool — faster searches without a separate tool round-trip (Windows and npm-installed builds unchanged)",
+          "zh": "macOS 和 Linux 上的原生构建：`Glob` 和 `Grep` 工具被通过 Bash 工具提供的嵌入式 `bfs` 和 `ugrep` 取代——搜索更快，无需单独的工具往返（Windows 和 npm 安装的构建不变）",
+          "hash": "d7a3f7938b6cad718daa9a0ea135d1dfd198c8437faaf3730b84dd0798e2a1fb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.117-changed-12",
+          "en": "Windows: cached `where.exe` executable lookups per process for faster subprocess launches",
+          "zh": "Windows：按进程缓存 `where.exe` 可执行文件查找结果，加快子进程启动",
+          "hash": "1575e2e927d43213b05df74c6e1afefb14b0ab23b151e003331443a4ee676ac9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.117-changed-13",
+          "en": "Default effort for Pro/Max subscribers on Opus 4.6 and Sonnet 4.6 is now `high` (was `medium`)",
+          "zh": "Pro/Max 订阅用户在 Opus 4.6 和 Sonnet 4.6 上的默认 effort 现为 `high`（原为 `medium`）",
+          "hash": "275242eac7c889aae26e1001d00b7719a451c19bd60bb7cd7e0d1097dc52a9d4",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.117-improvements-14",
+          "en": "Improved `/model`: selections now persist across restarts even when the project pins a different model, and the startup header shows when the active model comes from a project or managed-settings pin",
+          "zh": "改进 `/model`：即使项目固定了其他模型，选择现在也会在重启后保留，启动头部会显示当前活动模型是否来自项目或托管设置固定",
+          "hash": "dc49bbdc3015f92fa18e29ccf55375f52150fe0399b318eeb2145a0b8d2918d3",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "14 bug fixes",
+      "heading_zh": "14 项修复",
+      "items": [
+        {
+          "id": "2.1.117-fixes-15",
+          "en": "Fixed Plain-CLI OAuth sessions dying with \"Please run /login\" when the access token expires mid-session — the token is now refreshed reactively on 401",
+          "zh": "修复 Plain-CLI OAuth sessions 在访问 token 于 session 中途过期时因“Please run /login”而终止的问题——现在会在 401 时响应式刷新 token",
+          "hash": "af68cf4017a6fbb07d3a5f19a7322e6e53c2583026bb5b3dac0ea29cb3f28f8a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.117-fixes-16",
+          "en": "Fixed `WebFetch` hanging on very large HTML pages by truncating input before HTML-to-markdown conversion",
+          "zh": "修复 `WebFetch` 在超大 HTML 页面上挂起的问题，方法是在 HTML 转 markdown 之前截断输入",
+          "hash": "343cd9c77f02eedc0778122d675aebeea7789354f914c1686148dea60e7e05f7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.117-fixes-17",
+          "en": "Fixed a crash when a proxy returns HTTP 204 No Content — now surfaces a clear error instead of a `TypeError`",
+          "zh": "修复代理返回 HTTP 204 No Content 时的崩溃——现在会显示清晰的错误，而不是 `TypeError`",
+          "hash": "c66a358a7eb67a90ef72da82bf32378e89bdee7441b1cc948e7b67e218a33a86",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.117-fixes-18",
+          "en": "Fixed `/login` having no effect when launched with `CLAUDE_CODE_OAUTH_TOKEN` env var and that token expires",
+          "zh": "修复使用 `CLAUDE_CODE_OAUTH_TOKEN` 环境变量启动且该 token 过期时 `/login` 无效的问题",
+          "hash": "d20009c9aeae6c855c6c58cd69b4c7d98ee040443b880c809c13a1f597d4ebb4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.117-fixes-19",
+          "en": "Fixed prompt-input undo (`Ctrl+_`) doing nothing immediately after typing, and skipping a state on each undo step",
+          "zh": "修复 prompt 输入撤销（`Ctrl+_`）在输入后立即无效，以及每次撤销跳过一种状态的问题",
+          "hash": "185e0f68f7bff55dbe299e48165ddaeedcb2cf78f2bfb07e5a85451e497ec071",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.117-fixes-20",
+          "en": "Fixed `NO_PROXY` not being respected for remote API requests when running under Bun",
+          "zh": "修复在 Bun 下运行时远程 API 请求不遵守 `NO_PROXY` 的问题",
+          "hash": "35d4f92476656d7ea0fde6bae1b9b592920cebdc1e8733ec239f738207e1bb45",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.117-fixes-21",
+          "en": "Fixed rare spurious escape/return triggers when key names arrive as coalesced text over slow connections",
+          "zh": "修复了慢速连接下按键名称以合并文本形式到达时偶发的 escape/return 误触发",
+          "hash": "04db73bc829fe148679c87615bf3abed9851d86030d6f214a493a638c8234c58",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.117-fixes-22",
+          "en": "Fixed SDK `reload_plugins` reconnecting all user MCP servers serially",
+          "zh": "修复了 SDK `reload_plugins` 串行重连所有用户 MCP 服务器的问题",
+          "hash": "b0b9e3757f1bf4b4e0c76a9f8c2d38329aedfa9b236549db7af9c910f0aad281",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.117-fixes-23",
+          "en": "Fixed Bedrock application-inference-profile requests failing with 400 when backed by Opus 4.7 with thinking disabled",
+          "zh": "修复了 Bedrock application-inference-profile 请求在底层为 Opus 4.7 且禁用 thinking 时返回 400 失败的问题",
+          "hash": "b14a6664c01f0a9f66494faf9370e9ef5d17e67c948aa492e5af6513f8d68f40",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.117-fixes-24",
+          "en": "Fixed MCP `elicitation/create` requests auto-cancelling in print/SDK mode when the server finishes connecting mid-turn",
+          "zh": "修复了在 print/SDK 模式下，服务器在回合中途完成连接时 MCP `elicitation/create` 请求被自动取消的问题",
+          "hash": "dadd9bb19d8b63e1d6c015f187a2efb2db11dcd1a56903b60370ed729c0c7ae1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.117-fixes-25",
+          "en": "Fixed subagents running a different model than the main agent incorrectly flagging file reads with a malware warning",
+          "zh": "修复了 subagents 运行与主 agent 不同的模型时，错误地将文件读取标记为恶意软件警告的问题",
+          "hash": "79c0fa283f7290ab1b506e74314d1fe463e698c75f9857e27238bb1023b2d5a1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.117-fixes-26",
+          "en": "Fixed idle re-render loop when background tasks are present, reducing memory growth on Linux",
+          "zh": "修复了存在后台任务时的空闲重渲染循环，减少了 Linux 上的内存增长",
+          "hash": "6b8d9d005fa04d0670714256bfed167679e689d58d55a4e526b7a8c33130734a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.117-fixes-27",
+          "en": "\\[VSCode] Fixed \"Manage Plugins\" panel breaking when multiple large marketplaces are configured",
+          "zh": "\\[VSCode] 修复了配置多个大型 marketplace 时“Manage Plugins”面板崩溃的问题",
+          "hash": "d866ac197e8fcd25df8c3218842168f5d547e980f40f2c27b2d3f86e1accfaf0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.117-fixes-28",
+          "en": "Fixed Opus 4.7 sessions showing inflated `/context` percentages and autocompacting too early — Claude Code was computing against a 200K context window instead of Opus 4.7's native 1M",
+          "zh": "修复了 Opus 4.7 sessions 显示虚高的 `/context` 百分比并过早触发自动上下文压缩的问题——Claude Code 此前按 200K 上下文窗口计算，而非 Opus 4.7 原生的 1M",
+          "hash": "e3483ef0d76a8f541e629c2500066669dee65c4528b3fd900e6e132d9f86740c",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "提升搜索与 MCP 启动性能，修复 OAuth、WebFetch 及 Opus 4.7 上下文计算等问题。",
+    "highlights": [
+      {
+        "title": "原生构建搜索提速",
+        "category": "改进",
+        "detail": "macOS/Linux 原生构建中 Glob 与 Grep 改由 Bash 内嵌的 bfs/ugrep 执行，减少工具往返；Windows 与 npm 构建不受影响。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.117-changed-11"
+        ]
+      },
+      {
+        "title": "Opus 4.7 上下文修复",
+        "category": "修复",
+        "detail": "此前按 200K 窗口计算，导致 /context 百分比虚高并过早触发自动压缩；现按原生 1M 窗口计算。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/context",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.117-fixes-28"
+        ]
+      },
+      {
+        "title": "OAuth 会话不再中断",
+        "category": "修复",
+        "detail": "访问令牌中途过期时不再因“Please run /login”终止会话，改为在 401 时响应式刷新；同时修复过期 CLAUDE_CODE_OAUTH_TOKEN 下 /login 失效。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/login",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.117-fixes-15",
+          "2.1.117-fixes-18"
+        ]
+      },
+      {
+        "title": "默认 effort 提升为 high",
+        "category": "改进",
+        "detail": "Pro/Max 订阅用户在 Opus 4.6 与 Sonnet 4.6 上的默认 effort 由 medium 升为 high，输出更深入但可能更慢、消耗更多。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.117-changed-13"
+        ]
+      },
+      {
+        "title": "插件依赖与市场策略",
+        "category": "改进",
+        "detail": "安装已装插件时会补齐缺失依赖，marketplace add 自动解析依赖；托管设置中的 blockedMarketplaces 与 strictKnownMarketplaces 在安装、更新、刷新时强制执行。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude plugin marketplace add",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.117-changed-5",
+          "2.1.117-changed-6",
+          "2.1.117-changed-7"
+        ]
+      },
+      {
+        "title": "WebFetch 与稳定性修复",
+        "category": "修复",
+        "detail": "超大 HTML 页面先截断再转 markdown 以避免挂起；代理返回 204 时显示清晰错误；另修复撤销、NO_PROXY、后台任务重渲染等问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.117-fixes-16",
+          "2.1.117-fixes-17",
+          "2.1.117-fixes-19",
+          "2.1.117-fixes-20",
+          "2.1.117-fixes-26"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}
