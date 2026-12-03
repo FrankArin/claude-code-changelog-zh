@@ -1,0 +1,591 @@
+{
+  "schema_version": 1,
+  "version": "2.1.261",
+  "date": "2026-09-04",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "ba754d18596b6df240cab12713a761bb70c7858f60a82aa0cfaa19296138fb58",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T08:59:28+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.261-added-1",
+          "en": "Added an \"Organization policy\" line to `/status` and `claude doctor` that says why your organization's policy could not be loaded, such as a proxy not passing the endpoint through",
+          "zh": "在 `/status` 和 `claude doctor` 中新增“组织策略”一行，说明组织策略无法加载的原因，例如代理未放行该端点",
+          "hash": "3bcc93564ec23e65a6860fbb87e4d7c07b53b93f185c4e2544f8f8bf1128de63",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-added-2",
+          "en": "Added `bashOutputMaxChars` and `taskOutputMaxChars` settings to raise how much command and background-task output Claude receives inline before it is saved to a file, up to 128K characters",
+          "zh": "新增 `bashOutputMaxChars` 和 `taskOutputMaxChars` 设置，用于提高命令输出和后台任务输出在保存到文件前以内联方式传给 Claude 的字符上限，最高 128K 字符",
+          "hash": "a2f221b621cd9178c0f2913a38cf8ef1d81676939e66a8b25a6c23daa6e13b35",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-added-3",
+          "en": "Added `--append-subagent-system-prompt-file` to read the subagent system prompt from a file, for prompts too large to pass on the command line",
+          "zh": "新增 `--append-subagent-system-prompt-file`，用于从文件读取 subagent 系统 prompt，适用于过大而无法在命令行中传入的 prompt",
+          "hash": "077bb2db98ab04993e71aac1648bca778809d8c60c11ec42981d986ed932f60b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-added-4",
+          "en": "Added `/skill-doctor` to show which loaded skills go unused and what they cost in context, so you can prune them",
+          "zh": "新增 `/skill-doctor`，显示已加载但未被使用的 skill 及其占用的上下文开销，便于清理",
+          "hash": "2c83d12eb96d98dde48bf4d54313cb93f819e6aeefef796d151d209a219faa96",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-added-5",
+          "en": "\\[VSCode] Added a \"Build a custom style\" walkthrough to the Output styles menu that writes a custom output style file and lists it right away",
+          "zh": "\\[VSCode] 在输出样式菜单中新增“构建自定义样式”引导，可写入自定义 output style 文件并立即列出",
+          "hash": "8d0f4452164edca997b2ad0e735f60493f5d1b1d52dcdbbf26092d901646ff57",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-added-6",
+          "en": "\\[VSCode] Added an Add server form and a Remove action to the MCP servers dialog, so MCP servers can be added and removed without leaving the IDE",
+          "zh": "\\[VSCode] 在 MCP 服务器对话框中新增“添加服务器”表单和“移除”操作，无需离开 IDE 即可添加和移除 MCP 服务器",
+          "hash": "2a69d2c556f368cf260e639c25c13e0ee627ef6c9d849e9fd684385b81de052f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-added-7",
+          "en": "\\[VSCode] Added a hollow ring in the session list for sessions open in a terminal, another VS Code window, or Claude Desktop, so they no longer look closed",
+          "zh": "\\[VSCode] 在 session 列表中为在终端、其他 VS Code 窗口或 Claude Desktop 中打开的 session 新增空心圆环标记，使其不再显示为已关闭",
+          "hash": "fb2796f842abd4195454cc5b656bf0a0d5de2d5c38e2df45b5149b15e7ad002c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-added-8",
+          "en": "\\[VSCode] Added a fold button to permission and question prompts so the conversation behind them can be read without dismissing them; the space beside the prompt now scrolls the conversation",
+          "zh": "\\[VSCode] 为权限提示和问题提示新增折叠按钮，可在不关闭提示的情况下查看其后的对话；提示旁的区域现在可滚动对话",
+          "hash": "f425d23556bf4daf9871f22b249299546f908d0ae47e509d6094aa3244b8574f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-added-9",
+          "en": "\\[VSCode] Added \"Archive session\" to the session list's right-click menu and gave Unarchive its own icon",
+          "zh": "\\[VSCode] 在 session 列表右键菜单中新增“归档 session”，并为“取消归档”提供独立图标",
+          "hash": "6e9a0d2f6e52f7d24a1bf5da0d3ffa4127e2ef9ff35f3168bf950d419b8920f6",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.261-changed-10",
+          "en": "Changed a Claude apps gateway 403 on the managed settings load (at startup or after `/login`) to say Claude Code may not be enabled for the organization, instead of advising a new sign-in",
+          "zh": "变更 Claude 应用网关在加载托管设置时（启动时或 `/login` 后）返回 403 的提示，改为说明该组织可能未启用 Claude Code，而不再建议重新登录",
+          "hash": "cb14ddf33a7b5b5e93be04991dd1ccde126625ca4e3a2793c214e91dbc2ead5e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-changed-11",
+          "en": "Changed machines whose managed settings pin `forceLoginMethod: \"gateway\"` to ignore a leftover API key or claude.ai login and ask for `/login`; Bedrock, Vertex AI, and Foundry sessions are unaffected",
+          "zh": "变更托管设置中固定 `forceLoginMethod: \"gateway\"` 的机器，忽略残留的 API key 或 claude.ai 登录并要求执行 `/login`；Bedrock、Vertex AI 和 Foundry session 不受影响",
+          "hash": "f57c4cab8e7c093c936795d1408c8968439deb4b20154e07b2fbf0899c5fe5f7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-changed-12",
+          "en": "Changed auto mode to treat a link that packs content into a public diagram renderer's URL as an upload to that site: no longer auto-approved unless you asked for it",
+          "zh": "变更自动模式，将把内容打包进公共图表渲染器 URL 的链接视为向该站点上传：除非你主动要求，否则不再自动批准",
+          "hash": "9f35e4afd7dd99434bb1c37d0c296c8a551fb55399e7f45d5634cb0d1efb9741",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-changed-13",
+          "en": "Changed the prompt's word-editing keys to match Bash: Ctrl+W deletes back to whitespace, Alt+F and Alt+D stop at word end, punctuation separates words; `keybindingFlavor` no longer has any effect",
+          "zh": "变更 prompt 的按词编辑按键以与 Bash 一致：Ctrl+W 删除至空白处，Alt+F 和 Alt+D 在词尾停止，标点分隔单词；`keybindingFlavor` 不再有任何效果",
+          "hash": "2456ef5d957427cb99379346ce752a468ceae8acfa11deeabc9b33061deeec6f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-changed-14",
+          "en": "Changed `/context` token counting to use a local estimate when the token-counting API is unavailable, instead of extra small-model requests",
+          "zh": "变更 `/context` 的 token 计数：token 计数 API 不可用时改用本地估算，而不再发起额外的小模型请求",
+          "hash": "22292139c9effcfa0e38f1d10ae3a81b9fa49602926a5ea736ae619826110329",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-changed-15",
+          "en": "\\[VSCode] Changed the model picker to one flat list of every model, with rows kept for older model spellings listed last",
+          "zh": "\\[VSCode] 将模型选择器改为包含所有模型的单一平铺列表，旧模型拼写对应的行保留并排在最后",
+          "hash": "a05d651c0f6cb748ec1a5e291ab23d9cc6be758e7dddb99abbba4e10e50bf1b7",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "5 improvements",
+      "heading_zh": "5 项改进",
+      "items": [
+        {
+          "id": "2.1.261-improvements-16",
+          "en": "Improved the `/model` picker and the VS Code model pill to show a model's name instead of its raw Bedrock, Vertex AI, or LLM gateway ID when Claude Code recognizes it",
+          "zh": "改进 `/model` 选择器和 VS Code 模型标签：当 Claude Code 能识别模型时，显示模型名称而非其原始 Bedrock、Vertex AI 或 LLM 网关 ID",
+          "hash": "c9d092834d598ca5b36ec7066e6efaa0a23b5e66fbc69e5bb7344e10164692a5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-improvements-17",
+          "en": "Improved startup on Google Vertex AI when `GOOGLE_APPLICATION_CREDENTIALS` is set: API client creation no longer re-runs Google Cloud project discovery or spawns extra `gcloud` processes",
+          "zh": "改进设置了 `GOOGLE_APPLICATION_CREDENTIALS` 时 Google Vertex AI 上的启动速度：创建 API 客户端不再重复执行 Google Cloud 项目发现，也不再额外启动 `gcloud` 进程",
+          "hash": "d2dc4f3931945ba8a9338058f5b504b88cbc774f57d430b676fb9562c4680a1f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-improvements-18",
+          "en": "Improved streaming performance: already-rendered blocks are no longer re-checked by layout on each update",
+          "zh": "改进流式输出性能：已渲染的块不再在每次更新时重新进行布局检查",
+          "hash": "60a25f176faf412c9a7553652eb7f4948a45b20866551af1355f6adb97bd3bbe",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-improvements-19",
+          "en": "Improved the dangerous-`rm` safety prompt to also catch `rm -rf` on positional parameters and inside double-quoted `sh -c` scripts",
+          "zh": "改进危险 `rm` 的安全提示，现在也能捕获对位置参数执行的 `rm -rf` 以及双引号 `sh -c` 脚本中的 `rm -rf`",
+          "hash": "dc366e5de7629f861b8670699b4ef6acee31d63354c50ccf8fa356a60648b328",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-improvements-20",
+          "en": "Improved handling when the API sends no response headers: the retry now waits up to `API_TIMEOUT_MS` (10 minutes by default) instead of another 3 minutes, and the messages say what to change",
+          "zh": "改进 API 未返回响应头时的处理：重试现在最多等待 `API_TIMEOUT_MS`（默认 10 分钟），而不再额外等待 3 分钟，且提示信息会说明需要更改什么",
+          "hash": "cd80a683fb118298c232545e38cad04fab5f8da3e21442117adcb4ccd7c77789",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "47 bug fixes",
+      "heading_zh": "47 项修复",
+      "items": [
+        {
+          "id": "2.1.261-fixes-21",
+          "en": "Fixed typed or pasted characters occasionally landing out of order or being dropped during fast input or key repeat",
+          "zh": "修复快速输入或按键重复时，键入或粘贴的字符偶尔顺序错乱或丢失的问题",
+          "hash": "680a20a449a2f56f768adff12f7ce6775e67c5c3f5dbe415a781e7735893973b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-22",
+          "en": "Fixed `/add-dir <subdirectory>` printing a false \"couldn't be resolved\" error when the working directory is on a `/net` automount",
+          "zh": "修复当工作目录位于 `/net` 自动挂载点时，`/add-dir <subdirectory>` 误报“couldn't be resolved”错误的问题",
+          "hash": "01ab012bacb4608734fbb6983c146651db5ed96dc0239e8335171c3134892cfe",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-23",
+          "en": "Fixed the Bedrock setup wizard hanging when AWS or an AWS credential helper never responds (it now times out with a clear error), and its model checks failing behind a TLS-inspecting proxy",
+          "zh": "修复 Bedrock 设置向导在 AWS 或 AWS 凭证助手始终无响应时挂起的问题（现在会超时并给出明确错误），并修复其模型检查在 TLS 检查代理后失败的问题",
+          "hash": "00e0e30fef28e1a3af9c053e1e76c93d48cc4be3f5dafc8ee5d5bb358a8e8590",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-24",
+          "en": "Fixed cloud sessions discarding a plugin synced from claude.ai when managed settings force-enable it in `enabledPlugins`, then falling back to a marketplace clone that could fail",
+          "zh": "修复云 session 丢弃从 claude.ai 同步的 plugin 的问题：当托管设置通过 `enabledPlugins` 强制启用该 plugin 时，云 session 会丢弃它，随后回退到可能失败的 marketplace 克隆",
+          "hash": "318d03acd25329e97fed336682acaad10a72f691240e257d3124cc0c2102414c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-25",
+          "en": "Fixed being unable to delete the character immediately before an inline `[Image #N]` chip in the prompt input",
+          "zh": "修复无法删除 prompt 输入框中内联 `[Image #N]` 标记前一个字符的问题",
+          "hash": "5b9a0220c3945cdda660b756c20670d8010870543dcc375584155e1ea71fe2aa",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-26",
+          "en": "Fixed resuming a session losing hook output and other context around parallel tool calls, which changed the resumed request",
+          "zh": "修复恢复 session 时丢失 hook 输出及并行工具调用周围其他上下文的问题，该问题会导致恢复后的请求发生变化",
+          "hash": "b11ea1189c604561bd4f552bdf25dbdd1c7828eae7fb56e26b8c579dc8a074d0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-27",
+          "en": "Fixed Remote Control showing a stale permission mode when a phone, browser, or claude.ai app attaches to a terminal session or after the mode changes in the terminal",
+          "zh": "修复 Remote Control 在手机、浏览器或 claude.ai 应用连接到 terminal session 时，或在 terminal 中更改权限模式后，显示过时权限模式的问题",
+          "hash": "c2676752c5b2da1d7d868716bf2ad09d460f7c4e3dfcd0036cf7754ab20f2e61",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-28",
+          "en": "Fixed Remote Control sessions showing as still working (stuck spinner and Stop button) after stopping a turn from a connected phone or browser, or after a local slash command like `/clear`",
+          "zh": "修复 Remote Control session 在从已连接的手机或浏览器停止一轮对话后，或在执行 `/clear` 等本地斜杠命令后，仍显示为正在工作（spinner 卡住且 Stop 按钮仍显示）的问题",
+          "hash": "ac18bd91bc8c113fe9f08c12d58946da75b469ed17e10594e542b88fbc0b166f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-29",
+          "en": "Fixed SDK and cloud sessions ignoring a Stop or interrupt sent just after the first prompt, before the turn had started; the turn now stops instead of running to completion",
+          "zh": "修复 SDK 和云 session 忽略在首个 prompt 之后、该轮对话开始之前发送的 Stop 或中断信号的问题；现在该轮对话会停止，而不是运行至完成",
+          "hash": "af71dcb1dd0e50760c002180cc3721987c90ef1ff0bb331ac7bb2d0f9bb3f368",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-30",
+          "en": "Fixed Remote Control uploading a session pulled with `/teleport` into the connected session, which appeared appended to the original on phone and web",
+          "zh": "修复 Remote Control 将通过 `/teleport` 拉取的 session 上传到已连接的 session 的问题，该问题会导致在手机和网页上显示为追加到原始 session 之后",
+          "hash": "7a884ad1d162fadc0e35780a22276f8df378bd13209bc9858dee433f35a33d30",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-31",
+          "en": "Fixed Remote Control's inbound event stream failing behind TLS-inspecting corporate proxies on native Windows",
+          "zh": "修复 Remote Control 的入站事件流在原生 Windows 上位于 TLS 检查企业代理后失败的问题",
+          "hash": "de1d6264d6305bcad132b29f225ba665b7e92fc983942e31d844f71d2bfc443b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-32",
+          "en": "Fixed Remote Control sessions showing the default effort level on claude.ai when the effort comes from settings",
+          "zh": "修复当 effort 级别来自设置时，Remote Control session 在 claude.ai 上显示默认 effort 级别的问题",
+          "hash": "a6c980755a35ed286862527021fd8f648da4e23ea0038a83e8ad3fb28c8aa999",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-33",
+          "en": "Fixed `gcpAuthRefresh` opening a browser at startup when the Google credential check was slow, even though the credential was still valid",
+          "zh": "修复当 Google 凭证检查较慢时，`gcpAuthRefresh` 在启动时打开浏览器的问题，即使凭证仍然有效",
+          "hash": "e23fc1e4fb3306c753c567879e38b9b592f4ef212c0e378f3f42127efb122f3e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-34",
+          "en": "Fixed claude.ai connectors staying absent for the whole session when the startup connector fetch timed out — the CLI now retries in the background",
+          "zh": "修复启动时 connector 获取超时导致 claude.ai connector 在整个 session 中缺失的问题——CLI 现在会在后台重试",
+          "hash": "c85a2660d6a8be95546fd74eb48583576ffbf0b5f3e4b77565960eb4a95d05d2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-35",
+          "en": "Fixed sustained high CPU usage when a background agent could not be resumed and its wake-up was retried in a tight loop",
+          "zh": "修复当后台 agent 无法恢复且其唤醒在紧密循环中重试时，CPU 持续占用过高的问题",
+          "hash": "45ae228b752411014c3dae32f475195f7455fd8710099798d47ced4cee981f3d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-36",
+          "en": "Fixed feature flags gated to a newer version occasionally applying to an older Claude Code version running on the same machine",
+          "zh": "修复限定于较新版本的功能标志偶尔应用到同一台机器上运行的较旧 Claude Code 版本的问题",
+          "hash": "41b8722dbfe526946365d2c7d3f5d3256f1bf5f1eaca58f85546160398704f1f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-37",
+          "en": "Fixed `/usage` and the VS Code usage panel dropping a model-specific weekly limit row when the usage endpoint is rate limited or when opened right after startup",
+          "zh": "修复当用量端点被限流或启动后立即打开时，`/usage` 和 VS Code 用量面板丢失特定模型的每周用量限制行的问题",
+          "hash": "71fc24254ebe879eb725a677dcbc4dcc33ef0c553de647e552c225b6fd0d2853",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-38",
+          "en": "Fixed `claude -p --resume <file>` adopting a malformed session ID recorded in the transcript; it now resumes under a fresh session ID instead",
+          "zh": "修复 `claude -p --resume <file>` 采用记录在转录中的格式错误 session ID 的问题；现在会改用新的 session ID 恢复",
+          "hash": "369dac8004bf595991a19210a405ec06c78d57e85df2f5d1b70f2f9bf8134e21",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-39",
+          "en": "Fixed the terminal progress indicator (iTerm2, Ghostty, ConEmu) showing the session as finished while a background workflow or agent was still running",
+          "zh": "修复后台 workflow 或 agent 仍在运行时，terminal 进度指示器（iTerm2、Ghostty、ConEmu）显示 session 已结束的问题",
+          "hash": "21b179361b24b89cab91a79b3785c295637e736eaada1be9c7587fcef03f8572",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-40",
+          "en": "Fixed a rare layout glitch where a box could render with the wrong height after its container switched between row and column direction",
+          "zh": "修复一种罕见的布局故障：当容器在行方向和列方向之间切换后，某个框可能以错误高度渲染",
+          "hash": "f17680400638baea1f19d90a68ae525460b5c428aff0896e17b200a5a4773757",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-41",
+          "en": "Fixed Claude apps gateway client IP when a trusted proxy appends a port to `X-Forwarded-For`; with an access list set, an unreadable entry now gets 403",
+          "zh": "修复了受信任的代理在 `X-Forwarded-For` 后追加端口时 Claude 应用网关的客户端 IP 问题；设置访问列表后，无法读取的条目现在会返回 403",
+          "hash": "d9e149353c1084af7220baf6e4fb1fb45bf4f842dfce737705b370da690cc861",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-42",
+          "en": "Fixed Claude apps gateway telling Claude Desktop to export OpenTelemetry as JSON even when the terminal CLI uses protobuf, so protobuf-only collectors rejected Desktop's data",
+          "zh": "修复了终端 CLI 使用 protobuf 时 Claude 应用网关仍要求 Claude Desktop 以 JSON 导出 OpenTelemetry 的问题，导致仅支持 protobuf 的收集器拒绝 Desktop 的数据",
+          "hash": "3eb570769779a2ab200a4ffe612ce09fd10e605aa92f2cddd0404b63a4e1925f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-43",
+          "en": "Fixed Desktop and web showing a session as busy while it only watches an artifact for updates",
+          "zh": "修复了 Desktop 和网页版在仅监视 artifact 更新时将会话显示为忙碌的问题",
+          "hash": "1c441d262c3d740062e0fc70c67a8eaaaa28d3a97a58af9c41451cd77d79ccea",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-44",
+          "en": "Fixed Claude in Chrome `file_upload` failing with \"paths: expected array, received undefined\" in local Cowork sessions run from the Claude Desktop app",
+          "zh": "修复了从 Claude Desktop 应用运行的本地 Cowork 会话中，Claude in Chrome 的 `file_upload` 失败并报错 \"paths: expected array, received undefined\" 的问题",
+          "hash": "65a0bb064f608f6224283955482fc621d59547fd4ed319e4d636a522dac0b7d5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-45",
+          "en": "Fixed `SendMessage` to an offline Remote Control session on another machine reading as delivered; the result now says delivery is queued until that machine reconnects",
+          "zh": "修复了向另一台机器上离线的远程控制会话发送 `SendMessage` 时被误判为已送达的问题；现在结果会说明投递已排队，直到该机器重新连接",
+          "hash": "84dfb8f37cde43c49edfd92c1a22fa620708d1deb181a0087fb1540a78d26646",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-46",
+          "en": "Fixed plugin install hints from CLIs run in background Bash commands: they are now detected, and the raw `<claude-code-hint>` tag no longer leaks into the conversation",
+          "zh": "修复了在后台 Bash 命令中运行的 CLI 发出的 plugin 安装提示：现在可以检测到这些提示，且原始 `<claude-code-hint>` 标签不再泄漏到对话中",
+          "hash": "ef11a1e3da1d1b55760461cafdb791acc47c31186e91be47957d8800a5d2d1e7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-47",
+          "en": "Fixed in-process agent-team teammates re-sending their first-turn tool and skill announcements on the second turn, which changed the request prefix and missed the prompt cache",
+          "zh": "修复了进程内 agent-team 队友在第二轮重新发送首轮的工具和 skill 公告的问题，该问题会改变请求前缀并导致未命中 prompt 缓存",
+          "hash": "c9b59160fe85c1f99a7b72578fad393125344a668daac68bdffa55da9a6c23a0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-48",
+          "en": "\\[VSCode] Fixed a session teleported from Claude Code on the web treating a question that was cut off when the cloud session shut down as declined",
+          "zh": "\\[VSCode] 修复了从 Claude Code 网页版传送过来的会话将云会话关闭时被截断的问题误判为已拒绝的问题",
+          "hash": "8e0198647b35fa2fbd6a3f36c129d5224d4c59456584fcd296a37e1a1def25b4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-49",
+          "en": "\\[VSCode] Fixed the session tab's Rename box opening empty for a tab restored with the window; it now starts with the current name",
+          "zh": "\\[VSCode] 修复了随窗口恢复的会话标签页在打开重命名框时为空的问题；现在会以当前名称作为初始值",
+          "hash": "4462bf31560d8887a40f2af723ef94b813cff42e4c96575241c377dc9292d46d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-50",
+          "en": "\\[VSCode] Fixed collapsed sections in the session list panel briefly showing expanded each time the panel loaded",
+          "zh": "\\[VSCode] 修复了会话列表面板中折叠的分组在每次面板加载时短暂显示为展开的问题",
+          "hash": "11af3851ee9bcdb0136bec4d1fe74ca405c32af4a69237fae4e256c4b8451164",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-51",
+          "en": "\\[VSCode] Fixed Focus view showing a tool call as still running after Claude had moved on, such as while a question waited for your answer",
+          "zh": "\\[VSCode] 修复了聚焦视图在 Claude 已继续推进后仍将工具调用显示为运行中的问题，例如在问题等待你回答期间",
+          "hash": "2c97178cf66f1e9b08971059b9293aea31722d841b2a6c9b1b062023dd3aa2a1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-52",
+          "en": "\\[VSCode] Fixed the session list's active-row highlight going stale when an unfocused Claude tab's session ID is corrected",
+          "zh": "\\[VSCode] 修复了当未聚焦的 Claude 标签页的会话 ID 被更正时，会话列表的活动行高亮未及时更新的问题",
+          "hash": "b51767503c50fc6726a0eabd20f122aa8521d1a1732dae177b6cbdb2998c2d60",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-53",
+          "en": "\\[VSCode] Fixed Cmd/Ctrl+Shift+T reopen and deep-link opens placing the Claude tab outside the Claude editor group when a Claude tab has focus",
+          "zh": "\\[VSCode] 修复了在 Claude 标签页获得焦点时，Cmd/Ctrl+Shift+T 重新打开和深链接打开会将 Claude 标签页置于 Claude 编辑器组之外的问题",
+          "hash": "b1350a205b02faa16c464531249d22bb98dae693b0a3aa2b6b0d6365e80204dc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-54",
+          "en": "\\[VSCode] Fixed the session tab's \"Add to group\" putting a session opened from Claude Code on the Web in two groups; it now moves the entry the session list shows",
+          "zh": "\\[VSCode] 修复了会话标签页的“添加到分组”将从 Claude Code 网页版打开的会话放入两个分组的问题；现在会移动会话列表所显示的条目",
+          "hash": "8d271f963a659095ab82d78347d4bb74f495f316026d39d3d11e30c47afe026c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-55",
+          "en": "\\[VSCode] Fixed the model picker showing models an organization has since disabled until the window was reloaded twice",
+          "zh": "\\[VSCode] 修复了模型选择器在组织已禁用某些模型后仍显示这些模型、直到窗口重新加载两次的问题",
+          "hash": "1487530325beaf11feea799466025b957bb3be95fe3bda323816649b4d1e078b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-56",
+          "en": "\\[VSCode] Fixed a tab opened from the session list jumping back to that session, and a tab opened from a Web session restarting its teleport or staying empty, after VS Code reloads the tab's view",
+          "zh": "\\[VSCode] 修复了在 VS Code 重新加载标签页视图后，从会话列表打开的标签页跳回该会话，以及从网页版会话打开的标签页重启传送或保持空白的问题",
+          "hash": "91d00324a8e968773452b50eac5ce32e65d3ac29f988807440954cc8d2510c7a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-57",
+          "en": "\\[VSCode] Fixed `/btw` side-question history from earlier sessions being overwritten when a question is asked right after a window reload or while a settings file has errors",
+          "zh": "\\[VSCode] 修复了在窗口重新加载后立即提问或设置文件存在错误时，`/btw` 侧问历史被覆盖的问题",
+          "hash": "3b1363c9041845615ae0d491333287f710077add0294ab75d9750119fd50f1d0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-58",
+          "en": "\\[VSCode] Fixed the pending question card not reappearing after the Claude panel reloads when signed in with a Claude.ai or Console account",
+          "zh": "\\[VSCode] 修复了使用 Claude.ai 或 Console 账户登录时，Claude 面板重新加载后待回答问题卡片不再显示的问题",
+          "hash": "b4dc0318148c106d0172eddc704a88ab182a369ed49ce1374f1859df37fd91f7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-59",
+          "en": "\\[VSCode] Fixed claude.ai-only features staying visible in a window's other Claude panels after one panel picked up a third-party provider from a settings file",
+          "zh": "\\[VSCode] 修复了当一个面板从设置文件获取到第三方提供商后，仅限 claude.ai 的功能仍在该窗口的其他 Claude 面板中显示的问题",
+          "hash": "dd9b4648632e59442376be7b5e129d6312d6c1c8bb1a9390a88e6b25f3959c56",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-60",
+          "en": "\\[VSCode] Fixed the sign-in screen appearing despite the Disable Login Prompt setting when Claude Code reports no login or a request fails for lack of one",
+          "zh": "\\[VSCode] 修复了在 Claude Code 报告未登录或因缺少登录而请求失败时，尽管设置了“禁用登录提示”仍显示登录界面的问题",
+          "hash": "348d05bb7b85deeb56d2dbb50f84d2f0152c3e5309f2a9f1d499d55660fa42f2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-61",
+          "en": "\\[VSCode] Fixed the next queued permission prompt keeping text typed on the previous prompt and accepting an immediate second click",
+          "zh": "\\[VSCode] 修复了下一个排队的权限提示会保留上一个提示中输入的文本、并接受立即的第二次点击的问题",
+          "hash": "3bd7ec478692be62e5f6202cd421dd07c50b773d9184f4f10b9585fd723b5b2a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-62",
+          "en": "\\[VSCode] Fixed install-plugin links opening the Claude sidebar without the install dialog in a window where only the session list had been shown",
+          "zh": "\\[VSCode] 修复了在仅显示过 session 列表的窗口中，install-plugin 链接打开 Claude 侧边栏却不显示安装对话框的问题",
+          "hash": "35c0c6eb13272dad8eb29bedd0a104909c92745998edc3b6b05a127a96492b70",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-63",
+          "en": "\\[VSCode] Fixed the sidebar usage meter staying empty on a new window until the Account & usage dialog was opened, and a 0% usage limit being left out of the meter",
+          "zh": "\\[VSCode] 修复了新窗口中侧边栏用量计量一直为空、直到打开 Account & usage 对话框才显示的问题，以及 0% 用量限制未显示在计量中的问题",
+          "hash": "978df1e12b538d37314ec162ff16a4ea78825cc5b98012558c53baa4d0e6be18",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-64",
+          "en": "\\[VSCode] Fixed \"Start new session in this group\" losing the group after New conversation, and a missing unread dot for a session that finished before the sidebar's unread list loaded",
+          "zh": "\\[VSCode] 修复了“Start new session in this group”在新建对话后丢失分组的问题，以及 session 在侧边栏未读列表加载完成前结束导致未读圆点缺失的问题",
+          "hash": "c76c37034cd5b1388516a4b861629aa2acb2b6ad16b78c0a0928109ee09be6cd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-65",
+          "en": "\\[VSCode] Fixed the editor tab badge showing unread during a running turn or missing on a tab opened from the session list, and \"Add Session Tab to Group\" doing nothing for an archived session",
+          "zh": "\\[VSCode] 修复了编辑器标签页徽标在轮次运行期间显示未读、从 session 列表打开的标签页缺少徽标的问题，以及“Add Session Tab to Group”对已归档 session 无效的问题",
+          "hash": "f35c531f28c797e7f04ec6830ac18fe028fb809635f589d93da5cfcfff3f9ce8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-66",
+          "en": "\\[VSCode] Fixed \"Enable Remote Control for all sessions\" so flipping it also applies right away to sessions open in other VS Code windows",
+          "zh": "\\[VSCode] 修复了“Enable Remote Control for all sessions”，切换后也会立即应用到其他 VS Code 窗口中打开的 session",
+          "hash": "f74f443f7ef3dd5078855eff9b7cf890e3dd5ee895bb35c886bdf496512b642e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.261-fixes-67",
+          "en": "\\[VSCode] Fixed the session list's Open filter for sessions continued from claude.ai whose tab was still recorded under the web session, and labeled the filter menu's sections for screen readers",
+          "zh": "\\[VSCode] 修复了 session 列表的 Open 筛选器对从 claude.ai 继续、但标签页仍记录在网页 session 下的 session 的筛选问题，并为筛选菜单的各分区添加了屏幕阅读器标签",
+          "hash": "b3036f815eeecf87f8f908fe6f56cea515b8e9d07b40df5b89be6fa0742435c0",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增输出上限设置与 /skill-doctor，改进模型显示与安全提示，并修复大量输入、会话恢复和 VS Code 问题。",
+    "highlights": [
+      {
+        "title": "新增输出字符上限设置",
+        "category": "新功能",
+        "detail": "可用 bashOutputMaxChars 和 taskOutputMaxChars 提高命令与后台任务输出内联传给 Claude 的上限，最高 128K 字符。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.261-added-2"
+        ]
+      },
+      {
+        "title": "新增 /skill-doctor",
+        "category": "新功能",
+        "detail": "列出已加载但未使用的 skill 及其上下文开销，便于清理无用 skill。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/skill-doctor",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.261-added-4"
+        ]
+      },
+      {
+        "title": "按词编辑按键变更",
+        "category": "破坏性变更",
+        "detail": "Ctrl+W、Alt+F、Alt+D 改为与 Bash 一致的按词行为，标点分隔单词；keybindingFlavor 不再有任何效果。",
+        "action": "如依赖旧按键行为，请检查自定义键位；keybindingFlavor 设置可移除。",
+        "example": null,
+        "item_ids": [
+          "2.1.261-changed-13"
+        ]
+      },
+      {
+        "title": "网关登录要求收紧",
+        "category": "破坏性变更",
+        "detail": "托管设置固定 forceLoginMethod 为 gateway 的机器将忽略残留 API key 或 claude.ai 登录，必须执行 /login；Bedrock、Vertex AI、Foundry 不受影响。",
+        "action": "相关机器需执行 /login 重新登录。",
+        "example": {
+          "lang": "bash",
+          "code": "/login",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.261-changed-11"
+        ]
+      },
+      {
+        "title": "模型名称显示改进",
+        "category": "改进",
+        "detail": "/model 选择器和 VS Code 模型标签在可识别时显示模型名称，而非原始 Bedrock、Vertex AI 或网关 ID。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/model",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.261-improvements-16"
+        ]
+      },
+      {
+        "title": "修复输入乱序与丢失",
+        "category": "修复",
+        "detail": "快速输入或按键重复时，键入或粘贴的字符不再偶尔顺序错乱或丢失。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.261-fixes-21"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

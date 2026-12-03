@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-01",
+  "versions": [
+    "2.1.258",
+    "2.1.257"
+  ],
+  "tldr": "2.1.257 引入破坏性变更：项目设置不再允许 bypassPermissions，网络路径目录被拒绝，并新增 Fable 5.1 默认模型与时间格式设置；2.1.258 修复 macOS 12 启动回归及远程会话权限批准报错。",
+  "highlights": [
+    {
+      "title": "项目设置不再允许 bypassPermissions",
+      "category": "破坏性变更",
+      "detail": ".claude/settings.json 与 settings.local.json 中的 defaultMode: \"bypassPermissions\" 被忽略，与 auto 相同。需改到用户或管理设置，或用命令行参数。",
+      "action": "将 bypassPermissions 配置移到用户/管理设置，或启动时传入 --permission-mode",
+      "example": null,
+      "version": "2.1.257",
+      "item_ids": [
+        "2.1.257-changed-19"
+      ]
+    },
+    {
+      "title": "网络路径目录被拒绝",
+      "category": "破坏性变更",
+      "detail": "--add-dir、/add-dir 和 additionalDirectories 不再接受 UNC 共享或 /net/<host> 自动挂载路径，会先拒绝并提示。Windows 上需改用映射驱动器盘符。",
+      "action": "Windows 用户改用映射的驱动器盘符添加网络目录",
+      "example": {
+        "lang": "bash",
+        "code": "/add-dir",
+        "caption": "命令示例"
+      },
+      "version": "2.1.257",
+      "item_ids": [
+        "2.1.257-changed-21"
+      ]
+    },
+    {
+      "title": "新增 Fable 5.1 默认模型",
+      "category": "新功能",
+      "detail": "claude-fable-5-1 成为默认 Fable 模型，1M 上下文，$10/$50 每 Mtok。网关 session 中 fable/best 仍解析为 Fable 5，需在 /model 手动选择。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/model",
+        "caption": "命令示例"
+      },
+      "version": "2.1.257",
+      "item_ids": [
+        "2.1.257-added-1",
+        "2.1.257-changed-20"
+      ]
+    },
+    {
+      "title": "自动模式安全收紧",
+      "category": "安全",
+      "detail": "新增 Containment Escape 规则，云元数据凭据获取、出站规避和跨租户访问不再自动批准；首次读取工作目录外文件会提示，可用 permissions.blockReadsOutsideWorkingDirectories 阻止。",
+      "action": null,
+      "example": null,
+      "version": "2.1.257",
+      "item_ids": [
+        "2.1.257-added-3",
+        "2.1.257-added-7"
+      ]
+    },
+    {
+      "title": "修复 macOS 12 启动失败",
+      "category": "修复",
+      "detail": "2.1.255 引入的回归导致 Claude Code 在 macOS 12 (Monterey) 上无法启动，本次已恢复。",
+      "action": null,
+      "example": null,
+      "version": "2.1.258",
+      "item_ids": [
+        "2.1.258-other-1"
+      ]
+    },
+    {
+      "title": "修复远程会话报错",
+      "category": "修复",
+      "detail": "远程和定时 session 在重新发送的权限批准无法生效时会报 \"user messages must have non-empty content\"，现已修复。",
+      "action": null,
+      "example": null,
+      "version": "2.1.258",
+      "item_ids": [
+        "2.1.258-other-2"
+      ]
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "b995b3ca2c5dd5b5f95b4289e6e3f10f338b6796b12d75fe54f68bacf728c350"
+}

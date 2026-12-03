@@ -1,0 +1,357 @@
+{
+  "schema_version": 1,
+  "version": "2.1.247",
+  "date": "2026-08-26",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "d99e5b7cb8dd717b808856f49e1e3b12e66506512282d25903028a8fd8797d07",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:02:12+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.247-added-1",
+          "en": "Added the `SendFeedback` tool: when something goes wrong in a session, Claude can draft a feedback report for you to review and send from `/feedback` (turn off with the `feedbackDrafts` setting)",
+          "zh": "新增 `SendFeedback` 工具：当 session 中出问题时，Claude 可以起草一份反馈报告，供你审阅并通过 `/feedback` 发送（可通过 `feedbackDrafts` 设置关闭）",
+          "hash": "ee96f8cbe463e043794272e518f63a187ef6e26869cea079a58f752cae692d39",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.247-added-2",
+          "en": "Added `{id, text, cooldownSessions, priority}` entries, `tipsFile`, and `label` to `spinnerTipsOverride`, so organizations can rotate their own tips alongside the built-in ones",
+          "zh": "为 `spinnerTipsOverride` 新增 `{id, text, cooldownSessions, priority}` 条目、`tipsFile` 和 `label`，使组织可以在内置提示之外轮换自己的提示",
+          "hash": "23574219af75b05fde2898b598fe17f0209241e442d0d9d05aabf548e158c455",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.247-added-3",
+          "en": "Added a tip on Bash permission prompts pointing to auto mode, with a one-keystroke \"Yes, and switch to auto mode\" option",
+          "zh": "新增一条关于 Bash 权限提示的提示，指向自动模式，并提供一键“是，并切换到自动模式”选项",
+          "hash": "c9f9f86fe4e143eccc39a1fde96747c6204233da5d2ccc50234b20a06c352f2b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.247-added-4",
+          "en": "Added `/claude-api cost-optimize` to profile an existing project's Claude API spend and work through cost levers (caching, token hygiene, batch, effort, model choice) one measured change at a time",
+          "zh": "新增 `/claude-api cost-optimize`，用于分析现有项目的 Claude API 开销，并逐项实施可量化的成本优化措施（缓存、token 卫生、批处理、effort、模型选择）",
+          "hash": "45ab1f7eaa9e84b102d11401596c8b8860186945a73418f04ccdc5a9bb0a24cf",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.247-changed-5",
+          "en": "Updated the `/claude-api` skill with Admin API coverage (organization members, invites, workspaces, API keys, rate limit reports, workload identity federation, CMEK)",
+          "zh": "更新 `/claude-api` skill，补充 Admin API 覆盖范围（组织成员、邀请、工作区、API 密钥、速率限制报告、工作负载身份联合、CMEK）",
+          "hash": "26414318896b189697ded86e61ce3a3d5275f356ed4e9c97941780a65772ce99",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.247-changed-6",
+          "en": "Changed Sonnet 5's default auto-compact window to its full 1M context, so sessions on the 1M window now auto-compact at about 967K tokens instead of about 934K",
+          "zh": "将 Sonnet 5 的默认自动上下文压缩窗口改为完整的 1M 上下文，因此在 1M 窗口上的 session 现在会在约 967K tokens 时自动压缩，而不是约 934K",
+          "hash": "faf4513d9256adefd20a15514956f2684e5d73e64c2204a588f35bb4e87b8370",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.247-changed-7",
+          "en": "Changed cross-session peer messages to collapse by default to a one-line `Message from @<sender>: <first line>` preview; Ctrl+O expands the full body",
+          "zh": "将跨 session 的同伴消息默认折叠为一行 `Message from @<sender>: <first line>` 预览；按 Ctrl+O 展开完整内容",
+          "hash": "bc87e321b08a58d6cb667f3e97923bce8e8c761151f47fec2a3fa2f749780892",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.247-changed-8",
+          "en": "Changed terminal hyperlinks in rendered markdown: link targets that point at a network or automounter path, contain a control character, or lead with an invisible character now render as plain text",
+          "zh": "变更渲染后 markdown 中的终端超链接：指向网络或 automounter 路径、包含控制字符或以不可见字符开头的链接目标现在渲染为纯文本",
+          "hash": "e6f31cdda2b49bafa8bf07b13a5d607e2f388586c5d45c82432f997e1e2186ad",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.247-changed-9",
+          "en": "Changed the prompt-footer PR badge to skip its GitHub re-check on terminal refocus when the last check is under a minute old",
+          "zh": "变更 prompt 页脚的 PR 徽标：当上次检查距今不足一分钟时，终端重新获得焦点时跳过 GitHub 重新检查",
+          "hash": "5a6076ec9607cb89fcf01426fd5ee0554e530812bdaacf38a01487f8bb83f8db",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.247-changed-10",
+          "en": "Changed analytics to stay off from startup, not only after login, when managed settings force gateway login or a custom OAuth deployment is configured",
+          "zh": "变更分析功能：当托管设置强制使用网关登录或配置了自定义 OAuth 部署时，从启动起就保持关闭，而不仅是在登录后关闭",
+          "hash": "09a8c444a85cfe0e72b41d9d391f1e739ae0265c707789c142d54ae35390231a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.247-changed-11",
+          "en": "Changed Claude apps gateway sign-in requests to identify Claude Code (a `surface=claude_code` device-authorization parameter and a `claude-code/<version>` User-Agent)",
+          "zh": "变更 Claude 应用网关登录请求，使其标识 Claude Code（`surface=claude_code` 设备授权参数和 `claude-code/<version>` User-Agent）",
+          "hash": "ec5e43727dc080e3b0d15e1e40395f7baff5e08891b495591de6932eb6b5d625",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.247-changed-12",
+          "en": "Changed organization sign-in enforcement to exit at start when the administrator's managed settings cannot be read, even if host-supplied or per-user Windows registry settings exist",
+          "zh": "变更组织登录强制策略：当无法读取管理员托管设置时，在启动时退出，即使存在主机提供或按用户的 Windows 注册表设置",
+          "hash": "6bf6f25c108c928bb317c49f643acc0123e5cb164e048356f702983f34a98fe2",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.247-improvements-13",
+          "en": "Improved plugin marketplace hardening: names containing control or invisible characters are rejected, and marketplace-supplied text in `/plugin` and `claude plugin` output is escape-safe",
+          "zh": "改进 plugin marketplace 加固：拒绝包含控制字符或不可见字符的名称，`/plugin` 和 `claude plugin` 输出中由 marketplace 提供的文本可安全转义",
+          "hash": "2eef70ca4dedd37b9b9708c15df342cd15d0857f8d0e45d3f3e1e043555d3e21",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.247-improvements-14",
+          "en": "Improved Bedrock, Vertex, and Foundry sessions (and any with telemetry disabled): Claude is now told when a configured MCP server failed to connect, instead of concluding its tools don't exist",
+          "zh": "改进 Bedrock、Vertex 和 Foundry session（以及任何禁用遥测的 session）：当配置的 MCP server 连接失败时，现在会告知 Claude，而不是让它认为其工具不存在",
+          "hash": "a7717692c3217d6fe69038b8282ebd507cbe7839f75ce943fc254a9a4b56b947",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "19 bug fixes",
+      "heading_zh": "19 项修复",
+      "items": [
+        {
+          "id": "2.1.247-fixes-15",
+          "en": "Fixed fast arrow-key + Enter sequences acting on the row above the one you navigated to in history search, `/config`, `/mcp`, `/skills`, background tasks, and `/model`",
+          "zh": "修复在历史搜索、`/config`、`/mcp`、`/skills`、后台任务和 `/model` 中，快速的方向键 + Enter 序列作用于你所导航到的行上方一行的问题",
+          "hash": "f91691a7809818a2adf71c8bbb80f88963461d210044ff26f7cf4572196e96ad",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.247-fixes-16",
+          "en": "Fixed sub-agents dying on a first-call model 404: they now use the session's fallback model chain, and the error returned to the parent includes the error type, status, request id, and model",
+          "zh": "修复 subagent 在首次调用遇到模型 404 时直接失败的问题：它们现在使用 session 的回退模型链，返回给父级的错误包含错误类型、状态、请求 id 和模型",
+          "hash": "a8ee28941d832d1447398d35a24a5766a7d831b6c39be617ba7505276fed72b3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.247-fixes-17",
+          "en": "Fixed a hook or background agent that printed megabytes of error output being able to overflow the conversation and wedge the session on \"Prompt is too long\"",
+          "zh": "修复 hook 或后台 agent 输出数 MB 错误输出时可能撑爆对话并导致 session 卡在“Prompt is too long”的问题",
+          "hash": "d471c3fab2412e8ddf9c4fa7c5427d5c844c60241875bd9598bfe20a432020b0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.247-fixes-18",
+          "en": "Fixed Ctrl keyboard shortcuts not firing under non-Latin (e.g. Cyrillic) keyboard layouts in kitty-protocol terminals",
+          "zh": "修复在 kitty 协议终端中，非拉丁键盘布局（如西里尔文）下 Ctrl 键盘快捷键不生效的问题",
+          "hash": "b0bcc43c9409a0da26f128dfa8e012a93b9d167d99dc8b9720ae79dc657d5de8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.247-fixes-19",
+          "en": "Fixed text like `<35;150;7M` being inserted into the prompt when a mouse report arrived split across reads right after the escape prefix",
+          "zh": "修复当鼠标报告在转义前缀之后跨多次读取到达时，类似 `<35;150;7M` 的文本被插入 prompt 的问题",
+          "hash": "040c3ee69f5c6415d83cd050d4b34c4721f0a30668611a622bfa87b2ac6743df",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.247-fixes-20",
+          "en": "Fixed the Bash sandbox's after-command cleanup deleting a dotfile-managed `~/.claude/settings.json` symlink (nix/home-manager, stow) when it is repointed outside the sandbox's writable area",
+          "zh": "修复 Bash 沙箱的命令后清理会删除由 dotfile 管理的 `~/.claude/settings.json` 符号链接（nix/home-manager、stow）的问题，当该链接被重新指向沙箱可写区域之外时",
+          "hash": "3fcb5c3beb212cb6c58ae92debe672b2e2adb3390c686965993578b8b3cf6690",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.247-fixes-21",
+          "en": "Fixed `/terminal-setup` overwriting your entire Zed `keymap.json` instead of merging in its keybinding",
+          "zh": "修复 `/terminal-setup` 会覆盖整个 Zed `keymap.json`、而非合并键位绑定的问题",
+          "hash": "fef7fd0b49a6c0fe6d34bdafe04fc3498f5df144b487a7d6721cc7d32901832a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.247-fixes-22",
+          "en": "Fixed `/rename` silently confirming when the session registry could not be updated; it now says other sessions may still show the old name",
+          "zh": "修复 `/rename` 在 session 注册表无法更新时静默确认的问题；现在会提示其他 session 可能仍显示旧名称",
+          "hash": "043c8750515b691a185f7e53b3781227476175e5d9741756c7781f04069543b9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.247-fixes-23",
+          "en": "Fixed `/compact` and \"Summarize from here\" in sessions started with `--agent` summarizing under the default system prompt instead of the conversation's own",
+          "zh": "修复使用 `--agent` 启动的 session 中，`/compact` 和“Summarize from here”按默认系统 prompt 而非对话自身的 prompt 进行总结的问题",
+          "hash": "cbeb842596d3bbd71822962736004f72976c8fc19943220fe5c835c2ef08c59c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.247-fixes-24",
+          "en": "Fixed a background session showing \"opening…\" forever in `claude agents` after its terminal host process died; the row now fails within seconds with the reason, and Enter restarts it",
+          "zh": "修复后台 session 在其终端宿主进程退出后，在 `claude agents` 中一直显示“opening…”的问题；现在该行会在数秒内失败并显示原因，按 Enter 可重启",
+          "hash": "b54b982e0d0cc041ed6bfc8345f8159194c228e8bd6139284a13b39e45778ff5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.247-fixes-25",
+          "en": "Fixed unbounded memory growth when a hook's or background task's output file could not be written; the file now notes where output was lost",
+          "zh": "修复 hook 或后台任务的输出文件无法写入时内存无限增长的问题；现在该文件会注明输出在何处丢失",
+          "hash": "8664dce50ff28fc47d686eb393dd6874ce46626da640c641990506226d83da97",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.247-fixes-26",
+          "en": "Fixed `/install-github-app` over SSH: the copy shortcut now says how the sign-in URL was copied instead of always claiming success, and the URL appears immediately when no browser can open",
+          "zh": "修复通过 SSH 使用 `/install-github-app` 的问题：复制快捷键现在会说明登录 URL 是如何复制的，而不再总是声称成功；当没有浏览器可打开时，URL 会立即显示",
+          "hash": "0ddbf2d3d693d128ae496998387cbec3076039cf3293ed0bfcc1f443f6167253",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.247-fixes-27",
+          "en": "Fixed shell commands carried over from the foreground logging an internal error or showing a misleading `[exited with code -1]` line when they finish in background sessions",
+          "zh": "修复从前台延续的 shell 命令在后台 session 中完成时记录内部错误或显示误导性的 `[exited with code -1]` 行的问题",
+          "hash": "b5eaee5628b5583d6e7253c4878a449f05830e14e770c794ef7291fc6b73cc92",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.247-fixes-28",
+          "en": "Fixed a version-less marketplace plugin's live cache directory being deleted and recreated on a second-scope install, which could disrupt a running session using it",
+          "zh": "修复无版本号的 marketplace plugin 在第二个作用域安装时，其活动缓存目录被删除并重建的问题，该问题可能干扰正在使用它的 session",
+          "hash": "f42a75bb87bae982186aac207e81921200c7afdedc369d5eb57478988e9eccd6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.247-fixes-29",
+          "en": "Fixed Remote Control sessions started with `/remote-control` not reporting the working-tree diff to connected clients",
+          "zh": "修复通过 `/remote-control` 启动的远程控制 session 未向已连接的客户端报告工作树 diff 的问题",
+          "hash": "df8c8b8673e43452326ce3897be0dbb161b0b98a1b9d9a40f9ff4fd55bb09cf3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.247-fixes-30",
+          "en": "Fixed self-hosted runner sessions reporting `running` before Claude Code had started, which could trigger a premature \"Claude is waiting for your input\" notification from the Claude desktop app",
+          "zh": "修复自托管运行器 session 在 Claude Code 尚未启动时就报告 `running` 的问题，该问题可能导致 Claude 桌面应用过早发出“Claude is waiting for your input”通知",
+          "hash": "8665ec3a185cf854a9ff34f72d0cb1af4373258a7dab29eccb3c4dc4c94a070d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.247-fixes-31",
+          "en": "Fixed first-run setup exiting with \"Unable to connect to Anthropic services\" when managed settings configure Claude apps gateway sign-in and Anthropic endpoints are unreachable",
+          "zh": "修复当托管设置配置了 Claude 应用网关登录且 Anthropic 端点不可达时，首次运行设置以“Unable to connect to Anthropic services”退出的问题",
+          "hash": "016ef50b883ede1fa8f63c77edbdae8cf50ab2b523650d2ee29e4b8c7a539678",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.247-fixes-32",
+          "en": "Fixed cloud sessions (Claude Code on the web, desktop and mobile apps) sometimes showing the previous permission mode when you switch modes right after sending a message",
+          "zh": "修复云 session（网页版、桌面应用和移动端应用中的 Claude Code）在发送消息后立即切换权限模式时，有时显示上一个权限模式的问题",
+          "hash": "adf727026c579952f46316aa6be438cf7fbf9e12975819c40803a0bd4777e8cc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.247-fixes-33",
+          "en": "Fixed cloud sessions going silent when the session's container restarts between turns while a background agent, shell, or monitor is still running — the resumed session now reports the lost work",
+          "zh": "修复云 session 在轮次之间容器重启、且仍有后台 agent、shell 或监视器在运行时陷入静默的问题——恢复后的 session 现在会报告丢失的工作",
+          "hash": "d0e8decdd68c8a2201198b4ee6f1a1377c6e43f578949e5b582d12ef2fd858f6",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增反馈工具与成本优化命令，修复多项交互与稳定性问题。",
+    "highlights": [
+      {
+        "title": "新增反馈草稿工具",
+        "category": "新功能",
+        "detail": "会话出问题时 Claude 可起草反馈报告，经你审阅后用 /feedback 发送；可用 feedbackDrafts 设置关闭。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/feedback",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.247-added-1"
+        ]
+      },
+      {
+        "title": "新增成本优化命令",
+        "category": "新功能",
+        "detail": "/claude-api cost-optimize 分析现有项目 API 开销，并逐项实施缓存、批处理、模型选择等可量化优化。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/claude-api cost-optimize",
+          "caption": "分析并实施成本优化"
+        },
+        "item_ids": [
+          "2.1.247-added-4"
+        ]
+      },
+      {
+        "title": "自定义提示轮换",
+        "category": "新功能",
+        "detail": "spinnerTipsOverride 支持 id、text、cooldownSessions、priority 条目及 tipsFile、label，组织可轮换自有提示。",
+        "action": null,
+        "example": {
+          "lang": "json",
+          "code": "{id, text, cooldownSessions, priority}",
+          "caption": "配置示例"
+        },
+        "item_ids": [
+          "2.1.247-added-2"
+        ]
+      },
+      {
+        "title": "修复方向键误选上一行",
+        "category": "修复",
+        "detail": "历史搜索、/config、/mcp、/skills、后台任务和 /model 中快速方向键加 Enter 不再作用于上一行。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/config",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.247-fixes-15"
+        ]
+      },
+      {
+        "title": "修复超大输出撑爆会话",
+        "category": "修复",
+        "detail": "hook 或后台 agent 输出数 MB 错误时不再撑爆对话并卡在 Prompt is too long。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.247-fixes-17"
+        ]
+      },
+      {
+        "title": "修复沙箱删除设置链接",
+        "category": "修复",
+        "detail": "Bash 沙箱清理不再删除由 nix/home-manager、stow 等 dotfile 管理的 ~/.claude/settings.json 符号链接。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.247-fixes-20"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

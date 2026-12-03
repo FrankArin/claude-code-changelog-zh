@@ -1,0 +1,588 @@
+{
+  "schema_version": 1,
+  "version": "2.1.260",
+  "date": "2026-09-03",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "4901477818e2cf4409d628b232e8981849a824404c3852213e5f2cfde7f54a51",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T08:59:55+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.260-added-1",
+          "en": "Added a diff panel that opens beside the conversation in fullscreen mode and shows your uncommitted changes as Claude edits; toggle it with `/diff`",
+          "zh": "新增差异面板，在全屏模式下于对话旁打开，显示 Claude 编辑时你尚未提交的改动；用 `/diff` 切换",
+          "hash": "67c47c13b7c200e8e0294ebb92ba0a5ca66bf0f0530daed64bcaaf6938f64fbc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-added-2",
+          "en": "Added a likely cause for prompt-cache misses (e.g. tool definitions or system prompt changed, idle past the TTL) to `/cost` and the status line's `prompt_cache` field",
+          "zh": "在 `/cost` 和状态栏的 `prompt_cache` 字段中新增 prompt 缓存未命中的可能原因（例如工具定义或系统 prompt 发生变化、空闲超过 TTL）",
+          "hash": "a4a4b02bcf72c7d7dd5204aad491c6285c019d22274b5ebe0409dde2155f87c1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-added-3",
+          "en": "Added `/reload-plugins` to headless sessions, so it appears in the Claude Code Desktop and SDK command lists",
+          "zh": "为无头 session 新增 `/reload-plugins`，使其出现在 Claude Code Desktop 和 SDK 的命令列表中",
+          "hash": "70cea4d36dc16f51883fec5e2d6cfdea77a78debd57eb3ecb047e4e455d9ef92",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-added-4",
+          "en": "Added a text form of `/advisor` (`/advisor`, `/advisor <model>`, `/advisor off`) for the desktop app, Remote Control, and other headless (`-p`/Agent SDK) sessions",
+          "zh": "为桌面应用、远程控制及其他无头（`-p`/Agent SDK）session 新增文本形式的 `/advisor`（`/advisor`、`/advisor <model>`、`/advisor off`）",
+          "hash": "1a4cb57531a8c87aa814c1e08f4c14bd6ba2082a627b53cfd96dfeffc3e0364f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-added-5",
+          "en": "Added `oidc.scope_on_refresh` to the Claude apps gateway for IdPs that return an id\\_token on refresh only when asked for `openid` again",
+          "zh": "为 Claude 应用网关新增 `oidc.scope_on_refresh`，适用于仅在再次请求 `openid` 时才在刷新时返回 id\\_token 的 IdP",
+          "hash": "feadc6505e565553ed40dde49cff18d6b1de939cb960defa19e32fc8c050e875",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-added-6",
+          "en": "Added Claude apps gateway support for newer Claude Desktop keys in `desktop` policy blocks, including `userPluginMarketplacesEnabled` and `userPluginUploadsEnabled`",
+          "zh": "Claude 应用网关新增对 `desktop` 策略块中较新 Claude Desktop 键的支持，包括 `userPluginMarketplacesEnabled` 和 `userPluginUploadsEnabled`",
+          "hash": "fe06ccb7cf49dd228330add911b8ed11377ed4cf3150a340b92932cbf42c485c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-added-7",
+          "en": "\\[VSCode] Added the selected effort level to the footer model pill, fixed a stale effort level after switching models, and returned the footer pills to their earlier compact size",
+          "zh": "\\[VSCode] 在底部模型标签中新增所选 effort 级别，修复切换模型后 effort 级别未更新的问题，并将底部标签恢复为之前的紧凑尺寸",
+          "hash": "a57b26762f9d87e218cf8d2c8d9ddfdec2f4dd8b3762ebe9f5dd2af26efacd69",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-added-8",
+          "en": "\\[VSCode] Added Open and Closed to the session list's status filter menu",
+          "zh": "\\[VSCode] 在 session 列表的状态筛选菜单中新增 Open 和 Closed",
+          "hash": "4b0d77fa606408a70db31a4067d6d144190dce35b79012d1e3db7bbd5267918d",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.260-changed-9",
+          "en": "Reverted the 2.1.259 change applying `Read()` deny rules to Bash arguments; it denied `npm run build` under a `Read(./**/build/**)` rule in every mode and made `cd … && grep` prompt even in auto mode",
+          "zh": "回退 2.1.259 中将 `Read()` 拒绝规则应用于 Bash 参数的变更；该变更导致在 `Read(./**/build/**)` 规则下所有模式都会拒绝 `npm run build`，并使 `cd … && grep` 即使在自动模式下也会弹出权限提示",
+          "hash": "927347e468c17f6d726a6e97020c9a9ddd0554bceaa03bb7fbbf1a39555158ce",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-changed-10",
+          "en": "Updated the bundled `claude-api` skill so its Go, Java, and C# samples use current-generation model IDs, and clarified that cheaper worker or sub-agent models should be current-generation too",
+          "zh": "更新内置 `claude-api` skill，使其 Go、Java 和 C# 示例使用当前代模型 ID，并明确更便宜的 worker 或 sub-agent 模型也应使用当前代",
+          "hash": "d18b7a3f259bec21ccae2972336c8c1676f1a230406fefc580fa9ec62954ade1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-changed-11",
+          "en": "Changed `ctrl+l` / `cmd+k` in fullscreen mode to clear the transcript view like a terminal `clear`; scroll up to see earlier messages",
+          "zh": "将全屏模式下的 `ctrl+l` / `cmd+k` 改为像终端 `clear` 一样清空对话记录视图；向上滚动可查看更早的消息",
+          "hash": "4209fdca1cb97790dedfc95a406d58080915c0de1d1f21dcc4c13accc6403c8f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-changed-12",
+          "en": "Changed permission rules with text after the closing parenthesis (e.g. `Bash(ls) x`), which never matched anything, to be reported as invalid settings instead of being silently ignored",
+          "zh": "将右括号后带文本的权限规则（如 `Bash(ls) x`，此前从不匹配任何内容）改为报告为无效设置，而非静默忽略",
+          "hash": "d4d3dbbfcc229f1d803b7514e1aaab489e8b191d95368f36e98d224eac3e7971",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-changed-13",
+          "en": "Changed server-managed settings so a managed CLAUDE.md (`claudeMd`) no longer triggers the security approval dialog; hooks, shell-command, sandbox, and unsafe `env` settings still require approval",
+          "zh": "变更服务器托管设置：托管的 CLAUDE.md（`claudeMd`）不再触发安全审批对话框；hooks、shell 命令、sandbox 及不安全的 `env` 设置仍需审批",
+          "hash": "fca7f859f6156ea13ed1ffb650c5eaf9ab19ec1820aa4194cd876db2fb5da630",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-changed-14",
+          "en": "Changed Claude in Chrome to follow your organization's Claude in Chrome admin setting; when an admin turns it off, `--chrome`, `/chrome` and the browser tools are unavailable",
+          "zh": "Claude in Chrome 改为遵循你组织的 Claude in Chrome 管理员设置；管理员关闭后，`--chrome`、`/chrome` 和浏览器工具均不可用",
+          "hash": "a432d96a49edd3dfae9b05e86d1c13490e39b5e6f5a1f530d1caa15a2dcbc2f9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-changed-15",
+          "en": "Changed Claude apps gateway to send `orgPluginSettings` in the list form read by Claude Desktop 1.15200.0 and later; older desktops ignore it",
+          "zh": "Claude 应用网关改为以 Claude Desktop 1.15200.0 及更高版本读取的列表形式发送 `orgPluginSettings`；较旧的桌面版本会忽略它",
+          "hash": "da396abf59b7f40544c07780407fa26e0a9c265672ae6407365d8c947c076d23",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-changed-16",
+          "en": "Changed Claude apps gateway to also refuse to start, naming the field, when a `desktop` policy misspells a field in a nested object of a `managedMcpServers` or `orgPluginSettings` entry",
+          "zh": "当 `desktop` 策略在 `managedMcpServers` 或 `orgPluginSettings` 条目的嵌套对象中拼错字段时，Claude 应用网关也会拒绝启动并指明该字段",
+          "hash": "799181d9742c37426e2550b9c21a81ffcbf27a1b189787e8c69c06ea06bbb79a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-changed-17",
+          "en": "Changed commands typed at the `!` bash-mode prompt to run outside the sandbox even when strict sandbox mode (`sandbox.allowUnsandboxedCommands: false`) is on, like typing into your own terminal",
+          "zh": "在 `!` bash 模式提示符下输入的命令改为在 sandbox 外运行，即使启用了严格 sandbox 模式（`sandbox.allowUnsandboxedCommands: false`），效果如同在你自己的终端中输入",
+          "hash": "211e54d56ad8749b684b5c808c65f3d38a40ece922892fc2e1cbace8c0b03f4b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-changed-18",
+          "en": "Changed self-hosted runner `--kill-session-after-min` to release a session that is only waiting on its user (paused, resumable on the next message) instead of killing it and reporting a failure",
+          "zh": "自托管运行器的 `--kill-session-after-min` 改为释放仅在等待用户的 session（已暂停，下一条消息可恢复），而非将其终止并报告失败",
+          "hash": "457954b2e8b7cd92a9a42fe750930967d7cea683d4a448afb624b3d4fbff2a57",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-changed-19",
+          "en": "Removed the one-hour time limit on background commands started by subagents; they now run until they exit or are stopped, matching the main session",
+          "zh": "移除 subagents 启动的后台命令的一小时时限；它们现在会一直运行到退出或被停止，与主 session 一致",
+          "hash": "198fa6b1eaacc7bea9959f3fe53f516d1f93899a650624df314c546198543c7d",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "9 improvements",
+      "heading_zh": "9 项改进",
+      "items": [
+        {
+          "id": "2.1.260-improvements-20",
+          "en": "Improved structured output: Workflow `agent({schema})` rejects a JSON Schema that can never be satisfied up front, and retry-cap errors now include the last validation failure",
+          "zh": "改进结构化输出：工作流 `agent({schema})` 会提前拒绝永远无法满足的 JSON Schema，重试上限错误现在会包含最后一次校验失败的信息",
+          "hash": "dc3f013240ab2f3ef4b948dcc3f79cb05999919e2d028baf76bc86103e416e33",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-improvements-21",
+          "en": "Improved deleting a background session whose worktree has unpushed commits: the message now names the branch and commit count, and deleting again discards the worktree",
+          "zh": "改进删除 worktree 存在未推送提交的后台 session 时的提示：现在会指明分支名和提交数量，再次删除会丢弃该 worktree",
+          "hash": "5875d22b932dc7224beb0dfa3fb85d6df9410c0e98b557eab4e4f77628783ed7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-improvements-22",
+          "en": "Improved the Claude apps gateway's refresh-failure log to name the step that failed",
+          "zh": "改进 Claude 应用网关的刷新失败日志，现在会指明失败的步骤",
+          "hash": "61b14eb8e841f375f93dcbe82cb5f0545519871e9ac22f0d6132c511c810508d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-improvements-23",
+          "en": "Improved idle CPU usage of non-interactive (`-p` / SDK) sessions",
+          "zh": "改进非交互式（`-p` / SDK）session 的空闲 CPU 占用",
+          "hash": "baa651c41d86be9f9a2b2514267a95ca32b7543b8d5927074d4fc0f023d5ad01",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-improvements-24",
+          "en": "Improved the Claude apps gateway on Amazon Bedrock: input tokens for an aborted request are now counted with AWS's free CountTokens API (grant `bedrock:CountTokens`) instead of a one-token request",
+          "zh": "改进 Amazon Bedrock 上的 Claude 应用网关：已中止请求的输入 token 现在通过 AWS 免费的 CountTokens API 统计（需授予 `bedrock:CountTokens`），不再使用单 token 请求",
+          "hash": "683c09a3f297598f78443a5c03d94200af55cf58031880b04fdf59c07e1953d8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-improvements-25",
+          "en": "Improved the settings error for rules such as `Edit(C:\\dir\\(name)\\**)`, where `\\(` is read as an escaped parenthesis rather than a path separator, to suggest an unambiguous spelling",
+          "zh": "改进 `Edit(C:\\dir\\(name)\\**)` 这类规则的设置错误提示：其中 `\\(` 会被解析为转义括号而非路径分隔符，现在会建议无歧义的写法",
+          "hash": "ab0e2c6b5ee4d1498b26f8c502268069307b159f35fd52dfa116f4369493234c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-improvements-26",
+          "en": "Improved auto-compact for 1M-context models: Opus and Fable sessions now compact shortly before the 1M-token limit, and recovery compaction on very large contexts no longer times out at 10 minutes",
+          "zh": "改进 1M 上下文窗口模型的自动上下文压缩：Opus 和 Fable session 现在会在接近 1M token 上限前稍早进行上下文压缩，超大上下文下的恢复性上下文压缩也不再在 10 分钟时超时",
+          "hash": "c48ae9e09edb4985ff6a4cb348ea06bcc20213655c05852f2a5160809aceebfe",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-improvements-27",
+          "en": "Improved `/ultrareview` and `claude ultrareview` to wait up to 45 minutes (previously 30) for long-running cloud reviews",
+          "zh": "改进 `/ultrareview` 和 `claude ultrareview`，长时间运行的云端审查现在最多等待 45 分钟（此前为 30 分钟）",
+          "hash": "756211186d89f86fd0bc78875becea8495286c7cd89082a22fd9fbb8d69fda69",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-improvements-28",
+          "en": "Improved `/effort` on Claude Fable 5.1 so changing effort mid-session no longer invalidates the prompt cache",
+          "zh": "改进 Claude Fable 5.1 上的 `/effort`，在 session 中途更改 effort 不再使 prompt 缓存失效",
+          "hash": "dd7d14dac9e11b28ae3171d4624dcd825231c95200b6a2fbb8a918b7bacea5a6",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "38 bug fixes",
+      "heading_zh": "38 项修复",
+      "items": [
+        {
+          "id": "2.1.260-fixes-29",
+          "en": "Fixed `Edit`/`Write`/`Read` permission rules whose path contains parentheses being dropped as invalid or ignored by the Bash sandbox, which left \"read-only\" folders writable",
+          "zh": "修复路径包含括号的 `Edit`/`Write`/`Read` 权限规则被当作无效规则丢弃或被 Bash 沙箱忽略的问题，该问题会导致“只读”文件夹实际可写",
+          "hash": "187bfadbaf89ea76dbbe024acae19be490ea01ec9bc4aa9e0240a228d220c802",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-fixes-30",
+          "en": "Fixed one file permission rule with an uncompilable pattern (e.g. an unclosed `[`) making every file edit fail with `Invalid regular expression`; such a deny rule now guards the literal path it spells",
+          "zh": "修复一条模式无法编译的文件权限规则（例如未闭合的 `[`）导致所有文件编辑都报 `Invalid regular expression` 失败的问题；此类 deny 规则现在只保护其字面写出的路径",
+          "hash": "63d97957ac8a76c76bb5a8d9371381df5ac223936947ba11d1a9c950d0060884",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-fixes-31",
+          "en": "Fixed Bash permission checks auto-approving zsh commands that hide a command substitution in a REPORTTIME, REPORTMEMORY or DIRSTACKSIZE assignment; these now prompt for approval",
+          "zh": "修复 Bash 权限检查自动批准在 REPORTTIME、REPORTMEMORY 或 DIRSTACKSIZE 赋值中隐藏命令替换的 zsh 命令的问题；这些命令现在会请求批准",
+          "hash": "f3a874fe9da3e70fc7ea5eaecb7c9e846937f6ef95f6f045527d29badb90e410",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-fixes-32",
+          "en": "Fixed Bedrock model discovery, token counting and AWS SSO/STS credential calls failing with \"unable to get local issuer certificate\" when the corporate root CA is only in the OS certificate store",
+          "zh": "修复当企业根 CA 仅存在于操作系统证书存储中时，Bedrock 模型发现、token 统计以及 AWS SSO/STS 凭证调用报“unable to get local issuer certificate”失败的问题",
+          "hash": "79ad64baccc70d322271162285d091e77c6108b0ea3e3b08d4e41cc5a0893be0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-fixes-33",
+          "en": "Fixed `permissions.blockReadsOutsideWorkingDirectories` on macOS hiding the user's git config from sandboxed git and hiding a worktree-isolated sub-agent's own checkout",
+          "zh": "修复 macOS 上 `permissions.blockReadsOutsideWorkingDirectories` 导致沙箱化的 git 看不到用户的 git 配置，以及 worktree 隔离的 subagent 看不到自身 checkout 的问题",
+          "hash": "9ecd8bceecdb20e5c415def9bce0993399b98f0a6d4be439d460ec149d0b2622",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-fixes-34",
+          "en": "Fixed managed settings not loading for claude.ai Enterprise/Team users who also had a leftover API key from an earlier `/login`",
+          "zh": "修复同时残留有早前 `/login` 留下的 API key 的 claude.ai Enterprise/Team 用户无法加载托管设置的问题",
+          "hash": "9670651958b3e84a66537cba4bc3493282cb4ff5d6c0a603c95b49ff3f6b7c17",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-fixes-35",
+          "en": "Fixed `/status` listing a signed-in claude.ai account and a configured API key as if both were in effect; the credential not in use is now marked",
+          "zh": "修复 `/status` 将已登录的 claude.ai 账号和已配置的 API key 同时列为生效状态的问题；现在会标记未在使用的凭证",
+          "hash": "56946ea3f9744dd26ea387eb97fdae3b615d98ed8501636c6b791b3a223d382b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-fixes-36",
+          "en": "Fixed managed `skillOverrides` entries keyed on a bundled skill's alias (e.g. `checkup` for `/doctor`) not applying, and `Skill(name)` deny rules not covering a nested skill listed as `<dir>:name`",
+          "zh": "修复以捆绑 skill 的别名（例如 `/doctor` 的 `checkup`）为键的托管 `skillOverrides` 条目不生效的问题，以及 `Skill(name)` deny 规则未覆盖以 `<dir>:name` 形式列出的嵌套 skill 的问题",
+          "hash": "7c83bc6f85a87a1eb88faacacaa3d515440e0e8b130e01b90b976a7ecc1aeed9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-fixes-37",
+          "en": "Fixed `model: fable` agents ignoring the `[1m]` tag on an `ANTHROPIC_DEFAULT_FABLE_MODEL` pin and silently running with a 200K context window",
+          "zh": "修复 `model: fable` agent 忽略 `ANTHROPIC_DEFAULT_FABLE_MODEL` 固定值上的 `[1m]` 标记、静默以 200K 上下文窗口运行的问题",
+          "hash": "afe586018651760c6afc8a9fa3425a71a0097fb60be83389d2bc7692a3a728d1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-fixes-38",
+          "en": "Fixed the `/model` picker not showing Fable 5.1 for organizations that can use it, which was only accepted when typed as `/model claude-fable-5-1`",
+          "zh": "修复 `/model` 模型选择器未向可使用 Fable 5.1 的组织显示该模型的问题，此前只有输入 `/model claude-fable-5-1` 才会被接受",
+          "hash": "43b9e526a0011971f1aedbda900d3d922b42cd7c276212aa9943c736322536f7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-fixes-39",
+          "en": "Fixed prompt caching on Claude Fable 5.1 not covering the context attached after tool results, so it was re-sent as uncached input on every tool-call turn",
+          "zh": "修复 Claude Fable 5.1 上的 prompt 缓存未覆盖工具结果之后附加的上下文的问题，该问题导致每个工具调用轮次都会将其作为未缓存输入重新发送",
+          "hash": "e5d98a091e82f657b1542e8f2375fd2ac3dfe25944e856185ad5fc6a384991bb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-fixes-40",
+          "en": "Fixed model switching staying blocked for the rest of the session after a plugin hook load failure; each switch now re-checks and the refusal names the cause",
+          "zh": "修复 plugin hook 加载失败后整个 session 剩余时间内模型切换持续被阻止的问题；现在每次切换都会重新检查，拒绝时会说明原因",
+          "hash": "f009d10f28b5545e293c2ba852dda2f2a253b3f352359515d6071bf0e32ae28f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-fixes-41",
+          "en": "Fixed model switching being blocked for the session when an organization-managed plugin's marketplace could not be loaded",
+          "zh": "修复了组织管理的 plugin 的 marketplace 无法加载时，session 中的模型切换被阻止的问题",
+          "hash": "519a280b9adb15266a3849b88b85a79b4a8e8b7f0da3f5037e99757fc7bde895",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-fixes-42",
+          "en": "Fixed SDK-provided MCP servers (e.g. Desktop connectors) sometimes missing from the first turn and only appearing on the next one",
+          "zh": "修复了 SDK 提供的 MCP 服务器（例如 Desktop connector）有时在首轮缺失、仅在下一轮才出现的问题",
+          "hash": "8cee77faa66464fde3fd05d041d334b78487d72f7e74a1f2fa79c0ae72ba82f6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-fixes-43",
+          "en": "Fixed Claude in Chrome tools failing with \"Not connected\" mid-task in cloud-hosted claude.ai sessions when a connector was added or removed",
+          "zh": "修复了在云端托管的 claude.ai session 中，添加或移除 connector 时，Chrome 中的 Claude 工具在任务中途报“Not connected”错误的问题",
+          "hash": "021eb62fe9a9479b729bd9d57daea8bd741e40bf14a23dca14254ad7f0ed5ccd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-fixes-44",
+          "en": "Fixed flags, joined emoji and accented letters splitting across wrapped lines, and stale text staying on screen when a flag or joined emoji falls in the terminal's last two columns (now shown as `…`)",
+          "zh": "修复了旗帜、组合 emoji 和带重音字母在换行处被拆分，以及当旗帜或组合 emoji 落在终端最后两列时屏幕上残留旧文本的问题（现在显示为 `…`）",
+          "hash": "e093da679bffdd0128ec6384012cc09c6f08d03395d749d8f1a85ff1e99effea",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-fixes-45",
+          "en": "Fixed Remote Control accepting a model pick that is not a valid model name; it is now refused with an error instead of failing on the next message",
+          "zh": "修复了远程控制接受非有效模型名称的模型选择的问题；现在会直接报错拒绝，而不是在下一条消息时才失败",
+          "hash": "b04beebaf20efc016990852644d871f0404871b846cf57523e3d4d2e232f8912",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-fixes-46",
+          "en": "Fixed `/rewind` and `--rewind-files` reporting success when checkpoint backup files were missing and nothing was actually restored",
+          "zh": "修复了当检查点备份文件缺失、实际未恢复任何内容时，`/rewind` 和 `--rewind-files` 仍报告成功的问题",
+          "hash": "e7adf7892890754d23f29c31571165b0583501a00e2441efed46816d07a2a74b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-fixes-47",
+          "en": "Fixed `/rewind` leaving stale file-read tracking from the rewound-away turns, which caused \"File unchanged since last read\" stubs and full-file re-injection after external edits",
+          "zh": "修复了 `/rewind` 遗留被回退轮次的过期文件读取跟踪，导致出现“File unchanged since last read”占位提示以及外部编辑后整文件重新注入的问题",
+          "hash": "5f1f84d1e3c27ca320ec2e8964a835f60aa9a93c99c4470806fb7e12e9416859",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-fixes-48",
+          "en": "Fixed `-p --resume`/`--continue` (as used by the desktop app) failing on every retry once a session's worktree directory lost its git metadata; it now fails once, then resumes without the worktree",
+          "zh": "修复了 `-p --resume`/`--continue`（桌面应用所用）在 session 的 worktree 目录丢失 git 元数据后每次重试都失败的问题；现在会失败一次，随后在不使用 worktree 的情况下恢复",
+          "hash": "c380f842fecbd425f4b94cb4061280935f97745bab4a6265464ffa500ae1414a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-fixes-49",
+          "en": "Fixed a subagent that resumed another agent via SendMessage never being woken by that agent's completion (the notification went to the main conversation instead)",
+          "zh": "修复了通过 SendMessage 恢复另一个 agent 的 subagent 始终无法被该 agent 的完成事件唤醒的问题（通知被发到了主对话）",
+          "hash": "e71572c972dfd16bc4344e6c28ae863f4e481b3946669aedc95bb416e0f0a017",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-fixes-50",
+          "en": "Fixed agent teams: an in-process teammate's transcript losing messages, or going blank, during long API retry waits (e.g. under `CLAUDE_CODE_RETRY_WATCHDOG`) as retry notices evicted real messages",
+          "zh": "修复了 agent 团队中，进程内队友的对话记录在长时间 API 重试等待期间（例如在 `CLAUDE_CODE_RETRY_WATCHDOG` 下）因重试通知挤掉真实消息而丢失消息或变为空白的问题",
+          "hash": "556789aef3cb2ccedc8ebfb917534f1491160ea21f6dc6af643eef310d7fd525",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-fixes-51",
+          "en": "Fixed a session that moved to the background appearing twice in ListAgents (once as a phantom \"interactive\" twin with the same name) and receiving SendMessage deliveries in the viewer",
+          "zh": "修复了转入后台的 session 在 ListAgents 中出现两次（一次是同名、虚假的“interactive”副本）并在查看器中收到 SendMessage 投递的问题",
+          "hash": "bb64b0a713e3f2ea24f6f231cb4051ca01c436d1a642758d3017fb6b44bbad96",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-fixes-52",
+          "en": "Fixed intermittent \"task output swap refused\" errors when many sessions share a project directory",
+          "zh": "修复了多个 session 共享同一项目目录时偶发的“task output swap refused”错误",
+          "hash": "f4067eaa8368d5366bc2191ed8f39a34e8dad0eeef556decfe44a4d96c3533ba",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-fixes-53",
+          "en": "Fixed Ctrl+Z in fullscreen leaving the shell on the alternate screen, drawn over the paused interface",
+          "zh": "修复了全屏模式下按 Ctrl+Z 后 shell 停留在备用屏幕、绘制在已暂停界面之上的问题",
+          "hash": "4ef8108b31482fd5203664764740a142b95c8b44f7dc5cb7ac5e13b24ef0fd3b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-fixes-54",
+          "en": "Fixed Workflow tool subagents being restarted as stalled while a long context compaction was still in progress",
+          "zh": "修复了 Workflow 工具的 subagent 在长时间上下文压缩仍在进行时被当作停滞而重启的问题",
+          "hash": "d66f98637a8b4a527af72564136d2a7731f1f99744cfc68ed1ffdc6fa3a530c6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-fixes-55",
+          "en": "Fixed plugins from a URL marketplace failing to install with \"marketplace entry path does not stay inside the marketplace directory\" when a host app (e.g. Claude Desktop) stores it as a directory",
+          "zh": "修复了当宿主应用（例如 Claude Desktop）将 URL marketplace 存为目录时，来自该 marketplace 的 plugin 安装失败并报“marketplace entry path does not stay inside the marketplace directory”的问题",
+          "hash": "94338f413c2a64dc3be03a7ba583d54d598f4eacf67ca00a7307bc60ddedcebc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-fixes-56",
+          "en": "Fixed an extra browser tab opening when an artifact is published in a session you're driving from claude.ai, the desktop app, or mobile (Remote Control)",
+          "zh": "修复了在通过 claude.ai、桌面应用或移动端（远程控制）驱动的 session 中发布 artifact 时额外打开一个浏览器标签页的问题",
+          "hash": "7d1e104ed39d4735fba40d5ea2d919d95eee68cd6956dc61da27a7ad32b96558",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-fixes-57",
+          "en": "Fixed the Artifact tool's first call failing with an \"Invalid tool parameters\" validation error in some Cowork sessions",
+          "zh": "修复了 Artifact 工具首次调用在某些 Cowork session 中因“Invalid tool parameters”校验错误而失败的问题",
+          "hash": "edf8c12f6b4d261d54ecada3daf070a7c9eae9a72dba27a34fca18c5a5576492",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-fixes-58",
+          "en": "Fixed IDE line selections being dropped when running a skill or slash command (the \"N lines selected\" context now reaches Claude)",
+          "zh": "修复了运行 skill 或斜杠命令时 IDE 行选择被丢弃的问题（“N lines selected”上下文现在能传给 Claude）",
+          "hash": "d827a3c1412e98d35bbae909b1277d3d00f871964047b3152852c5f9ad1afd06",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-fixes-59",
+          "en": "Fixed repository detection for GitLab projects in nested subgroups (e.g. `gitlab.com/group/subgroup/project`)",
+          "zh": "修复了嵌套子组中 GitLab 项目（例如 `gitlab.com/group/subgroup/project`）的仓库检测问题",
+          "hash": "f586f6da253c74e95185565b3c6584ec32a4689685225a39dd9a73fe41ebb5e9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-fixes-60",
+          "en": "Fixed `owner/repo#123` issue references in rendered output linking to github.com when working in a GitLab repository; they now link to the gitlab.com issue",
+          "zh": "修复了在 GitLab 仓库中工作时，渲染输出中的 `owner/repo#123` issue 引用链接到 github.com 的问题；现在会链接到 gitlab.com 上的 issue",
+          "hash": "5e05a36e843c8547255bddeaac44357b30ce4911040fbe618e8b9a140289f862",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-fixes-61",
+          "en": "Glob/Grep: Fixed the search path being probed on disk before the permission check; a missing path is now reported after permission is decided, as Read does",
+          "zh": "Glob/Grep：修复了在权限检查之前就探测磁盘上搜索路径的问题；现在与 Read 一致，在权限判定完成后再报告路径不存在",
+          "hash": "3e21c346360d483d0799e90f0910e79457da937995343faad2157f95d6ee091f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-fixes-62",
+          "en": "\\[VSCode] Fixed the welcome screen disappearing in a new session when Remote Control turns on automatically",
+          "zh": "\\[VSCode] 修复了远程控制自动开启时，新 session 中欢迎界面消失的问题",
+          "hash": "edd3d42fb023865bd1b328862972ad7a61700f05a27d5327e3b04f56e7394370",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-fixes-63",
+          "en": "\\[VSCode] Fixed the session history picker loading a session a second time when it is already open in another tab; it now switches to that tab",
+          "zh": "\\[VSCode] 修复了 session 历史选择器在 session 已在另一个标签页中打开时再次加载该 session 的问题；现在会切换到该标签页",
+          "hash": "fbd79d5d93ec51dea00d8b53a58dc4319feb9d261bea597a65ac4722e3ee37d7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-fixes-64",
+          "en": "\\[VSCode] Fixed the session tab's Rename command silently doing nothing while the tab's view was reloading; it now always applies",
+          "zh": "\\[VSCode] 修复了 session 标签页的 Rename 命令在标签页视图重新加载时静默无响应的问题；现在该命令始终生效",
+          "hash": "196dc04c06e017715e1a9a1e8b23ed986a6404b0fc4fdefef6a5fb83e88e22bc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-fixes-65",
+          "en": "\\[VSCode] Fixed a half-finished message, an empty tool card or an extra \"Thought for\" line staying on screen after Claude Code retried a dropped response",
+          "zh": "\\[VSCode] 修复了 Claude Code 重试中断的响应后，屏幕上残留未完成的消息、空的工具卡片或多出一行“Thought for”的问题",
+          "hash": "0f07c27816391a2d7c5bb31fc7c8afd406ccbe765434014429fb7b1b307edd01",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.260-fixes-66",
+          "en": "\\[VSCode] Fixed \"Enable Remote Control for all sessions\" not applying to a session tab that was still starting when the toggle was flipped",
+          "zh": "\\[VSCode] 修复了“Enable Remote Control for all sessions”在切换开关时仍处于启动中的 session 标签页上不生效的问题",
+          "hash": "1fdb4a1d87a5fe7636cac95da6408a3adf892605f93667fe12e8b9ed2d555ba8",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增差异面板与 /advisor 文本命令，修复权限规则与缓存问题，回退 2.1.259 的 Read 规则变更。",
+    "highlights": [
+      {
+        "title": "新增差异面板",
+        "category": "新功能",
+        "detail": "全屏模式下可在对话旁查看 Claude 编辑但尚未提交的改动，用 /diff 切换显示。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/diff",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.260-added-1"
+        ]
+      },
+      {
+        "title": "无头 session 支持 /advisor",
+        "category": "新功能",
+        "detail": "桌面应用、远程控制及 -p/Agent SDK session 可用文本形式 /advisor 选择或关闭顾问模型。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/advisor",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.260-added-4"
+        ]
+      },
+      {
+        "title": "回退 Read 规则变更",
+        "category": "改进",
+        "detail": "2.1.259 将 Read() 拒绝规则套用到 Bash 参数，导致 npm run build 等被误拒，现已回退。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "npm run build",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.260-changed-9"
+        ]
+      },
+      {
+        "title": "修复括号路径权限规则",
+        "category": "修复",
+        "detail": "路径含括号的 Edit/Write/Read 规则此前被丢弃或被沙箱忽略，导致只读目录实际可写，现已修复。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.260-fixes-29"
+        ]
+      },
+      {
+        "title": "修复无效正则阻断编辑",
+        "category": "修复",
+        "detail": "无法编译的文件权限规则曾使所有文件编辑报 Invalid regular expression，此类 deny 规则现仅保护字面路径。",
+        "action": null,
+        "example": {
+          "lang": "json",
+          "code": "[",
+          "caption": "配置示例"
+        },
+        "item_ids": [
+          "2.1.260-fixes-30"
+        ]
+      },
+      {
+        "title": "! 命令在沙箱外运行",
+        "category": "改进",
+        "detail": "在 ! bash 模式下输入的命令即使启用严格沙箱也在沙箱外执行，效果等同于在自身终端输入。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.260-changed-17"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-04",
+  "versions": [
+    "2.1.261"
+  ],
+  "tldr": "新增输出上限设置与 /skill-doctor，改进模型显示与安全提示，并修复大量输入、会话恢复和 VS Code 问题。",
+  "highlights": [
+    {
+      "title": "新增输出字符上限设置",
+      "category": "新功能",
+      "detail": "可用 bashOutputMaxChars 和 taskOutputMaxChars 提高命令与后台任务输出内联传给 Claude 的上限，最高 128K 字符。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.261-added-2"
+      ],
+      "version": "2.1.261"
+    },
+    {
+      "title": "新增 /skill-doctor",
+      "category": "新功能",
+      "detail": "列出已加载但未使用的 skill 及其上下文开销，便于清理无用 skill。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/skill-doctor",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.261-added-4"
+      ],
+      "version": "2.1.261"
+    },
+    {
+      "title": "按词编辑按键变更",
+      "category": "破坏性变更",
+      "detail": "Ctrl+W、Alt+F、Alt+D 改为与 Bash 一致的按词行为，标点分隔单词；keybindingFlavor 不再有任何效果。",
+      "action": "如依赖旧按键行为，请检查自定义键位；keybindingFlavor 设置可移除。",
+      "example": null,
+      "item_ids": [
+        "2.1.261-changed-13"
+      ],
+      "version": "2.1.261"
+    },
+    {
+      "title": "网关登录要求收紧",
+      "category": "破坏性变更",
+      "detail": "托管设置固定 forceLoginMethod 为 gateway 的机器将忽略残留 API key 或 claude.ai 登录，必须执行 /login；Bedrock、Vertex AI、Foundry 不受影响。",
+      "action": "相关机器需执行 /login 重新登录。",
+      "example": {
+        "lang": "bash",
+        "code": "/login",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.261-changed-11"
+      ],
+      "version": "2.1.261"
+    },
+    {
+      "title": "模型名称显示改进",
+      "category": "改进",
+      "detail": "/model 选择器和 VS Code 模型标签在可识别时显示模型名称，而非原始 Bedrock、Vertex AI 或网关 ID。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/model",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.261-improvements-16"
+      ],
+      "version": "2.1.261"
+    },
+    {
+      "title": "修复输入乱序与丢失",
+      "category": "修复",
+      "detail": "快速输入或按键重复时，键入或粘贴的字符不再偶尔顺序错乱或丢失。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.261-fixes-21"
+      ],
+      "version": "2.1.261"
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "6b11c02563e844105017276b2fc25da663b0b5c97232fee29925158213dc9b48"
+}

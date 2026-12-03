@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-27",
+  "versions": [
+    "2.1.248"
+  ],
+  "tldr": "新增受限模式与跨会话消息，修复缓存未命中、会话消失及多项稳定性问题。",
+  "highlights": [
+    {
+      "title": "新增受限模式",
+      "category": "新功能",
+      "detail": "`--restricted` 移除命令执行与 WebFetch 等内置工具，文件工具限制在工作目录内，拒绝 bypassPermissions，并忽略用户、项目和本地设置文件。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_RESTRICTED=1",
+        "caption": "配置示例"
+      },
+      "item_ids": [
+        "2.1.248-added-1"
+      ],
+      "version": "2.1.248"
+    },
+    {
+      "title": "跨会话消息传递",
+      "category": "新功能",
+      "detail": "同一机器上的 session 可通过 SendMessage/ListAgents 互相通信，支持 Bedrock、Vertex、Foundry 及禁用遥测场景。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.248-added-7"
+      ],
+      "version": "2.1.248"
+    },
+    {
+      "title": "修复每小时缓存未命中",
+      "category": "修复",
+      "detail": "OAuth token 刷新后工具定义被重新渲染，导致长 session 约每小时出现一次 prompt 缓存未命中并丢失扩展思考上下文。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.248-fixes-18"
+      ],
+      "version": "2.1.248"
+    },
+    {
+      "title": "修复桌面会话 30 天消失",
+      "category": "修复",
+      "detail": "对话记录清理现在会保留仍存在于应用中的桌面端 session；新增 `desktopSessionCleanupPeriodDays` 可限制该豁免。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.248-fixes-20"
+      ],
+      "version": "2.1.248"
+    },
+    {
+      "title": "减少敏感文件上传",
+      "category": "安全",
+      "detail": "`/ultrareview` 与云端 session 不再上传 `prod.env`、`*.tfvars` 的未提交修改，也不上传凭据文件的临时、交换和备份副本。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/ultrareview",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.248-fixes-40"
+      ],
+      "version": "2.1.248"
+    },
+    {
+      "title": "Workflow 描述大幅瘦身",
+      "category": "改进",
+      "detail": "Workflow 工具描述从约 5.7k tokens 降至约 1k，脚本编写参考移入内置 `workflow-authoring` skill，节省上下文。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.248-improvements-13"
+      ],
+      "version": "2.1.248"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "9ef84d07ee3f5ffde0f3daff27226bff7fba4a98b27f403b0c61675e55494b13"
+}

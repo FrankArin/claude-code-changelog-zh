@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "versions": [
+    "2.1.335"
+  ],
+  "tldr": "新增 claude mcp add --web、/access、/desktop 等多项功能，并修复大量问题。",
+  "highlights": [
+    {
+      "title": "远程 MCP 与 Tab 补全",
+      "category": "新功能",
+      "detail": "付费用户可用 claude mcp add --web 将远程 MCP 服务器添加为 claude.ai connector；/model、/effort、/mcp 等菜单支持 Tab 补全。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude mcp add --web",
+        "caption": "添加远程 MCP 服务器"
+      },
+      "item_ids": [
+        "2.1.335-added-1",
+        "2.1.335-added-2"
+      ],
+      "version": "2.1.335"
+    },
+    {
+      "title": "Linux 桌面与 /access",
+      "category": "新功能",
+      "detail": "Linux 桌面新增 /desktop 和 claude --desktop；/access 可查看账户加入的验证计划。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/desktop",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.335-added-6",
+        "2.1.335-added-12"
+      ],
+      "version": "2.1.335"
+    },
+    {
+      "title": "组织 MCP 策略收紧",
+      "category": "破坏性变更",
+      "detail": "Enterprise Admin Console 中关闭 Allow local MCP servers 后，本地 MCP 服务器将被停止，除非管理员允许列表明确列出。",
+      "action": "确认管理员允许列表已包含所需本地 MCP 服务器",
+      "example": null,
+      "item_ids": [
+        "2.1.335-changed-20"
+      ],
+      "version": "2.1.335"
+    },
+    {
+      "title": "自托管运行器需先更新",
+      "category": "破坏性变更",
+      "detail": "--git-ssh-rewrite 对 ssh.bitbucket.org 的覆盖范围变化，运行器密钥需能访问 bitbucket.org 仓库，否则会改用 https 克隆。",
+      "action": "在用户更新 CLI 前先更新自托管运行器",
+      "example": null,
+      "item_ids": [
+        "2.1.335-changed-25",
+        "2.1.335-changed-29"
+      ],
+      "version": "2.1.335"
+    },
+    {
+      "title": "macOS 计算机使用更严格",
+      "category": "改进",
+      "detail": "采用更新的安全规则，更多操作被拒绝、更多应用可访问权限减少；审批结束规则也调整为无操作 2 小时后结束。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.335-changed-17",
+        "2.1.335-changed-22"
+      ],
+      "version": "2.1.335"
+    },
+    {
+      "title": "关键修复",
+      "category": "修复",
+      "detail": "修复 ~/.claude.json 在磁盘 I/O 错误时被重置、VS Code 中 settings.json 被清空、以及恢复 session 后权限提示回复重复执行等问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.335-fixes-71",
+        "2.1.335-fixes-105",
+        "2.1.335-fixes-62"
+      ],
+      "version": "2.1.335"
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "0eecc550ea0e701baadd7113297b62b13b43b3a814d7548681ac60437b758a41"
+}

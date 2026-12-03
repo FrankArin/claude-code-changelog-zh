@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-26",
+  "versions": [
+    "2.1.247"
+  ],
+  "tldr": "新增反馈工具与成本优化命令，修复多项交互与稳定性问题。",
+  "highlights": [
+    {
+      "title": "新增反馈草稿工具",
+      "category": "新功能",
+      "detail": "会话出问题时 Claude 可起草反馈报告，经你审阅后用 /feedback 发送；可用 feedbackDrafts 设置关闭。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/feedback",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.247-added-1"
+      ],
+      "version": "2.1.247"
+    },
+    {
+      "title": "新增成本优化命令",
+      "category": "新功能",
+      "detail": "/claude-api cost-optimize 分析现有项目 API 开销，并逐项实施缓存、批处理、模型选择等可量化优化。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/claude-api cost-optimize",
+        "caption": "分析并实施成本优化"
+      },
+      "item_ids": [
+        "2.1.247-added-4"
+      ],
+      "version": "2.1.247"
+    },
+    {
+      "title": "自定义提示轮换",
+      "category": "新功能",
+      "detail": "spinnerTipsOverride 支持 id、text、cooldownSessions、priority 条目及 tipsFile、label，组织可轮换自有提示。",
+      "action": null,
+      "example": {
+        "lang": "json",
+        "code": "{id, text, cooldownSessions, priority}",
+        "caption": "配置示例"
+      },
+      "item_ids": [
+        "2.1.247-added-2"
+      ],
+      "version": "2.1.247"
+    },
+    {
+      "title": "修复方向键误选上一行",
+      "category": "修复",
+      "detail": "历史搜索、/config、/mcp、/skills、后台任务和 /model 中快速方向键加 Enter 不再作用于上一行。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/config",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.247-fixes-15"
+      ],
+      "version": "2.1.247"
+    },
+    {
+      "title": "修复超大输出撑爆会话",
+      "category": "修复",
+      "detail": "hook 或后台 agent 输出数 MB 错误时不再撑爆对话并卡在 Prompt is too long。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.247-fixes-17"
+      ],
+      "version": "2.1.247"
+    },
+    {
+      "title": "修复沙箱删除设置链接",
+      "category": "修复",
+      "detail": "Bash 沙箱清理不再删除由 nix/home-manager、stow 等 dotfile 管理的 ~/.claude/settings.json 符号链接。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.247-fixes-20"
+      ],
+      "version": "2.1.247"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "ef9d2ec9bbdd6421579d6c031b7cac3ca4975e12fb919f75408e207c08ed6f51"
+}

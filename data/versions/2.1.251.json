@@ -1,0 +1,623 @@
+{
+  "schema_version": 1,
+  "version": "2.1.251",
+  "date": "2026-08-28",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "850c4ee8487ffc45c7aa26129e15e5f757edbf67ecc1b523a7ac1cc91e1c3ff1",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:01:33+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.251-added-1",
+          "en": "Added `PreModelSwitch` and `PostModelSwitch` hook events (block, confirm, or annotate a model switch); `SessionStart` resume hooks now receive session staleness and the estimated re-cache cost",
+          "zh": "新增 `PreModelSwitch` 和 `PostModelSwitch` hook 事件（可阻止、确认或标注模型切换）；`SessionStart` 恢复 hook 现在会收到 session 陈旧程度和预估的重新缓存开销",
+          "hash": "d6d3878ad6b3072ad0bd4fac7116f91f23cdbeb5a3b08639bdb37572e29b1022",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-added-2",
+          "en": "Added live streaming of a foreground subagent's tool calls and results to Remote Control clients (background subagents, the default, still show status only)",
+          "zh": "新增将前台 subagent 的工具调用和结果实时流式传输到远程控制客户端（后台 subagent 为默认方式，仍只显示状态）",
+          "hash": "5b5775d7e2a1b874c15e3947ab535b3d5c643bd2af38a3210626cf512930cd73",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-added-3",
+          "en": "Added a Spend limit bar to `/usage` and a `rate_limits.spend_limit` status line field for developers behind a Claude apps gateway with spend limits",
+          "zh": "为 `/usage` 新增支出限额条，并为使用带支出限额的 Claude 应用网关的开发者新增 `rate_limits.spend_limit` 状态栏字段",
+          "hash": "51bf4f619f91ad6d063c0e94a02e4d30480c04cea301a33cb2e4cead3030a945",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-added-4",
+          "en": "Added a per-session prompt-cache line to `/cost` (hit ratio, misses, tokens re-cached, warm/cold) and a matching `prompt_cache` object for status line scripts",
+          "zh": "为 `/cost` 新增按 session 统计的 prompt 缓存行（命中率、未命中、重新缓存的 tokens、热/冷），并为状态栏脚本新增对应的 `prompt_cache` 对象",
+          "hash": "5e95af245e42c382a6581be70f3d13b9a3a5a510c44c9daae06e111874db334b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-added-5",
+          "en": "Added `attach`, `logs`, `stop`, `respawn`, and `rm` to `claude --help`; the `--resume` message for a running background session now names the exact `claude attach <id>` command",
+          "zh": "在 `claude --help` 中新增 `attach`、`logs`、`stop`、`respawn` 和 `rm`；对于正在运行的后台 session，`--resume` 的提示信息现在会给出确切的 `claude attach <id>` 命令",
+          "hash": "22db6b36b11c352e644ffb87833026e6edf834618167b57e41f3ffbf8199509b",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.251-changed-6",
+          "en": "Changed `/radio` to be available on Bedrock, Vertex AI, Foundry, and Claude Platform on AWS, and when telemetry is disabled",
+          "zh": "变更 `/radio`，使其在 Bedrock、Vertex AI、Foundry 和 AWS 上的 Claude Platform 可用，并在遥测禁用时也可用",
+          "hash": "c730475575fa1b320a042d5add725c454f3707e50b5341c7a815ebaa6278b9fd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-changed-7",
+          "en": "Changed Claude in Chrome so browser actions always go through Claude Code's permission checks, including in sessions with telemetry disabled, which previously used the Chrome extension's own prompts",
+          "zh": "变更 Chrome 中的 Claude，使浏览器操作始终经过 Claude Code 的权限检查，包括在遥测禁用的 session 中——此前这类 session 使用 Chrome 扩展自身的权限提示",
+          "hash": "bd093695163c150a870a2b942f1ea77be9149085b2ae8ed0303c42b06efbd876",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-changed-8",
+          "en": "Changed `CLAUDE_CODE_SUBAGENT_MODEL` to set the default subagent model rather than override everything: an agent definition's `model:` and an explicit per-spawn model now take precedence over it",
+          "zh": "变更 `CLAUDE_CODE_SUBAGENT_MODEL`，使其设置默认 subagent 模型而非覆盖一切：agent 定义中的 `model:` 和每次启动时显式指定的模型现在优先于它",
+          "hash": "3bd1e551ee1e9114716eb4ff2cf2dd7bd364a050a44821c3a6376fa04139c285",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-changed-9",
+          "en": "Changed the default commit trailer to `Co-Authored-By: Claude Code` when the active model isn't a recognized Claude model (e.g. third-party models behind a custom `ANTHROPIC_BASE_URL`)",
+          "zh": "当当前模型不是可识别的 Claude 模型时（例如自定义 `ANTHROPIC_BASE_URL` 后的第三方模型），将默认提交尾注变更为 `Co-Authored-By: Claude Code`",
+          "hash": "7659a80f758b075671c0ce224d28cd3d1755a2a3cd08f42b2450ea3a5ec5388c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-changed-10",
+          "en": "Changed the default model for seat-based Enterprise subscriptions to Opus 5, matching other premium plans",
+          "zh": "将按席位计费的 Enterprise 订阅的默认模型变更为 Opus 5，与其他高级套餐保持一致",
+          "hash": "a9285b1e443eddf9bb497eb2eb0b9393f80b529630a8b1f9794fe13de77c5aae",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-changed-11",
+          "en": "Changed `/effort` to save your default effort level per model, so each model keeps its own setting when you switch",
+          "zh": "变更 `/effort`，按模型保存默认 effort 级别，使每个模型在切换时保留各自的设置",
+          "hash": "54d886d04de1e11b1a9bd1eec7ef34c72b0eced8be1c9512cf2f0d5109d40a0b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-changed-12",
+          "en": "Changed analytics to no longer turn off before sign-in solely because managed settings force gateway login (or cannot be read); they stay off once signed in to the gateway or via `DISABLE_TELEMETRY`",
+          "zh": "变更分析功能，不再仅因托管设置强制网关登录（或无法读取）而在登录前关闭；登录网关后或通过 `DISABLE_TELEMETRY` 关闭后，分析功能保持关闭",
+          "hash": "70721d6901d5f28fc547c817f1a60a6207b25e66a3db59fec04ea78bf9e36039",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-changed-13",
+          "en": "Changed the footer PR badge on Bedrock, Vertex, and Foundry, and when telemetry is off, to call the GitHub API directly (via `gh auth token`, `GH_TOKEN`, or `GITHUB_TOKEN`) instead of `gh pr view`",
+          "zh": "变更 Bedrock、Vertex 和 Foundry 上以及遥测关闭时的页脚 PR 徽标，改为直接调用 GitHub API（通过 `gh auth token`、`GH_TOKEN` 或 `GITHUB_TOKEN`），而非 `gh pr view`",
+          "hash": "66b6654d8a3b54a8db35e0e8fa77a67521abffc7da71d3deafb4bfd04c24ae08",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-changed-14",
+          "en": "Changed how Bash command output files are created and read back when commands run in the sandbox, so a sandboxed command cannot redirect or replace them",
+          "zh": "变更命令在沙箱中运行时 Bash 命令输出文件的创建和读回方式，使沙箱中的命令无法重定向或替换这些文件",
+          "hash": "549356b2854d905bd844ed00e3b5cb22bc172cf34c8983d0b6229c88adcdb2c0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-changed-15",
+          "en": "Changed plugin/LSP install suggestions and the auto-mode default offer to wait until you've sent or cleared what you're typing, so the Enter that sends your prompt can't answer them",
+          "zh": "变更 plugin/LSP 安装建议和自动模式默认提示，改为等你发送或清空正在输入的内容后再显示，避免发送 prompt 的 Enter 键误答这些提示",
+          "hash": "997dd85fadae929c59dda53441d2744554d1702b701411d85368a2cbad2a495f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-changed-16",
+          "en": "Changed server-managed settings that terminate sandbox TLS, route sandbox traffic through your own proxy, inject credentials, or weaken sandbox isolation to require approval before they apply",
+          "zh": "变更服务器托管设置：终止沙箱 TLS、将沙箱流量路由到你自己的代理、注入凭据或削弱沙箱隔离的设置，现在需要批准后才能生效",
+          "hash": "f29f07cdbf562783b8f75a5a7117de274b63d1b735e591b9521dbbe8a4ea7614",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-changed-17",
+          "en": "Changed `ANTHROPIC_CUSTOM_HEADERS` from managed or project settings to require approval when it sets a credential, org/tenant, routing, or API-behavior header (e.g. `Authorization`, `Host`)",
+          "zh": "变更来自托管或项目设置的 `ANTHROPIC_CUSTOM_HEADERS`：当其设置凭据、组织/租户、路由或 API 行为相关请求头（如 `Authorization`、`Host`）时，需要批准",
+          "hash": "4b383bd79188879f1e50fad4fac9cc6cc62117c82f712306274e7d57df43639d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-changed-18",
+          "en": "Changed project-level `.claude/settings.json` `env` to no longer set `CLAUDE_CONFIG_DIR`, `CLAUDE_CODE_TMPDIR`, or `TMPDIR`/`TMP`/`TEMP`; set them in your shell, user, or managed settings instead",
+          "zh": "变更项目级 `.claude/settings.json` 的 `env`，不再设置 `CLAUDE_CONFIG_DIR`、`CLAUDE_CODE_TMPDIR` 或 `TMPDIR`/`TMP`/`TEMP`；请改为在 shell、用户或托管设置中设置它们",
+          "hash": "19de118f53be05c29d54fa4587ea2ff0e6f1ef583e4f047a99938ba42b51be5e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-changed-19",
+          "en": "Removed syntax highlighting for six rarely used languages (1c, gml, isbl, mathematica, maxima, sqf); the binary is 2.5 MB smaller",
+          "zh": "移除六种很少使用的语言（1c、gml、isbl、mathematica、maxima、sqf）的语法高亮；二进制文件缩小了 2.5 MB",
+          "hash": "85a1fede81fb395d95d4985e8985018290e52dcc3d58e28d9926ab12cbfdb42d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-changed-20",
+          "en": "\\[VSCode] Changed the Remote Control banner to a footer pill (shown while Remote Control is on or has failed) that opens the session on claude.ai/code; turn it on or off with `/remote-control`",
+          "zh": "\\[VSCode] 将远程控制横幅变更为页脚胶囊（在远程控制开启或失败时显示），点击可在 claude.ai/code 中打开该 session；用 `/remote-control` 开启或关闭",
+          "hash": "c0778143ea83438095170b0e491bab70ab55108a77caf532d1525213c061f1a0",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "10 improvements",
+      "heading_zh": "10 项改进",
+      "items": [
+        {
+          "id": "2.1.251-improvements-21",
+          "en": "Improved CPU usage during turns in interactive sessions by cutting redundant UI re-renders",
+          "zh": "改进交互式 session 中回合期间的 CPU 占用，减少冗余的 UI 重渲染",
+          "hash": "179d1639f4720bbbc46fc29ffbd9f805cf875a1a3ffab02568baa77eb6b0b626",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-improvements-22",
+          "en": "Improved install size: the native binary is about 5 MB smaller",
+          "zh": "改进安装体积：原生二进制文件缩小约 5 MB",
+          "hash": "9635742eb0b964969b684eab8e229033c8117523212f7d100346de143b4d76ca",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-improvements-23",
+          "en": "Improved cloud sessions: when the session's network proxy drops a connection during a Bash command, the tool result now names the host and reason instead of only \"connection reset\"",
+          "zh": "改进云端 session：当 session 的网络代理在 Bash 命令执行期间断开连接时，工具结果现在会指明主机和原因，而不再只显示“connection reset”",
+          "hash": "3b2d9dcfbb465896dde00b72d1b397e52d4b452a2d68bbe9312f26cea8d7a72c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-improvements-24",
+          "en": "Improved `/schedule` to explain that MCP servers configured in Claude Code can't be attached to cloud routines, instead of a bare \"No MCP connectors\" message",
+          "zh": "改进 `/schedule`：现在会说明在 Claude Code 中配置的 MCP 服务器无法附加到云端例程，而不再只显示“No MCP connectors”",
+          "hash": "5fe80458e1d81a1a9d2b9beb68d21220adeafc855b3341f948c21f96066abe14",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-improvements-25",
+          "en": "Improved framing of messages from your own subagents: Claude is told the sender is a worker inside this session, not an unrelated Claude session",
+          "zh": "改进来自自身 subagent 的消息表述：现在会告知 Claude，发送方是本 session 内的工作进程，而非无关的 Claude session",
+          "hash": "3f83efdccd5560599255aef84f8eb71c2b799ad8cdc3b6e9a285caf97ff59711",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-improvements-26",
+          "en": "Improved the prompt placeholder to read \"Message @name…\" while viewing a background subagent or fork transcript opened from the subagent panel or `/tasks`",
+          "zh": "改进 prompt 占位符：从 subagent 面板或 `/tasks` 打开后台 subagent 或 fork 记录时，占位符显示为“Message @name…”",
+          "hash": "25b524aa82f7b8d52476ce5cee600cddc829e2c1e42c7657aabddae10b40362f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-improvements-27",
+          "en": "Improved sanitization of MCP server names in error messages, menus, and command results",
+          "zh": "改进错误消息、菜单和命令结果中 MCP 服务器名称的清理",
+          "hash": "758cd229678a6e34fc5db69bbdd26698096ca474bb5ec2a725290f6f17285465",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-improvements-28",
+          "en": "Improved Amazon Bedrock session start under `CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST` (e.g. Claude Desktop): a session given a Bedrock model ID or ARN no longer waits for inference-profile discovery",
+          "zh": "改进 `CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST`（如 Claude Desktop）下 Amazon Bedrock session 的启动：指定 Bedrock 模型 ID 或 ARN 的 session 不再等待推理配置文件发现",
+          "hash": "74f179cba2327afafbc61966f50a349c375d06a3dc531c4a61bdb3a0fa71a289",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-improvements-29",
+          "en": "Improved the managed settings approval dialog to list only the settings that changed since you last approved them",
+          "zh": "改进托管设置审批对话框：现在只列出自上次批准以来发生变更的设置",
+          "hash": "8730794b08129454c0edb6339a9f0e741e592d0c5af44271ce21ab540ca93702",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-improvements-30",
+          "en": "Improved retry when the model's tool call is malformed: the broken output is now dropped from the retry context, including on Bedrock, Vertex, and Foundry",
+          "zh": "改进模型工具调用格式错误时的重试：损坏的输出现在会从重试上下文中移除，包括在 Bedrock、Vertex 和 Foundry 上",
+          "hash": "07e53c370998eb878acde59ef3a5d9aba838c417f436e1600c7dbc54e441fce0",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "41 bug fixes",
+      "heading_zh": "41 项修复",
+      "items": [
+        {
+          "id": "2.1.251-fixes-31",
+          "en": "Fixed file tools (Read, Write, Edit) following a symlink swapped inside the working directory after the permission check, which could read or write outside the approved location",
+          "zh": "修复文件工具（Read、Write、Edit）在权限检查后跟随工作目录内被替换的符号链接的问题，该问题可能导致在已批准位置之外读写",
+          "hash": "6bc0c3534fe2919e016ae379b5cc63de2c7a1b2e93f39e820c092fac7748643b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-fixes-32",
+          "en": "Fixed plugin commands declared in a marketplace entry being able to point outside the plugin directory; such paths are now rejected with a path-traversal error",
+          "zh": "修复 marketplace 条目中声明的 plugin 命令可指向 plugin 目录之外的问题；此类路径现在会以路径遍历错误被拒绝",
+          "hash": "5e5001ec505d2c02b9351c3770fe3f6140a1ab5f89453a636dc6f6cd26d1059b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-fixes-33",
+          "en": "Fixed project settings being able to enable detailed beta tracing or raw API body logging, and a lower-scope beta tracing endpoint bypassing an OTLP collector pinned by managed settings or a host app",
+          "zh": "修复项目设置可启用详细 beta 追踪或原始 API 请求体日志的问题，以及较低作用域的 beta 追踪端点可绕过由托管设置或宿主应用固定的 OTLP collector 的问题",
+          "hash": "4bede3bcf3521cf39de0b521ef38acefd768e20b61709ab0c45e499a56437206",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-fixes-34",
+          "en": "Fixed the Workflow tool reading (and quoting in errors) a `scriptPath` outside what the session may read before the permission check ran",
+          "zh": "修复 Workflow 工具在权限检查运行前读取（并在错误中引用）session 无权读取的 `scriptPath` 的问题",
+          "hash": "2d2d26de3dd03564626a3b053e0b4a2fb3b8149a52185bb023d91b1a378825ee",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-fixes-35",
+          "en": "Fixed Grep and Glob not applying `Read(...)` deny rules to files reached through a symlinked search path",
+          "zh": "修复 Grep 和 Glob 未对通过符号链接搜索路径访问的文件应用 `Read(...)` 拒绝规则的问题",
+          "hash": "695ab39b99dc92f8dd22c1cf87fd2ea4fcc947e94b4900f2910e35f24829a8bc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-fixes-36",
+          "en": "Fixed conversations getting stuck on \"text content blocks must be non-empty\" errors after a turn where the model produced only thinking",
+          "zh": "修复模型在某个回合仅产生思考内容后，对话卡在“text content blocks must be non-empty”错误的问题",
+          "hash": "ce43dde25e31738b5c9e591720df8bfb82b770fb3bf773709369ec7c05f81900",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-fixes-37",
+          "en": "Fixed the first launch on a fresh install starting in default mode instead of auto mode for accounts whose startup default is auto mode",
+          "zh": "修复全新安装首次启动时，对启动默认模式为自动模式的账号却以默认模式启动的问题",
+          "hash": "42723934d426ab8ce63aeb83a5123a88e67fa2a74fef9189d782e9f06dca8ecb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-fixes-38",
+          "en": "Fixed Opus 5 requests failing with \"effort … is not supported when thinking is disabled\" when effort was xhigh/max and thinking was turned off; effort is now sent as `high` in that case",
+          "zh": "修复当 effort 为 xhigh/max 且思考被关闭时，Opus 5 请求因“effort … is not supported when thinking is disabled”而失败的问题；此时 effort 现在以 `high` 发送",
+          "hash": "1f14745d37b449b72a3f570630e7bcad582ee394b3fb79a29eec6c7aa1355e42",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-fixes-39",
+          "en": "Fixed replying to a message Claude Desktop delivered from another session: `SendMessage` to that session id now delivers through Claude Desktop instead of failing with \"not reachable\"",
+          "zh": "修复回复 Claude Desktop 从另一 session 投递的消息的问题：向该 session id 发送 `SendMessage` 现在会通过 Claude Desktop 投递，而不再因“not reachable”失败",
+          "hash": "f81e52f127b9dc6b0196fd4d48cf6f3367501b803b7ecf11f0209dd57f600351",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-fixes-40",
+          "en": "Fixed TUI lag with many parallel subagents: per-second progress ticks now replace their predecessor instead of piling up in the transcript",
+          "zh": "修复大量并行 subagent 时 TUI 卡顿的问题：每秒进度更新现在会替换前一条，而不再在记录中堆积",
+          "hash": "97b659f8c82713edd5584821abd06c326abf553a954617b3ef2523cbec3858a2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-fixes-41",
+          "en": "Fixed agent teams: a teammate's final answer not reaching the team lead — it now arrives in the idle notification instead of a content-free \"available\" notice",
+          "zh": "修复 agent teams：队友的最终答复未送达团队负责人——现在会通过空闲通知送达，而不是只发一条无内容的“available”通知",
+          "hash": "148b349fa39d8dfd804c99435a45f7946ade33dcd0867e247977fe577f64b96f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-fixes-42",
+          "en": "Fixed background subagents being unable to reply to a message from an unnamed sibling or parent agent (`from` was the agent type, which is not an address)",
+          "zh": "修复后台 subagents 无法回复来自未命名同级或父 agent 的消息（`from` 是 agent 类型，不是地址）",
+          "hash": "ec43d336642cd2372383ead25e83985644d24cff3edd564d1e6269fffe341c11",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-fixes-43",
+          "en": "Fixed managed-settings `disableAutoMode` arriving mid-session not moving an already-running auto-mode session back to default mode",
+          "zh": "修复托管设置中的 `disableAutoMode` 在会话中途生效时，未将已在运行的自动模式 session 切回默认模式",
+          "hash": "3d08caeb59baa3ddc3120a33d422fcaa811dcf69856223ebbc2323c507c56c00",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-fixes-44",
+          "en": "Fixed a \"switch to Opus 1M for 5x more context\" tip that appeared even when the current Opus model already has a 1M context window",
+          "zh": "修复即使当前 Opus 模型已有 1M 上下文窗口，仍会显示“切换到 Opus 1M 获得 5 倍上下文”提示的问题",
+          "hash": "9639822edf540c482fcb1119687f3a034ba719d3ebe717a11b55926b1a86c420",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-fixes-45",
+          "en": "Fixed Claude apps gateway sessions treating a stored Anthropic profile (e.g. a Console sign-in) as active: listing it in `/status` and retrying gateway 401s with it, though requests never use it",
+          "zh": "修复 Claude 应用网关 session 将已存储的 Anthropic 配置文件（例如 Console 登录）视为活跃的问题：会在 `/status` 中列出它，并在网关返回 401 时用它重试，尽管请求从不使用它",
+          "hash": "8bb5f8b4c4873dc166f309200c77faac2828e2fdb4bc45fb96ba2cdbc255d1ba",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-fixes-46",
+          "en": "Fixed cloud sessions telling Claude the model had changed when the host was only setting the session's initial model",
+          "zh": "修复云 session 在主机仅设置 session 初始模型时，却告知 Claude 模型已变更的问题",
+          "hash": "7781a0d260cf159c7fd3931063f5cb795dd5d2af30b838813ce96ad266a47f5f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-fixes-47",
+          "en": "Fixed Remote Control reporting a failure when an organization's policy disables it; it now shows a single quiet notice instead",
+          "zh": "修复远程控制在组织策略禁用其时报告失败的问题；现在只显示一条静默提示",
+          "hash": "935cb0d7ce9aa854ba48a4f7e4f1e8e870685937da93b0f55124041442153a52",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-fixes-48",
+          "en": "Fixed `/mcp reconnect` on Remote Control showing a generic withheld-detail error instead of the real remedy when a server was disabled in another session",
+          "zh": "修复远程控制上的 `/mcp reconnect` 在服务器于另一 session 中被禁用时，显示笼统的隐藏详情错误而非真实解决办法的问题",
+          "hash": "713adbd18aa28d9e41fef8039315cd8b4b001ec9eba7c15b3dd1c5ca7675cd74",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-fixes-49",
+          "en": "Fixed `--input-format stream-json`: client-injected assistant tool calls sent without a message id were merged into the first one and their results lost, including when resuming older sessions",
+          "zh": "修复 `--input-format stream-json`：客户端注入的 assistant 工具调用在未带消息 id 发送时被合并到第一个调用中，导致其结果丢失，恢复旧 session 时也存在此问题",
+          "hash": "1d90c1ed9a50d660026fdb8041b2a131d07bf77e198bae99716e14833e2f3864",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-fixes-50",
+          "en": "Fixed session transcripts being silently overwritten when a directory change relocated a session onto an existing same-ID transcript",
+          "zh": "修复目录变更将 session 迁移到已存在的同 ID 记录时，session 记录被静默覆盖的问题",
+          "hash": "bf9ff0f9f322045f43e02f750d07b33297505505f4a0f8bb608d2c9f0dffc5e1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-fixes-51",
+          "en": "Fixed background sessions and their subagents being unable to edit files inside a git worktree they created with `git worktree add`",
+          "zh": "修复后台 session 及其 subagents 无法编辑其通过 `git worktree add` 创建的 git worktree 中的文件的问题",
+          "hash": "851e1e6bed77f253ede23aa06ba95bfc5b860e433d351a6172b8da3b8e34ced0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-fixes-52",
+          "en": "Fixed background sessions occasionally starting without any plugin skills (and staying that way) when another Claude Code process was refreshing the plugin marketplace at the same moment",
+          "zh": "修复当另一个 Claude Code 进程同时刷新 plugin marketplace 时，后台 session 偶尔在没有任何 plugin skills 的情况下启动（并一直如此）的问题",
+          "hash": "3f74065543ba49bd7cf23264ec691dc3608437d2027dd3960964086a13cfbe72",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-fixes-53",
+          "en": "Fixed selecting text in an opened background session inside tmux over SSH: it now copies to the tmux buffer like a foreground session instead of falling back to OSC 52",
+          "zh": "修复在 SSH 上的 tmux 中打开的后台 session 里选择文本的问题：现在会像前台 session 一样复制到 tmux 缓冲区，而不是回退到 OSC 52",
+          "hash": "231fa9b3f42cd00444dac007fa3d82910c701d1ae01e8e54b9bb30e14a0fd871",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-fixes-54",
+          "en": "Fixed SDK and cloud sessions hanging indefinitely when an SDK MCP server's handshake acknowledgment was lost; the wait now times out after 70 seconds and marks only that server failed",
+          "zh": "修复 SDK MCP 服务器的握手确认丢失时，SDK 和云 session 无限挂起的问题；现在等待会在 70 秒后超时，并仅将该服务器标记为失败",
+          "hash": "106837c9ef90dd1bd3777e73173b11390856e728569f9b5b86d533d7f3828c60",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-fixes-55",
+          "en": "Fixed self-hosted runner leaving a stuck session's Bash tool processes running after the session was force-stopped",
+          "zh": "修复自托管运行器在 session 被强制停止后，仍让卡住 session 的 Bash 工具进程继续运行的问题",
+          "hash": "fd2e0bdce5bbcae6fbfca1b9ef19ba204219522de85dcfddfd183ce9116550da",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-fixes-56",
+          "en": "Fixed `/usage-credits` for Team and Enterprise members whose admin set the org's usage-credit limit to \\$0: it now offers to ask the admin instead of saying a cap was reached",
+          "zh": "修复 `/usage-credits` 对管理员将组织用量额度上限设为 \\$0 的 Team 和 Enterprise 成员的问题：现在会提示联系管理员，而不是提示已达到上限",
+          "hash": "48b5ad1ccbcb873f4ffa708025e4b4c8c2b99bb9533d741fc7776b2580cb98d3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-fixes-57",
+          "en": "Fixed `--worktree --tmux` with a merge-request number on a gitlab.com origin trying a doomed GitHub-style fetch first instead of fetching the GitLab ref directly",
+          "zh": "修复在 gitlab.com 源上使用带合并请求编号的 `--worktree --tmux` 时，先尝试注定失败的 GitHub 风格拉取，而不是直接拉取 GitLab ref 的问题",
+          "hash": "ce1c4f9d26f4d0ad941491c2223d08bc45900ff60c525908b28580dc15d7042e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-fixes-58",
+          "en": "Fixed Ctrl+G failing with \"Emacs quit unexpectedly\" in background sessions for editors that open `/dev/tty`, such as `emacs -nw` and `micro`",
+          "zh": "修复后台 session 中 Ctrl+G 对会打开 `/dev/tty` 的编辑器（如 `emacs -nw` 和 `micro`）报“Emacs quit unexpectedly”的问题",
+          "hash": "8197e46679fa1ec3024e675200d9c6d561a947febb85b95f275fb4dd17e59ae8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-fixes-59",
+          "en": "Fixed an `additionalDirectories` entry containing a null byte crashing startup, or breaking `/add-dir` and later settings updates when it came from an SDK host, IDE, or hook; it is now skipped",
+          "zh": "修复 `additionalDirectories` 条目包含空字节时导致启动崩溃的问题，或当该条目来自 SDK 主机、IDE 或 hook 时破坏 `/add-dir` 及后续设置更新的问题；现在会跳过该条目",
+          "hash": "cdf4ff73d57bf0dea8ebaa5d69343e6e6c9bfee3506a2bb48af95ead801aad7f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-fixes-60",
+          "en": "Fixed the MCP server menu's copy shortcut: it now says how the sign-in URL was copied instead of always claiming success",
+          "zh": "修复 MCP 服务器菜单的复制快捷键：现在会说明登录 URL 是如何复制的，而不是始终声称成功",
+          "hash": "698a64a373eef20c9f1a39a2bea1328dc7173fced031b939056b213d769c588a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-fixes-61",
+          "en": "Fixed italic text (such as the session recap line) rendering as highlighted blocks in GNU screen and in tmux sessions using a `screen` terminal type",
+          "zh": "修复了在 GNU screen 以及使用 `screen` 终端类型的 tmux session 中，斜体文本（例如 session 回顾行）被渲染为高亮块的问题",
+          "hash": "f9f813c77592c24f49c124322f2777d0bc7848d7958048d75dc9691ed732f303",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-fixes-62",
+          "en": "Fixed `claude mcp add --header` and `claude mcp add-json` help text naming the wrong transports",
+          "zh": "修复了 `claude mcp add --header` 和 `claude mcp add-json` 的帮助文本中传输方式名称写错的问题",
+          "hash": "586314ec17a28879e1b39cb03adbbaa6ab5a5fcd3d5fa04e61d628268ff06c65",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-fixes-63",
+          "en": "Fixed `claude ultrareview` and `/ultrareview` waiting the full 30 minutes when the cloud session fails to start; they now stop early and report the reason",
+          "zh": "修复了云 session 启动失败时 `claude ultrareview` 和 `/ultrareview` 仍等待满 30 分钟的问题；现在会提前停止并报告原因",
+          "hash": "6e9adcce4bda55d625f0ad6f30d25130f01f23a6c5897368c6d24f559b92d8aa",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-fixes-64",
+          "en": "Fixed Bash permission checks auto-approving commands that assign an arithmetic expression to an integer shell variable (e.g. `OPTIND=1/0`, `RANDOM=2+2`); these now prompt for approval",
+          "zh": "修复了 Bash 权限检查会自动批准将算术表达式赋值给整数 shell 变量的命令（例如 `OPTIND=1/0`、`RANDOM=2+2`）的问题；现在这类命令会请求批准",
+          "hash": "ac077716b322c056496fcbcb2f9b468a2e047a0fbea833953353373a28b1e8dd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-fixes-65",
+          "en": "Fixed backgrounded sessions (`←`, `/background`, `--bg`) losing a Vertex/Bedrock gateway (`ANTHROPIC_*_BASE_URL` + `CLAUDE_CODE_SKIP_*_AUTH`) exported in the shell, so every request failed",
+          "zh": "修复了后台运行的 session（`←`、`/background`、`--bg`）会丢失在 shell 中导出的 Vertex/Bedrock 网关（`ANTHROPIC_*_BASE_URL` + `CLAUDE_CODE_SKIP_*_AUTH`），导致所有请求失败的问题",
+          "hash": "9abeb8e281c7c333054fde2422c9c7915c6b4a263a3992d3d909cb64eb8f3a50",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-fixes-66",
+          "en": "Fixed `claude --bg --model fable` on Max plans stopping to ask for usage credits while the interactive session on the same account still had Fable allowance",
+          "zh": "修复了 Max 套餐下 `claude --bg --model fable` 会停下来要求用量额度，而同一账户上的交互式 session 仍有 Fable 额度的问题",
+          "hash": "23458ec2b329b32b11ed4b05cf5dab20390b19db8967bb20cc03ddc9b6f96216",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-fixes-67",
+          "en": "Fixed the one-time \"make auto mode your default\" offer appearing in unattended sessions (e.g. agent-team teammate panes), where a stray keypress could accept it unread",
+          "zh": "修复了一次性“将自动模式设为默认”提示会出现在无人值守 session（例如 agent-team 队友窗格）中的问题，此前误按键可能会在未阅读的情况下接受该提示",
+          "hash": "c3dbeb701af363fe71c8203fc148c1888a99d54b9204565e3dece4c5578597c2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-fixes-68",
+          "en": "Fixed the managed-settings approval prompt re-appearing after signing in again to the same Claude apps gateway when the settings are unchanged",
+          "zh": "修复了在设置未变更的情况下，重新登录同一 Claude 应用网关后托管设置的批准提示会再次出现的问题",
+          "hash": "d7edf0bfe0b6558686bf67cc2b7f0fd8a6a4e5366f66d566ccc0e670d940aac2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-fixes-69",
+          "en": "Fixed disabled `/bug` and `/share` reporting that `/feedback` was disabled; tips, `/help`, and refusal messages no longer suggest `/feedback` when an org policy or env var turns it off",
+          "zh": "修复了已禁用的 `/bug` 和 `/share` 会报告 `/feedback` 已禁用的问题；当组织策略或环境变量关闭 `/feedback` 时，提示、`/help` 和拒绝消息不再建议使用 `/feedback`",
+          "hash": "50cfc89e316b83366e5f55067a74b929aabc545974fd8cb4b07a0ad2dfa97840",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-fixes-70",
+          "en": "Fixed cloud session creation advising GitHub setup after a transient GitHub connection failure — the message now says to retry instead",
+          "zh": "修复了 GitHub 连接出现临时故障后，云 session 创建会建议进行 GitHub 设置的问题——现在消息会提示重试",
+          "hash": "0fa1fa2afe25a93c10fadc1f1dce13cf74b39cc889638c16a610f23b93bb5cfa",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.251-fixes-71",
+          "en": "\\[VSCode] Fixed the sign-in screen's \"Bedrock, Foundry, or Vertex\" button opening the docs at the top of the page instead of the third-party provider setup section",
+          "zh": "\\[VSCode] 修复了登录界面的“Bedrock、Foundry 或 Vertex”按钮会打开页面顶部的文档，而不是第三方提供商设置部分的问题",
+          "hash": "5e8e37ca62430f6f93513ac121f4ec4b8fa3c7b684903d1a7740b91bbd8e1023",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增模型切换 hook 与缓存统计，收紧沙箱与权限安全，修复多项越权读写问题。",
+    "highlights": [
+      {
+        "title": "新增模型切换 hook",
+        "category": "新功能",
+        "detail": "新增 PreModelSwitch/PostModelSwitch 事件，可阻止、确认或标注模型切换；SessionStart 恢复 hook 会收到 session 陈旧程度与重新缓存开销。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.251-added-1"
+        ]
+      },
+      {
+        "title": "缓存与支出统计增强",
+        "category": "新功能",
+        "detail": "/cost 新增按 session 的 prompt 缓存行（命中率、未命中、重新缓存 tokens、热/冷），/usage 新增支出限额条，状态栏脚本可读取对应字段。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/usage",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.251-added-3",
+          "2.1.251-added-4"
+        ]
+      },
+      {
+        "title": "修复符号链接越权读写",
+        "category": "安全",
+        "detail": "文件工具在权限检查后不再跟随被替换的符号链接；Grep/Glob 对符号链接路径应用 Read 拒绝规则；plugin 命令路径遍历被拒绝。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.251-fixes-31",
+          "2.1.251-fixes-32",
+          "2.1.251-fixes-35"
+        ]
+      },
+      {
+        "title": "托管设置需批准生效",
+        "category": "安全",
+        "detail": "终止沙箱 TLS、路由到自有代理、注入凭据或削弱隔离的托管设置，以及涉及凭据/路由的 ANTHROPIC_CUSTOM_HEADERS，现在需批准后才生效。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "ANTHROPIC_CUSTOM_HEADERS",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.251-changed-16",
+          "2.1.251-changed-17"
+        ]
+      },
+      {
+        "title": "项目设置不再设临时目录",
+        "category": "破坏性变更",
+        "detail": "项目级 .claude/settings.json 的 env 不再设置 CLAUDE_CONFIG_DIR、CLAUDE_CODE_TMPDIR 或 TMPDIR/TMP/TEMP，依赖此配置的会话将受影响。",
+        "action": "将上述环境变量改到 shell、用户级或托管设置中配置。",
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CONFIG_DIR",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.251-changed-18"
+        ]
+      },
+      {
+        "title": "移除六种语言高亮",
+        "category": "破坏性变更",
+        "detail": "移除 1c、gml、isbl、mathematica、maxima、sqf 的语法高亮，二进制缩小 2.5 MB；查看这些文件时不再着色。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.251-changed-19"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

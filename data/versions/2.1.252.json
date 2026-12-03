@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "version": "2.1.252",
+  "date": "2026-08-31",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "6b50532deb3a6938bde6389a15e7f816149f16d3bf3a0153bebce8c4fbaa95e8",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:01:02+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.252-other-1",
+          "en": "Fixed Bash commands failing with \"task output swap refused (tasks dir moved or linked)\" on some Macs",
+          "zh": "修复部分 Mac 上 Bash 命令因“task output swap refused (tasks dir moved or linked)”而失败的问题",
+          "hash": "c1fbdb6a72f6c80c4f3e8f0e2264ca6424edab1c2282ae7e276482d1c2b62d04",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.252-other-2",
+          "en": "Fixed \"always allow\" not saving in a project that has no .claude/settings.local.json yet",
+          "zh": "修复在尚无 .claude/settings.local.json 的项目中“始终允许”无法保存的问题",
+          "hash": "e3a06acbd44638ec0510b47c184868c90bd07f93d4a9dd84cb4d146979ec6d36",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.252-other-3",
+          "en": "Fixed Remote Control sessions hosted by Claude Desktop or VS Code stalling for minutes after a tool finished when the connection to claude.ai was degraded",
+          "zh": "修复当与 claude.ai 的连接质量下降时，由 Claude Desktop 或 VS Code 托管的远程控制 session 在工具执行完毕后卡住数分钟的问题",
+          "hash": "8c36df7a64e734342762709ecce42a90f549a6fe1a7ebee5684102be2d3f8ee0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.252-other-4",
+          "en": "Fixed background task notifications with very large failure output (for example git errors on a full disk) making the conversation exceed the API request size limit",
+          "zh": "修复失败输出极大的后台任务通知（例如磁盘已满时的 git 错误）导致对话超出 API 请求大小限制的问题",
+          "hash": "b4d113c98ba015b4e690cb8995cdf6a740b3c20df8ef3e2e441088ea2108f35d",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "修复 Mac 上 Bash 失败、权限保存、远程会话卡顿及大输出超限等问题。",
+    "highlights": [
+      {
+        "title": "修复 Mac 上 Bash 命令失败",
+        "category": "修复",
+        "detail": "解决部分 Mac 上因任务目录被移动或链接导致 Bash 命令报“task output swap refused”而失败的问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.252-other-1"
+        ]
+      },
+      {
+        "title": "修复“始终允许”无法保存",
+        "category": "修复",
+        "detail": "在尚无 .claude/settings.local.json 的项目中，选择“始终允许”现在能正常写入权限设置。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.252-other-2"
+        ]
+      },
+      {
+        "title": "修复远程会话卡住",
+        "category": "修复",
+        "detail": "与 claude.ai 连接质量下降时，Desktop 或 VS Code 托管的远程控制会话不再在工具执行后卡住数分钟。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.252-other-3"
+        ]
+      },
+      {
+        "title": "修复大输出超出请求限制",
+        "category": "修复",
+        "detail": "失败输出极大的后台任务通知（如磁盘已满时的 git 错误）不再导致对话超出 API 请求大小限制。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.252-other-4"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

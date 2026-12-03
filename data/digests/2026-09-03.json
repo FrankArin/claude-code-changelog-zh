@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-03",
+  "versions": [
+    "2.1.260"
+  ],
+  "tldr": "新增差异面板与 /advisor 文本命令，修复权限规则与缓存问题，回退 2.1.259 的 Read 规则变更。",
+  "highlights": [
+    {
+      "title": "新增差异面板",
+      "category": "新功能",
+      "detail": "全屏模式下可在对话旁查看 Claude 编辑但尚未提交的改动，用 /diff 切换显示。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/diff",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.260-added-1"
+      ],
+      "version": "2.1.260"
+    },
+    {
+      "title": "无头 session 支持 /advisor",
+      "category": "新功能",
+      "detail": "桌面应用、远程控制及 -p/Agent SDK session 可用文本形式 /advisor 选择或关闭顾问模型。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/advisor",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.260-added-4"
+      ],
+      "version": "2.1.260"
+    },
+    {
+      "title": "回退 Read 规则变更",
+      "category": "改进",
+      "detail": "2.1.259 将 Read() 拒绝规则套用到 Bash 参数，导致 npm run build 等被误拒，现已回退。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "npm run build",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.260-changed-9"
+      ],
+      "version": "2.1.260"
+    },
+    {
+      "title": "修复括号路径权限规则",
+      "category": "修复",
+      "detail": "路径含括号的 Edit/Write/Read 规则此前被丢弃或被沙箱忽略，导致只读目录实际可写，现已修复。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.260-fixes-29"
+      ],
+      "version": "2.1.260"
+    },
+    {
+      "title": "修复无效正则阻断编辑",
+      "category": "修复",
+      "detail": "无法编译的文件权限规则曾使所有文件编辑报 Invalid regular expression，此类 deny 规则现仅保护字面路径。",
+      "action": null,
+      "example": {
+        "lang": "json",
+        "code": "[",
+        "caption": "配置示例"
+      },
+      "item_ids": [
+        "2.1.260-fixes-30"
+      ],
+      "version": "2.1.260"
+    },
+    {
+      "title": "! 命令在沙箱外运行",
+      "category": "改进",
+      "detail": "在 ! bash 模式下输入的命令即使启用严格沙箱也在沙箱外执行，效果等同于在自身终端输入。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.260-changed-17"
+      ],
+      "version": "2.1.260"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "4e9ac668d8d88ca51e01752f12dfd1144bd6d48dddf124f164fd615ef597d1d1"
+}

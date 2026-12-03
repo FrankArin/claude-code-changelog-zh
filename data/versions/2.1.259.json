@@ -1,0 +1,373 @@
+{
+  "schema_version": 1,
+  "version": "2.1.259",
+  "date": "2026-09-02",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "a014469d46e5b5509f5eef1d03678415f0e79ce74c9119c679d148024b670671",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:00:11+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.259-added-1",
+          "en": "Added `managedMcpServers` managed setting: organizations can provide HTTP/SSE MCP servers to every user (same entry shape as `.mcp.json`); entries that name a command to run are skipped",
+          "zh": "新增 `managedMcpServers` 托管设置：组织可为每位用户提供 HTTP/SSE MCP 服务器（条目结构与 `.mcp.json` 相同）；指定要运行命令的条目会被跳过",
+          "hash": "5672cfddd64ecacd5b71d26fe59e5830fd7b3ae9d60fb236ecba69dd531dddd5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.259-added-2",
+          "en": "Added `--permission-prompts none` for unattended headless hosts: anything that would prompt is denied automatically while the active permission mode (including auto mode) keeps deciding",
+          "zh": "新增 `--permission-prompts none`，用于无人值守的无头主机：任何本应弹出提示的操作都会被自动拒绝，同时当前权限模式（包括自动模式）仍继续做决策",
+          "hash": "790e0ef568d1792568598771b7da5c211f9c29340b3f805cda809a0378a52fdc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.259-added-3",
+          "en": "Added recognition of `glab mr create/merge/close/reopen/note/update` so GitLab merge requests show as `MR !N` in the collapsed tool summary and refresh the footer MR badge",
+          "zh": "新增对 `glab mr create/merge/close/reopen/note/update` 的识别，使 GitLab 合并请求在折叠的工具摘要中显示为 `MR !N`，并刷新页脚的 MR 徽标",
+          "hash": "2c6aaf021a23bad980e3fc048b98fec54403ea4261cdfb16132a092ba92645bb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.259-added-4",
+          "en": "Added `--json` to `claude plugin validate` for a machine-readable validation report",
+          "zh": "为 `claude plugin validate` 新增 `--json`，输出机器可读的校验报告",
+          "hash": "72a1a409d9ce1bfc9465d1b8c1503832304c05331bb9e3940f28600457ed35d9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.259-added-5",
+          "en": "\\[VSCode] Added an Active quick filter and a status filter menu (Needs input, Working, Completed) to the session list sidebar",
+          "zh": "\\[VSCode] 在 session 列表侧边栏新增“活跃”快速筛选和状态筛选菜单（需要输入、工作中、已完成）",
+          "hash": "4b4710d85ad4d6a760c617ee337dc06a45f1cc4363d1a639c092e7c0b5a4c0e2",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.259-changed-6",
+          "en": "Changed `allowedMcpServers` to govern only servers users add: a literal `managed-mcp.json` server your allowlist used to filter out now loads on upgrade; use `deniedMcpServers` to keep it off",
+          "zh": "变更 `allowedMcpServers`，使其仅管控用户添加的服务器：此前被允许列表过滤掉的 `managed-mcp.json` 中字面定义的服务器，升级后会加载；如需保持禁用，请使用 `deniedMcpServers`",
+          "hash": "0bf458bbb75a103797460f9eadffd409def869e7859b3e3094ebdc155a25a55c",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "5 improvements",
+      "heading_zh": "5 项改进",
+      "items": [
+        {
+          "id": "2.1.259-improvements-7",
+          "en": "Improved terminal resize and first-render performance for long responses by reusing text measurements",
+          "zh": "通过复用文本测量结果，改进长响应下的终端缩放和首次渲染性能",
+          "hash": "b7ab5f8e0935852760da4139d3cb8f80a5002e3391844f2aca15c53b356f7d0c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.259-improvements-8",
+          "en": "Improved `/workflows` agent detail: JSON outcomes are pretty-printed with syntax colors and real line breaks, and long outcomes fold behind an expand toggle",
+          "zh": "改进 `/workflows` 的 agent 详情：JSON 结果会以语法高亮和真实换行美化输出，过长的结果折叠在展开开关之后",
+          "hash": "f27f50988f5d3efaa6ea8187553864d98ad4111437f70e2cbdbc8c3525e07dcb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.259-improvements-9",
+          "en": "Improved headless/SDK session start: the first turn begins up to 50 ms sooner when MCP servers finish connecting",
+          "zh": "改进无头/SDK session 启动：当 MCP 服务器完成连接时，首轮对话最多提前 50 ms 开始",
+          "hash": "e58a9a724a212cf32b5a8e2977b5199e6a1f85c8e2338be610573d79614b43c6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.259-improvements-10",
+          "en": "Improved `/install-github-app` to explain it is GitHub-only and point to the GitLab CI/CD docs when run inside a GitLab repository",
+          "zh": "改进 `/install-github-app`：在 GitLab 仓库中运行时，会说明该命令仅适用于 GitHub，并指向 GitLab CI/CD 文档",
+          "hash": "7a1b5e9cbdb7d7db925c63c91f5cf0ba121dd92c3ac6f86593f8ce80975dd08d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.259-improvements-11",
+          "en": "Improved nested background subagent results to be saved in the parent subagent's transcript, so resumed subagents keep them and shared transcripts show the delivery",
+          "zh": "改进嵌套后台 subagent 结果的保存方式：结果会保存到父 subagent 的 transcript 中，使恢复后的 subagent 仍保留这些结果，共享 transcript 也能显示其投递",
+          "hash": "0cb8cdbdfce467f825ba34243c087becd3c58ac3ec849cc9b0c438032353c38d",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "26 bug fixes",
+      "heading_zh": "26 项修复",
+      "items": [
+        {
+          "id": "2.1.259-fixes-12",
+          "en": "Fixed concurrent sessions silently reverting each other's `~/.claude.json` changes — workspace trust no longer resets and MCP/project state is no longer lost when running many sessions at once",
+          "zh": "修复并发 session 会悄悄回滚彼此对 `~/.claude.json` 的修改的问题——同时运行多个 session 时，工作区信任不再被重置，MCP/项目状态也不再丢失",
+          "hash": "757976dbf226f2c2fe651e0697984d31aca6888d3164985f49d947ec82bd6dcc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.259-fixes-13",
+          "en": "Fixed a conversation whose thinking was rejected once being rejected again on every later turn",
+          "zh": "修复某次对话的 thinking 被拒绝一次后，后续每一轮都被再次拒绝的问题",
+          "hash": "45e8f56d659e47c318f960c6e5c6b9c76ce0ba1b6b7e193274c6eeba386b9160",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.259-fixes-14",
+          "en": "Fixed Bash `Read()` deny rules not covering files given as option values (`--ignore-revs-file=.env`, `-f.env`, `@file`), `git diff`/`git grep` file operands, or `cd DIR && cat FILE` compounds; `grep -r`/`cp -r` over a directory holding a denied file now asks",
+          "zh": "修复 Bash `Read()` 拒绝规则未覆盖作为选项值给出的文件（`--ignore-revs-file=.env`、`-f.env`、`@file`）、`git diff`/`git grep` 的文件操作数，或 `cd DIR && cat FILE` 复合命令的问题；对包含被拒绝文件的目录执行 `grep -r`/`cp -r` 时现在会询问",
+          "hash": "e2cbdb1684294f99dce2de32aef4e175abd381df0da3feb1b398258c178b87f4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.259-fixes-15",
+          "en": "Fixed the prompt cache being invalidated when the OAuth token refreshed in sessions with telemetry disabled",
+          "zh": "修复在禁用遥测的 session 中 OAuth token 刷新时 prompt 缓存失效的问题",
+          "hash": "36d3e1612128bae05e4db1308f814d35771b35cf9250bb3179c375fa670c8949",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.259-fixes-16",
+          "en": "Fixed fullscreen mode showing a blank conversation after a long turn with hundreds of tool calls",
+          "zh": "修复全屏模式在经历包含数百次工具调用的长轮次后显示空白对话的问题",
+          "hash": "29c1fe385ff8db23e4fd3d8b5a895b77c1a3885dec0bb0ce50e511c4947538bf",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.259-fixes-17",
+          "en": "Fixed auto mode running a turn on a model it doesn't support when a command or skill's frontmatter `model:` named one; the turn now keeps the session model",
+          "zh": "修复当命令或 skill 的 frontmatter `model:` 指定了自动模式不支持的模型时，自动模式仍在该模型上运行轮次的问题；该轮次现在会沿用 session 模型",
+          "hash": "08f3557a5ee9a67ad52f255ca7f13b300f98d6dc4ffbcd873cbed6fd58d6d7cf",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.259-fixes-18",
+          "en": "Fixed `CLAUDE_CODE_MAX_CONTEXT_TOKENS` being ignored for Vertex-style model IDs (`@YYYYMMDD` suffix) of model versions Claude Code doesn't recognize",
+          "zh": "修复对于 Claude Code 无法识别的模型版本，其 Vertex 风格模型 ID（`@YYYYMMDD` 后缀）会忽略 `CLAUDE_CODE_MAX_CONTEXT_TOKENS` 的问题",
+          "hash": "206d445fbbc769f037ab755c2105ee985c3ca45e66a83b09fb3342b61be24779",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.259-fixes-19",
+          "en": "Fixed the live output preview of a running shell command hiding its newest lines when an earlier line wrapped",
+          "zh": "修复运行中 shell 命令的实时输出预览在较早的行发生换行时隐藏最新行的问题",
+          "hash": "fe10dfe913a21b7d96af073a13c9366c575688bf8301055d856905e45c320cba",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.259-fixes-20",
+          "en": "Fixed a background GitHub connection check that ran on every launch for claude.ai users; the result is now remembered across launches",
+          "zh": "修复 claude.ai 用户每次启动都会运行后台 GitHub 连接检查的问题；检查结果现在会跨启动保留",
+          "hash": "c94565825fe95c13815b8f52cb76ffaad2e8b0bcd0f26f26a6310f1db4508e65",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.259-fixes-21",
+          "en": "Fixed `--resume` failing (and `--continue` opening an empty conversation) when a saved session contains an attachment entry with no payload",
+          "zh": "修复了已保存的 session 包含无 payload 的附件条目时，`--resume` 失败（以及 `--continue` 打开空对话）的问题",
+          "hash": "54e75786036d34832f9e094e883aef407fb0cb5e83316900b3fd18c2b3f9d0e5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.259-fixes-22",
+          "en": "Fixed frontmatter `model:` on custom commands and skills being ignored in interactive sessions",
+          "zh": "修复了自定义命令和 skills 上的 frontmatter `model:` 在交互式 session 中被忽略的问题",
+          "hash": "a7cd3d78325353460d2aedee963c2df490c5f2fdcad7336dff9233a8d10453d1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.259-fixes-23",
+          "en": "Fixed Artifact publishing failing once with an \"unexpected parameter `note`\" error in conversations continued from an older version",
+          "zh": "修复了从旧版本延续的对话中，Artifact 发布首次失败并报 \"unexpected parameter `note`\" 错误的问题",
+          "hash": "4a224b1fd5a19da06bfa7e9d5e500e048c3dc30d738e3b4194bde406ff0e7bf6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.259-fixes-24",
+          "en": "Fixed managed `forceRemoteSettingsRefresh` being ignored at startup when a policy helper configured by MDM or the managed settings file had already run",
+          "zh": "修复了当 MDM 或托管设置文件配置的策略辅助程序已运行后，托管的 `forceRemoteSettingsRefresh` 在启动时被忽略的问题",
+          "hash": "acc0b8dc9ea74d00834ccae8db135f18f411a10c83e241dbea40a27ee59660fa",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.259-fixes-25",
+          "en": "Fixed worktree isolation refusing hook-created worktrees on machines where `git rev-parse` fails with a message other than \"not a git repository\"",
+          "zh": "修复了在 `git rev-parse` 失败且错误信息不是 \"not a git repository\" 的机器上，worktree 隔离拒绝 hook 创建的 worktree 的问题",
+          "hash": "09bfe9d73ef891b751814c8ddfeb17959291c16abaafbfff0fd0e062c884a13f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.259-fixes-26",
+          "en": "Fixed OpenTelemetry metrics and events from cloud sessions missing the `user.email`, `organization.id`, and `user.account_uuid` attributes",
+          "zh": "修复了云 session 的 OpenTelemetry 指标和事件缺少 `user.email`、`organization.id` 和 `user.account_uuid` 属性的问题",
+          "hash": "43468f25e8e91606f4f6ce2a3841a5eaaa690aecadf1560c16a9d1e53eb9a86a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.259-fixes-27",
+          "en": "Fixed MCP servers that disconnect while their tools are being listed at startup showing as connected with no tools instead of reporting the error",
+          "zh": "修复了启动时在列出工具期间断开的 MCP 服务器显示为已连接但无工具、而非报告错误的问题",
+          "hash": "dab0c45e5bf580a31289467076c431bffaad9d22cfc88896b9c94b7f7b9b9d1b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.259-fixes-28",
+          "en": "Fixed the file edit permission dialog sometimes showing a changed line cut short with no indication",
+          "zh": "修复了文件编辑权限对话框有时显示被截断的变更行且无任何提示的问题",
+          "hash": "e81b2748f02c0eaf17af5ffdbbcb38df26b929a66c19ccebcdffe2fd03c0eab4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.259-fixes-29",
+          "en": "Fixed repository detection dropping a known repo identity after a transient git probe failure",
+          "zh": "修复了仓库检测在短暂的 git 探测失败后丢失已知仓库标识的问题",
+          "hash": "bdce856efb7559907c39861626a93b2253acf030808560256f0f5bc702d172ee",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.259-fixes-30",
+          "en": "Fixed managed settings silently going unenforced when the managed-settings file, a drop-in, the MDM plist, or the HKLM value cannot be parsed: Claude Code now refuses to start and names the source",
+          "zh": "修复了托管设置文件、drop-in、MDM plist 或 HKLM 值无法解析时，托管设置被静默地未强制执行的问题：Claude Code 现在会拒绝启动并指明来源",
+          "hash": "37f00cd74e5031fdee864ef82c79b783564fdc530edf52dd3a1a8147a2fc6fc9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.259-fixes-31",
+          "en": "Fixed Stop not actually stopping background agents and workflows in remote-control sessions: killed tasks now stay visible and re-stoppable until their processes exit",
+          "zh": "修复了 Stop 在远程控制 session 中未真正停止后台 agent 和 workflow 的问题：被终止的任务现在会保持可见且可再次停止，直到其进程退出",
+          "hash": "1c09a3eba9f29872a7f4c81ba248e8aed6f475e3e44178c0729ef45e292fe87b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.259-fixes-32",
+          "en": "Fixed resuming a workflow run while its previous stopped run was still exiting, which could run duplicate copies of its agents",
+          "zh": "修复了在上一次已停止的运行仍在退出时恢复 workflow 运行，可能导致其 agent 运行重复副本的问题",
+          "hash": "49bef00b242d177ae704e8b1c1498a498d437176d723f62487eac7457ea45f66",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.259-fixes-33",
+          "en": "Fixed marketplace repo URLs on github.com with a trailing slash or dangling `?`/`#` producing an unusable `.git` clone URL",
+          "zh": "修复了 github.com 上带尾部斜杠或悬空 `?`/`#` 的 marketplace 仓库 URL 生成不可用的 `.git` 克隆 URL 的问题",
+          "hash": "afbb0784bb898812d291fa223548c38a74db0ad4cfc85bbbba79016d81987a96",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.259-fixes-34",
+          "en": "Fixed blocking Stop hooks causing the turn after a block to lose the model's reasoning from that turn and, on some models, miss the prompt cache",
+          "zh": "修复了阻塞的 Stop hook 导致阻塞后的回合丢失该回合中模型的推理，并在某些模型上错过 prompt 缓存的问题",
+          "hash": "9fb2a9554217655a23bbe6b8f5bd957e1c2d17942ce85b0b0102e7dcc9e952dc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.259-fixes-35",
+          "en": "Fixed remote (claude.ai) sessions taking 60 seconds to start a turn after a browser-hosted MCP server's page had gone away",
+          "zh": "修复了在浏览器托管的 MCP 服务器页面已消失后，远程（claude.ai）session 启动回合耗时 60 秒的问题",
+          "hash": "7252d6e4b361bd3a1c932e899d2d61cb1263bf68f829c7069ccafb96caa2731e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.259-fixes-36",
+          "en": "Fixed worktree-isolated sessions refusing common Bash loops, xargs pipelines and launcher-wrapped commands that cannot reach the main checkout",
+          "zh": "修复了 worktree 隔离的 session 拒绝无法访问主检出的常见 Bash 循环、xargs 管道和启动器包装命令的问题",
+          "hash": "f883ee4673725356144de1439c9eb578450f7f6c9769207b08e6b6e81718bc9e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.259-fixes-37",
+          "en": "Fixed remote and scheduled sessions doing nothing after a connector-tool permission prompt was approved while the session was paused",
+          "zh": "修复了在 session 暂停期间批准 connector 工具权限提示后，远程和定时 session 无任何操作的问题",
+          "hash": "00ce9c77fd7f430d8e4e3bbf3c4beaf3d89b5ed6e2d1820d30bd319b454dc35f",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增托管 MCP 设置与无人值守权限模式，修复并发会话配置回滚等多项问题。",
+    "highlights": [
+      {
+        "title": "新增托管 MCP 服务器设置",
+        "category": "新功能",
+        "detail": "组织可通过 managedMcpServers 为每位用户下发 HTTP/SSE MCP 服务器，条目结构与 .mcp.json 相同；需要运行命令的条目会被跳过。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.259-added-1"
+        ]
+      },
+      {
+        "title": "新增无人值守权限模式",
+        "category": "新功能",
+        "detail": "--permission-prompts none 让本应弹出提示的操作自动拒绝，适合无头主机；当前权限模式仍继续做决策。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.259-added-2"
+        ]
+      },
+      {
+        "title": "allowedMcpServers 范围变更",
+        "category": "破坏性变更",
+        "detail": "allowedMcpServers 现在只管控用户添加的服务器；此前被它过滤掉的 managed-mcp.json 中定义的服务器升级后会加载。",
+        "action": "如需继续禁用这些服务器，请改用 deniedMcpServers 配置。",
+        "example": null,
+        "item_ids": [
+          "2.1.259-changed-6"
+        ]
+      },
+      {
+        "title": "修复并发会话配置回滚",
+        "category": "修复",
+        "detail": "多个会话同时运行时不再互相覆盖 ~/.claude.json，工作区信任不再被重置，MCP 与项目状态也不再丢失。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.259-fixes-12"
+        ]
+      },
+      {
+        "title": "修复 Bash 拒绝规则覆盖不足",
+        "category": "修复",
+        "detail": "Read() 拒绝规则现在覆盖选项值中的文件、git diff/git grep 的文件操作数及 cd && cat 复合命令；对含被拒文件的目录执行 grep -r/cp -r 会询问。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "git diff",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.259-fixes-14"
+        ]
+      },
+      {
+        "title": "托管设置解析失败拒绝启动",
+        "category": "修复",
+        "detail": "托管设置文件、drop-in、MDM plist 或 HKLM 值无法解析时不再静默跳过，Claude Code 会拒绝启动并指明来源。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.259-fixes-30"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

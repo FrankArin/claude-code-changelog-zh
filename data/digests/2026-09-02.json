@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-02",
+  "versions": [
+    "2.1.259"
+  ],
+  "tldr": "新增托管 MCP 设置与无人值守权限模式，修复并发会话配置回滚等多项问题。",
+  "highlights": [
+    {
+      "title": "新增托管 MCP 服务器设置",
+      "category": "新功能",
+      "detail": "组织可通过 managedMcpServers 为每位用户下发 HTTP/SSE MCP 服务器，条目结构与 .mcp.json 相同；需要运行命令的条目会被跳过。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.259-added-1"
+      ],
+      "version": "2.1.259"
+    },
+    {
+      "title": "新增无人值守权限模式",
+      "category": "新功能",
+      "detail": "--permission-prompts none 让本应弹出提示的操作自动拒绝，适合无头主机；当前权限模式仍继续做决策。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.259-added-2"
+      ],
+      "version": "2.1.259"
+    },
+    {
+      "title": "allowedMcpServers 范围变更",
+      "category": "破坏性变更",
+      "detail": "allowedMcpServers 现在只管控用户添加的服务器；此前被它过滤掉的 managed-mcp.json 中定义的服务器升级后会加载。",
+      "action": "如需继续禁用这些服务器，请改用 deniedMcpServers 配置。",
+      "example": null,
+      "item_ids": [
+        "2.1.259-changed-6"
+      ],
+      "version": "2.1.259"
+    },
+    {
+      "title": "修复并发会话配置回滚",
+      "category": "修复",
+      "detail": "多个会话同时运行时不再互相覆盖 ~/.claude.json，工作区信任不再被重置，MCP 与项目状态也不再丢失。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.259-fixes-12"
+      ],
+      "version": "2.1.259"
+    },
+    {
+      "title": "修复 Bash 拒绝规则覆盖不足",
+      "category": "修复",
+      "detail": "Read() 拒绝规则现在覆盖选项值中的文件、git diff/git grep 的文件操作数及 cd && cat 复合命令；对含被拒文件的目录执行 grep -r/cp -r 会询问。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "git diff",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.259-fixes-14"
+      ],
+      "version": "2.1.259"
+    },
+    {
+      "title": "托管设置解析失败拒绝启动",
+      "category": "修复",
+      "detail": "托管设置文件、drop-in、MDM plist 或 HKLM 值无法解析时不再静默跳过，Claude Code 会拒绝启动并指明来源。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.259-fixes-30"
+      ],
+      "version": "2.1.259"
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "30ab040ecba94a766b8609770b7e09560f2747ec303ade090e4105ad401c07be"
+}

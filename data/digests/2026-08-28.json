@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-28",
+  "versions": [
+    "2.1.251",
+    "2.1.250"
+  ],
+  "tldr": "2.1.251 新增模型切换 hook 与缓存/支出统计，并收紧沙箱与权限安全；含两项破坏性变更：项目设置不再设置临时目录、移除六种语言高亮。2.1.250 仅修复缺陷。",
+  "highlights": [
+    {
+      "title": "项目设置不再设置临时目录",
+      "category": "破坏性变更",
+      "detail": "项目级 .claude/settings.json 的 env 不再设置 CLAUDE_CONFIG_DIR、CLAUDE_CODE_TMPDIR 或 TMPDIR/TMP/TEMP，依赖此配置的会话将受影响。",
+      "action": "将上述环境变量改到 shell、用户级或托管设置中配置。",
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CONFIG_DIR",
+        "caption": "相关环境变量"
+      },
+      "version": "2.1.251",
+      "item_ids": [
+        "2.1.251-changed-18"
+      ]
+    },
+    {
+      "title": "移除六种语言高亮",
+      "category": "破坏性变更",
+      "detail": "移除 1c、gml、isbl、mathematica、maxima、sqf 的语法高亮，二进制缩小 2.5 MB；查看这些文件时不再着色。",
+      "action": null,
+      "example": null,
+      "version": "2.1.251",
+      "item_ids": [
+        "2.1.251-changed-19"
+      ]
+    },
+    {
+      "title": "托管设置需批准生效",
+      "category": "安全",
+      "detail": "终止沙箱 TLS、路由到自有代理、注入凭据或削弱隔离的托管设置，以及涉及凭据/路由的 ANTHROPIC_CUSTOM_HEADERS，现在需批准后才生效。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "ANTHROPIC_CUSTOM_HEADERS",
+        "caption": "相关环境变量"
+      },
+      "version": "2.1.251",
+      "item_ids": [
+        "2.1.251-changed-16",
+        "2.1.251-changed-17"
+      ]
+    },
+    {
+      "title": "修复符号链接越权读写",
+      "category": "安全",
+      "detail": "文件工具在权限检查后不再跟随被替换的符号链接；Grep/Glob 对符号链接路径应用 Read 拒绝规则；plugin 命令路径遍历被拒绝。",
+      "action": null,
+      "example": null,
+      "version": "2.1.251",
+      "item_ids": [
+        "2.1.251-fixes-31",
+        "2.1.251-fixes-32",
+        "2.1.251-fixes-35"
+      ]
+    },
+    {
+      "title": "新增模型切换 hook",
+      "category": "新功能",
+      "detail": "新增 PreModelSwitch/PostModelSwitch 事件，可阻止、确认或标注模型切换；SessionStart 恢复 hook 会收到 session 陈旧程度与重新缓存开销。",
+      "action": null,
+      "example": null,
+      "version": "2.1.251",
+      "item_ids": [
+        "2.1.251-added-1"
+      ]
+    },
+    {
+      "title": "缓存与支出统计增强",
+      "category": "新功能",
+      "detail": "/cost 新增按 session 的 prompt 缓存行（命中率、未命中、重新缓存 tokens、热/冷），/usage 新增支出限额条，状态栏脚本可读取对应字段。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/usage",
+        "caption": "命令示例"
+      },
+      "version": "2.1.251",
+      "item_ids": [
+        "2.1.251-added-3",
+        "2.1.251-added-4"
+      ]
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "1125307328d328bef8610bdd8518ddf47ab1e63e2993a60dab5b987fb6b3a7c1"
+}

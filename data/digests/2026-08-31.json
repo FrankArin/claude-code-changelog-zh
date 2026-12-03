@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-31",
+  "versions": [
+    "2.1.252"
+  ],
+  "tldr": "修复 Mac 上 Bash 失败、权限保存、远程会话卡顿及大输出超限等问题。",
+  "highlights": [
+    {
+      "title": "修复 Mac 上 Bash 命令失败",
+      "category": "修复",
+      "detail": "解决部分 Mac 上因任务目录被移动或链接导致 Bash 命令报“task output swap refused”而失败的问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.252-other-1"
+      ],
+      "version": "2.1.252"
+    },
+    {
+      "title": "修复“始终允许”无法保存",
+      "category": "修复",
+      "detail": "在尚无 .claude/settings.local.json 的项目中，选择“始终允许”现在能正常写入权限设置。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.252-other-2"
+      ],
+      "version": "2.1.252"
+    },
+    {
+      "title": "修复远程会话卡住",
+      "category": "修复",
+      "detail": "与 claude.ai 连接质量下降时，Desktop 或 VS Code 托管的远程控制会话不再在工具执行后卡住数分钟。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.252-other-3"
+      ],
+      "version": "2.1.252"
+    },
+    {
+      "title": "修复大输出超出请求限制",
+      "category": "修复",
+      "detail": "失败输出极大的后台任务通知（如磁盘已满时的 git 错误）不再导致对话超出 API 请求大小限制。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.252-other-4"
+      ],
+      "version": "2.1.252"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "09c18b0c03cf92328526bb8f55ee15271359686af629b5dbcab52d2387188359"
+}
