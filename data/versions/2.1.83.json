@@ -1,0 +1,652 @@
+{
+  "schema_version": 1,
+  "version": "2.1.83",
+  "date": "2026-03-25",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "8e70639a854ec76c03f4ee9d1da5fbaaeed4fc1d508668f46c4748b6d247fbf6",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T10:06:03+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.83-added-1",
+          "en": "Added `managed-settings.d/` drop-in directory alongside `managed-settings.json`, letting separate teams deploy independent policy fragments that merge alphabetically",
+          "zh": "新增 `managed-settings.d/` 投放目录，与 `managed-settings.json` 并列，让不同团队可以部署独立的策略片段，并按字母顺序合并",
+          "hash": "50ec3932a960b0bd78be1b62a24b0b262d91c8c64899bea97f2c241eb1e94925",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-added-2",
+          "en": "Added `CwdChanged` and `FileChanged` hook events for reactive environment management (e.g., direnv)",
+          "zh": "新增 `CwdChanged` 和 `FileChanged` hook 事件，用于响应式环境管理（例如 direnv）",
+          "hash": "242be07d6525d56ea497d79bccf3fe5ee098e0ec37c07438b5472871e28a1407",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-added-3",
+          "en": "Added `sandbox.failIfUnavailable` setting to exit with an error when sandbox is enabled but cannot start, instead of running unsandboxed",
+          "zh": "新增 `sandbox.failIfUnavailable` 设置：当沙箱已启用但无法启动时，以错误退出，而不是在无沙箱状态下运行",
+          "hash": "5b801d2d6b440916fe81774dfd48e65182bd74b507bba178e7667a3a1f1d2991",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-added-4",
+          "en": "Added `disableDeepLinkRegistration` setting to prevent `claude-cli://` protocol handler registration",
+          "zh": "新增 `disableDeepLinkRegistration` 设置，用于阻止注册 `claude-cli://` 协议处理器",
+          "hash": "dce5bd6304999a556d883f00a496d0777b2fea828ba90343cdb84000b0344dbb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-added-5",
+          "en": "Added `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1` to strip Anthropic and cloud provider credentials from subprocess environments (Bash tool, hooks, MCP stdio servers)",
+          "zh": "新增 `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1`，用于从子进程环境中清除 Anthropic 和云服务商的凭据（Bash 工具、hooks、MCP stdio 服务器）",
+          "hash": "45b5dc3a2e83bed129e285cc13bff117ddd3eca7eca1a42f2fb72f765bec9e29",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-added-6",
+          "en": "Added transcript search — press `/` in transcript mode (`Ctrl+O`) to search, `n`/`N` to step through matches",
+          "zh": "新增对话记录搜索——在对话记录模式（`Ctrl+O`）下按 `/` 搜索，按 `n`/`N` 在匹配项之间切换",
+          "hash": "5d84aced5e90b4c181a8ef4488f5c91b0928340f5c94f7f9b6cef8340cbbdf60",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-added-7",
+          "en": "Added `Ctrl+X Ctrl+E` as an alias for opening the external editor (readline-native binding; `Ctrl+G` still works)",
+          "zh": "新增 `Ctrl+X Ctrl+E` 作为打开外部编辑器的别名（readline 原生绑定；`Ctrl+G` 仍然可用）",
+          "hash": "1f1538c9e530a768725333631776808a9bfe630078cd9e194e95ac509da31236",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-added-8",
+          "en": "Added `CLAUDE_CODE_DISABLE_NONSTREAMING_FALLBACK` env var to disable the non-streaming fallback when streaming fails",
+          "zh": "新增 `CLAUDE_CODE_DISABLE_NONSTREAMING_FALLBACK` 环境变量，用于在流式传输失败时禁用非流式回退",
+          "hash": "6e09d84fc28a38aba9513a44e28cd50ca8d1580a05ed2e4cd46f52fdfc045ffe",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-added-9",
+          "en": "\\[VSCode] Added Esc-twice (or `/rewind`) to open a keyboard-navigable rewind picker",
+          "zh": "\\[VSCode] 新增连按两次 Esc（或 `/rewind`）打开可用键盘导航的回退选择器",
+          "hash": "02593071c5c45df010f6e242d2090d5c1682f8f655febb82dbeb13dfa9813b30",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.83-changed-10",
+          "en": "Pasted images now insert an `[Image #N]` chip at the cursor so you can reference them positionally in your prompt",
+          "zh": "粘贴的图片现在会在光标处插入 `[Image #N]` 标记，以便在 prompt 中按位置引用它们",
+          "hash": "24d5ca5bd0e69215a0c0535ad1791ef400dda32a6e44fa52a7ba568e88ac811b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-changed-11",
+          "en": "Agents can now declare `initialPrompt` in frontmatter to auto-submit a first turn",
+          "zh": "agents 现在可以在 frontmatter 中声明 `initialPrompt`，以自动提交首轮对话",
+          "hash": "1d47d4421e7e6915753d2bc91a28d0b95d2f19c5f96f172a502f2b4d0bc7a4e9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-changed-12",
+          "en": "`chat:killAgents` and `chat:fastMode` are now rebindable via `~/.claude/keybindings.json`",
+          "zh": "`chat:killAgents` 和 `chat:fastMode` 现在可通过 `~/.claude/keybindings.json` 重新绑定",
+          "hash": "31f08330b44812802d461521f23c1868a9d47352054b4d06fe748f1ec66df7e8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-changed-13",
+          "en": "Reduced `WebFetch` peak memory usage for large pages",
+          "zh": "降低 `WebFetch` 处理大页面时的峰值内存占用",
+          "hash": "8cda472acae43b21eadd5c9346e403cfd27b794a94a1d815c609bd365b6471b4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-changed-14",
+          "en": "Reduced scrollback resets in long sessions from once per turn to once per \\~50 messages",
+          "zh": "减少长 session 中的滚动缓冲区重置次数，从每轮一次改为约每 50 条消息一次",
+          "hash": "b8ffea45a69451054cd72a9fd2453ed2f1525f373d7188e6a6ffc5c2dc29a771",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-changed-15",
+          "en": "Faster `claude -p` startup with unauthenticated HTTP/SSE MCP servers (\\~600ms saved)",
+          "zh": "加快 `claude -p` 在未认证 HTTP/SSE MCP 服务器下的启动速度（约节省 600ms）",
+          "hash": "de348faa38156aa8235f3ce9948d4f8a683f170075ea0f8e79f4814b02c0cecf",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-changed-16",
+          "en": "Bash ghost-text suggestions now include just-submitted commands immediately",
+          "zh": "Bash 幽灵文本建议现在会立即包含刚刚提交的命令",
+          "hash": "d6768535e907bd94ab9fca8ebfcbb3801190266cde300fe1693801de466e4022",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-changed-17",
+          "en": "Increased non-streaming fallback token cap (21k → 64k) and timeout (120s → 300s local) so fallback requests are less likely to be truncated",
+          "zh": "提高非流式回退的 token 上限（21k → 64k）和超时时间（本地 120s → 300s），使回退请求更不容易被截断",
+          "hash": "40bfc7fecab4759ccde95d0b6bd6519f839a9ab06b41e263af9dd1d65de6cad1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-changed-18",
+          "en": "Interrupting a prompt before any response now automatically restores your input so you can edit and resubmit",
+          "zh": "在收到任何响应前中断 prompt 时，现在会自动恢复你的输入，以便编辑后重新提交",
+          "hash": "d8dff4fcc24c390437486fa2c566339d54630a63baa058c55e703fb1934a5fe0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-changed-19",
+          "en": "`/status` now works while Claude is responding, instead of being queued until the turn finishes",
+          "zh": "`/status` 现在可在 Claude 响应期间使用，而不再排队等待该轮结束",
+          "hash": "a6989928b2c79daa31bc64468876037d3f7eb37c80c61cee9da4f34e652c9c36",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-changed-20",
+          "en": "Plugin MCP servers that duplicate an org-managed connector are now suppressed instead of running a second connection",
+          "zh": "与组织管理的 connector 重复的 plugin MCP 服务器现在会被抑制，而不再建立第二个连接",
+          "hash": "7991b8ad1b3ef177949151cd2162e00ef6b5aae2e16d45204f8a672f64d5b4aa",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-changed-21",
+          "en": "Linux: respect `XDG_DATA_HOME` when registering the `claude-cli://` protocol handler",
+          "zh": "Linux：注册 `claude-cli://` 协议处理器时遵循 `XDG_DATA_HOME`",
+          "hash": "ccb1bd9398301ba30ae308503ce80fd9e8d1fddb0be5bb8d83948144e81f8a8c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-changed-22",
+          "en": "Changed \"stop all background agents\" keybinding from `Ctrl+F` to `Ctrl+X Ctrl+K` to stop shadowing readline forward-char",
+          "zh": "将“停止所有后台 agent”快捷键从 `Ctrl+F` 改为 `Ctrl+X Ctrl+K`，不再遮蔽 readline 的前移字符功能",
+          "hash": "d4dfb91ed7cbefb5cd6e2cb05d0ffece9f6470b8be66ba70b16bfa3f448f0ee8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-changed-23",
+          "en": "Deprecated `TaskOutput` tool in favor of using `Read` on the background task's output file path",
+          "zh": "弃用 `TaskOutput` 工具，改用 `Read` 读取后台任务的输出文件路径",
+          "hash": "ff603fcc69503f2ec17a32885110298f3be439bee08052084876e2d8fb928f3d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-changed-24",
+          "en": "Plugin options (`manifest.userConfig`) now available externally — plugins can prompt for configuration at enable time, with `sensitive: true` values stored in keychain (macOS) or protected credentials file (other platforms)",
+          "zh": "plugin 选项（`manifest.userConfig`）现已对外开放——plugin 可在启用时提示用户进行配置，`sensitive: true` 的值存储在钥匙串（macOS）或受保护的凭据文件（其他平台）中",
+          "hash": "c07240aff26c861249eaa17fee44079ae0d8270343a80d96c0a9062186548b11",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-changed-25",
+          "en": "Claude can now reference the on-disk path of clipboard-pasted images for file operations",
+          "zh": "Claude 现在可以引用剪贴板粘贴图片的磁盘路径以进行文件操作",
+          "hash": "4d29121126b47e9fb2c31c81e59992e2487bcb4673ca0267e48971deaa574f1a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-changed-26",
+          "en": "`Ctrl+L` now clears the screen and forces a full redraw — use this to recover when Cmd+K leaves the UI partially blank. Use `Ctrl+U` or double-Esc to clear prompt input.",
+          "zh": "`Ctrl+L` 现在会清屏并强制完整重绘——当 Cmd+K 导致 UI 部分空白时，可用此方式恢复。使用 `Ctrl+U` 或双击 Esc 清除 prompt 输入。",
+          "hash": "d57fef648a76c79edba25a352ae719925bf53887af260498fee2a6d47d0c39aa",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-changed-27",
+          "en": "`--bare -p` (SDK pattern) is \\~14% faster to the API request",
+          "zh": "`--bare -p`（SDK 模式）到达 API 请求的速度提升约 14%",
+          "hash": "a6c2643949d5d46df00c798d0a429c202114f330c0e4233b37a50896c13ec1cb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-changed-28",
+          "en": "Memory: `MEMORY.md` index now truncates at 25KB as well as 200 lines",
+          "zh": "Memory：`MEMORY.md` 索引现在除 200 行外，还会在 25KB 处截断",
+          "hash": "a5f963de030c65834f4a7f1521ac1444e920ced215a26afff696855914d99a9e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-changed-29",
+          "en": "Disabled `AskUserQuestion` and plan-mode tools when `--channels` is active",
+          "zh": "当 `--channels` 启用时，禁用 `AskUserQuestion` 和 plan 模式工具",
+          "hash": "aab2d2cb8b46566376e5e6ab66de08b31574763ccbdc27f0159077af27f12136",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-changed-30",
+          "en": "\\[VSCode] Spinner now turns red with \"Not responding\" when the backend hasn't responded for 60 seconds",
+          "zh": "\\[VSCode] 当后端 60 秒未响应时，加载指示器会变红并显示“Not responding”",
+          "hash": "750cd847117a89657ddb61af13ba7a6537b67139e7c457be2b4f85a8025289a4",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "5 improvements",
+      "heading_zh": "5 项改进",
+      "items": [
+        {
+          "id": "2.1.83-improvements-31",
+          "en": "Improved Bedrock SDK cold-start latency by overlapping profile fetch with other boot work",
+          "zh": "通过将 profile 获取与其他启动工作重叠，改进 Bedrock SDK 冷启动延迟",
+          "hash": "96d725102bce4b66f8c7ae3c38cdb253d32dcb1d0a76c7b28a44fbee13ffb024",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-improvements-32",
+          "en": "Improved `--resume` memory usage and startup latency on large sessions",
+          "zh": "改进大型 session 下 `--resume` 的内存占用和启动延迟",
+          "hash": "ac5fff125ff61202312f4e2951a9c899c468f3d206537f1f3ef86e5465857a3c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-improvements-33",
+          "en": "Improved plugin startup — commands, skills, and agents now load from disk cache without re-fetching",
+          "zh": "改进 plugin 启动——命令、skills 和 agents 现在从磁盘缓存加载，无需重新获取",
+          "hash": "d28a58a9541a4e45739021118b54f972eb4fb4c467d650f4c32ee0674e2f874a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-improvements-34",
+          "en": "Improved Remote Control session titles: AI-generated titles now appear within seconds of the first message",
+          "zh": "改进 Remote Control session 标题：AI 生成的标题现在会在首条消息后几秒内出现",
+          "hash": "fd706e47d80d36750819dc70041168996a4ea92e60a0ec085c09bf6f93b7b353",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-improvements-35",
+          "en": "Improved `WebFetch` to identify as `Claude-User` so site operators can recognize and allowlist Claude Code traffic via `robots.txt`",
+          "zh": "改进 `WebFetch`，使其标识为 `Claude-User`，以便站点运营者通过 `robots.txt` 识别并允许 Claude Code 流量",
+          "hash": "69ee7708d92dea735c4765245c93aa835ce768359deb735e173ff6d0bd5c659d",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "41 bug fixes",
+      "heading_zh": "41 项修复",
+      "items": [
+        {
+          "id": "2.1.83-fixes-36",
+          "en": "Fixed mouse tracking escape sequences leaking to shell prompt after exit",
+          "zh": "修复退出后鼠标跟踪转义序列泄漏到 shell prompt 的问题",
+          "hash": "ee952518245a0ff2f5e68d8535af32f1984c5998ba42c8ed9de9c6394ca02f0d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-fixes-37",
+          "en": "Fixed Claude Code hanging on exit on macOS",
+          "zh": "修复 Claude Code 在 macOS 上退出时卡住的问题",
+          "hash": "980758eda8407d692c53635d5352cc5ed60bbb0f4d71ebee9085dcdfe45c8a60",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-fixes-38",
+          "en": "Fixed screen flashing blank after being idle for a few seconds",
+          "zh": "修复空闲几秒后屏幕闪烁空白的问题",
+          "hash": "a2b77e71dd4dc99a37d5150262781d11e28ff99c489832be48c3edf482c56980",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-fixes-39",
+          "en": "Fixed a hang when diffing very large files with few common lines — diffs now time out after 5 seconds and fall back gracefully",
+          "zh": "修复对公共行很少的超大文件进行 diff 时卡住的问题——diff 现在会在 5 秒后超时并优雅回退",
+          "hash": "743521e8e8bb20126d797bcae4c7e7c1c39f0d02c3809a18fa0e452a84de8e57",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-fixes-40",
+          "en": "Fixed a 1–8 second UI freeze on startup when voice input was enabled, caused by eagerly loading the native audio module",
+          "zh": "修复启用语音输入时启动阶段 UI 冻结 1–8 秒的问题，原因是提前加载了原生音频模块",
+          "hash": "c1eda83e32bd2b13f155ca175b16ae9034eda9a2dbd9ff9a93b1e65b65a8d23f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-fixes-41",
+          "en": "Fixed a startup regression where Claude Code would wait \\~3s for claude.ai MCP config fetch before proceeding",
+          "zh": "修复启动回归问题：Claude Code 在继续之前会等待约 3 秒以获取 claude.ai MCP 配置",
+          "hash": "18e45dde39b85fb8421ed2c23948d6d888a317a012283e39080eae9766ebf053",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-fixes-42",
+          "en": "Fixed `--mcp-config` CLI flag bypassing `allowedMcpServers`/`deniedMcpServers` managed policy enforcement",
+          "zh": "修复 `--mcp-config` CLI 标志绕过 `allowedMcpServers`/`deniedMcpServers` 托管策略强制执行的问题",
+          "hash": "a978630e4a2b570a75cd92da8ef197af7bb8a76c0b3aa9ccf328688b089aa7d0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-fixes-43",
+          "en": "Fixed claude.ai MCP connectors (Slack, Gmail, etc.) not being available in single-turn `--print` mode",
+          "zh": "修复 claude.ai MCP connector（Slack、Gmail 等）在单轮 `--print` 模式下不可用的问题",
+          "hash": "1edb13ace1af9232825a005c54edbe025839355ba345304beb680931bb03ae5d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-fixes-44",
+          "en": "Fixed `caffeinate` process not properly terminating when Claude Code exits, preventing Mac from sleeping",
+          "zh": "修复 Claude Code 退出时 `caffeinate` 进程未正确终止、导致 Mac 无法休眠的问题",
+          "hash": "ecee212575271127848e25fdb10953fba393c932f3599498cd1e08caec2a305a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-fixes-45",
+          "en": "Fixed bash mode not activating when tab-accepting `!`-prefixed command suggestions",
+          "zh": "修复通过 Tab 接受以 `!` 为前缀的命令建议时 bash 模式未激活的问题",
+          "hash": "3814659e934a80e1301d2eae91e130d44f1373222e207cfe6d4b728b0b2f8713",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-fixes-46",
+          "en": "Fixed stale slash command selection showing wrong highlighted command after navigating suggestions",
+          "zh": "修复在建议列表中导航后，过期的斜杠命令选择显示错误高亮命令的问题",
+          "hash": "8b0524fa8cfc9a727322fd5247d25ccee13e55429ce1251317ca5beb651e556d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-fixes-47",
+          "en": "Fixed `/config` menu showing both the search cursor and list selection at the same time",
+          "zh": "修复 `/config` 菜单同时显示搜索光标和列表选中项的问题",
+          "hash": "e8febb7d9cd0170d97ddcc115a2a011daec40163ea8d8cfd40ec22ea5aae4eda",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-fixes-48",
+          "en": "Fixed background subagents becoming invisible after context compaction, which could cause duplicate agents to be spawned",
+          "zh": "修复后台 subagent 在上下文压缩后变为不可见、可能导致重复生成 agent 的问题",
+          "hash": "d08ceb8a6d4fd74948736e3f20e9064c3a7efbecff800057f70e6b6f4f0cb461",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-fixes-49",
+          "en": "Fixed background agent tasks staying stuck in \"running\" state when git or API calls hang during cleanup",
+          "zh": "修复清理期间 git 或 API 调用挂起时，后台 agent 任务卡在“running”状态的问题",
+          "hash": "34d131fa55d651e36f6890818a0b434801a40f25bdd37cb114a53a53803e916f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-fixes-50",
+          "en": "Fixed `--channels` showing \"Channels are not currently available\" on first launch after upgrade",
+          "zh": "修复升级后首次启动时 `--channels` 显示“Channels are not currently available”的问题",
+          "hash": "213caf63893801461dd78920725a006779dbdb766e0295c91564dfae7477f1ed",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-fixes-51",
+          "en": "Fixed uninstalled plugin hooks continuing to fire until the next session",
+          "zh": "修复已卸载 plugin 的 hook 在下一个 session 之前仍会触发的问题",
+          "hash": "0b56e0e1a0fca0f70b5d855ddb686ed613a5130ac0b6468dabf162fff7a60c34",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-fixes-52",
+          "en": "Fixed queued commands flickering during streaming responses",
+          "zh": "修复流式响应期间排队命令闪烁的问题",
+          "hash": "dd88e99aeee4433f531be9728b531dcb685b14c11ff31a6f49326f763320cd6c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-fixes-53",
+          "en": "Fixed slash commands being sent to the model as text when submitted while a message is processing",
+          "zh": "修复在处理消息期间提交斜杠命令时，命令被作为文本发送给模型的问题",
+          "hash": "32c5726c4a50521315ba25b692def93b7db817114e197eea46070760902c92eb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-fixes-54",
+          "en": "Fixed scrollback jumping when collapsed read/search groups finish after scrolling offscreen",
+          "zh": "修复折叠的读取/搜索分组在滚出屏幕后完成时，回滚缓冲区跳转的问题",
+          "hash": "8962b38461496dba99ead103650a5793313d36466877a0cf57722ae20a441ef5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-fixes-55",
+          "en": "Fixed scrollback jumping to top when the model starts or stops thinking",
+          "zh": "修复模型开始或停止思考时回滚缓冲区跳到顶部的问题",
+          "hash": "c066a7823b19a0e546f1867f7bd34bfa4f959c02e201d27dc0ebeaf2b9ce933b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-fixes-56",
+          "en": "Fixed SDK session history loss on resume caused by hook progress/attachment messages forking the parentUuid chain",
+          "zh": "修复因 hook 进度/附件消息分叉 parentUuid 链而导致 SDK session 恢复时历史丢失的问题",
+          "hash": "271bb0c64fa9fa42275fc96941b99774010ddacefaded0ec8bf389dcb0a07221",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-fixes-57",
+          "en": "Fixed copy-on-select not firing when you release the mouse outside the terminal window",
+          "zh": "修复在终端窗口外释放鼠标时选中即复制未触发的问题",
+          "hash": "3f8eadf299c19224aa423514ceefca4497fdbac21f9d26977a93893b0b258f7e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-fixes-58",
+          "en": "Fixed ghost characters appearing in height-constrained lists when items overflow",
+          "zh": "修复高度受限列表中条目溢出时出现幽灵字符的问题",
+          "hash": "ac00126d4540dbaca574941bcca0fc5058fd1e043c08325131250fe5628a8fe6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-fixes-59",
+          "en": "Fixed `Ctrl+B` interfering with readline backward-char at an idle prompt — it now only fires when a foreground task can be backgrounded",
+          "zh": "修复 `Ctrl+B` 在空闲 prompt 下干扰 readline 向后移动字符的问题——现在仅当前台任务可转入后台时才会触发",
+          "hash": "a7372fb86a3ae2c9ae79440c5c1c2a7650742d8a07c6cb3da2b03e70b59914e4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-fixes-60",
+          "en": "Fixed tool result files never being cleaned up, ignoring the `cleanupPeriodDays` setting",
+          "zh": "修复工具结果文件从不清理、忽略 `cleanupPeriodDays` 设置的问题",
+          "hash": "4fa42ef1c94f9911a931a2f33360a370be934e6b94e659ae7281a0f22ed1a656",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-fixes-61",
+          "en": "Fixed space key being swallowed for up to 3 seconds after releasing voice hold-to-talk",
+          "zh": "修复松开语音按住说话后空格键最长 3 秒内无响应的问题",
+          "hash": "77855851f3ffe0c784bb158e294f823c358a916ac6d8753696d3c8d74b8cdedc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-fixes-62",
+          "en": "Fixed ALSA library errors corrupting the terminal UI when using voice mode on Linux without audio hardware (Docker, headless, WSL1)",
+          "zh": "修复在无音频硬件的 Linux 环境（Docker、无头环境、WSL1）中使用语音模式时，ALSA 库错误破坏终端 UI 的问题",
+          "hash": "bbeb4e0f7a14c4722ba22219aeee22cf531b757feed1fdbe5feb76ec347d93c8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-fixes-63",
+          "en": "Fixed voice mode SoX detection on Termux/Android where spawning `which` is kernel-restricted",
+          "zh": "修复在 Termux/Android 上因内核限制无法启动 `which` 导致语音模式 SoX 检测失败的问题",
+          "hash": "d969debff52a4dffb9e143ae8c62069890f14067540b7d6c10c8b682680b1ba5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-fixes-64",
+          "en": "Fixed Remote Control sessions showing as Idle in the web session list while actively running",
+          "zh": "修复 Remote Control session 正在运行时在网页版 session 列表中显示为空闲的问题",
+          "hash": "8d01e5faf8e601953c1067dc07a4e3d28092081736d3b5826f1128c3864e74c8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-fixes-65",
+          "en": "Fixed footer navigation selecting an invisible Remote Control pill in config-driven mode",
+          "zh": "修复配置驱动模式下底部导航选中不可见的 Remote Control 胶囊按钮的问题",
+          "hash": "8c967b440da9a550777ff1fafe82f81bef5b5ed6c8d1bf2871c862f62d0b15d3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-fixes-66",
+          "en": "Fixed memory leak in remote sessions where tool use IDs accumulate indefinitely",
+          "zh": "修复远程 session 中工具使用 ID 无限累积导致的内存泄漏",
+          "hash": "8d8af99a26e12d409926cf41d426a4c5f3ed7f5297646d22aaa802af0c77c50e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-fixes-67",
+          "en": "Fixed API 400 error when a pasted image was queued during a failing tool call",
+          "zh": "修复在工具调用失败期间将粘贴的图片加入队列时出现 API 400 错误的问题",
+          "hash": "764cf3c5b40dd1f1ff10732cd991791a4fd1644dd4532112dbd6224d4bf0f754",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-fixes-68",
+          "en": "Fixed MCP tool calls hanging indefinitely when an SSE connection drops mid-call and exhausts its reconnection attempts",
+          "zh": "修复 SSE 连接在调用中途断开且重连尝试耗尽时 MCP 工具调用无限挂起的问题",
+          "hash": "dfc367f5501a51ccb8c60faf189e60b417a51a870b3cf644d0eea5d6da2b039b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-fixes-69",
+          "en": "Fixed Remote Control session titles showing raw XML when a background agent completed before the first user message",
+          "zh": "修复后台 agent 在首条用户消息之前完成时 Remote Control session 标题显示原始 XML 的问题",
+          "hash": "d9f2421b77f2616f7bbae573c202508bc11446d2136816774eb53bfe2ccc6bac",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-fixes-70",
+          "en": "Fixed remote sessions forgetting conversation history after a container restart due to progress-message gaps in the resumed transcript chain",
+          "zh": "修复容器重启后远程 session 因恢复的对话记录链中进度消息缺失而丢失对话历史的问题",
+          "hash": "e11a3a97ff6c76acaf388c09a8d140f1f37f27775f9613e15a5527ccaf9a1ed0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-fixes-71",
+          "en": "Fixed remote sessions requiring re-login on transient auth errors instead of retrying automatically",
+          "zh": "修复远程 session 遇到临时认证错误时要求重新登录而非自动重试的问题",
+          "hash": "66604e0b44e7eeffe99edda02d4c6ac1200f26943ab8c4ff85a235d551b1d939",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-fixes-72",
+          "en": "Fixed `rg ... | wc -l` and similar piped commands hanging and returning `0` in sandbox mode on Linux",
+          "zh": "修复 Linux 沙箱模式下 `rg ... | wc -l` 等管道命令挂起并返回 `0` 的问题",
+          "hash": "5720678bf2155d0e794b93318bc6e1facbb272be836122ba926b89268ed66c05",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-fixes-73",
+          "en": "Fixed voice input hold-to-talk not activating when a CJK IME inserts a full-width space",
+          "zh": "修复 CJK 输入法插入全角空格时语音输入按住说话无法激活的问题",
+          "hash": "e60daf0850452445f73143696bed5e87c96cd98861d1c6387cf16bc2de0a8f34",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-fixes-74",
+          "en": "Fixed `--worktree` hanging silently when the worktree name contained a forward slash",
+          "zh": "修复 worktree 名称包含正斜杠时 `--worktree` 静默挂起的问题",
+          "hash": "989684dfa0efaaf3cfcba49dd87a77074f8e3d1c77243d1fa15516840c983f42",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-fixes-75",
+          "en": "\\[VSCode] Fixed session history not loading correctly when reopening a session via URL or after restart",
+          "zh": "\\[VSCode] 修复通过 URL 重新打开 session 或重启后 session 历史加载不正确的问题",
+          "hash": "db3ef43f42e1ab038dc27a4cee3c92ff361dbf3954e07517a4c543c7cab05d8a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.83-fixes-76",
+          "en": "\\[VSCode] Fixed \"Fork conversation from here\" and rewind actions failing silently after the session cache goes stale",
+          "zh": "\\[VSCode] 修复 session 缓存过期后“Fork conversation from here”和回退操作静默失败的问题",
+          "hash": "27fba549e0c34242e4cc345663fceceddce97c09f483c63372686a6ae3011b9f",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增托管策略目录、hook 事件与多项设置，并修复大量稳定性与性能问题。",
+    "highlights": [
+      {
+        "title": "托管策略片段目录",
+        "category": "新功能",
+        "detail": "新增 `managed-settings.d/` 目录，可与 `managed-settings.json` 并列部署，按字母顺序合并，便于多团队分发独立策略。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.83-added-1"
+        ]
+      },
+      {
+        "title": "新增 hook 与沙箱设置",
+        "category": "新功能",
+        "detail": "新增 `CwdChanged`/`FileChanged` hook 事件支持 direnv 等响应式环境；新增 `sandbox.failIfUnavailable`，沙箱无法启动时直接报错而非无沙箱运行。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.83-added-2",
+          "2.1.83-added-3"
+        ]
+      },
+      {
+        "title": "子进程凭据清除",
+        "category": "安全",
+        "detail": "设置 `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1` 可从 Bash 工具、hooks、MCP stdio 服务器的子进程环境中清除 Anthropic 与云厂商凭据。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1",
+          "caption": "配置示例"
+        },
+        "item_ids": [
+          "2.1.83-added-5"
+        ]
+      },
+      {
+        "title": "MCP 策略绕过修复",
+        "category": "安全",
+        "detail": "修复 `--mcp-config` 标志绕过 `allowedMcpServers`/`deniedMcpServers` 托管策略的问题，策略现在会被强制执行。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.83-fixes-42"
+        ]
+      },
+      {
+        "title": "快捷键变更与工具弃用",
+        "category": "破坏性变更",
+        "detail": "“停止所有后台 agent”快捷键由 `Ctrl+F` 改为 `Ctrl+X Ctrl+K`；`TaskOutput` 工具弃用，改用 `Read` 读取后台任务输出文件。",
+        "action": "更新自定义键位绑定，并将依赖 TaskOutput 的脚本改为读取输出文件路径。",
+        "example": null,
+        "item_ids": [
+          "2.1.83-changed-22",
+          "2.1.83-changed-23"
+        ]
+      },
+      {
+        "title": "性能与稳定性修复",
+        "category": "修复",
+        "detail": "修复 macOS 退出卡顿、caffeinate 未终止导致无法休眠、鼠标转义序列泄漏、超大文件 diff 卡住、语音模式启动冻结及多项回滚缓冲区跳动问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.83-fixes-37",
+          "2.1.83-fixes-44",
+          "2.1.83-fixes-36",
+          "2.1.83-fixes-39",
+          "2.1.83-fixes-40"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

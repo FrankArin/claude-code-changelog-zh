@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "date": "2026-03-18",
+  "versions": [
+    "2.1.79"
+  ],
+  "tldr": "新增 Console 登录与远程控制，修复 -p 挂起、Ctrl+C 失效等问题并降低内存占用。",
+  "highlights": [
+    {
+      "title": "新增 Console 认证登录",
+      "category": "新功能",
+      "detail": "claude auth login 支持 --console，可直接用 Anthropic Console 的 API 计费方式完成认证。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude auth login",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.79-added-1"
+      ],
+      "version": "2.1.79"
+    },
+    {
+      "title": "VSCode 远程控制会话",
+      "category": "新功能",
+      "detail": "新增 /remote-control，可将当前 session 桥接到 claude.ai/code，从浏览器或手机继续工作。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/remote-control",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.79-added-3"
+      ],
+      "version": "2.1.79"
+    },
+    {
+      "title": "插件种子目录支持多个",
+      "category": "改进",
+      "detail": "CLAUDE_CODE_PLUGIN_SEED_DIR 现可用平台路径分隔符（Unix 为 :，Windows 为 ;）指定多个种子目录。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_PLUGIN_SEED_DIR",
+        "caption": "相关环境变量"
+      },
+      "item_ids": [
+        "2.1.79-changed-4"
+      ],
+      "version": "2.1.79"
+    },
+    {
+      "title": "修复 -p 子进程挂起与中断",
+      "category": "修复",
+      "detail": "修复 claude -p 在无显式 stdin 的子进程中挂起（如 Python subprocess.run），以及打印模式下 Ctrl+C 不生效。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude -p",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.79-fixes-8",
+        "2.1.79-fixes-9"
+      ],
+      "version": "2.1.79"
+    },
+    {
+      "title": "降低启动内存与超时保护",
+      "category": "改进",
+      "detail": "启动内存占用降低约 18MB；非流式 API 回退每次尝试设 2 分钟超时，避免 session 无限挂起。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.79-improvements-6",
+        "2.1.79-improvements-7"
+      ],
+      "version": "2.1.79"
+    },
+    {
+      "title": "多项交互与配置修复",
+      "category": "修复",
+      "detail": "修复 /btw 流式期间答非所问、语音模式启动未激活、/permissions 方向键切换、企业用户 429 无法重试及 SessionEnd hook 未触发等问题。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/btw",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.79-fixes-10",
+        "2.1.79-fixes-11",
+        "2.1.79-fixes-12",
+        "2.1.79-fixes-15",
+        "2.1.79-fixes-16"
+      ],
+      "version": "2.1.79"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "ac1edf12b551c0ed537a56e71edd2134056a168c58c16d8bab2c99baa432d1c1"
+}

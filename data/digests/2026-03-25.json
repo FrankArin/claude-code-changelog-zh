@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "date": "2026-03-25",
+  "versions": [
+    "2.1.83"
+  ],
+  "tldr": "新增托管策略目录、hook 事件与多项设置，并修复大量稳定性与性能问题。",
+  "highlights": [
+    {
+      "title": "托管策略片段目录",
+      "category": "新功能",
+      "detail": "新增 `managed-settings.d/` 目录，可与 `managed-settings.json` 并列部署，按字母顺序合并，便于多团队分发独立策略。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.83-added-1"
+      ],
+      "version": "2.1.83"
+    },
+    {
+      "title": "新增 hook 与沙箱设置",
+      "category": "新功能",
+      "detail": "新增 `CwdChanged`/`FileChanged` hook 事件支持 direnv 等响应式环境；新增 `sandbox.failIfUnavailable`，沙箱无法启动时直接报错而非无沙箱运行。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.83-added-2",
+        "2.1.83-added-3"
+      ],
+      "version": "2.1.83"
+    },
+    {
+      "title": "子进程凭据清除",
+      "category": "安全",
+      "detail": "设置 `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1` 可从 Bash 工具、hooks、MCP stdio 服务器的子进程环境中清除 Anthropic 与云厂商凭据。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1",
+        "caption": "配置示例"
+      },
+      "item_ids": [
+        "2.1.83-added-5"
+      ],
+      "version": "2.1.83"
+    },
+    {
+      "title": "MCP 策略绕过修复",
+      "category": "安全",
+      "detail": "修复 `--mcp-config` 标志绕过 `allowedMcpServers`/`deniedMcpServers` 托管策略的问题，策略现在会被强制执行。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.83-fixes-42"
+      ],
+      "version": "2.1.83"
+    },
+    {
+      "title": "快捷键变更与工具弃用",
+      "category": "破坏性变更",
+      "detail": "“停止所有后台 agent”快捷键由 `Ctrl+F` 改为 `Ctrl+X Ctrl+K`；`TaskOutput` 工具弃用，改用 `Read` 读取后台任务输出文件。",
+      "action": "更新自定义键位绑定，并将依赖 TaskOutput 的脚本改为读取输出文件路径。",
+      "example": null,
+      "item_ids": [
+        "2.1.83-changed-22",
+        "2.1.83-changed-23"
+      ],
+      "version": "2.1.83"
+    },
+    {
+      "title": "性能与稳定性修复",
+      "category": "修复",
+      "detail": "修复 macOS 退出卡顿、caffeinate 未终止导致无法休眠、鼠标转义序列泄漏、超大文件 diff 卡住、语音模式启动冻结及多项回滚缓冲区跳动问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.83-fixes-37",
+        "2.1.83-fixes-44",
+        "2.1.83-fixes-36",
+        "2.1.83-fixes-39",
+        "2.1.83-fixes-40"
+      ],
+      "version": "2.1.83"
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "43e2a24f3e7033aee94e91f5d9c396548545cebb6abc9f00d03377961d09ec85"
+}

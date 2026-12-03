@@ -1,0 +1,311 @@
+{
+  "schema_version": 1,
+  "version": "2.1.81",
+  "date": "2026-03-20",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "e7e2b38b75c7e22831765bdd58b7fd19999cad60075f06ca0a489e8d32f0ce2a",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T10:06:17+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.81-added-1",
+          "en": "Added `--bare` flag for scripted `-p` calls — skips hooks, LSP, plugin sync, and skill directory walks; requires `ANTHROPIC_API_KEY` or an `apiKeyHelper` via `--settings` (OAuth and keychain auth disabled); auto-memory fully disabled",
+          "zh": "新增 `--bare` 标志，用于脚本化的 `-p` 调用——跳过 hooks、LSP、plugin 同步和 skill 目录遍历；需要通过 `--settings` 提供 `ANTHROPIC_API_KEY` 或 `apiKeyHelper`（OAuth 和钥匙串认证已禁用）；自动记忆完全禁用",
+          "hash": "75b00c621ac0012c6c4d9ce0b0f6d1d6938e93559233959f9781725018b0b45f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.81-added-2",
+          "en": "Added `--channels` permission relay — channel servers that declare the permission capability can forward tool approval prompts to your phone",
+          "zh": "新增 `--channels` 权限中继——声明权限能力的 channel 服务器可将工具审批提示转发到你的手机",
+          "hash": "83f082ccafb09e6e89eddcb701240fad1ec6387749f66d1024033c6f2e6d2b0f",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.81-changed-3",
+          "en": "Resuming a session that was in a worktree now switches back to that worktree",
+          "zh": "恢复处于 worktree 中的 session 时，现在会切换回该 worktree",
+          "hash": "bb5a277a9802632a0487a2cca243eb4566fe51c7941902660a09863701fa2bb0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.81-changed-4",
+          "en": "Updated MCP OAuth to support Client ID Metadata Document (CIMD / SEP-991) for servers without Dynamic Client Registration",
+          "zh": "更新 MCP OAuth，支持 Client ID Metadata Document（CIMD / SEP-991），以适用于不支持动态客户端注册的服务器",
+          "hash": "b28ca157c5c92bfa4c34e65d8004050ee09a528fb626b7d52f6a6f79d078c024",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.81-changed-5",
+          "en": "Changed plan mode to hide the \"clear context\" option by default (restore with `\"showClearContextOnPlanAccept\": true`)",
+          "zh": "变更计划模式，默认隐藏“清除上下文”选项（可通过 `\"showClearContextOnPlanAccept\": true` 恢复）",
+          "hash": "7b850ee3c3215a5e1dbc7fb84cbbd8473d7120acf53503f6e36e7bb44bd5ce89",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.81-changed-6",
+          "en": "Disabled line-by-line response streaming on Windows (including WSL in Windows Terminal) due to rendering issues",
+          "zh": "由于渲染问题，在 Windows（包括 Windows Terminal 中的 WSL）上禁用逐行响应流式输出",
+          "hash": "a048cae7517f951b2c5417315cf5665122c6c78d4943dd58d6e5eb1070276ae5",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.81-improvements-7",
+          "en": "Improved MCP read/search tool calls to collapse into a single \"Queried `{server}`\" line (expand with Ctrl+O)",
+          "zh": "改进 MCP 读取/搜索工具调用，将其折叠为单行“Queried `{server}`”（按 Ctrl+O 展开）",
+          "hash": "9a6ddc48be92804509d425486bf70c58338b5e3925963862891d386df6c65b56",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.81-improvements-8",
+          "en": "Improved `!` bash mode discoverability — Claude now suggests it when you need to run an interactive command",
+          "zh": "改进 `!` bash 模式的可发现性——当需要运行交互式命令时，Claude 现在会提示使用它",
+          "hash": "ec39bb6610431ce5d2c4c50548356c1107f1d697df9e1ccb9aad5dce885912e3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.81-improvements-9",
+          "en": "Improved plugin freshness — ref-tracked plugins now re-clone on every load to pick up upstream changes",
+          "zh": "改进 plugin 新鲜度——由 ref 跟踪的 plugin 现在每次加载都会重新克隆，以获取上游变更",
+          "hash": "9ebe7d7d1477e313334ca19a0f0a2feebc8a22bc5f04dfb2f59ea3e922884cd6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.81-improvements-10",
+          "en": "Improved Remote Control session titles to refresh after your third message",
+          "zh": "改进远程控制 session 标题，在你发送第三条消息后刷新",
+          "hash": "fb6c6263a33c98e8cd66220fb2efdb5e1194a83f29c8a5235560eb5b82e82851",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "17 bug fixes",
+      "heading_zh": "17 项修复",
+      "items": [
+        {
+          "id": "2.1.81-fixes-11",
+          "en": "Fixed multiple concurrent Claude Code sessions requiring repeated re-authentication when one session refreshes its OAuth token",
+          "zh": "修复多个并发的 Claude Code session 在一个 session 刷新其 OAuth token 时要求反复重新认证的问题",
+          "hash": "f61720ab726aaaa75fcb62628b3423197c598390fde277561f7ef0e506c5adff",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.81-fixes-12",
+          "en": "Fixed voice mode silently swallowing retry failures and showing a misleading \"check your network\" message instead of the actual error",
+          "zh": "修复语音模式静默吞掉重试失败、并显示误导性的“检查你的网络”消息而非实际错误的问题",
+          "hash": "f9b6be54131f919efcb93d941b9e2beeb02217b659b7312b92c6f38f680078d1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.81-fixes-13",
+          "en": "Fixed voice mode audio not recovering when the server silently drops the WebSocket connection",
+          "zh": "修复服务器静默断开 WebSocket 连接时语音模式音频无法恢复的问题",
+          "hash": "fac26d8b7487fc25e5434658a1a0e5c336bcf3d498daff86e322a23563eb69ec",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.81-fixes-14",
+          "en": "Fixed `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS` not suppressing the structured-outputs beta header, causing 400 errors on proxy gateways forwarding to Vertex/Bedrock",
+          "zh": "修复 `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS` 未抑制结构化输出 beta 标头、导致转发至 Vertex/Bedrock 的代理网关出现 400 错误的问题",
+          "hash": "82e793e8d2dd8f9fe72512499850240d94c1a5e8c468f88d3bd10b785a9ce7c7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.81-fixes-15",
+          "en": "Fixed `--channels` bypass for Team/Enterprise orgs with no other managed settings configured",
+          "zh": "修复在未配置其他托管设置的 Team/Enterprise 组织中 `--channels` 被绕过的问题",
+          "hash": "a3991729a15975fbfb36f6b6cf6662322ff81a35648ce5f7b735840e2bd96d09",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.81-fixes-16",
+          "en": "Fixed a crash on Node.js 18",
+          "zh": "修复 Node.js 18 上的崩溃",
+          "hash": "251d18c36b4319c0293728d20d5d20b4022fb7305fa0290e7d65a455caa48695",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.81-fixes-17",
+          "en": "Fixed unnecessary permission prompts for Bash commands containing dashes in strings",
+          "zh": "修复包含连字符的字符串的 Bash 命令出现不必要权限提示的问题",
+          "hash": "b021f3aa9a7b1497f49d6c5559c489b7e61289843135ed92805db0f48bb56ee6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.81-fixes-18",
+          "en": "Fixed plugin hooks blocking prompt submission when the plugin directory is deleted mid-session",
+          "zh": "修复 plugin 目录在 session 中途被删除时 plugin hooks 阻止 prompt 提交的问题",
+          "hash": "1f28c4fe9528b12f831483c9901ef79740ecf64d25a254409fd48cdc4e59088c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.81-fixes-19",
+          "en": "Fixed a race condition where background agent task output could hang indefinitely when the task completed between polling intervals",
+          "zh": "修复后台 agent 任务在轮询间隔之间完成时，其输出可能无限挂起的竞态条件",
+          "hash": "6ea6364e623fa431d10c41f567cc2ee3f15c94803f3951a45267dfaf98ebb56b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.81-fixes-20",
+          "en": "Fixed `/btw` not including pasted text when used during an active response",
+          "zh": "修复在响应进行中使用 `/btw` 时未包含粘贴文本的问题",
+          "hash": "cf807e57e3e497ba4f76a87f2897b3562db3a1d9c4014fab9a729c8dc9cb34a6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.81-fixes-21",
+          "en": "Fixed a race where fast Cmd+Tab followed by paste could beat the clipboard copy under tmux",
+          "zh": "修复了在 tmux 下快速 Cmd+Tab 后粘贴可能抢在剪贴板复制之前执行的竞态问题",
+          "hash": "de987c5e7431ea4ba733541776a0f51359834c7490fe18e90510b98929a8ed0f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.81-fixes-22",
+          "en": "Fixed terminal tab title not updating with an auto-generated session description",
+          "zh": "修复了终端标签页标题未随自动生成的 session 描述更新的问题",
+          "hash": "b8d9ee45b6c24545333a207973fffd317ddbaf61b9f85b034bbbd5324ccab890",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.81-fixes-23",
+          "en": "Fixed invisible hook attachments inflating the message count in transcript mode",
+          "zh": "修复了不可见的 hook 附件在 transcript 模式下虚增消息数量的问题",
+          "hash": "820322a33411f2cd8719dabe5760efa883726b435f63cbbb901deab89de17a79",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.81-fixes-24",
+          "en": "Fixed Remote Control sessions showing a generic title instead of deriving from the first prompt",
+          "zh": "修复了 Remote Control session 显示通用标题、未根据首个 prompt 生成标题的问题",
+          "hash": "b29329a52abba61cb383867f329069ce390a8eda5cc57925556d04274c022a66",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.81-fixes-25",
+          "en": "Fixed `/rename` not syncing the title for Remote Control sessions",
+          "zh": "修复了 `/rename` 未同步 Remote Control session 标题的问题",
+          "hash": "d6bd618c4711d84ac189f3b5b7e06df3eeca6262d04eb7742e4498cd6c6aed9e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.81-fixes-26",
+          "en": "Fixed Remote Control `/exit` not reliably archiving the session",
+          "zh": "修复了 Remote Control 的 `/exit` 无法可靠归档 session 的问题",
+          "hash": "6ce45068b93ef8af41f4116f837a75e47a69421d783236e180d4c4b100c6ff1e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.81-fixes-27",
+          "en": "\\[VSCode] Fixed Windows PATH inheritance for Bash tool when using Git Bash (regression in v2.1.78)",
+          "zh": "\\[VSCode] 修复了使用 Git Bash 时 Bash 工具在 Windows 上的 PATH 继承问题（v2.1.78 引入的回归）",
+          "hash": "961c2f93ac96674f67f8e5aea7f3775cd60d35ab23b75c5cd772165e141d135e",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 --bare 脚本模式与 --channels 权限中继，修复多会话 OAuth 重认证及多项稳定性问题。",
+    "highlights": [
+      {
+        "title": "新增 --bare 脚本模式",
+        "category": "新功能",
+        "detail": "用于脚本化 -p 调用，跳过 hooks、LSP、插件同步与技能遍历，自动记忆完全禁用；需通过 --settings 提供 API Key，OAuth 与钥匙串认证不可用。",
+        "action": "脚本场景如需精简启动，改用 --bare 并通过 --settings 配置 ANTHROPIC_API_KEY 或 apiKeyHelper。",
+        "example": {
+          "lang": "bash",
+          "code": "ANTHROPIC_API_KEY",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.81-added-1"
+        ]
+      },
+      {
+        "title": "新增 --channels 权限中继",
+        "category": "新功能",
+        "detail": "声明权限能力的 channel 服务器可将工具审批提示转发到手机，便于离开终端时远程确认。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.81-added-2"
+        ]
+      },
+      {
+        "title": "计划模式默认隐藏清除上下文",
+        "category": "破坏性变更",
+        "detail": "计划模式接受时不再显示“清除上下文”选项，依赖该入口的用户需手动开启配置才能恢复。",
+        "action": "如需恢复该选项，在设置中加入 \"showClearContextOnPlanAccept\": true。",
+        "example": {
+          "lang": "json",
+          "code": "\"showClearContextOnPlanAccept\": true",
+          "caption": "恢复计划模式的清除上下文选项"
+        },
+        "item_ids": [
+          "2.1.81-changed-5"
+        ]
+      },
+      {
+        "title": "修复多会话反复重认证",
+        "category": "修复",
+        "detail": "多个并发会话中某一会话刷新 OAuth token 时，其他会话不再被要求反复重新登录。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.81-fixes-11"
+        ]
+      },
+      {
+        "title": "修复代理网关 400 错误",
+        "category": "修复",
+        "detail": "CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS 现在会正确抑制结构化输出 beta 标头，避免转发至 Vertex/Bedrock 的网关报 400。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.81-fixes-14"
+        ]
+      },
+      {
+        "title": "Windows 禁用逐行流式输出",
+        "category": "改进",
+        "detail": "因渲染问题，Windows（含 Windows Terminal 中的 WSL）不再逐行流式显示响应，输出呈现方式有所变化。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.81-changed-6"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

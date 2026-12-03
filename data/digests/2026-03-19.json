@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "date": "2026-03-19",
+  "versions": [
+    "2.1.80"
+  ],
+  "tldr": "新增状态栏速率限制、settings 内联插件源与 --channels，并修复恢复与流式错误。",
+  "highlights": [
+    {
+      "title": "状态栏显示速率限制",
+      "category": "新功能",
+      "detail": "状态栏脚本新增 rate_limits 字段，可展示 5 小时与 7 天窗口的用量百分比和重置时间。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.80-added-1"
+      ],
+      "version": "2.1.80"
+    },
+    {
+      "title": "settings 内联插件源",
+      "category": "新功能",
+      "detail": "新增 source: 'settings' 的 marketplace 来源，可直接在 settings.json 中声明插件条目，无需外部市场。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.80-added-2"
+      ],
+      "version": "2.1.80"
+    },
+    {
+      "title": "新增 --channels 研究预览",
+      "category": "新功能",
+      "detail": "允许 MCP 服务器向当前 session 推送消息，属于研究预览功能。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.80-added-5"
+      ],
+      "version": "2.1.80"
+    },
+    {
+      "title": "修复 --resume 丢失工具结果",
+      "category": "修复",
+      "detail": "包含并行工具调用的 session 恢复时会保留全部 tool_use/tool_result 对，不再出现缺失占位符。",
+      "action": null,
+      "example": {
+        "lang": "json",
+        "code": "[Tool result missing]",
+        "caption": "配置示例"
+      },
+      "item_ids": [
+        "2.1.80-fixes-12"
+      ],
+      "version": "2.1.80"
+    },
+    {
+      "title": "修复流式传输 400 错误",
+      "category": "修复",
+      "detail": "通过 API 代理、Bedrock 或 Vertex 使用细粒度工具流式传输时不再报 400 错误。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.80-fixes-14"
+      ],
+      "version": "2.1.80"
+    },
+    {
+      "title": "修复托管设置未生效",
+      "category": "修复",
+      "detail": "当 remote-settings.json 为旧 session 缓存时，enabledPlugins、默认权限模式与策略环境变量现在会在启动时正确应用。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.80-fixes-17"
+      ],
+      "version": "2.1.80"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "1c296240033fbed0acc4bd3983a881887b216233d12b2880137902433e38ce7a"
+}

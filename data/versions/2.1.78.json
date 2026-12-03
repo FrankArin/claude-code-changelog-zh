@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "version": "2.1.78",
+  "date": "2026-03-17",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "b401e1b3c084da8e3457495a18c226a5c32af27cecf8127097c985280b98d143",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T10:06:45+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.78-added-1",
+          "en": "Added `StopFailure` hook event that fires when the turn ends due to an API error (rate limit, auth failure, etc.)",
+          "zh": "新增 `StopFailure` hook 事件，当回合因 API 错误（速率限制、认证失败等）结束时触发",
+          "hash": "4a77aeaa6da2a7e704b5c4f508c51634bdf7134fab24c28162bbac3f7e2aac60",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.78-added-2",
+          "en": "Added `${CLAUDE_PLUGIN_DATA}` variable for plugin persistent state that survives plugin updates; `/plugin uninstall` prompts before deleting it",
+          "zh": "新增 `${CLAUDE_PLUGIN_DATA}` 变量，用于存放插件更新后仍保留的持久状态；`/plugin uninstall` 在删除前会先提示",
+          "hash": "3a5654d4c7ecc8f6f4a6fe4acce50fe5c134539d706b791e8591d4461d08e92c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.78-added-3",
+          "en": "Added `effort`, `maxTurns`, and `disallowedTools` frontmatter support for plugin-shipped agents",
+          "zh": "新增对插件自带 agent 的 `effort`、`maxTurns` 和 `disallowedTools` frontmatter 支持",
+          "hash": "2e2b97e9046f91d94b0ca9a7c7850ada29c6abe30e5922f523d84ca60f6c8ace",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.78-added-4",
+          "en": "Added `ANTHROPIC_CUSTOM_MODEL_OPTION` env var to add a custom entry to the `/model` picker, with optional `_NAME` and `_DESCRIPTION` suffixed vars for display",
+          "zh": "新增 `ANTHROPIC_CUSTOM_MODEL_OPTION` 环境变量，可向 `/model` 选择器添加自定义条目，并可用带 `_NAME` 和 `_DESCRIPTION` 后缀的可选变量控制显示",
+          "hash": "224e892ea628f139a979dc547d52c4e0443680c3a6258b42bc8042cf6ab803b1",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.78-changed-5",
+          "en": "Terminal notifications (iTerm2/Kitty/Ghostty popups, progress bar) now reach the outer terminal when running inside tmux with `set -g allow-passthrough on`",
+          "zh": "在 tmux 中配合 `set -g allow-passthrough on` 运行时，终端通知（iTerm2/Kitty/Ghostty 弹窗、进度条）现在能到达外层终端",
+          "hash": "435373cc19bc8e92fdb7dcaab55d9c740ee8d87c03b0d059cd00bf94697c857f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.78-changed-6",
+          "en": "Response text now streams line-by-line as it's generated",
+          "zh": "响应文本现在在生成时逐行流式输出",
+          "hash": "34f2f9f1971020c1d417adad1eee75cd95c4e04d2524bae88657f71be25a6fde",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.78-improvements-7",
+          "en": "Improved memory usage and startup time when resuming large sessions",
+          "zh": "改进恢复大型 session 时的内存占用和启动时间",
+          "hash": "1c782bfa779998e80b15f5aaf42156c5e7753bd5b5d5d21aad507eb19eef4d1f",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "19 bug fixes",
+      "heading_zh": "19 项修复",
+      "items": [
+        {
+          "id": "2.1.78-fixes-8",
+          "en": "Fixed `git log HEAD` failing with \"ambiguous argument\" inside sandboxed Bash on Linux, and stub files polluting `git status` in the working directory",
+          "zh": "修复在 Linux 沙箱化 Bash 中 `git log HEAD` 报“ambiguous argument”失败的问题，以及存根文件污染工作目录中 `git status` 的问题",
+          "hash": "924dfd52623a751c7223741e74fe123f091ec3a9c43e2a3e15f175b1feab94b8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.78-fixes-9",
+          "en": "Fixed `cc log` and `--resume` silently truncating conversation history on large sessions (>5 MB) that used subagents",
+          "zh": "修复 `cc log` 和 `--resume` 在使用 subagent 的大型 session（>5 MB）中静默截断对话历史的问题",
+          "hash": "293150d1a6dfb92452e1e11b593c336f08bab1a0d3e20a2cea7803807c8972c2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.78-fixes-10",
+          "en": "Fixed infinite loop when API errors triggered stop hooks that re-fed blocking errors to the model",
+          "zh": "修复 API 错误触发 stop hook、而该 hook 又将阻塞性错误重新反馈给模型时导致的无限循环",
+          "hash": "ab32b34a7a547bba6d8b47946dd44b81932153c16bec859b3f6cc90106c8cce9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.78-fixes-11",
+          "en": "Fixed `deny: [\"mcp__servername\"]` permission rules not removing MCP server tools before sending to the model, allowing it to see and attempt blocked tools",
+          "zh": "修复 `deny: [\"mcp__servername\"]` 权限规则未在发送给模型前移除 MCP 服务器工具、导致模型能看到并尝试被阻止工具的问题",
+          "hash": "c72acee13c4cbbf3932781bca06281c141bb16ce6bf27a87801566e8b45a6b46",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.78-fixes-12",
+          "en": "Fixed `sandbox.filesystem.allowWrite` not working with absolute paths (previously required `//` prefix)",
+          "zh": "修复 `sandbox.filesystem.allowWrite` 不支持绝对路径的问题（此前需要 `//` 前缀）",
+          "hash": "121fc90b4cc54293db18fe0399c7dab79c6bb2544f08048f9136adbdc7197a92",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.78-fixes-13",
+          "en": "Fixed `/sandbox` Dependencies tab showing Linux prerequisites on macOS instead of macOS-specific info",
+          "zh": "修复 `/sandbox` 的 Dependencies 标签页在 macOS 上显示 Linux 前置条件而非 macOS 专属信息的问题",
+          "hash": "973e62844fad32d5c1cab45c19165a91c38e551d86046dd74286cc131c16a7c0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.78-fixes-14",
+          "en": "**Security:** Fixed silent sandbox disable when `sandbox.enabled: true` is set but dependencies are missing — now shows a visible startup warning",
+          "zh": "**安全修复：** 修复设置了 `sandbox.enabled: true` 但缺少依赖时沙箱被静默禁用的问题——现在会显示可见的启动警告",
+          "hash": "615f9eb7f0c03c4718b490235d37f78077f5b219298b565b2a9677e9a5844f18",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.78-fixes-15",
+          "en": "Fixed `.git`, `.claude`, and other protected directories being writable without a prompt in `bypassPermissions` mode",
+          "zh": "修复在 `bypassPermissions` 模式下 `.git`、`.claude` 等受保护目录无需提示即可写入的问题",
+          "hash": "e0ada86e6aaec1f6474aff7d2ca33ca53bc862f72bcd7da39fbd416324af928b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.78-fixes-16",
+          "en": "Fixed ctrl+u in normal mode scrolling instead of readline kill-line (ctrl+u/ctrl+d half-page scroll moved to transcript mode only)",
+          "zh": "修复普通模式下 ctrl+u 执行滚动而非 readline 的 kill-line 的问题（ctrl+u/ctrl+d 半页滚动仅移至 transcript 模式）",
+          "hash": "350fc3ef6edd5c737bd83b2a307c5d2659e7d28c66a52202dc5561c8eaab5c54",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.78-fixes-17",
+          "en": "Fixed voice mode modifier-combo push-to-talk keybindings (e.g. ctrl+k) requiring a hold instead of activating immediately",
+          "zh": "修复语音模式的组合修饰键按住说话快捷键（如 ctrl+k）需要长按而非立即激活的问题",
+          "hash": "0ff8eaaad2ed92b4ef094ca64355f145bf13a5ab0604dfb6e41d9154f2d2b727",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.78-fixes-18",
+          "en": "Fixed voice mode not working on WSL2 with WSLg (Windows 11); WSL1/Win10 users now get a clear error",
+          "zh": "修复语音模式在带 WSLg 的 WSL2（Windows 11）上无法工作的问题；WSL1/Win10 用户现在会收到明确的错误提示",
+          "hash": "0ddc15ccdbc50088157114030e3472e3d9eda0cc53721b6ac8b1045300f3accc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.78-fixes-19",
+          "en": "Fixed `--worktree` flag not loading skills and hooks from the worktree directory",
+          "zh": "修复 `--worktree` 标志未从 worktree 目录加载 skill 和 hook 的问题",
+          "hash": "c4992bdcc9fe773c67d7eb4b689acdd6051e4097bb5f57f99fa74862933bb35c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.78-fixes-20",
+          "en": "Fixed `CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS` and `includeGitInstructions` setting not suppressing the git status section in the system prompt",
+          "zh": "修复 `CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS` 和 `includeGitInstructions` 设置未抑制系统 prompt 中 git 状态部分的问题",
+          "hash": "715b7fffe71afc47c5231e63031fbba0396d6657fcdbe2eb5bfc29fe2197e27f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.78-fixes-21",
+          "en": "Fixed Bash tool not finding Homebrew and other PATH-dependent binaries when VS Code is launched from Dock/Spotlight",
+          "zh": "修复从 Dock/Spotlight 启动 VS Code 时，Bash 工具找不到 Homebrew 及其他依赖 PATH 的可执行文件的问题",
+          "hash": "e3d1032b4e8d7bd2dad254ff208619e9eb3ee02e75e661b649412f001750bb3b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.78-fixes-22",
+          "en": "Fixed washed-out Claude orange color in VS Code/Cursor/code-server terminals that don't advertise truecolor support",
+          "zh": "修复在不支持 truecolor 的 VS Code/Cursor/code-server 终端中 Claude 橙色显示发白的问题",
+          "hash": "3e4cdd364e57cea280fcafb25e49d5b8697be9d91e2509fa49cd67a02c2d87fe",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.78-fixes-23",
+          "en": "Fixed `ANTHROPIC_BETAS` environment variable being silently ignored when using Haiku models",
+          "zh": "修复使用 Haiku 模型时 `ANTHROPIC_BETAS` 环境变量被静默忽略的问题",
+          "hash": "5b423c488dd708c01fd3e5934ad7872e70d03556804c6b4e745131d0747568c4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.78-fixes-24",
+          "en": "Fixed queued prompts being concatenated without a newline separator",
+          "zh": "修复排队的 prompt 拼接时缺少换行分隔符的问题",
+          "hash": "9542c9a49fe49a15ccf685005805661af3f8fcde2ff4aba6ae62b6acaf66019d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.78-fixes-25",
+          "en": "\\[VSCode] Fixed a brief flash of the login screen when opening the sidebar while already authenticated",
+          "zh": "\\[VSCode] 修复已认证状态下打开侧边栏时登录界面短暂闪现的问题",
+          "hash": "ee42472fca2a430dc84ba1adab89b7a6306c9e194312a39c95a7e0ef54195151",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.78-fixes-26",
+          "en": "\\[VSCode] Fixed \"API Error: Rate limit reached\" when selecting Opus — model dropdown no longer offers 1M context variant to subscribers whose plan tier is unknown",
+          "zh": "\\[VSCode] 修复选择 Opus 时出现“API Error: Rate limit reached”的问题——对于套餐层级未知的订阅者，模型下拉菜单不再提供 1M 上下文变体",
+          "hash": "7142474bc749a77c5e598fa724c9c8e6d80950ab390af6ef158e0b627f1d3589",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 StopFailure hook、插件持久数据变量与自定义模型选项，并修复多项沙箱与权限安全问题。",
+    "highlights": [
+      {
+        "title": "新增 StopFailure hook",
+        "category": "新功能",
+        "detail": "回合因 API 错误（速率限制、认证失败等）结束时触发，便于统一处理失败场景。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.78-added-1"
+        ]
+      },
+      {
+        "title": "插件持久数据变量",
+        "category": "新功能",
+        "detail": "新增 ${CLAUDE_PLUGIN_DATA} 存放插件更新后仍保留的状态；卸载前会先提示。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/plugin uninstall",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.78-added-2"
+        ]
+      },
+      {
+        "title": "自定义模型选项",
+        "category": "新功能",
+        "detail": "通过 ANTHROPIC_CUSTOM_MODEL_OPTION 向 /model 选择器添加条目，可用 _NAME 与 _DESCRIPTION 变量控制显示。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "ANTHROPIC_CUSTOM_MODEL_OPTION",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.78-added-4"
+        ]
+      },
+      {
+        "title": "沙箱缺失依赖不再静默禁用",
+        "category": "安全",
+        "detail": "设置 sandbox.enabled: true 但缺少依赖时，此前沙箱会被静默关闭；现在会显示可见的启动警告。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.78-fixes-14"
+        ]
+      },
+      {
+        "title": "受保护目录写入修复",
+        "category": "安全",
+        "detail": "修复 bypassPermissions 模式下 .git、.claude 等受保护目录无需提示即可写入的问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.78-fixes-15"
+        ]
+      },
+      {
+        "title": "大 session 历史截断修复",
+        "category": "修复",
+        "detail": "修复 cc log 与 --resume 在含 subagent 的超 5 MB session 中静默截断对话历史的问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.78-fixes-9"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

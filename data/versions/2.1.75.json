@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "version": "2.1.75",
+  "date": "2026-03-13",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "fec6e977f9c5ccf19af586e34f875f4f662ee899522ccd113dec323b609dff31",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T10:06:57+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.75-added-1",
+          "en": "Added 1M context window for Opus 4.6 by default for Max, Team, and Enterprise plans (previously required extra usage)",
+          "zh": "",
+          "hash": "05dcd0f2c6b8159074cf8480d5917f64bd4abb74c138a3ca895fb2229119e31c",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.75-added-2",
+          "en": "Added `/color` command for all users to set a prompt-bar color for your session",
+          "zh": "",
+          "hash": "73845d76b539e33944730bcba7ce339e4ac1d3df36fe0b58336c7ddf8450fe68",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.75-added-3",
+          "en": "Added session name display on the prompt bar when using `/rename`",
+          "zh": "",
+          "hash": "bbbf10c15b7f2fa281ecb33929634a7a40a24346e4cba5a7b4ca53ed22cf3ee1",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.75-added-4",
+          "en": "Added last-modified timestamps to memory files, helping Claude reason about which memories are fresh vs. stale",
+          "zh": "",
+          "hash": "b688c913b85226956f06ae3fcb71488d0936cc2ea7bab244a1d43a23db315488",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.75-added-5",
+          "en": "Added hook source display (settings/plugin/skill) in permission prompts when a hook requires confirmation",
+          "zh": "",
+          "hash": "65b1633406c8df8ceea49ec8334e3afd0eb093c1fb81a8bd9c12374b159a7976",
+          "status": "fallback"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.75-changed-6",
+          "en": "Suppressed async hook completion messages by default (visible with `--verbose` or transcript mode)",
+          "zh": "",
+          "hash": "c8afd81324c3c364ff99deba13662d37bb6d378dfb2ee667052474d926908f5b",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.75-changed-7",
+          "en": "Breaking change: Removed deprecated Windows managed settings fallback at `C:\\ProgramData\\ClaudeCode\\managed-settings.json` — use `C:\\Program Files\\ClaudeCode\\managed-settings.json`",
+          "zh": "",
+          "hash": "f50d765f7a64913ffcf58b565dfa0bc5f718f7edb04a1b8c0487835c1794cdb4",
+          "status": "fallback"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.75-improvements-8",
+          "en": "Improved startup performance on macOS non-MDM machines by skipping unnecessary subprocess spawns",
+          "zh": "",
+          "hash": "fe2c392bec08cceb659b01e5514d0f7f166f528f2d58b5ae36354afeb648b952",
+          "status": "fallback"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "11 bug fixes",
+      "heading_zh": "11 项修复",
+      "items": [
+        {
+          "id": "2.1.75-fixes-9",
+          "en": "Fixed voice mode not activating correctly on fresh installs without toggling `/voice` twice",
+          "zh": "",
+          "hash": "5a077978af7c6bc0c7c6c747937dba2c1f6954a8275c619f9f1aeaf39f193376",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.75-fixes-10",
+          "en": "Fixed the Claude Code header not updating the displayed model name after switching models with `/model` or Option+P",
+          "zh": "",
+          "hash": "7904d411f5fd85127b6c8bec577f522f25a092656749509427dc008c8e04e8fe",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.75-fixes-11",
+          "en": "Fixed session crash when an attachment message computation returns undefined values",
+          "zh": "",
+          "hash": "06186fcbaad20daefe03fec595ec087aab85fca2f87ff0e2bb554372d3f085a6",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.75-fixes-12",
+          "en": "Fixed Bash tool mangling `!` in piped commands (e.g., `jq 'select(.x != .y)'` now works correctly)",
+          "zh": "",
+          "hash": "91daae0a164d01ee5c7575a72a797a8b82fe0d6011da01bd90e485b5d61c368e",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.75-fixes-13",
+          "en": "Fixed managed-disabled plugins showing up in the `/plugin` Installed tab — plugins force-disabled by your organization are now hidden",
+          "zh": "",
+          "hash": "7725f81ffeeccb596b0a0920a8d7fdab595ada263437a2ecb40596585f7044c4",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.75-fixes-14",
+          "en": "Fixed token estimation over-counting for thinking and `tool_use` blocks, preventing premature context compaction",
+          "zh": "",
+          "hash": "f4f3582e05ab595de767e00095100006e91944bc0e03e79148bb91e93f81bbd2",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.75-fixes-15",
+          "en": "Fixed corrupted marketplace config path handling",
+          "zh": "",
+          "hash": "71eb9e51c4a5035c3230f991ca3165f393c5ae4191776091cb9c57cc450b1b8e",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.75-fixes-16",
+          "en": "Fixed `/resume` losing session names after resuming a forked or continued session",
+          "zh": "",
+          "hash": "0fe66c481cae824ca0da5e5333ffb1ce3bc07ce87f5969d500b776bbbd521128",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.75-fixes-17",
+          "en": "Fixed Esc not closing the `/status` dialog after visiting the Config tab",
+          "zh": "",
+          "hash": "5849614930eea248b0f4d2822ea79bb66e0c2261f45c402cfe4b04f374e6c04b",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.75-fixes-18",
+          "en": "Fixed input handling when accepting or rejecting a plan",
+          "zh": "",
+          "hash": "9fd22e0958e525063cdab7b914b32069e51749d5ea7d90926484d74ecd4547db",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.75-fixes-19",
+          "en": "Fixed footer hint in agent teams showing \"↓ to expand\" instead of the correct \"shift + ↓ to expand\"",
+          "zh": "",
+          "hash": "8366d4903fa636fbba1c66f2a721b1c9061c943d0f4280376a2f88f0a0646ad0",
+          "status": "fallback"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "2.1.75 共 19 项更新",
+    "highlights": [
+      {
+        "title": "Added 1M context win",
+        "category": "新功能",
+        "detail": "Added 1M context window for Opus 4.6 by default for Max, Team, and Enterprise plans (previously required extra usage)",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.75-added-1"
+        ]
+      },
+      {
+        "title": "Added `/color` comma",
+        "category": "新功能",
+        "detail": "Added `/color` command for all users to set a prompt-bar color for your session",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/color",
+          "caption": null
+        },
+        "item_ids": [
+          "2.1.75-added-2"
+        ]
+      },
+      {
+        "title": "Added session name d",
+        "category": "新功能",
+        "detail": "Added session name display on the prompt bar when using `/rename`",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/rename",
+          "caption": null
+        },
+        "item_ids": [
+          "2.1.75-added-3"
+        ]
+      },
+      {
+        "title": "Added last-modified ",
+        "category": "新功能",
+        "detail": "Added last-modified timestamps to memory files, helping Claude reason about which memories are fresh vs. stale",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.75-added-4"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

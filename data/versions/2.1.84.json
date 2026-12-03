@@ -1,0 +1,403 @@
+{
+  "schema_version": 1,
+  "version": "2.1.84",
+  "date": "2026-03-26",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "97ec78da13c4e68d9aabd3211ed51455b6581b7ed7f41167258a11b69c961c7e",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T10:05:37+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.84-added-1",
+          "en": "Added PowerShell tool for Windows as an opt-in preview. Learn more at [https://code.claude.com/docs/en/tools-reference#powershell-tool](https://code.claude.com/docs/en/tools-reference.md#powershell-tool)",
+          "zh": "新增 Windows 上的 PowerShell 工具，作为可选预览功能。详情见 [https://code.claude.com/docs/en/tools-reference#powershell-tool](https://code.claude.com/docs/en/tools-reference.md#powershell-tool)",
+          "hash": "82763c5b1562f0bf6cb0c5b583dcdd2e5f9f2af0e28ec5b56a446f62526d190a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.84-added-2",
+          "en": "Added `ANTHROPIC_DEFAULT_{OPUS,SONNET,HAIKU}_MODEL_SUPPORTS` env vars to override effort/thinking capability detection for pinned default models for 3p (Bedrock, Vertex, Foundry), and `_MODEL_NAME`/`_DESCRIPTION` to customize the `/model` picker label",
+          "zh": "新增 `ANTHROPIC_DEFAULT_{OPUS,SONNET,HAIKU}_MODEL_SUPPORTS` 环境变量，用于覆盖第三方（Bedrock、Vertex、Foundry）固定默认模型的 effort/thinking 能力检测；新增 `_MODEL_NAME`/`_DESCRIPTION` 用于自定义 `/model` 模型选择器标签",
+          "hash": "4e81e9954921275753f07c6aec46dcd172004ff25db89398c93431c8a534cadc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.84-added-3",
+          "en": "Added `CLAUDE_STREAM_IDLE_TIMEOUT_MS` env var to configure the streaming idle watchdog threshold (default 90s)",
+          "zh": "新增 `CLAUDE_STREAM_IDLE_TIMEOUT_MS` 环境变量，用于配置流式空闲看门狗阈值（默认 90 秒）",
+          "hash": "4fffbc0bedfa1f837c257f3d6f9395d5ff0eb802e71683dfb50ba6dba0398000",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.84-added-4",
+          "en": "Added `TaskCreated` hook that fires when a task is created via `TaskCreate`",
+          "zh": "新增 `TaskCreated` hook，在通过 `TaskCreate` 创建任务时触发",
+          "hash": "432b25c47d7f49ab89582693d25310af5a2115672878cb401776a1e2062dd11b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.84-added-5",
+          "en": "Added `WorktreeCreate` hook support for `type: \"http\"` — return the created worktree path via `hookSpecificOutput.worktreePath` in the response JSON",
+          "zh": "新增对 `type: \"http\"` 的 `WorktreeCreate` hook 支持——在响应 JSON 中通过 `hookSpecificOutput.worktreePath` 返回创建的 worktree 路径",
+          "hash": "22bf0041232311acd34a9679155dd3f90a44bbe019bf7bacaa89d12a58574b5f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.84-added-6",
+          "en": "Added `allowedChannelPlugins` managed setting for team/enterprise admins to define a channel plugin allowlist",
+          "zh": "新增 `allowedChannelPlugins` 管理设置，供团队/企业管理员定义 channel plugin 允许列表",
+          "hash": "5c43fb1f643cec88832060d7312848afdff1def540c9ee3b08352077332ebd5f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.84-added-7",
+          "en": "Added `x-client-request-id` header to API requests for debugging timeouts",
+          "zh": "在 API 请求中新增 `x-client-request-id` 请求头，用于调试超时",
+          "hash": "9655dbe5ffe8bb79d8b8dd2786b439f571c0c8b033b0394279719b86eb6cc0a2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.84-added-8",
+          "en": "Added idle-return prompt that nudges users returning after 75+ minutes to `/clear`, reducing unnecessary token re-caching on stale sessions",
+          "zh": "新增空闲返回提示，在用户 75 分钟以上后返回时提醒其使用 `/clear`，减少陈旧 session 上不必要的 token 重新缓存",
+          "hash": "cf24071b31d9c44b49fab7027acb6fcc6bb6ff72fbb241530d2f3630fe16f36a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.84-added-9",
+          "en": "\\[VSCode] Added rate limit warning banner with usage percentage and reset time",
+          "zh": "\\[VSCode] 新增速率限制警告横幅，显示使用百分比和重置时间",
+          "hash": "cbd6898eab82350b37855d7cfd33edfbe02c80ff7ea74b047314c0bdcdb7a7fc",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.84-changed-10",
+          "en": "Deep links (`claude-cli://`) now open in your preferred terminal instead of whichever terminal happens to be first in the detection list",
+          "zh": "深链接（`claude-cli://`）现在会在你偏好的终端中打开，而不是检测列表中排在最前的终端",
+          "hash": "f1ee12ab22dc21bd32e4eef18d1772a43cd91d33bca08d1dd03c47efb5e51f0c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.84-changed-11",
+          "en": "Rules and skills `paths:` frontmatter now accepts a YAML list of globs",
+          "zh": "规则和 skills 的 `paths:` frontmatter 现在接受 glob 的 YAML 列表",
+          "hash": "4bc27852351e400920092144678fc1f9181f61227c3b4984cc5c820923bfe91d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.84-changed-12",
+          "en": "MCP tool descriptions and server instructions are now capped at 2KB to prevent OpenAPI-generated servers from bloating context",
+          "zh": "MCP 工具描述和服务器指令现在上限为 2KB，防止 OpenAPI 生成的服务器膨胀上下文",
+          "hash": "811d06e9f8e9444ae4977647ba46a1db32d14d43beda333da62528e55de1f029",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.84-changed-13",
+          "en": "MCP servers configured both locally and via claude.ai connectors are now deduplicated — the local config wins",
+          "zh": "同时在本地和通过 claude.ai connector 配置的 MCP 服务器现在会去重——本地配置优先",
+          "hash": "27c4a39a0030f42fe5748347e7407552315e3b63745a1a3af96774b71d18b80f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.84-changed-14",
+          "en": "Background bash tasks that appear stuck on an interactive prompt now surface a notification after \\~45 seconds",
+          "zh": "看似卡在交互式 prompt 上的后台 bash 任务现在会在约 45 秒后发出通知",
+          "hash": "297e5576d3dc0acab76922faf8932da20f22f0a37cb0c2fcc9dec4386747022c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.84-changed-15",
+          "en": "Token counts ≥1M now display as \"1.5m\" instead of \"1512.6k\"",
+          "zh": "token 数 ≥1M 现在显示为 \"1.5m\"，而不是 \"1512.6k\"",
+          "hash": "7dd3ed2996fe7a86c8f296ee1eaa3cf2222afcf23c1a4cc5f553eb3e4da7bbce",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.84-changed-16",
+          "en": "Global system-prompt caching now works when `ToolSearch` is enabled, including for users with MCP tools configured",
+          "zh": "启用 `ToolSearch` 时，全局 system-prompt 缓存现在可正常工作，包括配置了 MCP 工具的用户",
+          "hash": "4e7c0bf7369dcffd1972c4cf438c149d93a923d877955377e9e8bf403b0e8013",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.84-changed-17",
+          "en": "Reduced scroll-to-top resets in long sessions by making the message window immune to compaction and grouping changes",
+          "zh": "通过使消息窗口不受上下文压缩和分组变更影响，减少长 session 中滚动到顶部的重置",
+          "hash": "d4053793b74c8424ed5dc9e0e1a28f94ad6a0bc0434afaadbd48244a50109965",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.84-changed-18",
+          "en": "Reduced terminal flickering when animated tool progress scrolls above the viewport",
+          "zh": "减少动画工具进度滚动到视口上方时的终端闪烁",
+          "hash": "bda425d6fe6edf2228c1e0ef67f288f1b6d9e7780906188480cb531909e3adcb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.84-changed-19",
+          "en": "Changed issue/PR references to only become clickable links when written as `owner/repo#123` — bare `#123` is no longer auto-linked",
+          "zh": "变更 issue/PR 引用：仅当写作 `owner/repo#123` 时才变为可点击链接——裸 `#123` 不再自动链接",
+          "hash": "2be5001720a0cc01539e8a591994e652738fb4e76202a3226a517c0915a9055b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.84-changed-20",
+          "en": "Slash commands unavailable for the current auth setup (`/voice`, `/mobile`, `/chrome`, `/upgrade`, etc.) are now hidden instead of shown",
+          "zh": "当前认证设置下不可用的斜杠命令（`/voice`、`/mobile`、`/chrome`、`/upgrade` 等）现在会隐藏而不是显示",
+          "hash": "1ac0d8474c6c357f7e6e8869857f3033dd9f401da9ca583e2f54dd90fb828826",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.84-changed-21",
+          "en": "Stats screenshot (Ctrl+S in /stats) now works in all builds and is 16× faster",
+          "zh": "统计截图（在 /stats 中按 Ctrl+S）现已在所有构建中可用，速度提升 16 倍",
+          "hash": "2df7f775cf5684fb935a6c32535cd3eb19a8a46c9443f4a46e4fa1f77c7619bf",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "5 improvements",
+      "heading_zh": "5 项改进",
+      "items": [
+        {
+          "id": "2.1.84-improvements-22",
+          "en": "Improved detection for dangerous removals of Windows drive roots (`C:\\`, `C:\\Windows`, etc.)",
+          "zh": "改进对 Windows 驱动器根目录（`C:\\`、`C:\\Windows` 等）危险删除操作的检测",
+          "hash": "f2d70fe76527200bc119f0f130f994caf21bbc45dfb76a9b6e74d41c4386760a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.84-improvements-23",
+          "en": "Improved interactive startup by \\~30ms by running `setup()` in parallel with slash command and agent loading",
+          "zh": "让 `setup()` 与斜杠命令和 agent 加载并行执行，交互式启动速度提升约 30ms",
+          "hash": "1cf0105c0205a64d4e15eb40b5310c3d406c5cdd62c149139d026843ad9a44f7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.84-improvements-24",
+          "en": "Improved startup for `claude \"prompt\"` with MCP servers — the REPL now renders immediately instead of blocking until all servers connect",
+          "zh": "改进带 MCP 服务器的 `claude \"prompt\"` 启动——REPL 现在立即渲染，不再阻塞等待所有服务器连接",
+          "hash": "c7d39841a4c5ec2fc012821f9eacf7cf3d634a1b20be60487e840ea6614195d6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.84-improvements-25",
+          "en": "Improved Remote Control to show a specific reason when blocked instead of a generic \"not yet enabled\" message",
+          "zh": "改进远程控制：被阻止时显示具体原因，而非笼统的“尚未启用”消息",
+          "hash": "fcdd569cb5a09f578c8ba8434bfdc741195e7c4e8a55d6be4964ff8c3bc6dd15",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.84-improvements-26",
+          "en": "Improved p90 prompt cache rate",
+          "zh": "改进 p90 prompt 缓存命中率",
+          "hash": "18659a87bc90a63d302444fcdd955369a952340fe8ae23baff481bb4dc0b7fdd",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "14 bug fixes",
+      "heading_zh": "14 项修复",
+      "items": [
+        {
+          "id": "2.1.84-fixes-27",
+          "en": "Fixed voice push-to-talk: holding the voice key no longer leaks characters into the text input, and transcripts now insert at the correct position",
+          "zh": "修复语音按键说话：按住语音键不再向文本输入中泄漏字符，转写文本现插入到正确位置",
+          "hash": "a4566be228fd3e569be1eadf6a781aac87dd2a59173777de9243d0f128e75f08",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.84-fixes-28",
+          "en": "Fixed up/down arrow keys being unresponsive when a footer item is focused",
+          "zh": "修复聚焦页脚项时上下方向键无响应的问题",
+          "hash": "f40cdf8c2b7045d274d143c37522d593359ae6da5e6fb8d80912d736d3b455df",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.84-fixes-29",
+          "en": "Fixed `Ctrl+U` (kill-to-line-start) being a no-op at line boundaries in multiline input, so repeated `Ctrl+U` now clears across lines",
+          "zh": "修复多行输入中 `Ctrl+U`（删除至行首）在行边界处无效的问题，现在连续按 `Ctrl+U` 可跨行清除",
+          "hash": "a8b497ae7ac30081c078957b42c78ff5f471c580d2302d273a4df434eb70858a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.84-fixes-30",
+          "en": "Fixed null-unbinding a default chord binding (e.g. `\"ctrl+x ctrl+k\": null`) still entering chord-wait mode instead of freeing the prefix key",
+          "zh": "修复将默认组合键绑定置空（如 `\"ctrl+x ctrl+k\": null`）后仍进入组合键等待模式、而非释放前缀键的问题",
+          "hash": "f9e0247dbd524d35c7dacab53de16c6cd998845c5d9d8438fad2dd05e4733f00",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.84-fixes-31",
+          "en": "Fixed mouse events inserting literal \"mouse\" text into transcript search input",
+          "zh": "修复鼠标事件会向转写搜索输入中插入字面量“mouse”文本的问题",
+          "hash": "e1165a7bd8a446a77667f687547c23132e025190b906b7dd6ee6ae74d69ef81d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.84-fixes-32",
+          "en": "Fixed workflow subagents failing with API 400 when the outer session uses `--json-schema` and the subagent also specifies a schema",
+          "zh": "修复当外层 session 使用 `--json-schema` 且 subagent 也指定 schema 时，工作流 subagent 因 API 400 失败的问题",
+          "hash": "d982736add61a03df59d1f2300b894b992942f5eb76c4c007bb005755cae7bf2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.84-fixes-33",
+          "en": "Fixed missing background color behind certain emoji in user message bubbles on some terminals",
+          "zh": "修复某些终端中用户消息气泡内特定 emoji 背后缺少背景色的问题",
+          "hash": "aad25b064bafd09d5c1b7ad2e4c2f866e021f19d6d56fa888dbd74f318acf6a6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.84-fixes-34",
+          "en": "Fixed the \"allow Claude to edit its own settings for this session\" permission option not sticking for users with `Edit(.claude)` allow rules",
+          "zh": "修复对拥有 `Edit(.claude)` 允许规则的用户，“允许 Claude 在此 session 中编辑其自身设置”权限选项不生效的问题",
+          "hash": "dc4aa0c788b2bf058035098f9f0df2ae89a1c93c91377a1e7b411c735385a419",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.84-fixes-35",
+          "en": "Fixed a hang when generating attachment snippets for large edited files",
+          "zh": "修复为大型已编辑文件生成附件片段时卡住的问题",
+          "hash": "370e9f6c006cae8d7f67231f8a28ba645caa46545597bf4838df054276e1afbd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.84-fixes-36",
+          "en": "Fixed MCP tool/resource cache leak on server reconnect",
+          "zh": "修复服务器重连时 MCP 工具/资源缓存泄漏的问题",
+          "hash": "44e51da7060fce25a55467931a787f7f3901977a5c961de37922799ab8195bca",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.84-fixes-37",
+          "en": "Fixed a startup performance issue where partial clone repositories (Scalar/GVFS) triggered mass blob downloads",
+          "zh": "修复部分克隆仓库（Scalar/GVFS）触发大量 blob 下载导致启动性能问题",
+          "hash": "c1f0a2c9006c16ee20b967b31fc3475dde4e7b6a6ff23cb05376453a0336923a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.84-fixes-38",
+          "en": "Fixed native terminal cursor not tracking the text input caret, so IME composition (CJK input) now renders inline and screen readers can follow the input position",
+          "zh": "修复原生终端光标未跟随文本输入光标的问题，IME 组合输入（中日韩输入）现在内联渲染，屏幕阅读器也能跟随输入位置",
+          "hash": "1660c74b64e0689324124814a00d47fdbc6a5888b3462aa156ea5b0456362a16",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.84-fixes-39",
+          "en": "Fixed spurious \"Not logged in\" errors on macOS caused by transient keychain read failures",
+          "zh": "修复 macOS 上因钥匙串读取瞬时失败而误报“未登录”错误的问题",
+          "hash": "dfc95aa3a760538922534be8311c0eb1f06e8a8367677cc35d0bd4e79614b927",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.84-fixes-40",
+          "en": "Fixed cold-start race where core tools could be deferred without their bypass active, causing Edit/Write to fail with InputValidationError on typed parameters",
+          "zh": "修复冷启动竞态：核心工具可能在其绕过未激活时被延迟，导致 Edit/Write 对带类型参数报 InputValidationError",
+          "hash": "0c5245faf34574ed3537cc4150afbe8a270dbc3d7074ccabd5e67b746a843cd7",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 PowerShell 工具与多项环境变量、hook，并修复输入、MCP、启动性能等问题。",
+    "highlights": [
+      {
+        "title": "新增 PowerShell 工具",
+        "category": "新功能",
+        "detail": "Windows 上提供可选预览的 PowerShell 工具，扩展命令执行能力。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.84-added-1"
+        ]
+      },
+      {
+        "title": "新增模型与流超时环境变量",
+        "category": "新功能",
+        "detail": "可用 ANTHROPIC_DEFAULT_*_MODEL_SUPPORTS 覆盖第三方模型能力检测，用 CLAUDE_STREAM_IDLE_TIMEOUT_MS 调整流空闲阈值。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "ANTHROPIC_DEFAULT_{OPUS,SONNET,HAIKU}_MODEL_SUPPORTS",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.84-added-2",
+          "2.1.84-added-3"
+        ]
+      },
+      {
+        "title": "新增 hook 与管理设置",
+        "category": "新功能",
+        "detail": "新增 TaskCreated hook、http 型 WorktreeCreate hook，以及 allowedChannelPlugins 管理员允许列表。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.84-added-4",
+          "2.1.84-added-5",
+          "2.1.84-added-6"
+        ]
+      },
+      {
+        "title": "MCP 描述上限与去重",
+        "category": "改进",
+        "detail": "MCP 工具描述和服务器指令限制为 2KB，本地与 claude.ai connector 重复配置的服务器会去重，本地优先。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.84-changed-12",
+          "2.1.84-changed-13"
+        ]
+      },
+      {
+        "title": "修复输入与 IME 问题",
+        "category": "修复",
+        "detail": "修复语音按键泄漏字符、Ctrl+U 跨行清除、鼠标事件插入文本及 IME 内联渲染等问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.84-fixes-27",
+          "2.1.84-fixes-29",
+          "2.1.84-fixes-31",
+          "2.1.84-fixes-38"
+        ]
+      },
+      {
+        "title": "修复启动与缓存问题",
+        "category": "修复",
+        "detail": "修复部分克隆仓库启动卡顿、MCP 缓存泄漏、冷启动竞态导致 Edit/Write 校验失败等。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.84-fixes-37",
+          "2.1.84-fixes-36",
+          "2.1.84-fixes-40"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

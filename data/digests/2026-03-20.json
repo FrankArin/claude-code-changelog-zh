@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "date": "2026-03-20",
+  "versions": [
+    "2.1.81"
+  ],
+  "tldr": "新增 --bare 脚本模式与 --channels 权限中继，修复多会话 OAuth 重认证及多项稳定性问题。",
+  "highlights": [
+    {
+      "title": "新增 --bare 脚本模式",
+      "category": "新功能",
+      "detail": "用于脚本化 -p 调用，跳过 hooks、LSP、插件同步与技能遍历，自动记忆完全禁用；需通过 --settings 提供 API Key，OAuth 与钥匙串认证不可用。",
+      "action": "脚本场景如需精简启动，改用 --bare 并通过 --settings 配置 ANTHROPIC_API_KEY 或 apiKeyHelper。",
+      "example": {
+        "lang": "bash",
+        "code": "ANTHROPIC_API_KEY",
+        "caption": "相关环境变量"
+      },
+      "item_ids": [
+        "2.1.81-added-1"
+      ],
+      "version": "2.1.81"
+    },
+    {
+      "title": "新增 --channels 权限中继",
+      "category": "新功能",
+      "detail": "声明权限能力的 channel 服务器可将工具审批提示转发到手机，便于离开终端时远程确认。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.81-added-2"
+      ],
+      "version": "2.1.81"
+    },
+    {
+      "title": "计划模式默认隐藏清除上下文",
+      "category": "破坏性变更",
+      "detail": "计划模式接受时不再显示“清除上下文”选项，依赖该入口的用户需手动开启配置才能恢复。",
+      "action": "如需恢复该选项，在设置中加入 \"showClearContextOnPlanAccept\": true。",
+      "example": {
+        "lang": "json",
+        "code": "\"showClearContextOnPlanAccept\": true",
+        "caption": "恢复计划模式的清除上下文选项"
+      },
+      "item_ids": [
+        "2.1.81-changed-5"
+      ],
+      "version": "2.1.81"
+    },
+    {
+      "title": "修复多会话反复重认证",
+      "category": "修复",
+      "detail": "多个并发会话中某一会话刷新 OAuth token 时，其他会话不再被要求反复重新登录。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.81-fixes-11"
+      ],
+      "version": "2.1.81"
+    },
+    {
+      "title": "修复代理网关 400 错误",
+      "category": "修复",
+      "detail": "CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS 现在会正确抑制结构化输出 beta 标头，避免转发至 Vertex/Bedrock 的网关报 400。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS",
+        "caption": "相关环境变量"
+      },
+      "item_ids": [
+        "2.1.81-fixes-14"
+      ],
+      "version": "2.1.81"
+    },
+    {
+      "title": "Windows 禁用逐行流式输出",
+      "category": "改进",
+      "detail": "因渲染问题，Windows（含 Windows Terminal 中的 WSL）不再逐行流式显示响应，输出呈现方式有所变化。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.81-changed-6"
+      ],
+      "version": "2.1.81"
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "6a6b78fd540a3add6ff5ed55392073664401fbb467723afbe767cb13675632d7"
+}

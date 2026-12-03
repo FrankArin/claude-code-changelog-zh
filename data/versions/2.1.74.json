@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "version": "2.1.74",
+  "date": "2026-03-12",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "fbbb30cf3c39b81eabf5d2509e661fcb4d8918c3f1d03c543e6ae5593a329acb",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T10:06:59+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.74-added-1",
+          "en": "Added actionable suggestions to `/context` command — identifies context-heavy tools, memory bloat, and capacity warnings with specific optimization tips",
+          "zh": "",
+          "hash": "70510b7d17bbc083f35e52ef0d0e230eb7cae13e8cd5b2016cd3013d6800818c",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.74-added-2",
+          "en": "Added `autoMemoryDirectory` setting to configure a custom directory for auto-memory storage",
+          "zh": "",
+          "hash": "ed6d99af237a6830a71aec22de5e2f83b7052735dcffbbf0f33df0fdfd8ef9a3",
+          "status": "fallback"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.74-changed-3",
+          "en": "Changed `--plugin-dir` so local dev copies now override installed marketplace plugins with the same name (unless that plugin is force-enabled by managed settings)",
+          "zh": "",
+          "hash": "701a499fbee67efbe518f604be401b1d354c86a61a914a575f664e511fd3b38f",
+          "status": "fallback"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.74-improvements-4",
+          "en": "\\[VSCode] Improved scroll wheel responsiveness in the integrated terminal with terminal-aware acceleration",
+          "zh": "",
+          "hash": "33d7104834ecc3a551dfc8b80028b3d4ea97f4828ab516025516f30c25d5ea2c",
+          "status": "fallback"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "13 bug fixes",
+      "heading_zh": "13 项修复",
+      "items": [
+        {
+          "id": "2.1.74-fixes-5",
+          "en": "Fixed memory leak where streaming API response buffers were not released when the generator was terminated early, causing unbounded RSS growth on the Node.js/npm code path",
+          "zh": "",
+          "hash": "ad8ebcab9486dd36288caba2b7598185d254a6111dbf7300c5369d71c3c2bdab",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.74-fixes-6",
+          "en": "Fixed managed policy `ask` rules being bypassed by user `allow` rules or skill `allowed-tools`",
+          "zh": "",
+          "hash": "bdc6f523b1e0d49e106a28ef691eec66f22f2ae0fd6ada729126edae31adaa33",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.74-fixes-7",
+          "en": "Fixed full model IDs (e.g., `claude-opus-4-5`) being silently ignored in agent frontmatter `model:` field and `--agents` JSON config — agents now accept the same model values as `--model`",
+          "zh": "",
+          "hash": "30da84d17f7694893d5b33345067403c1dbc248fc3d1d0e9f58b773cd67e1d08",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.74-fixes-8",
+          "en": "Fixed MCP OAuth authentication hanging when the callback port is already in use",
+          "zh": "",
+          "hash": "bd5508cef0a5294391d3a12f5ae42900cc53678477b4dd12ba45917427a8c6d7",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.74-fixes-9",
+          "en": "Fixed MCP OAuth refresh never prompting for re-auth after the refresh token expires, for OAuth servers that return errors with HTTP 200 (e.g. Slack)",
+          "zh": "",
+          "hash": "a90a3de8905736a53a17f997c3c3a772edc219e16fabc273f737b174ad81971c",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.74-fixes-10",
+          "en": "Fixed voice mode silently failing on the macOS native binary for users whose terminal had never been granted microphone permission — the binary now includes the `audio-input` entitlement so macOS prompts correctly",
+          "zh": "",
+          "hash": "75f8b919f11803b2756bd8712e8969139a1d36be8975329e15dda629d18feac4",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.74-fixes-11",
+          "en": "Fixed `SessionEnd` hooks being killed after 1.5 s on exit regardless of `hook.timeout` — now configurable via `CLAUDE_CODE_SESSIONEND_HOOKS_TIMEOUT_MS`",
+          "zh": "",
+          "hash": "226068bdb71c4751a065debc72b0e5995f50339f512683c800bf7ea61327beca",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.74-fixes-12",
+          "en": "Fixed `/plugin install` failing inside the REPL for marketplace plugins with local sources",
+          "zh": "",
+          "hash": "c5587bc73be6f53823a8430caeb4865c06f7490d6a2e821e44e9703a6730f05f",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.74-fixes-13",
+          "en": "Fixed marketplace update not syncing git submodules — plugin sources in submodules no longer break after update",
+          "zh": "",
+          "hash": "d58a29749142521193d363ae213756101b4b86e79dddf91bded1335d9c007a6c",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.74-fixes-14",
+          "en": "Fixed unknown slash commands with arguments silently dropping input — now shows your input as a warning",
+          "zh": "",
+          "hash": "18f899d532fde6dbcc2359ec32e00a02b07a6b0e69595f07f4c6f1eece08c23b",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.74-fixes-15",
+          "en": "Fixed Hebrew, Arabic, and other RTL text not rendering correctly in Windows Terminal, conhost, and VS Code integrated terminal",
+          "zh": "",
+          "hash": "d424870ca2b66575f5c71e502d73c979907803ae15f55ed1a1158450afca06b8",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.74-fixes-16",
+          "en": "Fixed LSP servers not working on Windows due to malformed file URIs",
+          "zh": "",
+          "hash": "21ad939e3360182c078dd32cfe4daec60d9b49c98751f60f7329bb42b07a9d36",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.74-fixes-17",
+          "en": "\\[VSCode] Fixed delete button not working for Untitled sessions",
+          "zh": "",
+          "hash": "6ac71ecc30761b5534c3d285476a30d60464e2bb2d4d7d4e36098fc0d312642f",
+          "status": "fallback"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "2.1.74 共 17 项更新",
+    "highlights": [
+      {
+        "title": "Added actionable sug",
+        "category": "新功能",
+        "detail": "Added actionable suggestions to `/context` command — identifies context-heavy tools, memory bloat, and capacity warnings",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/context",
+          "caption": null
+        },
+        "item_ids": [
+          "2.1.74-added-1"
+        ]
+      },
+      {
+        "title": "Added `autoMemoryDir",
+        "category": "新功能",
+        "detail": "Added `autoMemoryDirectory` setting to configure a custom directory for auto-memory storage",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "autoMemoryDirectory",
+          "caption": null
+        },
+        "item_ids": [
+          "2.1.74-added-2"
+        ]
+      },
+      {
+        "title": "Changed `--plugin-di",
+        "category": "改进",
+        "detail": "Changed `--plugin-dir` so local dev copies now override installed marketplace plugins with the same name (unless that pl",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "--plugin-dir",
+          "caption": null
+        },
+        "item_ids": [
+          "2.1.74-changed-3"
+        ]
+      },
+      {
+        "title": "\\[VSCode] Improved s",
+        "category": "改进",
+        "detail": "\\[VSCode] Improved scroll wheel responsiveness in the integrated terminal with terminal-aware acceleration",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.74-improvements-4"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}
