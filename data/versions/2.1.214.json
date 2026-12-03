@@ -1,0 +1,459 @@
+{
+  "schema_version": 1,
+  "version": "2.1.214",
+  "date": "2026-07-18",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "7eeb584697f5255ae0785536a92030a92b70c41031f7e295990a6fbcb5fa4201",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:32:21+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.214-added-1",
+          "en": "Added the EndConversation tool: Claude can end sessions with highly abusive users or jailbreak attempts, as on claude.ai since 2025 — see [https://www.anthropic.com/research/end-subset-conversations](https://www.anthropic.com/research/end-subset-conversations)",
+          "zh": "新增 EndConversation 工具：Claude 可以结束与严重滥用用户或越狱尝试的 session，与 claude.ai 自 2025 年起的做法一致 — 参见 [https://www.anthropic.com/research/end-subset-conversations](https://www.anthropic.com/research/end-subset-conversations)",
+          "hash": "f85da9348c276c1d7ff7b6ee18e0a36b215dcb05603d10f2aa3e169e02aaedba",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-added-2",
+          "en": "Added a periodic progress heartbeat for long-running tool calls that previously went silent",
+          "zh": "为此前长时间无输出的长时间运行工具调用新增周期性进度心跳",
+          "hash": "f37a835b1a42beeeebbbd8732ea3ca18ec62bcf67917f03628c21001ba60747f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-added-3",
+          "en": "Added an ISO `modified` timestamp to memory file frontmatter",
+          "zh": "在 memory 文件 frontmatter 中新增 ISO 格式的 `modified` 时间戳",
+          "hash": "87e8d6b24015b107107b4b3ad1b43129e5fcbdfc37fa464a2b4bb3228924912a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-added-4",
+          "en": "Added `message.uuid`, `client_request_id`, and `tool_source` attributes to OpenTelemetry log events for message-level correlation and tool provenance",
+          "zh": "为 OpenTelemetry 日志事件新增 `message.uuid`、`client_request_id` 和 `tool_source` 属性，用于消息级关联和工具来源追踪",
+          "hash": "eac14fff25491ec9767416099223e923299b4c3178edb2d68bb8690d3236a18f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-added-5",
+          "en": "Added `CLAUDE_CODE_OTEL_CONTENT_MAX_LENGTH` to configure the 60 KB truncation limit on OpenTelemetry content attributes",
+          "zh": "新增 `CLAUDE_CODE_OTEL_CONTENT_MAX_LENGTH`，用于配置 OpenTelemetry 内容属性的 60 KB 截断上限",
+          "hash": "5458e3d8cf519109bc9e2ca198e30d744cd938fd9901a9d241272e0ef24f06ec",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-added-6",
+          "en": "Added reasoning effort to the `subagentStatusLine` payload, so custom agent rows can render model and effort",
+          "zh": "在 `subagentStatusLine` 载荷中新增 reasoning effort，使自定义 agent 行可以显示模型和 effort",
+          "hash": "146d09e21a866ea67a13a5ddf52bd1242e227b0c19183adadbc15afd1769fb86",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-added-7",
+          "en": "Added permission prompts for `docker` commands (including the Podman `docker` shim) carrying daemon-redirect flags (`--url`, `--connection`, `--identity`, and Podman's remote mode) that previously ran without one",
+          "zh": "为携带守护进程重定向标志（`--url`、`--connection`、`--identity` 以及 Podman 的远程模式）的 `docker` 命令（包括 Podman 的 `docker` shim）新增权限提示，此前这类命令不会触发权限提示",
+          "hash": "5181ce84d6be9613974113c8e368eacaae8eb84922bd3f22770575b821d2064d",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.214-changed-8",
+          "en": "Changed single-segment `dir/**` hook `if:` conditions to match only `<cwd>/dir`; write `**/dir/**` for any-depth matching. `deny`/`ask` permission rules keep their any-depth match.",
+          "zh": "变更单段 `dir/**` hook `if:` 条件的匹配行为，使其仅匹配 `<cwd>/dir`；如需任意深度匹配，请写 `**/dir/**`。`deny`/`ask` 权限规则仍保持任意深度匹配。",
+          "hash": "8d7c3e1eb612ed1f20c7784aa01d9d5e5616dc9443f84fe1ad1ae17dab3b6fc7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-changed-9",
+          "en": "Changed `file` commands using `-m`/`--magic-file` or `-f`/`--files-from` to require permission instead of being auto-allowed as read-only",
+          "zh": "变更使用 `-m`/`--magic-file` 或 `-f`/`--files-from` 的 `file` 命令，改为需要权限，而不再作为只读命令自动放行",
+          "hash": "1412eeefa3a86d8d3e0cf7b7d4b30e5a2952a3ab12db3cf76fbd09db40ca4cf6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-changed-10",
+          "en": "Changed keep-alive connection pooling to disable after a stale-connection error, so retries open a fresh socket",
+          "zh": "变更 keep-alive 连接池行为，在出现陈旧连接错误后禁用连接池，使重试时打开新的 socket",
+          "hash": "154c73bbe7cd4b4758bd184a06b2a4201cde7306081c03b3607dd9b5935f7eee",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-changed-11",
+          "en": "Changed SessionStart hooks to report source `\"fork\"` when a session begins as a fork instead of `\"resume\"`",
+          "zh": "变更 SessionStart hook，当 session 以 fork 方式开始时报告来源为 `\"fork\"` 而非 `\"resume\"`",
+          "hash": "7989a1f74280afdbae1c56294cf30a002d88a3fb827c50b98c582b66f69b28a4",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.214-improvements-12",
+          "en": "Improved the `claude rc` workspace-trust error in the home directory to say trust there is never saved and to suggest running from a project directory",
+          "zh": "改进在主目录下运行 `claude rc` 时的 workspace-trust 错误提示，说明该位置的信任设置永远不会被保存，并建议在项目目录中运行",
+          "hash": "6154cda6f6c02c60786497e1559c2c787d72528df6679261cd0f3c715d8e8c9c",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "35 bug fixes",
+      "heading_zh": "35 项修复",
+      "items": [
+        {
+          "id": "2.1.214-fixes-13",
+          "en": "Fixed single-segment `dir/**` allow rules like `Edit(src/**)` auto-approving writes to nested `dir/` directories anywhere in the tree instead of only `<cwd>/dir`",
+          "zh": "修复单段 `dir/**` 允许规则（如 `Edit(src/**)`）会错误地自动批准对目录树中任意位置的嵌套 `dir/` 目录的写入，而非仅限 `<cwd>/dir`",
+          "hash": "99c08137949f9347776be63639d3b5d91981bb6aa0f4052cb4ac908243c0f0aa",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-fixes-14",
+          "en": "Fixed a permission-check bypass affecting commands run in Windows PowerShell 5.1 sessions",
+          "zh": "修复一个影响在 Windows PowerShell 5.1 session 中运行命令的权限检查绕过问题",
+          "hash": "7d8cb670d9a59014b591938e61179609da3fd01b6b0e3daa3f4a782abc60838a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-fixes-15",
+          "en": "Fixed Bash permission checks to fail closed on file-descriptor redirect forms that bash parses differently than the permission analyzer",
+          "zh": "修复 Bash 权限检查对文件描述符重定向形式的失败关闭问题，此类形式在 bash 中的解析方式与权限分析器不同",
+          "hash": "e9488627334b579142bd2a83b87b0c230ef3d322ebd7719571a0e889c45a49b5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-fixes-16",
+          "en": "Fixed Bash permission checks misjudging very long commands — commands over 10,000 characters now always prompt instead of running automatically",
+          "zh": "修复 Bash 权限检查对超长命令的误判 — 超过 10,000 个字符的命令现在始终提示，而不再自动运行",
+          "hash": "8c6b0c212a5b5530cb2f2780f7234449e4c49959b61e7fe779a7269d6c039f75",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-fixes-17",
+          "en": "Fixed Bash permission checks treating zsh variable subscripts and modifiers in `[[ ]]` comparisons as inert text — these commands now prompt for approval",
+          "zh": "修复 Bash 权限检查将 `[[ ]]` 比较中的 zsh 变量下标和修饰符视为惰性文本的问题 — 这类命令现在会提示请求批准",
+          "hash": "2bf2d3746815cbc744d92e43de17347361dcaa63d56b3ad8f527f445097ed97d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-fixes-18",
+          "en": "Fixed Bash permission checks to no longer auto-approve certain `help` and `man` commands that could run unsafe options, command substitutions, or backslash paths",
+          "zh": "修复 Bash 权限检查不再自动批准某些可能执行不安全选项、命令替换或反斜杠路径的 `help` 和 `man` 命令",
+          "hash": "255b1834f7f982dcfb86a8b862b62051ed2848ce00bf5c86cf04f3e454e06e46",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-fixes-19",
+          "en": "Fixed permission prompts on remote sessions that could proceed before the local confirmation dialog",
+          "zh": "修复远程 session 上的权限提示可能在本地确认对话框之前继续执行的问题",
+          "hash": "4b67100d3abfd7fe6e45554203fc1f7b776a7882eddefa8ce2147f47232ff32a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-fixes-20",
+          "en": "Fixed a crash when a feature flag evaluates to null, and a bug where a malformed flag payload could wipe the cached feature flags",
+          "zh": "修复 feature flag 求值为 null 时导致的崩溃，以及格式错误的 flag 载荷可能清空缓存 feature flag 的问题",
+          "hash": "20695e1a783452e47c7673965d9f7a0547f6c629058ec6ff6ddab08397a37aff",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-fixes-21",
+          "en": "Fixed Bash tool killing the Claude session when a `pkill -f` pattern accidentally matched the CLI's own process (Linux)",
+          "zh": "修复了当 `pkill -f` 模式意外匹配到 CLI 自身进程时，Bash 工具会终止 Claude session 的问题（Linux）",
+          "hash": "af5cdd2e88b5f4f38df71eea8050713f93552aca541d7493fe92e991910cdcd2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-fixes-22",
+          "en": "Fixed unbounded memory growth when `--settings` points at a device file or multi-GB file; oversized (>2 MiB) settings files now fail at startup with a clear error",
+          "zh": "修复了当 `--settings` 指向设备文件或多 GB 文件时内存无限增长的问题；超过 2 MiB 的 settings 文件现在会在启动时以明确的错误失败",
+          "hash": "dc3d8e90e1bff51e7c187e21ccc0dde0a359029d2d9bb4732af0e1636d58a18b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-fixes-23",
+          "en": "Fixed streaming turns failing with \"Socket is closed\" behind corporate proxies on Windows",
+          "zh": "修复了在 Windows 上位于企业代理后方时，流式回合因“Socket is closed”而失败的问题",
+          "hash": "c0b97f153281f77eb37032ea73c233be9dc9d35a734ac5a240f3dd9855dc577c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-fixes-24",
+          "en": "Fixed stream-json output truncation at exit for slow-reading SDK/pipeline consumers; the exit drain now scales with queued bytes instead of a flat 2s cap",
+          "zh": "修复了退出时 stream-json 输出对读取缓慢的 SDK/流水线消费方被截断的问题；退出时的排空现在按排队字节数伸缩，而不再是固定的 2 秒上限",
+          "hash": "d6d2d6da666a9adec0157b46e018afdd27e47999c1b52de1cb65594a67fff4e3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-fixes-25",
+          "en": "Fixed scheduled tasks refusing their own configured prompt as untrusted input — the fired prompt is now delivered as the session's assigned task",
+          "zh": "修复了定时任务将自身配置的 prompt 当作不可信输入而拒绝的问题——触发的 prompt 现在会作为该 session 被分配的任务投递",
+          "hash": "7c3f8c2903fed95ecb22660c25990eb2e3de855e5915b810a8777d7efe95adc3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-fixes-26",
+          "en": "Fixed PowerShell tool commands hanging until timeout when a child process waited on standard input (Windows)",
+          "zh": "修复了当子进程等待标准输入时，PowerShell 工具命令挂起直到超时的问题（Windows）",
+          "hash": "7eafd3f0c3313d0adeb204efe7b8f74a888ca72243a5944843c279d8ce9921b3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-fixes-27",
+          "en": "Fixed Python scripts under the PowerShell tool crashing with UnicodeDecodeError when reading non-UTF-8 data from standard input (Windows)",
+          "zh": "修复了 PowerShell 工具下的 Python 脚本在从标准输入读取非 UTF-8 数据时因 UnicodeDecodeError 崩溃的问题（Windows）",
+          "hash": "b6d401a21b64c8d02ad39a44d81c213c2d97f798101e431580466c001ef5fec3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-fixes-28",
+          "en": "Fixed Python scripts run via the PowerShell tool crashing with UnicodeEncodeError on non-ASCII output, and PowerShell 7 error messages containing raw ANSI escape sequences (Windows)",
+          "zh": "修复了通过 PowerShell 工具运行的 Python 脚本在输出非 ASCII 内容时因 UnicodeEncodeError 崩溃，以及 PowerShell 7 错误消息包含原始 ANSI 转义序列的问题（Windows）",
+          "hash": "4c4efaa286fee868987d2a3412c07746bc018968b6bfada89f866be98f9afbcb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-fixes-29",
+          "en": "Fixed the PowerShell tool reporting `where.exe`, `fc.exe`, and `diff.exe` as errors when they return a valid negative answer (Windows)",
+          "zh": "修复了 PowerShell 工具将 `where.exe`、`fc.exe` 和 `diff.exe` 返回有效否定答案时报告为错误的问题（Windows）",
+          "hash": "8afb1d2ad07dbaffbe8a539691cf04dc78034de697f1f32f81bc953fe67352ba",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-fixes-30",
+          "en": "Fixed `>` and `>>` under the PowerShell tool on Windows PowerShell 5.1 writing UTF-16LE files that other tools couldn't read as UTF-8",
+          "zh": "修复了 Windows PowerShell 5.1 上 PowerShell 工具中的 `>` 和 `>>` 写入 UTF-16LE 文件、导致其他工具无法按 UTF-8 读取的问题",
+          "hash": "f9ef54382d4818ea379c9e463291f1482147909a6e1f064dc33bc43e6c0829bd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-fixes-31",
+          "en": "Fixed a displaced background daemon deleting its successor's control socket on shutdown, which made the next client kill the healthy replacement daemon",
+          "zh": "修复了被替换的后台守护进程在关闭时删除其继任者的控制套接字，导致下一个客户端杀死健康的替代守护进程的问题",
+          "hash": "3c4c309497c1e74006db2065349298570a48005e0c38c471b4ca906bae9673e6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-fixes-32",
+          "en": "Fixed background sessions parked with `←` or `/background` and left idle keeping the background daemon and a worker process alive indefinitely",
+          "zh": "修复了通过 `←` 或 `/background` 停放并保持空闲的后台 session 无限期保持后台守护进程和 worker 进程存活的问题",
+          "hash": "a4c25c686fcb2989a8f0760e52e0ad8b302dddad4c004e947fe2b83d67e2b901",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-fixes-33",
+          "en": "Fixed completed background sessions being impossible to remove via `claude rm` or the agent view once the background service had gone idle",
+          "zh": "修复了后台服务进入空闲状态后，已完成的后台 session 无法通过 `claude rm` 或 agent 视图移除的问题",
+          "hash": "8995b9cbf247824028df629f60a96fdb7e5be221d1230d8c8b784852557d217b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-fixes-34",
+          "en": "Fixed background sessions dispatched from a non-git folder being impossible to delete from the agents view",
+          "zh": "修复了从非 git 文件夹派发的后台 session 无法从 agents 视图删除的问题",
+          "hash": "2592ff5a39a17e03636b584c09dce86aa1e48eba66e97e77947236e684c374fd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-fixes-35",
+          "en": "Fixed reopening a stopped background session failing to restore its saved conversation when an unreadable folder exists in the session store",
+          "zh": "修复了当 session 存储中存在不可读文件夹时，重新打开已停止的后台 session 无法恢复其已保存对话的问题",
+          "hash": "ecbd0469793210b5e80b48037a78269e40b8a7408bc5fee992802fe6c154b7d5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-fixes-36",
+          "en": "Fixed the Remote Control \"session ready\" push notification firing for sessions where Remote Control was not explicitly enabled",
+          "zh": "修复了 Remote Control 的“session ready”推送通知在未显式启用 Remote Control 的 session 上触发的问题",
+          "hash": "deabb02e3d4949a6365a264c0eaafc7aa3d1bfa67c14bbf2b60a698d306531ef",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-fixes-37",
+          "en": "Fixed `/install-github-app` and the `/mcp` settings menu being blocked in agent-view sessions — they're now refused only in background sessions with no terminal attached",
+          "zh": "修复了 `/install-github-app` 和 `/mcp` 设置菜单在 agent 视图 session 中被阻止的问题——现在仅在未附加终端的后台 session 中拒绝",
+          "hash": "4d211673c9dd5f7bbe8e68de4cebb685726854fe2035a2af9f22071a27ce0738",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-fixes-38",
+          "en": "Fixed plugins enabled via the `--settings` CLI flag not loading (regression since v2.1.181)",
+          "zh": "修复了通过 `--settings` CLI 标志启用的 plugins 不加载的问题（自 v2.1.181 起的回归）",
+          "hash": "eb1064b002248f4ec79c1caba40888f31a09baa4682ab1a916de522e8011ccc0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-fixes-39",
+          "en": "Fixed feature flags going stale in long-running sessions after the OAuth token rotates",
+          "zh": "修复了 OAuth token 轮换后，长时间运行的 session 中功能标志过期的问题",
+          "hash": "9aa0cf983aa90a97fc298b81cc0cf043406729d3c8a0d2db4112fea4a2ed0ba1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-fixes-40",
+          "en": "Fixed `/ultrareview` refusing to run in repos with no merge base — it now offers to review all tracked files",
+          "zh": "修复了 `/ultrareview` 在没有合并基的仓库中拒绝运行的问题——现在会提供审查所有已跟踪文件的选项",
+          "hash": "8fe25ea0539667a54aa97777019e5ce0268198093a91dbbbc1c62cbfc502bdd9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-fixes-41",
+          "en": "Fixed `claude update` and `claude doctor` hanging silently, and the `/status` System diagnostics section going blank, when a shell-config path is a directory",
+          "zh": "修复当 shell 配置路径为目录时，`claude update` 和 `claude doctor` 静默挂起，以及 `/status` 的 System diagnostics 部分变为空白的问题",
+          "hash": "1fc547c34b44386e5a595a673cd7dfab5cbe115594054eb523f2015f4b16d2e3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-fixes-42",
+          "en": "Fixed memory frontmatter values being silently truncated at an inline `#` when memory files are saved",
+          "zh": "修复保存 memory 文件时，memory frontmatter 的值在内联 `#` 处被静默截断的问题",
+          "hash": "2691a9fce8c9e5d6df719153715afa0fcc227991751bf2b88a4663ca09486d4f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-fixes-43",
+          "en": "Fixed session cost and token telemetry double-counting on streams that emit multiple cumulative `message_delta` frames",
+          "zh": "修复在发出多个累积 `message_delta` 帧的流上，session 费用和 token 遥测被重复计算的问题",
+          "hash": "7347fa3ea95d15eef41819349897a3963d555fb870c5421ffb23e4a755afeff5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-fixes-44",
+          "en": "Fixed a spurious \"check your network\" warning that appeared while the advisor was thinking",
+          "zh": "修复 advisor 思考期间出现虚假的“check your network”警告的问题",
+          "hash": "6019552e4d12175f002892d6c7a9a08994679f33b17a7ae9c58b13b2bb51e788",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-fixes-45",
+          "en": "Fixed hooks with exit code 2 not blocking as documented when the hook's stdout JSON fails schema validation",
+          "zh": "修复当 hook 的 stdout JSON 未通过 schema 校验时，退出码为 2 的 hooks 未按文档所述进行阻断的问题",
+          "hash": "544bc7cfa1ef0ca2ab5554800e432d236f6e2300374adcc6b149ea985edd0b48",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-fixes-46",
+          "en": "Fixed OTel log events emitted outside the turn's async context missing the interaction span's trace context",
+          "zh": "修复在轮次异步上下文之外发出的 OTel 日志事件缺少交互 span 的 trace 上下文的问题",
+          "hash": "3227c1fdec3234eb92413bb8b941d40a621e2b08fed52f740d2016bdfeb5649b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.214-fixes-47",
+          "en": "Fixed MCP transient errors during prompts/resources refresh clearing the server's slash commands and resources",
+          "zh": "修复在 prompts/resources 刷新期间出现 MCP 瞬时错误时，清除该服务器的斜杠命令和资源的问题",
+          "hash": "31fe38817f6cd7e28fd168c8ffc844a20ffbf1a0f6ab86c78bea9eb81fff4859",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 EndConversation 工具与多项权限检查修复，收紧 Bash/PowerShell 权限判定并修复大量稳定性问题。",
+    "highlights": [
+      {
+        "title": "新增 EndConversation 工具",
+        "category": "新功能",
+        "detail": "Claude 可主动结束存在严重滥用或越狱尝试的 session，与 claude.ai 现有做法一致。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.214-added-1"
+        ]
+      },
+      {
+        "title": "多项权限检查安全修复",
+        "category": "安全",
+        "detail": "修复 Windows PowerShell 5.1 权限绕过、超长命令误判、zsh 下标与 help/man 自动放行等问题，可疑命令现在会提示批准。",
+        "action": null,
+        "example": {
+          "lang": "json",
+          "code": "[[ ]]",
+          "caption": "配置示例"
+        },
+        "item_ids": [
+          "2.1.214-fixes-14",
+          "2.1.214-fixes-16",
+          "2.1.214-fixes-17",
+          "2.1.214-fixes-18"
+        ]
+      },
+      {
+        "title": "hook 与 file 命令权限收紧",
+        "category": "破坏性变更",
+        "detail": "单段 dir/** hook 条件改为仅匹配 <cwd>/dir；file 命令使用 -m/--magic-file 或 -f/--files-from 时需权限。",
+        "action": "检查现有 hook 条件与 file 命令用法，必要时改为 **/dir/** 或调整权限规则。",
+        "example": null,
+        "item_ids": [
+          "2.1.214-changed-8",
+          "2.1.214-changed-9"
+        ]
+      },
+      {
+        "title": "修复 dir/** 允许规则越权",
+        "category": "修复",
+        "detail": "单段 dir/** 允许规则不再自动批准目录树任意位置的嵌套 dir/ 写入，仅限 <cwd>/dir。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.214-fixes-13"
+        ]
+      },
+      {
+        "title": "后台与守护进程稳定性修复",
+        "category": "修复",
+        "detail": "修复守护进程套接字误删、空闲后台 session 常驻、后台 session 无法删除或恢复对话等问题。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/background",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.214-fixes-31",
+          "2.1.214-fixes-32",
+          "2.1.214-fixes-33",
+          "2.1.214-fixes-35"
+        ]
+      },
+      {
+        "title": "OTel 与遥测增强",
+        "category": "改进",
+        "detail": "新增 message.uuid、client_request_id、tool_source 属性，并可用 CLAUDE_CODE_OTEL_CONTENT_MAX_LENGTH 配置内容截断上限。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_OTEL_CONTENT_MAX_LENGTH",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.214-added-4",
+          "2.1.214-added-5"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

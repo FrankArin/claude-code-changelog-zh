@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-20",
+  "versions": [
+    "2.1.216"
+  ],
+  "tldr": "修复长会话卡顿与多项安全隔离问题，新增沙箱文件系统开关。",
+  "highlights": [
+    {
+      "title": "长会话卡顿修复",
+      "category": "修复",
+      "detail": "消息规范化开销随轮数二次增长，导致数秒卡顿和恢复缓慢；长会话交互与恢复明显变快。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.216-fixes-11"
+      ],
+      "version": "2.1.216"
+    },
+    {
+      "title": "worktree 与符号链接隔离加固",
+      "category": "安全",
+      "detail": "修复 subagent 通过 git 参数重定向到共享检出、workflow 写入跟随 .claude 符号链接、/rewind 经链接恢复删除文件等越界风险。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "git -C",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.216-fixes-17",
+        "2.1.216-fixes-27",
+        "2.1.216-changed-3"
+      ],
+      "version": "2.1.216"
+    },
+    {
+      "title": "新增沙箱文件系统开关",
+      "category": "新功能",
+      "detail": "sandbox.filesystem.disabled 可在保留网络出口控制的同时跳过文件系统隔离，适合需要放宽文件访问的场景。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.216-added-1"
+      ],
+      "version": "2.1.216"
+    },
+    {
+      "title": "OAuth 与 MCP 认证修复",
+      "category": "修复",
+      "detail": "token 中途过期不再触发 401 误拒命令；MCP 重新认证不再提前吊销可用凭据，Claude-in-Chrome 不再陷入 403 循环。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.216-fixes-12",
+        "2.1.216-fixes-28",
+        "2.1.216-fixes-26"
+      ],
+      "version": "2.1.216"
+    },
+    {
+      "title": "权限校验与 daemon 安全",
+      "category": "修复",
+      "detail": "Bash/PowerShell 对复合语句、不可见 Unicode 的权限判断更准确；claude daemon stop --any 不再因过期锁文件误杀无关进程。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude daemon stop --any",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.216-fixes-22",
+        "2.1.216-fixes-31",
+        "2.1.216-fixes-20"
+      ],
+      "version": "2.1.216"
+    },
+    {
+      "title": "上下文与后台会话改进",
+      "category": "改进",
+      "detail": "/context 超窗时给出明确警告，/compact 失败显示为错误；后台会话恢复 agent 的 prompt 与工具限制，/mcp 等会留下待输入请求。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/context",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.216-changed-2",
+        "2.1.216-fixes-16",
+        "2.1.216-changed-4"
+      ],
+      "version": "2.1.216"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "76cc719f55d06e11bcdc566f33d2249b681b067494e3a77fe18bd24ad153faf2"
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-01",
+  "versions": [
+    "2.1.198"
+  ],
+  "tldr": "后台 subagent 默认运行并新增通知，移除 /agents 向导，多项稳定性修复。",
+  "highlights": [
+    {
+      "title": "移除 /agents 向导",
+      "category": "破坏性变更",
+      "detail": "/agents 向导已删除，需改为让 Claude 创建或管理 subagent，或直接编辑 .claude/agents/ 目录。",
+      "action": "改用 Claude 或手动编辑 .claude/agents/ 管理 subagent",
+      "example": {
+        "lang": "bash",
+        "code": "/agents",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.198-changed-12"
+      ],
+      "version": "2.1.198"
+    },
+    {
+      "title": "subagent 默认后台运行",
+      "category": "改进",
+      "detail": "subagent 现默认在后台执行，Claude 可并行继续工作并在完成时收到通知，不再逐步推出。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.198-changed-4"
+      ],
+      "version": "2.1.198"
+    },
+    {
+      "title": "后台 agent 通知 hook",
+      "category": "新功能",
+      "detail": "claude agents 中的后台 session 需要输入或完成时会触发 Notification hook，便于外部集成感知状态。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude agents",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.198-added-1"
+      ],
+      "version": "2.1.198"
+    },
+    {
+      "title": "后台 agent 自动建草稿 PR",
+      "category": "改进",
+      "detail": "从 claude agents 启动的后台 agent 在 worktree 完成代码工作后会直接提交、推送并创建草稿 PR，不再停下询问。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude agents",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.198-changed-6"
+      ],
+      "version": "2.1.198"
+    },
+    {
+      "title": "网络中断自动重试",
+      "category": "修复",
+      "detail": "响应中途的 ECONNRESET 等瞬时网络错误现在会退避重试，不再直接中止本轮对话。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.198-fixes-16"
+      ],
+      "version": "2.1.198"
+    },
+    {
+      "title": "AWS STS 过期自动刷新",
+      "category": "修复",
+      "detail": "AWS 上的 Claude Platform 与 Mantle session 在 STS token 过期时会自动运行 awsAuthRefresh，不再报错终止。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.198-fixes-22"
+      ],
+      "version": "2.1.198"
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "e88b01a13897cee60cf475b02fbdf3e0b631a7bd96f4e07a699cc58740a79af2"
+}

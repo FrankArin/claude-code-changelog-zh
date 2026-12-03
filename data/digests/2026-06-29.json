@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "date": "2026-06-29",
+  "versions": [
+    "2.1.196"
+  ],
+  "tldr": "新增组织默认模型与文件附件，强化 MCP 安全，修复后台任务与 agents 多项问题。",
+  "highlights": [
+    {
+      "title": "组织默认模型",
+      "category": "新功能",
+      "detail": "管理员可在组织控制台设置默认模型，未自行选择时 /model 中显示为 Org default 或 Role default。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/model",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.196-added-1"
+      ],
+      "version": "2.1.196"
+    },
+    {
+      "title": "MCP 列表安全收紧",
+      "category": "安全",
+      "detail": "claude mcp list/get 不再启动由仓库提交的 .claude/settings.json 自行批准的 .mcp.json 服务器，不受信任工作区显示待批准。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude mcp list",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.196-changed-4"
+      ],
+      "version": "2.1.196"
+    },
+    {
+      "title": "流式看门狗默认开启",
+      "category": "改进",
+      "detail": "所有提供商默认启用，响应流 5 分钟无事件会中止并重试；如需关闭可设置环境变量。",
+      "action": "若依赖长时间静默的流式响应，可设置 CLAUDE_ENABLE_STREAM_WATCHDOG=0 禁用看门狗。",
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_ENABLE_STREAM_WATCHDOG=0",
+        "caption": "禁用流式空闲看门狗"
+      },
+      "item_ids": [
+        "2.1.196-changed-6"
+      ],
+      "version": "2.1.196"
+    },
+    {
+      "title": "后台任务更可靠",
+      "category": "改进",
+      "detail": "长时间运行的命令和工作流在 session 进程停止、重启或更新后仍能存活，Windows 上后台 shell 改为移交；被守护进程重启终止的 worker 会自动恢复。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.196-improvements-9",
+        "2.1.196-improvements-10"
+      ],
+      "version": "2.1.196"
+    },
+    {
+      "title": "修复后台对话被删",
+      "category": "修复",
+      "detail": "唤醒后台任务时若 transcript 探测误读真实文件，曾会永久删除对话并重跑原始 prompt；现在该文件会被搁置而非删除。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.196-fixes-12"
+      ],
+      "version": "2.1.196"
+    },
+    {
+      "title": "修复 MCP OAuth 范围",
+      "category": "修复",
+      "detail": "未指定 scope 时不再请求完整 scopes_supported 目录，解决 GitLab 自托管及企业 IdP 上的 invalid_scope 失败。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.196-fixes-22"
+      ],
+      "version": "2.1.196"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "4c74f6a69af4d6ea2aa3ed38248c48656e430efd62c9f10cd1491089f197a2a8"
+}

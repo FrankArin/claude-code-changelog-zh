@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "version": "2.1.215",
+  "date": "2026-07-19",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "baaadac5719ded17d25eef54b0876534ebc728945d5319f773feecc1091c52de",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:32:04+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.215-other-1",
+          "en": "Claude no longer runs the `/verify` and `/code-review` skills on its own; invoke them with `/verify` or `/code-review` when you want them",
+          "zh": "Claude 不再自行运行 `/verify` 和 `/code-review` skill；需要时请通过 `/verify` 或 `/code-review` 调用",
+          "hash": "2e295e8c92ae780ae22fc8a57d1c1e44184707c5540889de0b53fe6d5213ebcc",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "Claude 不再自动运行 /verify 和 /code-review，需手动调用。",
+    "highlights": [
+      {
+        "title": "技能不再自动运行",
+        "category": "破坏性变更",
+        "detail": "Claude 不再自行触发 /verify 和 /code-review 技能，验证与代码审查需由用户显式发起，原有自动流程将不再执行。",
+        "action": "如需验证或代码审查，请手动运行 /verify 或 /code-review",
+        "example": {
+          "lang": "bash",
+          "code": "/verify",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.215-other-1"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

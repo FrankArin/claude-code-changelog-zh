@@ -1,0 +1,345 @@
+{
+  "schema_version": 1,
+  "version": "2.1.210",
+  "date": "2026-07-14",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "2bf1643d655db55e880df2d4b48c68d54869d9e6bb4aeef56e9f3310605e4a42",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:33:07+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.210-added-1",
+          "en": "Added a live elapsed-time counter to the collapsed tool summary line so long-running tool calls visibly tick instead of looking stuck",
+          "zh": "在折叠的工具摘要行中新增实时已用时间计数器，使长时间运行的工具调用持续可见地计时，而不是看起来卡住",
+          "hash": "21a43873c7ad1a5e52095f63b14805ba45278795fdf1598d154960f370cd7e0a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.210-added-2",
+          "en": "Added a startup warning for `Write(path)`, `NotebookEdit(path)`, and `Glob(path)` permission rules — use `Edit(path)` or `Read(path)` instead",
+          "zh": "新增针对 `Write(path)`、`NotebookEdit(path)` 和 `Glob(path)` 权限规则的启动警告——请改用 `Edit(path)` 或 `Read(path)`",
+          "hash": "e7129812c1821a838d83c69e53174f735c8f92a393eba8ff0aed9d24a63e3572",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.210-changed-3",
+          "en": "Hardened the Agent tool against indirect prompt injection via content a subagent read",
+          "zh": "加固 Agent 工具，防止通过 subagent 读取的内容进行间接 prompt 注入",
+          "hash": "47ac5c93eea7e3325ec77ae34006609e326627c39ab235b9d62bac647a6e5038",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.210-changed-4",
+          "en": "Memory writes that leave a MEMORY.md index over its read limit now produce an explicit error instead of silent truncation",
+          "zh": "当内存写入导致 MEMORY.md 索引超出其读取限制时，现在会明确报错，而不是静默截断",
+          "hash": "757334836e6a4878b9767f9b69f7089797a3ac0637ce14df6a418a398d4b91fe",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.210-changed-5",
+          "en": "Screen reader mode now announces permission mode changes aloud when cycling modes with Shift+Tab",
+          "zh": "屏幕阅读器模式现在会在使用 Shift+Tab 循环切换权限模式时朗读权限模式变更",
+          "hash": "42e914ebd7fa436606646a5600c200618381b48a2281dbbbe0d69b1048f22ecb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.210-changed-6",
+          "en": "The agents footer hint now shows how many background agents are waiting on your input, with a brief color emphasis when the count changes",
+          "zh": "agents 页脚提示现在会显示有多少个后台 agent 正在等待你的输入，并在数量变化时以短暂的颜色强调",
+          "hash": "f6114565755b83850bff8ca7e7be96bf984afa3e8e201ef81622ca23bbc9897c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.210-changed-7",
+          "en": "Agent view: the session you pressed ← from stays visibly marked even after mouse hover or arrow keys move the selection",
+          "zh": "Agent 视图：即使鼠标悬停或方向键移动了选中项，你按 ← 离开的那个 session 仍会保持可见标记",
+          "hash": "49b71ada3f6dcef3fb87f456f00795e979c53a855981494550e2e1f4cafbbe46",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.210-changed-8",
+          "en": "Fable temporarily shows as unavailable in the advisor picker while a server-side issue causing Fable advisor failures is fixed",
+          "zh": "在修复导致 Fable advisor 失败的服务器端问题期间，Fable 会在 advisor 选择器中暂时显示为不可用",
+          "hash": "d550690eb44585fee9a6cb2ba98f75a8ea76983504f869156c35c2643a3856cc",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.210-improvements-9",
+          "en": "Improved the Bash/PowerShell tool message when a command hits its timeout and is auto-backgrounded, so the model can distinguish a hang from an explicit background request",
+          "zh": "改进 Bash/PowerShell 工具在命令超时并被自动转入后台时的消息，使模型能够区分挂起与显式的后台请求",
+          "hash": "980700372ee15065ed463c5830f71a46008554468364582f06a790ce08e1d96a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.210-improvements-10",
+          "en": "Improved auto mode: the permission classifier now defaults to Sonnet 5 for external sessions, validated on the session's first request and pinned for the session",
+          "zh": "改进自动模式：权限分类器现在对外部 session 默认使用 Sonnet 5，在 session 的首次请求时进行验证，并在该 session 内固定",
+          "hash": "947f0510aa2826178ccf4312fa49614ad5b23411ec331d7aebe7eb038a6bd27f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.210-improvements-11",
+          "en": "Improved the bundled dataviz skill's chart color validation with perceptual OKLab color difference and recalibrated color-blindness thresholds",
+          "zh": "改进内置 dataviz skill 的图表颜色校验，采用感知均匀的 OKLab 色差并重新校准色盲阈值",
+          "hash": "3d8ec4d53ff23d4203578a61b7c67855e71888bb1beaf04307aad8fcfe4ae290",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "22 bug fixes",
+      "heading_zh": "22 项修复",
+      "items": [
+        {
+          "id": "2.1.210-fixes-12",
+          "en": "Fixed `isolation: 'worktree'` subagents being able to run git-mutating commands against the main repo checkout instead of their own isolated worktree",
+          "zh": "修复 `isolation: 'worktree'` 的 subagent 可能对主仓库检出执行会改动 git 的命令，而不是在其自身隔离的 worktree 中执行的问题",
+          "hash": "75103b6b150588727557c5b22d299f137f3bfecc891599b0ac735071ff41476b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.210-fixes-13",
+          "en": "Fixed the `ultracode` keyword opt-in firing on non-human-originated input such as webhook payloads and relayed PR comments",
+          "zh": "修复 `ultracode` 关键字选择加入会在非人类来源的输入（如 webhook 负载和转发的 PR 评论）上触发的问题",
+          "hash": "9d923605a9fd1ca2618325e2946afff39ab3bf985fef452b5bb2783a86aa7bd8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.210-fixes-14",
+          "en": "Fixed a rendered text fragment leaking into crash telemetry when a UI component returned content outside a styled text element",
+          "zh": "修复当 UI 组件在带样式的文本元素之外返回内容时，渲染文本片段泄漏到崩溃遥测中的问题",
+          "hash": "a95e145f7906957e39afa6b98cfa3a4828de99d4a235506301308c136a305e47",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.210-fixes-15",
+          "en": "Fixed paste markers leaking into external editors opened from Claude Code, which could appear as stray È/É characters around pasted text",
+          "zh": "修复粘贴标记泄漏到从 Claude Code 打开的外部编辑器中的问题，该问题可能在粘贴文本周围显示为多余的 È/É 字符",
+          "hash": "6d72ad81d8a7445731f744575fe491ea0e4f1854b8fd9962d7d5e278719068d8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.210-fixes-16",
+          "en": "Fixed `claude attach` sometimes failing with \"job not found\" or \"agent is still starting\" errors during session transitions — attach now waits for the daemon to settle, and terminal resizes during a slow attach are applied once it completes",
+          "zh": "修复 `claude attach` 在 session 切换期间有时因 \"job not found\" 或 \"agent is still starting\" 错误而失败的问题——attach 现在会等待守护进程稳定，慢速 attach 期间的终端尺寸调整会在其完成后应用",
+          "hash": "bf68194d83652bae9a21d91badc56109be58c29f8c04c4880383c7255272af8e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.210-fixes-17",
+          "en": "Fixed a session crash when a tool's result renderer returned a numeric bigint value or plain text instead of a UI element",
+          "zh": "修复当工具的结果渲染器返回数值 bigint 或纯文本而非 UI 元素时导致的 session 崩溃",
+          "hash": "b805f0dda3380759d019df240608819de2745738f8285f2ab3c306f72ae4a6a5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.210-fixes-18",
+          "en": "Fixed a hook callback timeout being misreported to the model as a user rejection, which made unattended sessions stop and wait",
+          "zh": "修复 hook 回调超时被错误地报告给模型为用户拒绝的问题，该问题会导致无人值守的 session 停止并等待",
+          "hash": "fb511feff98264d9abaef8f4d5e75b62734250d15b249e0d9d7b54a7e35a8d36",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.210-fixes-19",
+          "en": "Fixed Claude assuming a `cd` took effect after its command was moved to the background; the tool result now states the working directory is unchanged",
+          "zh": "修复 Claude 在其命令被移至后台后误以为 `cd` 已生效的问题；工具结果现在会说明工作目录未改变",
+          "hash": "fbacec23463b3f18767e9aeaae6c0649f1f60181bc38eb8f1c0fa29df29176e9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.210-fixes-20",
+          "en": "Fixed plugin-provided MCP servers being torn down when MCP servers are re-synced mid-session",
+          "zh": "修复在 session 中途重新同步 MCP 服务器时，plugin 提供的 MCP 服务器被拆除的问题",
+          "hash": "6048b8a3cc96845f025c46cc1cd34a0e61eae5b48f8bb316662bfd4024656ca2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.210-fixes-21",
+          "en": "Fixed plan approvals without edits being labeled \"(edited by user)\" and overwriting the plan file with a stale snapshot",
+          "zh": "修复未做编辑的计划审批被标记为“(edited by user)”并用过期快照覆盖计划文件的问题",
+          "hash": "926981e2378817ee9c5d296ffa0c8b69c7dbe913b5931cce82d3fb0e01fdbfbb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.210-fixes-22",
+          "en": "Fixed `/doctor` skipping its auto-mode-default proposal on Bedrock, Vertex, and Foundry, where auto mode no longer needs an opt-in",
+          "zh": "修复 `/doctor` 在 Bedrock、Vertex 和 Foundry 上跳过自动模式默认建议的问题；在这些平台上，自动模式已不再需要主动启用",
+          "hash": "7bed298315252c2aadbe7023feadd87160f04f53c07ab4bf900c0c5d1eb5ceca",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.210-fixes-23",
+          "en": "Fixed Grep content mode claiming \"No matches found\" when paginating past the end of results",
+          "zh": "修复 Grep 内容模式在分页超出结果末尾时错误提示“No matches found”的问题",
+          "hash": "71928b4d51e22c718bdcb91e712229c0f4842a336fb057478ae7696789b402c9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.210-fixes-24",
+          "en": "Fixed unmatched `$1`/`$2` positional placeholders in skills and commands being silently stripped; they are now preserved verbatim",
+          "zh": "修复 skill 和命令中未匹配的 `$1`/`$2` 位置占位符被静默移除的问题；现在会原样保留",
+          "hash": "5d13d85fb59af760c564bbba27b7327237bd945bedce17c84d9a0ecd015dec16",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.210-fixes-25",
+          "en": "Fixed plugin cache writes leaving temp files behind on failure and failing on locked-file renames on Windows and network filesystems",
+          "zh": "修复 plugin 缓存写入在失败时遗留临时文件，以及在 Windows 和网络文件系统上重命名被锁定文件时失败的问题",
+          "hash": "12d4fb62675300a7e1b9e139acc26cf96068329fdc386fccf41b84dd0cc2b162",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.210-fixes-26",
+          "en": "Fixed background workers crash-looping when a client resets its connection to the background service",
+          "zh": "修复客户端重置与后台服务的连接时后台 worker 反复崩溃的问题",
+          "hash": "453d3792debf471c6145bcc9f32bdd3d4f369ef6be3741bbada412d540248ea7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.210-fixes-27",
+          "en": "Fixed `claude agents --effort ultracode` not reaching dispatched sessions; the value was silently dropped",
+          "zh": "修复 `claude agents --effort ultracode` 无法传递到已派发的 session 的问题；该值此前被静默丢弃",
+          "hash": "abe53e15f3d9e15e665b6bb880257c84ad52772067b3cb1ce8d5b21c7c670b06",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.210-fixes-28",
+          "en": "Fixed pressing ← to open the agents view dropping the task tracker when returning to the session",
+          "zh": "修复按 ← 打开 agents 视图后返回 session 时任务跟踪器丢失的问题",
+          "hash": "6ba2a22bf69ec492b7bc4c87534e140cb919b9956bdafc59c0f0e738ecfc9666",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.210-fixes-29",
+          "en": "Fixed the agents dashboard retaining pasted images from abandoned reply drafts after their session was deleted",
+          "zh": "修复 agents 仪表盘在对应 session 被删除后仍保留已放弃回复草稿中粘贴图片的问题",
+          "hash": "b3aaeb82425fd07a8a75e6883b4a4c18a496f1981c3196f7c7b26fc64b51e553",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.210-fixes-30",
+          "en": "Fixed killed background sessions leaving a permanent `git worktree lock` behind; the periodic sweep now releases locks whose owning process is gone",
+          "zh": "修复被终止的后台 session 遗留永久 `git worktree lock` 的问题；定期清理现在会释放所属进程已不存在的锁",
+          "hash": "60e98494866468ac4553ea6f515a9310ebfe81d61a04580e4d6d1664275f06d5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.210-fixes-31",
+          "en": "Fixed SDK MCP servers registered via an `initialize` control request waiting until the next turn to start connecting",
+          "zh": "修复通过 `initialize` 控制请求注册的 SDK MCP server 要等到下一轮才开始连接的问题",
+          "hash": "7010d7321cc40b46f0dfea874cedef2e66a509226e0cdc92925b985e1e2357a9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.210-fixes-32",
+          "en": "Fixed returning to the agents view from a session leaving overlapping ghost frames with `CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN=1`",
+          "zh": "修复在设置 `CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN=1` 时从 session 返回 agents 视图会留下重叠残影帧的问题",
+          "hash": "e9819bfb5481b1f33dc38862c1751f2799ea3354d61894910530eac4e2e31c48",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.210-fixes-33",
+          "en": "Fixed late-appearing `.claude/*` symlinks not being reconciled into the sandbox deny-write list",
+          "zh": "修复后出现的 `.claude/*` 符号链接未被同步到沙箱禁止写入列表的问题",
+          "hash": "a21a8520e22ab36230ff97494d99f096d3b379e454fd0bca3d8c131dde8ccb1f",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "修复 worktree 隔离、hook 超时误报等多项问题，并加固 Agent 防注入。",
+    "highlights": [
+      {
+        "title": "权限规则启动警告",
+        "category": "改进",
+        "detail": "Write(path)、NotebookEdit(path)、Glob(path) 权限规则会在启动时告警，应改用 Edit(path) 或 Read(path)。",
+        "action": "检查并替换配置中已弃用的权限规则写法",
+        "example": null,
+        "item_ids": [
+          "2.1.210-added-2"
+        ]
+      },
+      {
+        "title": "Agent 防间接注入",
+        "category": "安全",
+        "detail": "加固 Agent 工具，防止 subagent 读取的内容被用于间接 prompt 注入。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.210-changed-3"
+        ]
+      },
+      {
+        "title": "worktree 隔离修复",
+        "category": "修复",
+        "detail": "isolation: 'worktree' 的 subagent 不再对主仓库执行改动 git 的命令，避免污染主检出。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.210-fixes-12"
+        ]
+      },
+      {
+        "title": "hook 超时不再误报拒绝",
+        "category": "修复",
+        "detail": "hook 回调超时不再被报告为用户拒绝，避免无人值守 session 停止等待。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.210-fixes-18"
+        ]
+      },
+      {
+        "title": "ultracode 参数传递修复",
+        "category": "修复",
+        "detail": "claude agents --effort ultracode 现在能正确传递到已派发的 session，此前被静默丢弃。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude agents --effort ultracode",
+          "caption": "修复后该参数会正确生效"
+        },
+        "item_ids": [
+          "2.1.210-fixes-27"
+        ]
+      },
+      {
+        "title": "工具摘要实时计时",
+        "category": "新功能",
+        "detail": "折叠的工具摘要行新增已用时间计数器，长时间运行的工具调用不再看起来卡住。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.210-added-1"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

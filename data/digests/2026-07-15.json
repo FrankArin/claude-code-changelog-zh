@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-15",
+  "versions": [
+    "2.1.211"
+  ],
+  "tldr": "新增 subagent 文本转发标志，修复权限预览篡改、凭据登出及多项稳定性问题。",
+  "highlights": [
+    {
+      "title": "新增 subagent 文本转发",
+      "category": "新功能",
+      "detail": "新增 --forward-subagent-text 标志与环境变量，可在 stream-json 输出中包含 subagent 的文本和思考内容，便于外部集成获取完整信息。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_FORWARD_SUBAGENT_TEXT",
+        "caption": "相关环境变量"
+      },
+      "item_ids": [
+        "2.1.211-added-1"
+      ],
+      "version": "2.1.211"
+    },
+    {
+      "title": "权限预览防篡改加固",
+      "category": "安全",
+      "detail": "修复转发到聊天频道的权限预览未中和双向覆盖、零宽及形近引号字符的问题，防止工具输入在视觉上篡改批准消息。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.211-fixes-14"
+      ],
+      "version": "2.1.211"
+    },
+    {
+      "title": "hook ask 决定不再被覆盖",
+      "category": "修复",
+      "detail": "自动模式不再覆盖 PreToolUse hook 对非沙箱 Bash 的 ask 决定，hook 的 ask 现在会将决定下限设为权限提示。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.211-fixes-15"
+      ],
+      "version": "2.1.211"
+    },
+    {
+      "title": "修复共享凭据同时登出",
+      "category": "修复",
+      "detail": "多个并行 session 共享同一凭据存储时，休眠唤醒后不再同时登出，避免工作中断。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.211-fixes-16"
+      ],
+      "version": "2.1.211"
+    },
+    {
+      "title": "修复 prompt 缓存回归",
+      "category": "修复",
+      "detail": "修复 Bedrock、Vertex、Mantle 和 Foundry 上每次请求都将末尾系统上下文块按全新输入 tokens 计费的问题，可降低费用。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.211-fixes-37"
+      ],
+      "version": "2.1.211"
+    },
+    {
+      "title": "始终允许规则跨 worktree 保留",
+      "category": "改进",
+      "detail": "“始终允许”权限规则改为保存在仓库根目录，在 git worktree 中授予的批准可跨 session 和 worktree 保留。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.211-changed-5"
+      ],
+      "version": "2.1.211"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "f7b015c8509470a457db0e10c1c41e8fa2c46463ab62836eaafabdf8696c87ff"
+}

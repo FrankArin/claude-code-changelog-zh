@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "date": "2026-06-25",
+  "versions": [
+    "2.1.193"
+  ],
+  "tldr": "新增自动模式分类与 OTel 响应日志，修复后台 agent 与登录后 UI 问题。",
+  "highlights": [
+    {
+      "title": "新增 OTel 响应日志事件",
+      "category": "新功能",
+      "detail": "新增 claude_code.assistant_response 事件，默认脱敏；未设置 OTEL_LOG_ASSISTANT_RESPONSES 时跟随 OTEL_LOG_USER_PROMPTS，已记录 prompt 的部署升级后会开始收到响应内容。",
+      "action": "如需仅保留 prompt 记录，请设置 OTEL_LOG_ASSISTANT_RESPONSES=0",
+      "example": {
+        "lang": "bash",
+        "code": "OTEL_LOG_ASSISTANT_RESPONSES=0",
+        "caption": "关闭响应内容记录"
+      },
+      "item_ids": [
+        "2.1.193-added-3"
+      ],
+      "version": "2.1.193"
+    },
+    {
+      "title": "新增 classifyAllShell 设置",
+      "category": "新功能",
+      "detail": "可将所有 Bash/PowerShell 命令交由自动模式分类器处理，不再仅限任意代码执行模式。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.193-added-1"
+      ],
+      "version": "2.1.193"
+    },
+    {
+      "title": "自动模式拒绝原因可见",
+      "category": "新功能",
+      "detail": "对话记录、拒绝提示和 /permissions 最近拒绝记录中会显示自动模式拒绝原因，便于排查。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/permissions",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.193-added-2"
+      ],
+      "version": "2.1.193"
+    },
+    {
+      "title": "后台 agent 多项修复",
+      "category": "修复",
+      "detail": "修复后台化误取消、固定 agent 每次更新后重复提示、幽灵 general-purpose subagent 重跑主对话等问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.193-fixes-12",
+        "2.1.193-fixes-13",
+        "2.1.193-fixes-14"
+      ],
+      "version": "2.1.193"
+    },
+    {
+      "title": "登录后 UI 状态修复",
+      "category": "修复",
+      "detail": "修复 /model 等依赖客户端数据的 UI 在 /login 后立即显示过期或空状态的问题。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/model",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.193-fixes-11"
+      ],
+      "version": "2.1.193"
+    },
+    {
+      "title": "MCP 认证与插件改进",
+      "category": "改进",
+      "detail": "MCP headersHelper 在 401/403 时自动重跑并重连；插件自动重命名会遵循 marketplace renames 映射更新设置。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.193-improvements-8",
+        "2.1.193-improvements-9"
+      ],
+      "version": "2.1.193"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "7c44d2e170bbeea2f02fe41d3521fe233a90d196c6ddf412d93d5b867a57b900"
+}

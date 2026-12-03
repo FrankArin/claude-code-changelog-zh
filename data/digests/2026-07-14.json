@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-14",
+  "versions": [
+    "2.1.210",
+    "2.1.209",
+    "2.1.208"
+  ],
+  "tldr": "今日发布 2.1.208–2.1.210：新增屏幕阅读器模式、vim 双键映射与企业进程包装支持，修复大量内存泄漏和后台会话稳定性问题，并加固 Agent 防注入、修复 worktree 隔离；需注意 Write/NotebookEdit/Glob 的 path 权限规则已弃用，启动时会告警。",
+  "highlights": [
+    {
+      "title": "权限规则启动警告（需处理）",
+      "category": "改进",
+      "detail": "Write(path)、NotebookEdit(path)、Glob(path) 权限规则会在启动时告警，应改用 Edit(path) 或 Read(path)。",
+      "action": "检查并替换配置中已弃用的权限规则写法",
+      "example": null,
+      "version": "2.1.210",
+      "item_ids": [
+        "2.1.210-added-2"
+      ]
+    },
+    {
+      "title": "Agent 防间接注入",
+      "category": "安全",
+      "detail": "加固 Agent 工具，防止 subagent 读取的内容被用于间接 prompt 注入。",
+      "action": null,
+      "example": null,
+      "version": "2.1.210",
+      "item_ids": [
+        "2.1.210-changed-3"
+      ]
+    },
+    {
+      "title": "worktree 隔离与 hook 超时修复",
+      "category": "修复",
+      "detail": "isolation: 'worktree' 的 subagent 不再对主仓库执行改动 git 的命令；hook 回调超时不再被报告为用户拒绝，避免无人值守 session 停止等待。",
+      "action": null,
+      "example": null,
+      "version": "2.1.210",
+      "item_ids": [
+        "2.1.210-fixes-12",
+        "2.1.210-fixes-18"
+      ]
+    },
+    {
+      "title": "新增屏幕阅读器模式与 vim 双键映射",
+      "category": "新功能",
+      "detail": "提供可选的纯文本渲染供屏幕阅读器使用；新增 vimInsertModeRemaps 设置，可将 jj 这类双键序列映射为 Escape。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude --ax-screen-reader",
+        "caption": "启用屏幕阅读器模式"
+      },
+      "version": "2.1.208",
+      "item_ids": [
+        "2.1.208-added-1",
+        "2.1.208-added-2"
+      ]
+    },
+    {
+      "title": "修复多处内存泄漏与后台会话稳定性",
+      "category": "修复",
+      "detail": "限制 MCP stderr 累积、LSP 文档改为 LRU、清理异步 hook 输出与 headless 会话增长；修复更新替换二进制后后台会话附加永久失败、回复投递失败丢失等问题。",
+      "action": null,
+      "example": null,
+      "version": "2.1.208",
+      "item_ids": [
+        "2.1.208-fixes-43",
+        "2.1.208-changed-7",
+        "2.1.208-changed-8",
+        "2.1.208-fixes-21",
+        "2.1.208-fixes-20",
+        "2.1.208-changed-12"
+      ]
+    },
+    {
+      "title": "修复后台会话对话框拦截",
+      "category": "修复",
+      "detail": "回退了范围过宽的防护，claude agents 后台 session 中的 /model 及其他对话框不再被拦截，可正常使用。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude agents",
+        "caption": "命令示例"
+      },
+      "version": "2.1.209",
+      "item_ids": [
+        "2.1.209-other-1"
+      ]
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "8265272c370fa25594a366a76d5bd1c3bd249bf556d8e48c4a8724e901889104"
+}

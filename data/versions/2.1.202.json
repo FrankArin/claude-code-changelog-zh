@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "version": "2.1.202",
+  "date": "2026-07-06",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "9b389fe48f53750e0b53f1e142386d83e5b0f67481ebe82d037ef50944a0a259",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:34:26+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.202-added-1",
+          "en": "Added a \"Dynamic workflow size\" setting in `/config` for controlling how large Claude generally makes dynamic workflows (small/medium/large agent counts) — an advisory guideline, not an enforced cap",
+          "zh": "在 `/config` 中新增“Dynamic workflow size”设置，用于控制 Claude 通常将动态工作流做到多大（agent 数量分为小/中/大）——这是建议性指引，不是强制上限",
+          "hash": "02d68dfba9a690f69a09ad22a2eb3e4d920da85b85f82ef5c547c6adedcdfd87",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.202-added-2",
+          "en": "Added `workflow.run_id` and `workflow.name` OpenTelemetry attributes to telemetry emitted by workflow-spawned agents, so a workflow run's activity can be reconstructed from OTel data",
+          "zh": "为工作流派生的 agent 发出的遥测新增 `workflow.run_id` 和 `workflow.name` OpenTelemetry 属性，从而可以从 OTel 数据重建某次工作流运行的活动",
+          "hash": "c7aef296eb804f5b29c3cc4e470ef9563270a8accb5b49536ed96a4f819fd9ae",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.202-changed-3",
+          "en": "Changed `/review <pr>` back to a fast single-pass review; use `/code-review <level> <pr#>` for the multi-agent review at a chosen effort level",
+          "zh": "将 `/review <pr>` 改回快速单遍审查；如需按指定投入级别进行多 agent 审查，请使用 `/code-review <level> <pr#>`",
+          "hash": "0dfb6ce0fc395e4025d229880638badc06f1cc769e912fdc0e8a23161fe45e84",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.202-improvements-4",
+          "en": "Improved `/workflows` agent list layout: wider titles, a dedicated time column, shorter model names, and no per-row tool-call counts",
+          "zh": "改进 `/workflows` 的 agent 列表布局：标题更宽、新增独立时间列、模型名称更短，并移除每行的工具调用次数",
+          "hash": "7c3f2ab37b33b07c2cae2068269cda127dadf5e594d809284abe1dd73e85ed25",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.202-improvements-5",
+          "en": "Improved MCP error messages: clearer error when a server config has `url` but no `type`, suggesting `\"type\": \"http\"` instead of the misleading \"command: expected string\"",
+          "zh": "改进 MCP 错误消息：当服务器配置包含 `url` 但缺少 `type` 时给出更清晰的错误，建议使用 `\"type\": \"http\"`，而不是误导性的“command: expected string”",
+          "hash": "7959a89b7b841843de9c23455921c122256a1b0d9bd3370ae00f7d81fc50d6a8",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "13 bug fixes",
+      "heading_zh": "13 项修复",
+      "items": [
+        {
+          "id": "2.1.202-fixes-6",
+          "en": "Fixed a crash in the inline Ctrl+R history search when accepting or cancelling while the search was still scanning the history file",
+          "zh": "修复内联 Ctrl+R 历史搜索在搜索仍在扫描历史文件时接受或取消导致的崩溃",
+          "hash": "3540e19d36a5681972afdd3296954d40237b541d279a1ee5430e41b9044e9441",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.202-fixes-7",
+          "en": "Fixed `/rename` on background sessions being reverted when the job restarts, which broke addressing the session by its new name",
+          "zh": "修复后台 session 上的 `/rename` 在任务重启时被还原的问题，该问题会导致无法用新名称访问该 session",
+          "hash": "9fded1219e66d23f1b0ceb80d0609c9b66dd0e153a8fd7d90c4109b74e1c6c3f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.202-fixes-8",
+          "en": "Fixed transient mTLS handshake failures when settings were re-applied during an in-place client certificate rotation",
+          "zh": "修复在就地轮换客户端证书期间重新应用设置时出现的瞬时 mTLS 握手失败",
+          "hash": "ba9cdbcc3c8b398d5b66ba03f442b821290b999ed7ddf0e85f7091ce21266b20",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.202-fixes-9",
+          "en": "Fixed commands sent from Remote Control (mobile/web) into an interactive session failing with \"Unknown command\"",
+          "zh": "修复从远程控制（移动端/网页版）发送到交互式 session 的命令失败并报“Unknown command”的问题",
+          "hash": "396214877614d774c44edb4a42a7421189eff89e81a5d38c09e012f32d958007",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.202-fixes-10",
+          "en": "Fixed images and files sent from the Remote Control mobile or web app without a caption being silently dropped",
+          "zh": "修复从远程控制移动端或网页版发送的无说明文字图片和文件被静默丢弃的问题",
+          "hash": "803fa0a975ada0f45a8a8a24dc225233ae6c8b15c09525bab43c854e17b149de",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.202-fixes-11",
+          "en": "Fixed the sign-in URL printed by `claude auth login` and `claude mcp login --no-browser` not being reliably clickable when it wraps over SSH — it is now emitted as a single hyperlink",
+          "zh": "修复 `claude auth login` 和 `claude mcp login --no-browser` 输出的登录 URL 在通过 SSH 换行时无法可靠点击的问题——现在会作为单个超链接输出",
+          "hash": "864be0131611fc1090b68b27255727ad55f8e0d4870d38e284378fbddc80a347",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.202-fixes-12",
+          "en": "Fixed opening a chat from `claude agents` sometimes failing with \"currently running as a background agent\" followed by a worker crash/respawn loop",
+          "zh": "修复从 `claude agents` 打开聊天时有时失败并报“currently running as a background agent”，随后出现 worker 崩溃/重启循环的问题",
+          "hash": "1e18b4410f4a38e437826e02c808ba1ce1bcf723f6393f9415634cd8f1db681a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.202-fixes-13",
+          "en": "Fixed workflow scripts with unicode quote escapes in strings being corrupted before parsing; workflow parse errors now show the offending line instead of always blaming TypeScript",
+          "zh": "修复字符串中包含 unicode 引号转义的工作流脚本在解析前被损坏的问题；工作流解析错误现在会显示出错行，而不是一律归咎于 TypeScript",
+          "hash": "67856e044aa8775edd33ec1269efc7b63f44f5076076b8104b917932d0d76e54",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.202-fixes-14",
+          "en": "Fixed voice dictation retrying in an unbounded loop when the microphone or audio recorder fails — repeated capture failures now pause voice input",
+          "zh": "修复麦克风或录音器故障时语音听写无限循环重试的问题——重复采集失败现在会暂停语音输入",
+          "hash": "b797831ac573b515e2228a32994f21e400d20de703dd166148b9cd7149f6d91a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.202-fixes-15",
+          "en": "Fixed `/remote-control` sessions showing the wrong permission mode in the mobile and web apps",
+          "zh": "修复 `/remote-control` session 在移动端和网页版中显示错误权限模式的问题",
+          "hash": "4d610df6204d0073264eedccc45d27d2f7d6a86d7c86241c4ebe409f9f804acf",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.202-fixes-16",
+          "en": "Fixed resuming a session by name, or opening the resume picker, taking minutes and using a large amount of memory in repositories with many git worktrees",
+          "zh": "修复在包含大量 git worktree 的仓库中按名称恢复 session 或打开恢复选择器时耗时数分钟并占用大量内存的问题",
+          "hash": "c7435fafa02c64c0df346e6b9b66eec3ce16f9ddeec048368904f9c2697a3aaa",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.202-fixes-17",
+          "en": "Fixed installer and updater downloads failing immediately with \"aborted\" when a proxy or network drops the connection mid-download — transient connection drops now retry",
+          "zh": "修复代理或网络在下载中途断开连接时安装程序和更新程序立即失败并报“aborted”的问题——瞬时连接中断现在会重试",
+          "hash": "9072c9c3cf936087960e414d74bfc23ce2f9cd435fc6122458829d7ca4fb7e73",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.202-fixes-18",
+          "en": "Fixed re-invoking an already-loaded skill appending a duplicate copy of its instructions to context",
+          "zh": "修复重复调用已加载的 skill 时会将其指令的重复副本追加到上下文的问题",
+          "hash": "482c838b9fd8c8e91dc0112d41565437b877045ece3b2aa4e735b97b703f7855",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增动态工作流规模设置与 OTel 工作流属性，/review 恢复快速单遍审查，修复多项崩溃与远程控制问题。",
+    "highlights": [
+      {
+        "title": "新增动态工作流规模设置",
+        "category": "新功能",
+        "detail": "在 /config 中可设置 Claude 通常将动态工作流扩展到多大（小/中/大 agent 数量），仅为建议性指引，不强制限制。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/config",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.202-added-1"
+        ]
+      },
+      {
+        "title": "工作流遥测新增 OTel 属性",
+        "category": "新功能",
+        "detail": "工作流派生的 agent 遥测带上 workflow.run_id 与 workflow.name，可从 OTel 数据重建某次工作流运行的活动。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.202-added-2"
+        ]
+      },
+      {
+        "title": "/review 恢复快速单遍审查",
+        "category": "改进",
+        "detail": "/review <pr> 改回快速单遍审查；需要按指定投入级别做多 agent 审查时改用 /code-review <level> <pr#>。",
+        "action": "如需多 agent 深度审查，请改用 /code-review <level> <pr#>",
+        "example": {
+          "lang": "bash",
+          "code": "/review <pr>",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.202-changed-3"
+        ]
+      },
+      {
+        "title": "修复远程控制命令与附件丢失",
+        "category": "修复",
+        "detail": "修复移动端/网页版发送到交互式 session 的命令报 Unknown command，以及无说明文字的图片和文件被静默丢弃的问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.202-fixes-9",
+          "2.1.202-fixes-10"
+        ]
+      },
+      {
+        "title": "修复历史搜索与 session 问题",
+        "category": "修复",
+        "detail": "修复内联 Ctrl+R 历史搜索在扫描中接受或取消导致的崩溃，以及后台 session 的 /rename 在任务重启后被还原的问题。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/rename",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.202-fixes-6",
+          "2.1.202-fixes-7"
+        ]
+      },
+      {
+        "title": "安装更新支持断线重试",
+        "category": "修复",
+        "detail": "代理或网络在下载中途断开时，安装程序和更新程序不再立即报 aborted，瞬时中断会自动重试。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.202-fixes-17"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

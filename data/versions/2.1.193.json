@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "version": "2.1.193",
+  "date": "2026-06-25",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "9ce0cfefc2ccc87a3c155150d294382b5813409151221949ede1420fb760132f",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:35:29+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.193-added-1",
+          "en": "Added `autoMode.classifyAllShell` setting to route all Bash/PowerShell commands through the auto-mode classifier instead of only arbitrary-code-execution patterns",
+          "zh": "新增 `autoMode.classifyAllShell` 设置，将所有 Bash/PowerShell 命令都交由自动模式分类器处理，而不再仅处理任意代码执行模式",
+          "hash": "e527ceb8d770042d66e6c9ff5f4d5027dc016446744be10dbd11125cf585a016",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.193-added-2",
+          "en": "Added auto-mode denial reasons to the transcript, the denial toast, and `/permissions` recent denials",
+          "zh": "在对话记录、拒绝提示和 `/permissions` 的最近拒绝记录中新增自动模式拒绝原因",
+          "hash": "4ec94e4276d98be77ba9508be4f46d668bb2354d57ff3364ae1b53a8ea2eb303",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.193-added-3",
+          "en": "Added `claude_code.assistant_response` OpenTelemetry log event containing the model's response text. Redacted unless `OTEL_LOG_ASSISTANT_RESPONSES=1`; when that var is unset it follows `OTEL_LOG_USER_PROMPTS`, so deployments that already log prompt content will start receiving response content on upgrade — set `OTEL_LOG_ASSISTANT_RESPONSES=0` to keep prompts-only.",
+          "zh": "新增 `claude_code.assistant_response` OpenTelemetry 日志事件，包含模型的响应文本。除非设置 `OTEL_LOG_ASSISTANT_RESPONSES=1`，否则内容会被脱敏；未设置该变量时，其行为跟随 `OTEL_LOG_USER_PROMPTS`，因此已记录 prompt 内容的部署在升级后将开始收到响应内容——如需仅保留 prompt 记录，请设置 `OTEL_LOG_ASSISTANT_RESPONSES=0`。",
+          "hash": "59fc631613644d30e9bf473ee4a49c0ae10faf6beb1813f47db1cc03732b8068",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.193-added-4",
+          "en": "Added live file path autocomplete to bash mode (`!`)",
+          "zh": "为 bash 模式（`!`）新增实时文件路径自动补全",
+          "hash": "cd30bb3313c46b4ad76f0f74344db34527db171e8e8f69bf4acda227db0d0c08",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.193-added-5",
+          "en": "Added a startup notice when MCP servers need authentication, pointing at `/mcp`",
+          "zh": "当 MCP 服务器需要认证时，新增启动提示，指向 `/mcp`",
+          "hash": "77ad2fff06e0d2e99312a1f5b9766c8395cbdf8c0510a2edb852ae58a52d7f48",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.193-added-6",
+          "en": "Added automatic memory-pressure reaping for idle background shell commands (disable with `CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP=1`)",
+          "zh": "新增在内存压力下自动回收空闲后台 shell 命令的机制（可通过 `CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP=1` 禁用）",
+          "hash": "6675427e2d991b0218c5fe9414f5e6ef6cf089fa838284764d1b2ad0dd3a946e",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.193-improvements-7",
+          "en": "Improved background agents: the launch result no longer instructs Claude to \"end your response\" — it keeps working on other tasks while the agent runs",
+          "zh": "改进后台 agent：启动结果不再指示 Claude“结束你的响应”——agent 运行期间 Claude 可继续处理其他任务",
+          "hash": "d7c993d7bfe00c12941125585bf1c425db2bc316baa195ecc7793722c3b89bf0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.193-improvements-8",
+          "en": "Improved MCP `headersHelper` auth: the helper now re-runs and reconnects automatically when a tool call returns 401/403",
+          "zh": "改进 MCP `headersHelper` 认证：当工具调用返回 401/403 时，helper 现在会自动重新运行并重新连接",
+          "hash": "f9824986be4e647add6f88d9ede835b575891d37dc7911d195023e9e674a1604",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.193-improvements-9",
+          "en": "Improved plugin auto-rename: marketplace `renames` maps are now followed automatically, updating your settings to the new name",
+          "zh": "改进 plugin 自动重命名：现在会自动遵循 marketplace 的 `renames` 映射，将你的设置更新为新名称",
+          "hash": "5c4bbaeb4b43e5f3fa9c453f3b520624ed6ba8cbbabf9fb38070b3388a355f0f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.193-improvements-10",
+          "en": "Improved `/add-dir` message when the directory is already a working directory",
+          "zh": "改进当目录已是工作目录时 `/add-dir` 的提示信息",
+          "hash": "fd36216ab7c0210f829d9b07baced9551f70aeaac5c452c2712c2953fd3adc8c",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "5 bug fixes",
+      "heading_zh": "5 项修复",
+      "items": [
+        {
+          "id": "2.1.193-fixes-11",
+          "en": "Fixed `/model` and other client-data-gated UI showing stale/empty state immediately after `/login`",
+          "zh": "修复 `/model` 及其他依赖客户端数据的 UI 在 `/login` 后立即显示过期或空状态的问题",
+          "hash": "871c8544437710a222e1dbfb90b58f7a9b323bfcab3931bf15f0e19490528bcf",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.193-fixes-12",
+          "en": "Fixed backgrounding (←←) spuriously cancelling with \"N background tasks would be abandoned\" when all running tasks carry over to the new session",
+          "zh": "修复当所有运行中的任务都会延续到新 session 时，后台化（←←）错误地以“N 个后台任务将被放弃”为由取消的问题",
+          "hash": "06f4c0e06034eaeddd077fdd0fd301527b80f6910100d51d4850fe4f70249812",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.193-fixes-13",
+          "en": "Fixed pinned background agents being re-prompted to \"Continue from where you left off\" after every auto-update",
+          "zh": "修复已固定的后台 agent 在每次自动更新后都会被重新提示“从你上次中断的地方继续”的问题",
+          "hash": "3df4a56fb7d15dc14d72f34f6bb8a2d2fa60c14f6e40c89c5d641f50af4ad67a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.193-fixes-14",
+          "en": "Fixed backgrounding the main turn spawning a phantom \"general-purpose (resumed)\" subagent that re-ran the main conversation",
+          "zh": "修复将主回合后台化时会生成一个幽灵“general-purpose (resumed)”subagent 并重新运行主对话的问题",
+          "hash": "3f5927d59736015a9614a92f8610f51a51505a8882078d2dd13122011ea4d4c5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.193-fixes-15",
+          "en": "Fixed agent panel hiding sibling agents when viewing a subagent",
+          "zh": "修复查看 subagent 时 agent 面板隐藏同级 agent 的问题",
+          "hash": "69ee86def3181163e7c4c922d1c756edf7ba1dea3d41a65c687173527501a586",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增自动模式分类与 OTel 响应日志，修复后台 agent 与登录后 UI 问题。",
+    "highlights": [
+      {
+        "title": "新增 OTel 响应日志事件",
+        "category": "新功能",
+        "detail": "新增 claude_code.assistant_response 事件，默认脱敏；未设置 OTEL_LOG_ASSISTANT_RESPONSES 时跟随 OTEL_LOG_USER_PROMPTS，已记录 prompt 的部署升级后会开始收到响应内容。",
+        "action": "如需仅保留 prompt 记录，请设置 OTEL_LOG_ASSISTANT_RESPONSES=0",
+        "example": {
+          "lang": "bash",
+          "code": "OTEL_LOG_ASSISTANT_RESPONSES=0",
+          "caption": "关闭响应内容记录"
+        },
+        "item_ids": [
+          "2.1.193-added-3"
+        ]
+      },
+      {
+        "title": "新增 classifyAllShell 设置",
+        "category": "新功能",
+        "detail": "可将所有 Bash/PowerShell 命令交由自动模式分类器处理，不再仅限任意代码执行模式。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.193-added-1"
+        ]
+      },
+      {
+        "title": "自动模式拒绝原因可见",
+        "category": "新功能",
+        "detail": "对话记录、拒绝提示和 /permissions 最近拒绝记录中会显示自动模式拒绝原因，便于排查。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/permissions",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.193-added-2"
+        ]
+      },
+      {
+        "title": "后台 agent 多项修复",
+        "category": "修复",
+        "detail": "修复后台化误取消、固定 agent 每次更新后重复提示、幽灵 general-purpose subagent 重跑主对话等问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.193-fixes-12",
+          "2.1.193-fixes-13",
+          "2.1.193-fixes-14"
+        ]
+      },
+      {
+        "title": "登录后 UI 状态修复",
+        "category": "修复",
+        "detail": "修复 /model 等依赖客户端数据的 UI 在 /login 后立即显示过期或空状态的问题。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/model",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.193-fixes-11"
+        ]
+      },
+      {
+        "title": "MCP 认证与插件改进",
+        "category": "改进",
+        "detail": "MCP headersHelper 在 401/403 时自动重跑并重连；插件自动重命名会遵循 marketplace renames 映射更新设置。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.193-improvements-8",
+          "2.1.193-improvements-9"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

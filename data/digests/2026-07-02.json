@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-02",
+  "versions": [
+    "2.1.199"
+  ],
+  "tldr": "修复流式响应与 subagent 错误处理，改进 skill 叠加与限流重试",
+  "highlights": [
+    {
+      "title": "叠加 skill 全部加载",
+      "category": "改进",
+      "detail": "像 `/skill-a /skill-b do XYZ` 这样叠加调用时，现在会加载所有前置 skill（最多 5 个），不再只加载第一个。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/skill-a /skill-b do XYZ",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.199-changed-1"
+      ],
+      "version": "2.1.199"
+    },
+    {
+      "title": "限流自动退避重试",
+      "category": "改进",
+      "detail": "订阅用户遇到与用量限制无关的临时 429 时，会自动退避重试，而不是让本轮直接失败。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_RETRY_WATCHDOG",
+        "caption": "相关环境变量"
+      },
+      "item_ids": [
+        "2.1.199-changed-2",
+        "2.1.199-changed-3"
+      ],
+      "version": "2.1.199"
+    },
+    {
+      "title": "保留流式部分输出",
+      "category": "修复",
+      "detail": "API 在部分输出后于流中途报错时，不再丢弃已输出的内容，而是保留并提示响应不完整。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.199-fixes-6"
+      ],
+      "version": "2.1.199"
+    },
+    {
+      "title": "subagent 错误上报",
+      "category": "修复",
+      "detail": "subagent 被限流或服务器错误中断时不再静默失败，API 错误也不再被当作成功结果，而是上报给父 agent。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.199-fixes-7",
+        "2.1.199-fixes-8"
+      ],
+      "version": "2.1.199"
+    },
+    {
+      "title": "SSL 错误快速失败",
+      "category": "修复",
+      "detail": "SSL 证书错误不再耗尽重试次数，而是立即失败并给出可操作的修复提示。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.199-fixes-5"
+      ],
+      "version": "2.1.199"
+    },
+    {
+      "title": "后台 agent 稳定性",
+      "category": "修复",
+      "detail": "修复 Linux 守护进程反复自杀、macOS SSH 冷启动失败、`claude stop` 被撤销等多个后台 agent 问题。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude stop",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.199-fixes-9",
+        "2.1.199-fixes-10",
+        "2.1.199-fixes-11"
+      ],
+      "version": "2.1.199"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "5938e42fd5cfcee9b1c8d0a02a41552ee4ffde3d25778ea4a5b3f564e7e5ae9d"
+}

@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-18",
+  "versions": [
+    "2.1.214"
+  ],
+  "tldr": "新增 EndConversation 工具与多项权限检查修复，收紧 Bash/PowerShell 权限判定并修复大量稳定性问题。",
+  "highlights": [
+    {
+      "title": "新增 EndConversation 工具",
+      "category": "新功能",
+      "detail": "Claude 可主动结束存在严重滥用或越狱尝试的 session，与 claude.ai 现有做法一致。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.214-added-1"
+      ],
+      "version": "2.1.214"
+    },
+    {
+      "title": "多项权限检查安全修复",
+      "category": "安全",
+      "detail": "修复 Windows PowerShell 5.1 权限绕过、超长命令误判、zsh 下标与 help/man 自动放行等问题，可疑命令现在会提示批准。",
+      "action": null,
+      "example": {
+        "lang": "json",
+        "code": "[[ ]]",
+        "caption": "配置示例"
+      },
+      "item_ids": [
+        "2.1.214-fixes-14",
+        "2.1.214-fixes-16",
+        "2.1.214-fixes-17",
+        "2.1.214-fixes-18"
+      ],
+      "version": "2.1.214"
+    },
+    {
+      "title": "hook 与 file 命令权限收紧",
+      "category": "破坏性变更",
+      "detail": "单段 dir/** hook 条件改为仅匹配 <cwd>/dir；file 命令使用 -m/--magic-file 或 -f/--files-from 时需权限。",
+      "action": "检查现有 hook 条件与 file 命令用法，必要时改为 **/dir/** 或调整权限规则。",
+      "example": null,
+      "item_ids": [
+        "2.1.214-changed-8",
+        "2.1.214-changed-9"
+      ],
+      "version": "2.1.214"
+    },
+    {
+      "title": "修复 dir/** 允许规则越权",
+      "category": "修复",
+      "detail": "单段 dir/** 允许规则不再自动批准目录树任意位置的嵌套 dir/ 写入，仅限 <cwd>/dir。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.214-fixes-13"
+      ],
+      "version": "2.1.214"
+    },
+    {
+      "title": "后台与守护进程稳定性修复",
+      "category": "修复",
+      "detail": "修复守护进程套接字误删、空闲后台 session 常驻、后台 session 无法删除或恢复对话等问题。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/background",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.214-fixes-31",
+        "2.1.214-fixes-32",
+        "2.1.214-fixes-33",
+        "2.1.214-fixes-35"
+      ],
+      "version": "2.1.214"
+    },
+    {
+      "title": "OTel 与遥测增强",
+      "category": "改进",
+      "detail": "新增 message.uuid、client_request_id、tool_source 属性，并可用 CLAUDE_CODE_OTEL_CONTENT_MAX_LENGTH 配置内容截断上限。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_OTEL_CONTENT_MAX_LENGTH",
+        "caption": "相关环境变量"
+      },
+      "item_ids": [
+        "2.1.214-added-4",
+        "2.1.214-added-5"
+      ],
+      "version": "2.1.214"
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "f2798249f4c40db9aa34daab38ea6efa6a86ac03c90cb1285b568a30b079191a"
+}

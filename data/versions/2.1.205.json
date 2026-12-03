@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "version": "2.1.205",
+  "date": "2026-07-08",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "e028bc89def2bf7cb6286246d3f0ff645ae85f49f729dab3b80cc80ad1435e77",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:34:02+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.205-added-1",
+          "en": "Added an auto mode rule that blocks tampering with session transcript files",
+          "zh": "新增自动模式规则，阻止篡改 session 记录文件",
+          "hash": "3aa18a2fd68136a0b09a69f7975428015725f4b2a0c0e43e59d6dde8feb0a4bf",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.205-changed-2",
+          "en": "Auto-update binary downloads now stream to disk instead of buffering in memory, cutting the updater's peak memory usage by roughly 400 MB",
+          "zh": "自动更新二进制下载现在直接流式写入磁盘，不再缓冲在内存中，使更新器的峰值内存占用减少约 400 MB",
+          "hash": "36e5a500596ee7ae774d736f49c44563d13a9c92fe354e0654e1b55fc83153af",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.205-changed-3",
+          "en": "Background task notifications now explicitly state that no human input has occurred, preventing fabricated in-transcript approvals from being acted on",
+          "zh": "后台任务通知现在会明确说明未发生任何人工输入，防止记录中被伪造的批准被实际执行",
+          "hash": "df094ea92459632af7c1733173b02a344a201690eec3ff40f77e7e0833747fcf",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.205-changed-4",
+          "en": "`/doctor` is now a full setup checkup that can diagnose and fix issues; `/checkup` is its alias",
+          "zh": "`/doctor` 现在是完整的设置检查，可诊断并修复问题；`/checkup` 是其别名",
+          "hash": "31c2e30d45142cbde50c0268c5519718e3d8aca6d8d2edc7dfe0a54df9c95e0b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.205-changed-5",
+          "en": "Reserved the \"Claude Browser\" MCP server name (alongside \"Claude Preview\") ahead of the Claude Desktop pane rename; user-configured MCP servers can no longer register under either name",
+          "zh": "在 Claude Desktop 面板重命名之前，预留了 \"Claude Browser\" MCP 服务器名称（与 \"Claude Preview\" 并列）；用户配置的 MCP 服务器不能再以这两个名称注册",
+          "hash": "09ac090b41c3040f1176250fdc221f971470786bc5342031df0b715a5df06511",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.205-improvements-6",
+          "en": "Improved auto mode to ask before running `rm -rf` on a variable it can't resolve from context",
+          "zh": "改进自动模式：对无法从上下文解析的变量执行 `rm -rf` 前会先询问",
+          "hash": "89f3782a2678f6cf12d485e1e45f06b4641107eeb4e83168b3281c0d086b5843",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.205-improvements-7",
+          "en": "Improved agent view: sessions that edit, merge, comment on, or push to an existing PR now link it in `claude agents`",
+          "zh": "改进 agent 视图：编辑、合并、评论或推送到现有 PR 的 session 现在会在 `claude agents` 中链接该 PR",
+          "hash": "fbbb457b1b6c8f9cc62d2d81a2791d150efdc5bcfff5f3da2a408dfea4611e6e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.205-improvements-8",
+          "en": "Improved agent view: rows now show a colored state word and a classifier-written headline instead of raw tool call text, and the peek opens with full status including the exact ask for blocked sessions",
+          "zh": "改进 agent 视图：各行现在显示带颜色的状态词和由分类器撰写的标题，而非原始工具调用文本；预览打开时会显示完整状态，包括被阻塞 session 的具体询问内容",
+          "hash": "44a7877ad0f6ceb690ca73eb018111e5ca1d13af57498f06cf7c9d4f895343b2",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "15 bug fixes",
+      "heading_zh": "15 项修复",
+      "items": [
+        {
+          "id": "2.1.205-fixes-9",
+          "en": "Fixed `--json-schema` silently producing unstructured output when the schema was invalid, and schemas using the `format` keyword being rejected",
+          "zh": "修复 schema 无效时 `--json-schema` 静默产生非结构化输出的问题，以及使用 `format` 关键字的 schema 被拒绝的问题",
+          "hash": "d3935c0a75b086015d483ee15d7c8228fae883395dc8e95cfdcf7760dfe25002",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.205-fixes-10",
+          "en": "Fixed a message sent while Claude was working being silently lost when the turn ended at the `--max-turns` limit",
+          "zh": "修复 Claude 工作期间发送的消息在回合因 `--max-turns` 限制结束时被静默丢失的问题",
+          "hash": "bb8c69974bd8ba9da320fffcf87274629cd0ad12e07c5e4b478c74ecca720c0d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.205-fixes-11",
+          "en": "Fixed Windows worktree removal deleting files outside the worktree when an NTFS junction or directory symlink existed inside it",
+          "zh": "修复 Windows 上 worktree 内存在 NTFS junction 或目录符号链接时，移除 worktree 会删除 worktree 之外文件的问题",
+          "hash": "0c401a87731253149d94efff5ae40441b43086b4413f8c134d40e98499051cbb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.205-fixes-12",
+          "en": "Fixed background agents staying shown as \"failed\" or \"completed\" in the agent list after being resumed with `SendMessage`",
+          "zh": "修复后台 agent 通过 `SendMessage` 恢复后，在 agent 列表中仍显示为 \"failed\" 或 \"completed\" 的问题",
+          "hash": "cc853116e4f66b7550b856c0c7be3b30ade0253837161d8e8d1d71d572937ee6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.205-fixes-13",
+          "en": "Fixed background jobs flipping from \"needs input\" back to \"working\" in the agent list when the agent's turn contained no readable text",
+          "zh": "修复 agent 的回合不含可读文本时，后台任务在 agent 列表中从 \"needs input\" 变回 \"working\" 的问题",
+          "hash": "f50993dfbca86248e7096d45356e190943d541db8d31b32edbc179d34a435037",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.205-fixes-14",
+          "en": "Fixed `claude attach` erroring when a background agent was mid-upgrade restart instead of waiting for it to come back",
+          "zh": "修复后台 agent 处于升级重启过程中时 `claude attach` 报错而非等待其恢复的问题",
+          "hash": "ddce562555108ffdb5d287bd807b56b6d6002cd0af9de6b60f9e4cc6bb84277c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.205-fixes-15",
+          "en": "Fixed session-to-PR linking missing a PR created in a Bash call whose output exceeded the 30K inline limit",
+          "zh": "修复在输出超过 30K 内联限制的 Bash 调用中创建的 PR 未被 session 关联的问题",
+          "hash": "3fdb9bc18436ef7623563cd17a89597aedf5277aaac6d7bdaac76240c353a13a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.205-fixes-16",
+          "en": "Fixed `claude mcp add-from-claude-desktop` getting stuck when a server name contains unsupported characters; invalid names are now reported and remaining servers still import",
+          "zh": "修复服务器名称包含不支持的字符时 `claude mcp add-from-claude-desktop` 卡住的问题；现在会报告无效名称，其余服务器仍会导入",
+          "hash": "a11f04c8c8042e3baa1a6636ba0d8ab54f5c0fe831317e497449e4068bfa6c34",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.205-fixes-17",
+          "en": "Fixed a plugin LSP server that fails to initialize preventing a valid LSP server from another plugin handling the same file extension",
+          "zh": "修复某个 plugin 的 LSP 服务器初始化失败时，导致另一个 plugin 中处理相同文件扩展名的有效 LSP 服务器无法工作的问题",
+          "hash": "171471db26866fd5b7cb5ac9da5fcfdeff731b6df37640bc69a36bef664ae763",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.205-fixes-18",
+          "en": "Fixed a Windows crash when the directory Claude was launched from is deleted, locked, or unmounted while a command is running",
+          "zh": "修复 Windows 上命令运行期间 Claude 启动所在目录被删除、锁定或卸载时崩溃的问题",
+          "hash": "11445b83a1ce63fc8cde99e84a744f59512ad57d4d4c07e2bd63273d28c0a5c7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.205-fixes-19",
+          "en": "Fixed a crash when a file watcher was closed while a directory scan was still in flight",
+          "zh": "修复目录扫描仍在进行时关闭文件监视器导致崩溃的问题",
+          "hash": "8360d2c0b50d4adddd45dc0f84cd1b0d9d5ede282d9b092a662da72d3a5a7d3f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.205-fixes-20",
+          "en": "Fixed project verify skills being rewritten on every session instead of only when a documented command changed",
+          "zh": "修复项目 verify skill 在每个 session 中都被重写，而非仅在已记录的命令变更时才重写的问题",
+          "hash": "fceaf1f641c360c0f2752017cce436cb7bc56b1a25a43dcdda64aa8384e51d6a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.205-fixes-21",
+          "en": "Fixed the agent view rendering one line too high and clipping its header when the job list slightly overflowed the screen",
+          "zh": "修复了任务列表略微超出屏幕时，agent 视图渲染位置高出一行并裁掉其标题的问题",
+          "hash": "cd83d71aa130db76cb8c04395df5ba3e5f59fc3eb92cc7045bfae7cf14673e80",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.205-fixes-22",
+          "en": "Fixed background tasks in the web and mobile Remote Control panels showing stale \"Running\" status by forwarding full task state on every membership change",
+          "zh": "修复了网页版和移动端远程控制面板中的后台任务显示过期“Running”状态的问题：现在每次成员变更时都会转发完整任务状态",
+          "hash": "91200af47eb7b3793dc753468890c5f0fb3ffd3cd3fe175c85393366488f459a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.205-fixes-23",
+          "en": "Fixed Cowork VM-mode local-agent sessions failing to start with \"Not logged in · Please run /login\" on CLI 2.1.203+",
+          "zh": "修复了在 CLI 2.1.203+ 上 Cowork VM 模式的本地 agent session 因“Not logged in · Please run /login”而无法启动的问题",
+          "hash": "40f2a9bce1e604f79703723749ca33d850004c3933ef3ae8454490e7f5a57c75",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增自动模式防篡改规则，/doctor 升级为完整设置检查，并修复多项 agent 与 Windows 问题。",
+    "highlights": [
+      {
+        "title": "自动模式防篡改",
+        "category": "安全",
+        "detail": "新增自动模式规则，阻止篡改 session 记录文件，降低伪造批准被实际执行的风险。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.205-added-1",
+          "2.1.205-changed-3"
+        ]
+      },
+      {
+        "title": "/doctor 升级为设置检查",
+        "category": "改进",
+        "detail": "/doctor 现可诊断并修复设置问题，/checkup 作为别名保留，便于排查配置异常。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/doctor",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.205-changed-4"
+        ]
+      },
+      {
+        "title": "更新器内存占用降低",
+        "category": "改进",
+        "detail": "自动更新二进制改为流式写入磁盘，峰值内存减少约 400 MB，低内存环境更新更稳定。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.205-changed-2"
+        ]
+      },
+      {
+        "title": "MCP 名称被预留",
+        "category": "破坏性变更",
+        "detail": "\"Claude Browser\" 与 \"Claude Preview\" 名称被预留，用户配置的 MCP 服务器不能再以这两个名称注册。",
+        "action": "检查现有 MCP 配置，重命名使用这两个名称的服务器",
+        "example": null,
+        "item_ids": [
+          "2.1.205-changed-5"
+        ]
+      },
+      {
+        "title": "修复消息丢失与 schema 问题",
+        "category": "修复",
+        "detail": "修复 --max-turns 结束时用户消息被静默丢弃，以及 --json-schema 无效时输出非结构化的问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.205-fixes-9",
+          "2.1.205-fixes-10"
+        ]
+      },
+      {
+        "title": "修复 Windows worktree 误删",
+        "category": "修复",
+        "detail": "移除含 NTFS junction 或目录符号链接的 worktree 时，不再删除 worktree 之外的文件。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.205-fixes-11"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

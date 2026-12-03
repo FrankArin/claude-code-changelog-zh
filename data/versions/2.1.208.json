@@ -1,0 +1,448 @@
+{
+  "schema_version": 1,
+  "version": "2.1.208",
+  "date": "2026-07-14",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "151bdc285f24ff25b3b8854b5c93d2bd53c6f4191a367707cefd8d7a03b166ad",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:33:29+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.208-added-1",
+          "en": "Added screen reader mode: opt-in plain-text rendering for screen reader users. Run `claude --ax-screen-reader`, set CLAUDE\\_AX\\_SCREEN\\_READER=1, or add \"axScreenReader\": true to settings.",
+          "zh": "新增屏幕阅读器模式：为屏幕阅读器用户提供可选的纯文本渲染。运行 `claude --ax-screen-reader`、设置 CLAUDE\\_AX\\_SCREEN\\_READER=1，或在设置中添加 \"axScreenReader\": true。",
+          "hash": "6d6e19cc79424c7780ec151f986a9c30776960939f76e99e08faa956922900bf",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-added-2",
+          "en": "Added `vimInsertModeRemaps` setting: map two-key insert-mode sequences like `jj` to Escape in vim mode",
+          "zh": "新增 `vimInsertModeRemaps` 设置：在 vim 模式下将 `jj` 这类双键插入模式序列映射为 Escape",
+          "hash": "57510d0b1ccf3f1531ac74df416d47bd1551531b509e8773c0653701e0b87a23",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-added-3",
+          "en": "Added `CLAUDE_CODE_PROCESS_WRAPPER`: agent view and the background service now honor a corporate launcher by running every Claude Code self-spawn through a required wrapper executable",
+          "zh": "新增 `CLAUDE_CODE_PROCESS_WRAPPER`：agent 视图和后台服务现在支持企业启动器，每次 Claude Code 自行启动进程时都会通过指定的包装可执行文件运行",
+          "hash": "b17dcb718756356f11ccfbecc41b7824c7cef4851607e34d9fbb7013ff69547f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-added-4",
+          "en": "Added mouse-click support for multi-select menus and \"Other\" input rows in fullscreen mode",
+          "zh": "新增全屏模式下多选菜单和“其他”输入行的鼠标点击支持",
+          "hash": "3e1e514cadd3a17a23173a1b77c9c0f8c491371910a91f1a32939455234e8f7e",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.208-changed-5",
+          "en": "Changed the Fable 5 usage-credits consent prompt to start with the decline option focused",
+          "zh": "变更 Fable 5 用量额度同意提示，使其打开时默认聚焦拒绝选项",
+          "hash": "b7a06edeb40106d7c06bfa588b7bdc90b8d968941bcaeb376c9d2349ebedeed4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-changed-6",
+          "en": "Reduced per-tool-call CPU overhead in print/SDK sessions with many MCP tools by caching tool-pool assembly (up to 7x faster tool rounds at high tool counts)",
+          "zh": "通过缓存工具池组装，降低包含大量 MCP 工具的 print/SDK session 中每次工具调用的 CPU 开销（工具数量较多时工具轮次最高提速 7 倍）",
+          "hash": "36f9ff79f030aeaa09efb10a711413785ca9e1c5cecd7b3b3ea396e55a662529",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-changed-7",
+          "en": "Reduced memory usage by bounding the file edit read cache to 16 MB instead of pinning up to 1,000 full files",
+          "zh": "将文件编辑读取缓存限制为 16 MB，不再固定缓存最多 1,000 个完整文件，从而降低内存占用",
+          "hash": "66f8e51f70dfa2f13fbbcafc1b5feda0a2970c4a772633ada97c9f4953317720",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-changed-8",
+          "en": "Reduced session transcript size (up to 79x in edit-heavy sessions) and bounded checkpoint disk usage by pruning superseded file-history backups",
+          "zh": "通过清理被取代的文件历史备份，减小 session 记录体积（编辑密集的 session 最高缩小 79 倍），并限制检查点的磁盘占用",
+          "hash": "3821e1cabdfa14f1780381c4d252b95525a8a7d18cf4ebc30b24a0a7b3238ba3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-changed-9",
+          "en": "Reduced memory usage when resuming sessions with background agents or forks spawned from large conversations",
+          "zh": "降低恢复带有后台 agent 或从大型对话派生的 fork 的 session 时的内存占用",
+          "hash": "10a31cc2213a08398a4305bce28edb048061f4de1b30466ac9f057f2e47dcc8f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-changed-10",
+          "en": "Completed background agents now stay listed in `/tasks` until cleanup instead of vanishing the moment they finish",
+          "zh": "已完成的后台 agent 现在会保留在 `/tasks` 中直到清理，而不再在完成时立即消失",
+          "hash": "5f52bd5584c381b0f859dcb70217ec9cf97252111a95498f8085051f8ba75784",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-changed-11",
+          "en": "Attaching to a stopped background agent now shows its transcript immediately while the session warms up, instead of a blank \"Session is starting\" screen",
+          "zh": "接入已停止的后台 agent 时，现在会在 session 预热期间立即显示其记录，而不再显示空白的“Session is starting”界面",
+          "hash": "07b4164a2eec62c11c60c0caf4cb43ac8a0506a45c889a4859a38bd1208ebf40",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-changed-12",
+          "en": "Background sessions: an older daemon no longer silently restarts workers spawned by a newer version onto the older binary",
+          "zh": "后台 session：旧版守护进程不再悄悄将新版启动的 worker 重启到旧版二进制上",
+          "hash": "834c1bbd262eef42bc1d277b633fe8edc525c3bbe82eaeb2ead3651a5fde0b52",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-changed-13",
+          "en": "Agent view: Ctrl+X now deletes renamed-branch worktrees, never destroys unpushed commits, keeps the session row when a worktree is kept, and reused worktree names reset to the current base",
+          "zh": "agent 视图：Ctrl+X 现在会删除重命名分支的 worktree，绝不销毁未推送的提交，保留 worktree 时保留 session 行，复用的 worktree 名称会重置为当前基线",
+          "hash": "d70f3218f172daa1f9375ba9affb601db4ba0628097fd361871491740d988927",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-changed-14",
+          "en": "Catastrophic removals (e.g. `rm -rf ~`) in commands containing `$(…)`/backticks/`<(…)` now prompt in `--dangerously-skip-permissions` and auto mode, matching the plain form",
+          "zh": "包含 `$(…)`/反引号/`<(…)` 的命令中的灾难性删除（例如 `rm -rf ~`）现在在 `--dangerously-skip-permissions` 和自动模式下也会弹出提示，与普通形式一致",
+          "hash": "56293cda5fbf1c46fd24bfd563106a46af9988a0faed1ee0ab00a06ed084df4e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-changed-15",
+          "en": "`/install-github-app` and the `/mcp` settings menu no longer open in background sessions",
+          "zh": "`/install-github-app` 和 `/mcp` 设置菜单不再在后台 session 中打开",
+          "hash": "ba3bb25448a42b3c574d7b1f8760c8faa0a3c3e77db1c2370c6209d54b724f3a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-changed-16",
+          "en": "MCP servers configured with an empty URL now show as \"not configured\" in `/mcp` instead of a config error",
+          "zh": "配置了空 URL 的 MCP 服务器现在在 `/mcp` 中显示为“未配置”，而不再显示配置错误",
+          "hash": "751e3095ad01ca4b753f73a9b5195fb7162e87441f9eb16c875b96e09f42da36",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-changed-17",
+          "en": "`/usage` now shows your last-known usage bars with an \"as of\" note when the usage endpoint is rate-limited, instead of an error screen",
+          "zh": "当用量接口被限流时，`/usage` 现在会显示最近已知的用量条并附上“截至”说明，而不再显示错误界面",
+          "hash": "e5e7c8b689f31d2bf8c27a4d807446cc2bbf6330fc1883dd8d6fe2cc65ff2864",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.208-improvements-18",
+          "en": "Improved input responsiveness while agent task lists update — task updates no longer re-render the entire UI",
+          "zh": "改进 agent 任务列表更新时的输入响应速度——任务更新不再重新渲染整个 UI",
+          "hash": "7fc569483c3d59aaf8f61d000c37637540fea55371775da42dd3967a38c212b5",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "28 bug fixes",
+      "heading_zh": "28 项修复",
+      "items": [
+        {
+          "id": "2.1.208-fixes-19",
+          "en": "Fixed fast mode staying off after switching back to a model that supports it — it now restores automatically when enabled in settings",
+          "zh": "修复切回支持快速模式的模型后快速模式仍保持关闭的问题——现在只要设置中已启用，就会自动恢复",
+          "hash": "e3c3cc1fd67b1b351898a6ccd752cdf684dbe15da2132aa7249c014ba1326c0e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-fixes-20",
+          "en": "Fixed replies typed to a background agent being lost when delivery fails — the text is now saved and delivered when the session restarts",
+          "zh": "修复发送给后台 agent 的回复在投递失败时丢失的问题——现在会保存文本，并在 session 重启后投递",
+          "hash": "d2e3a8139f914bd2d78b217d97d295673ddb5829a79245699e97a874b3274a17",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-fixes-21",
+          "en": "Fixed background-session attach failing permanently (\"Couldn't start the background daemon\") after an update replaced the binary a running `claude agents` process was launched from",
+          "zh": "修复了更新替换了正在运行的 `claude agents` 进程所启动的二进制文件后，后台 session 附加永久失败（“Couldn't start the background daemon”）的问题",
+          "hash": "6ec13d20691371d090a8bc8e8f874a8daef736c11c85effdcd69046eeea4f6c4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-fixes-22",
+          "en": "Fixed the context window (and auto-compact indicator) briefly resetting to 200k after the CLI auto-updates, causing a false \"100% context used\" when resuming long-context sessions",
+          "zh": "修复了 CLI 自动更新后上下文窗口（以及自动压缩指示器）短暂重置为 200k，导致恢复长上下文 session 时误报“100% context used”的问题",
+          "hash": "795d61ebaf225bb0fe03985ac9ba6fa44d5f532a54df9902e2647468ac266374",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-fixes-23",
+          "en": "Fixed supervised and background sessions crashing when a server closed an HTTP/2 connection with a GOAWAY while requests were in flight",
+          "zh": "修复了当服务器在请求进行中通过 GOAWAY 关闭 HTTP/2 连接时，受监督 session 和后台 session 崩溃的问题",
+          "hash": "df4b9202512ca073cef6ec9bdc236f2be1b221e44e525cfcf9882a51d17d94e8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-fixes-24",
+          "en": "Fixed truncated stream-json/JSON output and missing result message when piping large responses from `claude -p`",
+          "zh": "修复了从 `claude -p` 管道输出大型响应时 stream-json/JSON 输出被截断以及缺少 result 消息的问题",
+          "hash": "0628ff349f77278ff368fde587c0fb292ab4cc4a766480f94e82d2b3c11e1b8a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-fixes-25",
+          "en": "Fixed `CLAUDE_CODE_MAX_OUTPUT_TOKENS` and similar env vars silently using the mantissa of scientific-notation values (`1e6` became `1`)",
+          "zh": "修复了 `CLAUDE_CODE_MAX_OUTPUT_TOKENS` 及类似环境变量静默使用科学计数法数值的尾数（`1e6` 变成 `1`）的问题",
+          "hash": "124b8cf4478fedf739c7a05c252754c80bb34b8f79b46bfdfb4e8a081894dac3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-fixes-26",
+          "en": "Fixed very large markdown tables stalling rendering or using excessive memory; tables over 200 rows show the first 200 with a \"… N more rows\" notice",
+          "zh": "修复了超大 markdown 表格导致渲染停滞或占用过多内存的问题；超过 200 行的表格现在显示前 200 行，并附“…… N more rows”提示",
+          "hash": "81027430210d877242aaa373f9eb76a6dd5b2e18e6479c29307dd9ff5deb8287",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-fixes-27",
+          "en": "Fixed the Edit tool failing on files modified after reading when the target text still matches uniquely",
+          "zh": "修复了 Edit 工具在读取后文件被修改、但目标文本仍能唯一匹配时失败的问题",
+          "hash": "cbf3d0f1f2040ca32299c55574a311ac417103ca5e2d685906c354ed41bc0d37",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-fixes-28",
+          "en": "Fixed Read reporting empty files as \"shorter than offset\", Grep silently returning \"No files found\" for invalid regex patterns, Grep count mode under-reporting totals when paginated, and Glob crashing with an unclear error when the pattern, path, or working directory contained a null byte",
+          "zh": "修复了 Read 将空文件报告为“shorter than offset”、Grep 对无效正则表达式静默返回“No files found”、Grep 计数模式在分页时少报总数，以及 Glob 在模式、路径或工作目录包含空字节时崩溃并给出不明确错误的问题",
+          "hash": "2dbd34e62157f7499bd1c174b832845f7a30400439884c5c2d7b7e3b71ab3bc1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-fixes-29",
+          "en": "Fixed `apiKeyHelper` script failures being hidden behind a generic 401 after \\~10 silent retries; the script's own error is now shown within 3 attempts",
+          "zh": "修复了 `apiKeyHelper` 脚本失败在约 10 次静默重试后被通用 401 掩盖的问题；现在会在 3 次尝试内显示脚本自身的错误",
+          "hash": "fb052cb5748c84b60634a9db47b0d0eb10534dddd547f7affe81124ad106fbac",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-fixes-30",
+          "en": "Fixed Bedrock streaming requests failing with a misleading \"Truncated event message received\" when a gateway transforms the response — the error now names the content-type and points at the proxy",
+          "zh": "修复了网关转换响应时 Bedrock 流式请求失败并给出误导性的“Truncated event message received”的问题——现在错误会指明 content-type 并指向代理",
+          "hash": "258738edf36e657c983289779ff60f43e46da74ce0022a8c883c438dd98d67bf",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-fixes-31",
+          "en": "Fixed `/upgrade` showing a login flow instead of the upgrade URL when the browser fails to open",
+          "zh": "修复了浏览器无法打开时 `/upgrade` 显示登录流程而非升级 URL 的问题",
+          "hash": "2c5b834c544e44d95a619b1c17c8284fbe2afe6e3952c55abe0c88320e3c59f2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-fixes-32",
+          "en": "Fixed stream-json input killing the session on blank CRLF or whitespace-only lines from Windows-style SDK hosts",
+          "zh": "修复了来自 Windows 风格 SDK 宿主的空 CRLF 或纯空白行导致 stream-json 输入终止 session 的问题",
+          "hash": "622946c106c184e90bb52ccd106a5d6db8fb2181a0f13f12ea03d5f5134f6a92",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-fixes-33",
+          "en": "Fixed headless stream-json sessions hanging permanently when a `control_request` carried a non-string `set_model` payload; the CLI now answers with an error response",
+          "zh": "修复了当 `control_request` 携带非字符串的 `set_model` 载荷时，无头 stream-json session 永久挂起的问题；CLI 现在会返回错误响应",
+          "hash": "2849663f29373ef1d088135aa0af0878e0051869e3d7211942bac611e76af0e1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-fixes-34",
+          "en": "Fixed repeated \"No completion record was found\" notices on session resume — orphaned background tasks now collapse into a single summary",
+          "zh": "修复了恢复 session 时反复出现“No completion record was found”提示的问题——孤立的 background task 现在会合并为一条摘要",
+          "hash": "37a1d512f5ce93770dee9cf03bbf57307c4d9c7eee2a349928a8f68c12c7ae13",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-fixes-35",
+          "en": "Fixed Remote Control clients attaching to a terminal-hosted session not seeing background agents and workflow progress until a task started or stopped",
+          "zh": "修复了 Remote Control 客户端附加到终端托管的 session 时，在任务启动或停止前看不到 background agents 和工作流进度的问题",
+          "hash": "e3d5fe59833c64fdce8cf7b49a4a19d36955690e8710f14bf8587a046425db68",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-fixes-36",
+          "en": "Fixed the Agent tool launching with no tools when a subagent's `tools` list resolves to nothing — it now returns a clear error naming the unrecognized entries",
+          "zh": "修复了 subagent 的 `tools` 列表解析为空时 Agent 工具在无工具情况下启动的问题——现在会返回明确错误并指出无法识别的条目",
+          "hash": "b31b5ad76c5a4550f37b1a3edc9522c48a885e78d43594d4c7e0e16e19ea8f9a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-fixes-37",
+          "en": "Fixed `/usage` showing stale cached bars over fresher data, and `/mcp` not reclassifying placeholder servers after config edits",
+          "zh": "修复了 `/usage` 显示过期的缓存条形图而非更新数据，以及 `/mcp` 在配置编辑后未重新分类占位服务器的问题",
+          "hash": "7606c2f614a142146b817d80b219c1d8a8bb76e4a4c046c53c715cd48ed41f66",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-fixes-38",
+          "en": "Fixed \"Change directory\" in SDK hosts (e.g. Claude Desktop) failing with \"A turn is in progress\" on idle sessions that have a running background task",
+          "zh": "修复了 SDK 宿主（如 Claude Desktop）中的“Change directory”在有空闲 session 且存在运行中的 background task 时失败并提示“A turn is in progress”的问题",
+          "hash": "56f31d7d13987f58dd3a34099a0384888b60005ea593396076e96b103183cd2e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-fixes-39",
+          "en": "Fixed the workflow save dialog showing `~/.claude/workflows/` instead of the `CLAUDE_CONFIG_DIR` location for user-scope saves",
+          "zh": "修复了工作流保存对话框在用户范围保存时显示 `~/.claude/workflows/` 而非 `CLAUDE_CONFIG_DIR` 位置的问题",
+          "hash": "31ea0cb6f7466e108a6dd09c39eac6ee55a7d8a08f871ffad37616b83363dd4c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-fixes-40",
+          "en": "Fixed `/release-notes` adding the viewed notes to the model's context — \"Show all\" previously injected the entire changelog into every subsequent request",
+          "zh": "修复了 `/release-notes` 将查看的说明添加到模型上下文的问题——“Show all”此前会把整个变更日志注入到后续每个请求中",
+          "hash": "2afb95ccabfe66249746a2d69eac1b32d4ad6385b9219a877b095751ca668839",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-fixes-41",
+          "en": "Fixed a memory leak in the agent view where pasted images were retained for the screen's lifetime after sending peek replies",
+          "zh": "修复 agent 视图中的内存泄漏：发送 peek 回复后，粘贴的图片会一直保留到屏幕生命周期结束",
+          "hash": "3e64997481c61b565f9ce634a0d68b65967ea3514419f356f85c18dc2d3ddc60",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-fixes-42",
+          "en": "Fixed SDK sessions losing agents defined via the initialize request when a plugin refresh ran before the client attached",
+          "zh": "修复 SDK session 在客户端接入前执行 plugin 刷新时，通过 initialize 请求定义的 agent 丢失的问题",
+          "hash": "179b2af2003d82267fefe6537cbb1b7451de7d79c5ce0ae2074e5c3f51e808d1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-fixes-43",
+          "en": "Fixed several memory leaks in long sessions: MCP stdio server stderr accumulating up to 64 MB per server, LSP documents staying open indefinitely (now LRU with 50-doc cap), async hook output retained after backgrounding, and unbounded growth in headless/SDK sessions from large tool-result payloads",
+          "zh": "修复长时间 session 中的多处内存泄漏：MCP stdio 服务器的 stderr 每个服务器最多累积 64 MB；LSP 文档无限期保持打开（现改为 LRU，上限 50 个文档）；异步 hook 输出在转入后台后仍被保留；headless/SDK session 因大型工具结果负载而无界增长",
+          "hash": "50c97d74e702c81c2a5e762659d6ca55926f7a0c1381e67558243eba347dfa04",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-fixes-44",
+          "en": "Fixed a memory blowup when reading files with extremely long single lines using offset/limit — the read now returns a clean error instead of loading the whole line",
+          "zh": "修复使用 offset/limit 读取包含极长单行的文件时内存暴涨的问题——现在读取会返回明确的错误，而不是加载整行",
+          "hash": "168ef7cab13132f02ab36b7772e571176fc113cdaba429b099183d6796080a2e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-fixes-45",
+          "en": "Fixed multi-second per-turn slowdowns in sessions with many permission deny/ask rules — rule matchers are now compiled once and cached",
+          "zh": "修复在包含大量权限拒绝/询问规则的 session 中每轮出现数秒级变慢的问题——规则匹配器现在只编译一次并缓存",
+          "hash": "5c35fbdac0840cb47edba28e8dd7672d54cc914d78cf284ae734edcf4c46f350",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.208-fixes-46",
+          "en": "Fixed Bedrock auth failing with \"Session token not found or invalid\" for AWS SSO profiles whose sso\\_region differs from the Bedrock region (2.1.207 regression)",
+          "zh": "修复 AWS SSO 配置文件的 sso\\_region 与 Bedrock 区域不一致时，Bedrock 认证失败并报 \"Session token not found or invalid\" 的问题（2.1.207 回归）",
+          "hash": "a2b1d3b2a18059224cd10caf0f3f2afad249b3134daff00b6314a30e5455af2b",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增屏幕阅读器模式与 vim 双键映射，修复大量内存泄漏与后台会话问题。",
+    "highlights": [
+      {
+        "title": "新增屏幕阅读器模式",
+        "category": "新功能",
+        "detail": "为屏幕阅读器用户提供可选的纯文本渲染，可通过命令行参数、环境变量或设置项开启。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude --ax-screen-reader",
+          "caption": "启用屏幕阅读器模式"
+        },
+        "item_ids": [
+          "2.1.208-added-1"
+        ]
+      },
+      {
+        "title": "vim 双键插入映射",
+        "category": "新功能",
+        "detail": "新增 vimInsertModeRemaps 设置，可在 vim 模式下把 jj 这类双键序列映射为 Escape。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.208-added-2"
+        ]
+      },
+      {
+        "title": "企业启动器包装支持",
+        "category": "新功能",
+        "detail": "新增 CLAUDE_CODE_PROCESS_WRAPPER，agent 视图和后台服务启动子进程时都会经过指定包装可执行文件。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_PROCESS_WRAPPER",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.208-added-3"
+        ]
+      },
+      {
+        "title": "修复多处内存泄漏",
+        "category": "修复",
+        "detail": "限制 MCP stderr 累积、LSP 文档改为 LRU、清理异步 hook 输出与 headless 会话增长，降低长会话内存占用。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.208-fixes-43",
+          "2.1.208-changed-7",
+          "2.1.208-changed-8"
+        ]
+      },
+      {
+        "title": "后台会话稳定性修复",
+        "category": "修复",
+        "detail": "修复更新替换二进制后后台会话附加永久失败、回复投递失败丢失、旧守护进程重启新 worker 等问题。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude agents",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.208-fixes-21",
+          "2.1.208-fixes-20",
+          "2.1.208-changed-12"
+        ]
+      },
+      {
+        "title": "危险删除命令提示增强",
+        "category": "安全",
+        "detail": "含命令替换或进程替换的灾难性删除命令，在跳过权限确认和自动模式下也会弹出提示。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.208-changed-14"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

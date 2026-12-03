@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "version": "2.1.200",
+  "date": "2026-07-03",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "ba15ac60dba05c4eb8ced22ce237dc530dcb9fdc195f5a9db83969d42177cbb9",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:34:36+00:00"
+  },
+  "groups": [
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.200-changed-1",
+          "en": "Changed `AskUserQuestion` dialogs to no longer auto-continue by default; opt into an idle timeout via `/config`",
+          "zh": "变更 `AskUserQuestion` 对话框，默认不再自动继续；可通过 `/config` 选择启用空闲超时",
+          "hash": "338538b8517fbce5e4905dadc140c1d4c0f967186010354111a42b24633d7293",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.200-changed-2",
+          "en": "Changed the \"default\" permission mode to \"Manual\" across the CLI, `--help`, VS Code, and JetBrains; `--permission-mode manual` and `\"defaultMode\": \"manual\"` are accepted alongside `default`",
+          "zh": "在 CLI、`--help`、VS Code 和 JetBrains 中将“default”权限模式改为“Manual”；`--permission-mode manual` 和 `\"defaultMode\": \"manual\"` 可与 `default` 一同使用",
+          "hash": "1d614e661e909696492ddb728083dec84a4d4574b11862444772eb432a263b80",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.200-improvements-3",
+          "en": "Improved screen-reader output: decorative glyphs are now hidden, transcript symbols read as short labels, and nested tables read as `Header: value.` lines",
+          "zh": "改进屏幕阅读器输出：装饰性字形现已隐藏，对话记录中的符号读作简短标签，嵌套表格读作 `Header: value.` 行",
+          "hash": "d214f20890543b3755f22b5c46036d8c288ae67578b393db385221cc026d71da",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.200-improvements-4",
+          "en": "Improved the install script to explain when installation is killed by the system running out of memory",
+          "zh": "改进安装脚本，在安装因系统内存不足被终止时给出说明",
+          "hash": "f962d17c333c57f0ac1b626e2303bf102bab2cef73458319604bbf2b5705eec0",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "13 bug fixes",
+      "heading_zh": "13 项修复",
+      "items": [
+        {
+          "id": "2.1.200-fixes-5",
+          "en": "Fixed a crash at startup when `disabledMcpServers` or `enabledMcpServers` in `.claude.json` is set to a non-array value",
+          "zh": "修复当 `.claude.json` 中的 `disabledMcpServers` 或 `enabledMcpServers` 被设为非数组值时启动崩溃的问题",
+          "hash": "853e9c9b210eba6d4d49c860feacad7c1d7f89d076d73260fe11153292714cb4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.200-fixes-6",
+          "en": "Fixed background sessions silently stopping mid-turn after sleep/wake or when reopening a stalled session",
+          "zh": "修复后台 session 在睡眠/唤醒后或重新打开停滞的 session 时于回合中途静默停止的问题",
+          "hash": "f6c035d2fe56b07760f5478ea627bde744bfc5aeca4a84cee22646854ac36da6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.200-fixes-7",
+          "en": "Fixed background sessions re-running a turn cancelled with Esc after a stall respawn",
+          "zh": "修复后台 session 在停滞重启后重新执行已用 Esc 取消的回合的问题",
+          "hash": "0f28bd7ce3f1b9494844cff7e64b23885d63409bc05eda9bb1b517a2b4deffbc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.200-fixes-8",
+          "en": "Fixed background agents never starting again after a crash left a stale `daemon.lock` whose PID the OS reused",
+          "zh": "修复崩溃遗留的 `daemon.lock` 中 PID 被操作系统复用后，后台 agent 再也无法启动的问题",
+          "hash": "4ab15e9ce3724e22d81173d374518b48fc3bc643de44735f555ad25f41eb8690",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.200-fixes-9",
+          "en": "Fixed background-agent daemon handover so a reinstalled older build can no longer take over the daemon; build recency is now judged by the version's embedded build timestamp",
+          "zh": "修复后台 agent 守护进程交接问题，重新安装的旧版本构建不再能接管守护进程；构建新旧现按版本内嵌的构建时间戳判断",
+          "hash": "ce23304c88828dfa61fd42fdff494dd2235cb7656f21eca2b4cc954ad12867c7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.200-fixes-10",
+          "en": "Fixed background-agent roster issues: transient corruption permanently disabling orphan cleanup, older binaries not preserving fields written by newer versions, and socket auth tokens being stripped during daemon restarts",
+          "zh": "修复后台 agent 名册问题：临时损坏会永久禁用孤儿清理、旧版二进制不保留新版写入的字段、守护进程重启期间 socket 认证 token 被剥离",
+          "hash": "1d8452a6029ada605d1b4ae5e7c89375b1f826e877c8c888159a81c65965f89c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.200-fixes-11",
+          "en": "Fixed subagents cut off by a rate limit before producing any text output returning an empty result instead of failing cleanly",
+          "zh": "修复 subagent 在产生任何文本输出前被速率限制中断时返回空结果而非干净失败的问题",
+          "hash": "07263b0c9af26cab8e1c2adc91f5b0cb8e0f9a511844ef7f9a1969aa0c750f2b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.200-fixes-12",
+          "en": "Fixed control bytes from background-agent output reaching the terminal in the agent view",
+          "zh": "修复 agent 视图中后台 agent 输出的控制字节到达终端的问题",
+          "hash": "024737db3d55145ce3561f161a4ede55bc8deb00f490ea1454d60d0df390135b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.200-fixes-13",
+          "en": "Fixed `claude agents --plugin-dir <dir>` not showing the plugin's agents and skills in the agent view when the flag is placed after `agents`",
+          "zh": "修复当 `--plugin-dir <dir>` 放在 `agents` 之后时，`claude agents --plugin-dir <dir>` 未在 agent 视图中显示该 plugin 的 agent 和 skill 的问题",
+          "hash": "fd45d5f237e2997a7345d90696ab6151f8ce0cfea5b7ee9167d6acd849442687",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.200-fixes-14",
+          "en": "Fixed project-scoped plugins not loading correctly from git worktrees of the same repository",
+          "zh": "修复项目级 plugin 无法从同一仓库的 git worktree 正确加载的问题",
+          "hash": "b62b48223fed8bb25d031bb738aa8bd6f00a34d729adc607e503431b3254f64b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.200-fixes-15",
+          "en": "Fixed `/mcp` server list not tracking focus for screen readers and magnifiers",
+          "zh": "修复 `/mcp` 服务器列表未跟踪屏幕阅读器和放大镜焦点的问题",
+          "hash": "979b2cd1882e17b314e92300ccb2920b209fd5d0f78e8d3be7efd820ff66ce17",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.200-fixes-16",
+          "en": "Fixed voice dictation showing a misleading \"Voice connection failed\" message when a recording captures no audio",
+          "zh": "修复录音未捕获到音频时语音听写显示误导性“Voice connection failed”消息的问题",
+          "hash": "32058d52dca6b30c882a72eb42e770486a09194f21b6ee9d0fe576c2e826db15",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.200-fixes-17",
+          "en": "Fixed rendering flicker under tmux 3.4+ by enabling synchronized terminal output",
+          "zh": "通过启用终端同步输出，修复 tmux 3.4+ 下的渲染闪烁问题",
+          "hash": "4f1b25411ec5722481eeaeeb7d698fb326577b0fc78cb3e3af6fa02954b82d80",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "权限模式改名为 Manual，AskUserQuestion 默认不自动继续，并修复后台会话与守护进程多项问题。",
+    "highlights": [
+      {
+        "title": "权限模式改名 Manual",
+        "category": "破坏性变更",
+        "detail": "CLI、--help、VS Code 与 JetBrains 中的 default 权限模式统一显示为 Manual；旧值 default 仍兼容，无需立即改动。",
+        "action": "如需沿用旧写法可继续使用 default，新配置建议改用 manual。",
+        "example": null,
+        "item_ids": [
+          "2.1.200-changed-2"
+        ]
+      },
+      {
+        "title": "提问对话框不再自动继续",
+        "category": "改进",
+        "detail": "AskUserQuestion 对话框默认不再在空闲后自动继续，避免无人值守时误推进；可在 /config 中开启空闲超时。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/config",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.200-changed-1"
+        ]
+      },
+      {
+        "title": "后台会话稳定性修复",
+        "category": "修复",
+        "detail": "修复睡眠唤醒或重开停滞会话时回合中途静默停止、停滞重启后重放已取消回合，以及 PID 复用导致后台 agent 无法启动等问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.200-fixes-6",
+          "2.1.200-fixes-7",
+          "2.1.200-fixes-8"
+        ]
+      },
+      {
+        "title": "守护进程与名册修复",
+        "category": "修复",
+        "detail": "旧版本重装后不再接管守护进程，构建新旧按内嵌时间戳判断；名册临时损坏不再永久禁用孤儿清理，socket 认证 token 也不再被剥离。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.200-fixes-9",
+          "2.1.200-fixes-10"
+        ]
+      },
+      {
+        "title": "插件与 MCP 修复",
+        "category": "修复",
+        "detail": "修复 --plugin-dir 位于 agents 之后时插件 agent 与 skill 不显示、项目级插件在 git worktree 中加载失败，以及 .claude.json 中 MCP 服务器列表非数组导致启动崩溃。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude agents --plugin-dir <dir>",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.200-fixes-13",
+          "2.1.200-fixes-14",
+          "2.1.200-fixes-5"
+        ]
+      },
+      {
+        "title": "无障碍与终端渲染改进",
+        "category": "改进",
+        "detail": "屏幕阅读器输出更简洁，/mcp 列表跟踪焦点；tmux 3.4+ 渲染闪烁消除，agent 视图不再泄漏控制字节。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/mcp",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.200-improvements-3",
+          "2.1.200-fixes-15",
+          "2.1.200-fixes-17",
+          "2.1.200-fixes-12"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

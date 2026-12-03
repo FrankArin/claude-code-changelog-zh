@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "version": "2.1.199",
+  "date": "2026-07-02",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "3445b17400d18390d9e24a89c90b609e1f9e957cbdfe9b5c9983ed47c1ecc000",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:34:47+00:00"
+  },
+  "groups": [
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.199-changed-1",
+          "en": "Stacked slash-skill invocations like `/skill-a /skill-b do XYZ` now load all leading skills (up to 5), not just the first",
+          "zh": "像 `/skill-a /skill-b do XYZ` 这样叠加调用斜杠 skill 时，现在会加载所有前置 skill（最多 5 个），而不只是第一个",
+          "hash": "c4846f084ecafd5e404405037cbdfae7c1b0c6535c0600558892ce8defbed309",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.199-changed-2",
+          "en": "Transient server rate-limit errors (429s unrelated to your usage limit) are now retried automatically with backoff for subscribers instead of failing the turn",
+          "zh": "订阅用户遇到临时性服务器限流错误（与用量限制无关的 429）时，现在会自动退避重试，而不是让本轮失败",
+          "hash": "23f2d09286569fe38e12c2ba101a733516ddd8c849f6cbb4c35769cac4ab244b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.199-changed-3",
+          "en": "`CLAUDE_CODE_RETRY_WATCHDOG` now raises the default retry count for non-capacity transient errors to 300 and lifts the cap of 15 on `CLAUDE_CODE_MAX_RETRIES`",
+          "zh": "`CLAUDE_CODE_RETRY_WATCHDOG` 现在将非容量类临时错误的默认重试次数提高到 300，并取消了 `CLAUDE_CODE_MAX_RETRIES` 的 15 次上限",
+          "hash": "041dcf3be1cc5c206b9b4b43aad6f270cd5569f01fc9041e96627378e1f7bf1b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.199-changed-4",
+          "en": "`claude agents` session rows now show pull-request links as bare `#N` without the redundant \"PR\" label",
+          "zh": "`claude agents` 的 session 行现在以裸 `#N` 显示拉取请求链接，不再带多余的“PR”标签",
+          "hash": "e60a410e030b0d58bdadec64f38c6c31d9e019bc785edc6a15d8028b61cabf99",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "20 bug fixes",
+      "heading_zh": "20 项修复",
+      "items": [
+        {
+          "id": "2.1.199-fixes-5",
+          "en": "Fixed SSL certificate errors (TLS-inspecting proxies, missing `NODE_EXTRA_CA_CERTS`, expired certs) burning retries before showing actionable guidance — they now fail immediately with the fix hint",
+          "zh": "修复 SSL 证书错误（TLS 检查代理、缺少 `NODE_EXTRA_CA_CERTS`、证书过期）在显示可操作指引前就耗尽重试次数的问题——现在会立即失败并给出修复提示",
+          "hash": "2bdd0c724dc6436101a64554e404d1166efc2371a2dd09ab4c7770570c3bf53b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.199-fixes-6",
+          "en": "Fixed streaming responses being discarded when the API emits a mid-stream overloaded/server error after partial output — the partial is now kept with an incomplete-response notice",
+          "zh": "修复 API 在部分输出后于流中途发出过载/服务器错误时，流式响应被丢弃的问题——现在会保留已输出的部分，并附上响应不完整的提示",
+          "hash": "d0637aa561a1553cfd41b3d51e824828bf5abe81b1f2652e29a9137e84787cd0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.199-fixes-7",
+          "en": "Fixed subagents cut off by a rate limit or server error silently failing instead of returning their partial work to the parent",
+          "zh": "修复 subagent 因限流或服务器错误被中断时静默失败、未将部分工作返回给父级的问题",
+          "hash": "7c787eaf174b14b2afbb7f6bc145c70a4efb8a2250e8508d48361fbdd0b121cb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.199-fixes-8",
+          "en": "Fixed subagents reporting API errors (e.g. usage limit reached) as successful results — the error is now reported to the parent agent",
+          "zh": "修复 subagent 将 API 错误（例如达到用量限制）报告为成功结果的问题——现在会将错误报告给父 agent",
+          "hash": "672b62e26b3022e00880ba2484de73d776dd56b593bca15dd9dc7a3ffb50b217",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.199-fixes-9",
+          "en": "Fixed the background-agent daemon on Linux killing itself and every running agent every \\~50 seconds after an unclean shutdown left a corrupted worker record",
+          "zh": "修复 Linux 上后台 agent 守护进程在不正常关闭留下损坏的 worker 记录后，每隔约 50 秒就杀死自身及所有运行中 agent 的问题",
+          "hash": "eb7fe94e6bd54cd6bfdc1a56dc3628f7a42781752bf97ae7bce41fcf48470dc9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.199-fixes-10",
+          "en": "Fixed background agents failing to cold-start over SSH on macOS with \"Could not switch to audit session\" (regression in 2.1.196)",
+          "zh": "修复 macOS 上通过 SSH 冷启动后台 agent 时因“Could not switch to audit session”而失败的问题（2.1.196 引入的回归）",
+          "hash": "8128835a2b37eb765fa6ed1679d35720b58d9cdf2454338c02046f9ecaa76cb5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.199-fixes-11",
+          "en": "Fixed `claude stop` being silently undone when it raced a background-agent respawn — the respawn now honors the stop",
+          "zh": "修复 `claude stop` 与后台 agent 重新拉起竞争时被静默撤销的问题——重新拉起现在会遵循停止指令",
+          "hash": "81434c64b444943468fd8856ea1195ac63b0e898d62a80a5a645c0c7383b309e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.199-fixes-12",
+          "en": "Fixed background job progress indicators stalling for minutes while the job ran long commands",
+          "zh": "修复后台任务执行长命令时进度指示器停滞数分钟的问题",
+          "hash": "e4339c6b3620d1ecff1dd00f57dbd0207ff2474df790c7621317874afe41a252",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.199-fixes-13",
+          "en": "Fixed background sessions on memory-starved machines showing a generic error — they now indicate low memory and suggest freeing resources",
+          "zh": "修复内存不足的机器上后台 session 显示通用错误的问题——现在会提示内存不足并建议释放资源",
+          "hash": "8e00f56a29c055c56d90b59066026908173dbef915b180b50b60eeeacf5fdd1f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.199-fixes-14",
+          "en": "Fixed remote sessions briefly flapping between Working and Idle in the agent view when a background agent completes",
+          "zh": "修复后台 agent 完成时，远程 session 在 agent 视图中于 Working 和 Idle 之间短暂反复切换的问题",
+          "hash": "ff17785928ca612c9b06f425d7a300c7500a46c5ed3945bc40c61a8189d09172",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.199-fixes-15",
+          "en": "Fixed idle subagents vanishing from the agent panel while other subagents were still working; surplus idle agents now collapse into an expandable summary row",
+          "zh": "修复其他 subagent 仍在工作时，空闲 subagent 从 agent 面板消失的问题；多余的 idle agent 现在会折叠为可展开的摘要行",
+          "hash": "d5ed99eefe8081460e32739d0fe4583a9de06467791a6de9097b7d8bf0f531c9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.199-fixes-16",
+          "en": "Fixed typing `/model` or `/fast` while viewing a subagent silently opening the lead's model picker — a notice now explains the command applies to the lead",
+          "zh": "修复查看 subagent 时输入 `/model` 或 `/fast` 会静默打开主 agent 模型选择器的问题——现在会提示该命令作用于主 agent",
+          "hash": "4d239bb0af266fcaddf024bb02fef2480785a934d938933b0275511d08cdc475",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.199-fixes-17",
+          "en": "Fixed `SessionStart`, `Setup`, and `SubagentStart` hooks silently hiding stderr when exiting with code 2 — the error is now shown in the transcript",
+          "zh": "修复 `SessionStart`、`Setup` 和 `SubagentStart` hook 以退出码 2 退出时静默隐藏 stderr 的问题——现在会在对话记录中显示错误",
+          "hash": "b5dfd1842f0054311cc5eb69b10483be9e071d85a1a82e50bc548f9b0d4e77ac",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.199-fixes-18",
+          "en": "Fixed `claude --dangerously-skip-permissions daemon <subcommand>` being treated as a chat prompt instead of running the subcommand",
+          "zh": "修复 `claude --dangerously-skip-permissions daemon <subcommand>` 被当作聊天 prompt 处理、而非运行子命令的问题",
+          "hash": "7fa862e336410bd576dc6e146b7fa00d8aef4830a28f50c4e74b91008992cbba",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.199-fixes-19",
+          "en": "Fixed `SendMessage` silently misrouting when a re-spawned agent reuses a previous agent's name — the tool now detects the mismatch and asks the caller to retarget",
+          "zh": "修复重新拉起的 agent 复用先前 agent 名称时 `SendMessage` 静默发错对象的问题——该工具现在会检测到不匹配并要求调用方重新指定目标",
+          "hash": "6df950624552bb988744cf1289be3ae6195db747c4ba0ce5fa953012f6a523c5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.199-fixes-20",
+          "en": "Fixed opening or resuming a session with no new messages needlessly growing the transcript file",
+          "zh": "修复打开或恢复没有新消息的 session 时对话记录文件无谓增长的问题",
+          "hash": "68f48fce4dc6b3a69b6996660a3731b5fd6301e94d6aed9a1eeb1b937cc20fbb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.199-fixes-21",
+          "en": "Fixed backgrounding a session with `←` or `/background` dropping its `/color` from the agent view row",
+          "zh": "修复使用 `←` 或 `/background` 将会话转入后台时，其 `/color` 从 agent 视图行中丢失的问题",
+          "hash": "f82496f0850cb6d209e6539a1b7c9f4d3ab35ef20447fee55576d538f1e4fa2c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.199-fixes-22",
+          "en": "Fixed resetting a corrupted config file from the startup recovery dialog destroying it unrecoverably — it now backs up the file first",
+          "zh": "修复从启动恢复对话框重置损坏的配置文件会导致其不可恢复地销毁的问题——现在会先备份该文件",
+          "hash": "f7b70672ee6f0ed4e88c859b234b910deca4c4028a2888dfcb2275aca9132ef5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.199-fixes-23",
+          "en": "Fixed Claude in Chrome repeatedly opening the reconnect page when sessions run from different builds or config directories",
+          "zh": "修复当会话运行于不同构建版本或配置目录时，Claude in Chrome 反复打开重连页面的问题",
+          "hash": "8e1bd8cfd9bf4c42b7c81a4b14e19eef168f1432e6556ec28d3542cffefa9e73",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.199-fixes-24",
+          "en": "Fixed plan mode not prompting for state-changing browser tool calls; read-only `browser_batch` calls are now correctly auto-allowed",
+          "zh": "修复计划模式不会为改变状态的浏览器工具调用弹出提示的问题；只读的 `browser_batch` 调用现在会正确自动放行",
+          "hash": "a45e456c025c68a2f57b633abefc02f38515cfc670333905bc3fe3658566f8c4",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "修复流式响应与 subagent 错误处理，改进 skill 叠加与限流重试",
+    "highlights": [
+      {
+        "title": "叠加 skill 全部加载",
+        "category": "改进",
+        "detail": "像 `/skill-a /skill-b do XYZ` 这样叠加调用时，现在会加载所有前置 skill（最多 5 个），不再只加载第一个。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/skill-a /skill-b do XYZ",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.199-changed-1"
+        ]
+      },
+      {
+        "title": "限流自动退避重试",
+        "category": "改进",
+        "detail": "订阅用户遇到与用量限制无关的临时 429 时，会自动退避重试，而不是让本轮直接失败。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_RETRY_WATCHDOG",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.199-changed-2",
+          "2.1.199-changed-3"
+        ]
+      },
+      {
+        "title": "保留流式部分输出",
+        "category": "修复",
+        "detail": "API 在部分输出后于流中途报错时，不再丢弃已输出的内容，而是保留并提示响应不完整。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.199-fixes-6"
+        ]
+      },
+      {
+        "title": "subagent 错误上报",
+        "category": "修复",
+        "detail": "subagent 被限流或服务器错误中断时不再静默失败，API 错误也不再被当作成功结果，而是上报给父 agent。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.199-fixes-7",
+          "2.1.199-fixes-8"
+        ]
+      },
+      {
+        "title": "SSL 错误快速失败",
+        "category": "修复",
+        "detail": "SSL 证书错误不再耗尽重试次数，而是立即失败并给出可操作的修复提示。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.199-fixes-5"
+        ]
+      },
+      {
+        "title": "后台 agent 稳定性",
+        "category": "修复",
+        "detail": "修复 Linux 守护进程反复自杀、macOS SSH 冷启动失败、`claude stop` 被撤销等多个后台 agent 问题。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude stop",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.199-fixes-9",
+          "2.1.199-fixes-10",
+          "2.1.199-fixes-11"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-08",
+  "versions": [
+    "2.1.205",
+    "2.1.204"
+  ],
+  "tldr": "2.1.205 引入自动模式防篡改规则并将 /doctor 升级为完整设置检查，同时预留两个 MCP 名称（需检查现有配置）；2.1.204 修复无头 session 中 SessionStart hook 事件不流式传输的问题。",
+  "highlights": [
+    {
+      "title": "MCP 名称被预留",
+      "category": "破坏性变更",
+      "detail": "\"Claude Browser\" 与 \"Claude Preview\" 名称被预留，用户配置的 MCP 服务器不能再以这两个名称注册。",
+      "action": "检查现有 MCP 配置，重命名使用这两个名称的服务器",
+      "example": null,
+      "version": "2.1.205",
+      "item_ids": [
+        "2.1.205-changed-5"
+      ]
+    },
+    {
+      "title": "自动模式防篡改",
+      "category": "安全",
+      "detail": "新增自动模式规则，阻止篡改 session 记录文件，降低伪造批准被实际执行的风险。",
+      "action": null,
+      "example": null,
+      "version": "2.1.205",
+      "item_ids": [
+        "2.1.205-added-1",
+        "2.1.205-changed-3"
+      ]
+    },
+    {
+      "title": "/doctor 升级为设置检查",
+      "category": "改进",
+      "detail": "/doctor 现可诊断并修复设置问题，/checkup 作为别名保留，便于排查配置异常。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/doctor",
+        "caption": "命令示例"
+      },
+      "version": "2.1.205",
+      "item_ids": [
+        "2.1.205-changed-4"
+      ]
+    },
+    {
+      "title": "修复消息丢失与 schema 问题",
+      "category": "修复",
+      "detail": "修复 --max-turns 结束时用户消息被静默丢弃，以及 --json-schema 无效时输出非结构化的问题。",
+      "action": null,
+      "example": null,
+      "version": "2.1.205",
+      "item_ids": [
+        "2.1.205-fixes-9",
+        "2.1.205-fixes-10"
+      ]
+    },
+    {
+      "title": "修复 hook 事件流式传输",
+      "category": "修复",
+      "detail": "无头 session 中 SessionStart hook 执行期间事件不再流式传输，可能导致远程 worker 在 hook 执行中途因空闲被回收；现已修复。",
+      "action": null,
+      "example": null,
+      "version": "2.1.204",
+      "item_ids": [
+        "2.1.204-other-1"
+      ]
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "c42c3bd177953abda01a3807fd8d67cd992d9248a6301d9cd154b325f279adc0"
+}

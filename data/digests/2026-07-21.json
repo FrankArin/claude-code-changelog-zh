@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-21",
+  "versions": [
+    "2.1.217"
+  ],
+  "tldr": "新增 emoji 补全与 subagent 并发上限，默认不再派生子级 subagent，并修复多项内存与稳定性问题。",
+  "highlights": [
+    {
+      "title": "输入框支持 emoji 补全",
+      "category": "新功能",
+      "detail": "在 prompt 输入框中输入 :heart: 可插入 ❤️，输入 :hea 会显示建议；可通过 emojiCompletionEnabled 设置禁用。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.217-added-1"
+      ],
+      "version": "2.1.217"
+    },
+    {
+      "title": "subagent 并发与嵌套限制",
+      "category": "改进",
+      "detail": "同时运行的 subagent 默认上限为 20，可避免一条消息无限制派生后台 agent；默认不再派生子级 subagent，需设置环境变量才允许更深嵌套。",
+      "action": "如需更深的 subagent 嵌套，请设置 CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH；如需调整并发上限，请设置 CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS。",
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS",
+        "caption": "相关环境变量"
+      },
+      "item_ids": [
+        "2.1.217-added-3",
+        "2.1.217-changed-6"
+      ],
+      "version": "2.1.217"
+    },
+    {
+      "title": "对话记录写入失败告警",
+      "category": "改进",
+      "detail": "磁盘已满或环境变量导致 session 保存被关闭时，现在会给出警告，而不是静默丢失对话记录。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.217-added-2"
+      ],
+      "version": "2.1.217"
+    },
+    {
+      "title": "修复 MCP 输出内存泄漏",
+      "category": "修复",
+      "detail": "被截断的 MCP 工具输出不再在 session 剩余时间内一直保留完整结果，从而降低长时间会话的内存占用。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.217-fixes-8"
+      ],
+      "version": "2.1.217"
+    },
+    {
+      "title": "修复 Windows 更新与后台隔离",
+      "category": "修复",
+      "detail": "Windows 自动更新失败不再导致 claude.exe 缺失，失败时会恢复保留的可执行文件；后台 session 隔离现在会规范化符号链接的工作目录，避免 session 逃出工作区。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.217-fixes-9",
+        "2.1.217-fixes-10"
+      ],
+      "version": "2.1.217"
+    },
+    {
+      "title": "修复启动卡死与恢复失败",
+      "category": "修复",
+      "detail": "CLAUDE.md 或 SKILL.md 的 paths frontmatter 含大量花括号组时不再导致启动 OOM 或卡住；对话记录含格式错误附件时 --resume/--continue 与 /resume 不再报 TypeError。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/resume",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.217-fixes-18",
+        "2.1.217-fixes-15"
+      ],
+      "version": "2.1.217"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "846e6fd9573f5256cbd85f9192713ffe96e61ea8d362d6e66a8d77ff27d4dc22"
+}

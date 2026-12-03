@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-11",
+  "versions": [
+    "2.1.207"
+  ],
+  "tldr": "自动模式在 Bedrock/Vertex/Foundry 默认启用，默认模型改为 Opus 4.8，并修复多项稳定性与安全问题。",
+  "highlights": [
+    {
+      "title": "自动模式默认启用",
+      "category": "改进",
+      "detail": "Bedrock、Vertex AI 和 Foundry 上自动模式无需再通过环境变量启用，可用 disableAutoMode 关闭。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_ENABLE_AUTO_MODE",
+        "caption": "相关环境变量"
+      },
+      "item_ids": [
+        "2.1.207-changed-1"
+      ],
+      "version": "2.1.207"
+    },
+    {
+      "title": "默认模型改为 Opus 4.8",
+      "category": "改进",
+      "detail": "AWS 上的 Bedrock、Vertex 和 Claude Platform 默认模型切换为 Claude Opus 4.8。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.207-changed-2"
+      ],
+      "version": "2.1.207"
+    },
+    {
+      "title": "autoMode 配置位置变更",
+      "category": "破坏性变更",
+      "detail": "自动模式不再读取仓库内 .claude/settings.local.json 的 autoMode，需迁移到用户级设置。",
+      "action": "将 autoMode 配置从 .claude/settings.local.json 移至 ~/.claude/settings.json",
+      "example": null,
+      "item_ids": [
+        "2.1.207-changed-3"
+      ],
+      "version": "2.1.207"
+    },
+    {
+      "title": "插件命令拒绝变量注入",
+      "category": "安全",
+      "detail": "shell 形式命令中的 ${user_config.*} 被拒绝以修复注入；hooks 改用 exec 形式或环境变量。",
+      "action": "hooks 改用 args 数组或 $CLAUDE_PLUGIN_OPTION_<KEY>；monitors 和 headersHelper 在脚本内读取配置",
+      "example": null,
+      "item_ids": [
+        "2.1.207-changed-4"
+      ],
+      "version": "2.1.207"
+    },
+    {
+      "title": "插件选项不再读项目设置",
+      "category": "破坏性变更",
+      "detail": "pluginConfigs 不再从项目级 .claude/settings.json 读取，仅遵循用户设置、--settings 和托管设置。",
+      "action": "将 pluginConfigs 迁移到用户设置、--settings 或托管设置",
+      "example": null,
+      "item_ids": [
+        "2.1.207-changed-5"
+      ],
+      "version": "2.1.207"
+    },
+    {
+      "title": "修复流式输出卡顿与安全同意",
+      "category": "修复",
+      "detail": "修复长列表/表格/代码块流式输出时终端卡死，以及非交互式运行中托管设置被误记为已同意的问题。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude -p",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.207-fixes-8",
+        "2.1.207-fixes-9"
+      ],
+      "version": "2.1.207"
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "d1e8b817f7375f5512d633567fe07ae7986bbf9c08d9c4fc7fb3b841655efb02"
+}

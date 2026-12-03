@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-03",
+  "versions": [
+    "2.1.201",
+    "2.1.200"
+  ],
+  "tldr": "2.1.200 将 default 权限模式更名为 Manual（旧值仍兼容），AskUserQuestion 默认不再自动继续，并修复后台会话、守护进程、插件与 MCP 多项问题；2.1.201 调整 Sonnet 5 会话的 harness 提醒发送方式。",
+  "highlights": [
+    {
+      "title": "权限模式改名 Manual",
+      "category": "破坏性变更",
+      "detail": "CLI、--help、VS Code 与 JetBrains 中的 default 权限模式统一显示为 Manual；旧值 default 仍兼容，无需立即改动。",
+      "action": "如需沿用旧写法可继续使用 default，新配置建议改用 manual。",
+      "example": null,
+      "version": "2.1.200",
+      "item_ids": [
+        "2.1.200-changed-2"
+      ]
+    },
+    {
+      "title": "提问对话框不再自动继续",
+      "category": "改进",
+      "detail": "AskUserQuestion 对话框默认不再在空闲后自动继续，避免无人值守时误推进；可在 /config 中开启空闲超时。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/config",
+        "caption": "命令示例"
+      },
+      "version": "2.1.200",
+      "item_ids": [
+        "2.1.200-changed-1"
+      ]
+    },
+    {
+      "title": "后台会话稳定性修复",
+      "category": "修复",
+      "detail": "修复睡眠唤醒或重开停滞会话时回合中途静默停止、停滞重启后重放已取消回合，以及 PID 复用导致后台 agent 无法启动等问题。",
+      "action": null,
+      "example": null,
+      "version": "2.1.200",
+      "item_ids": [
+        "2.1.200-fixes-6",
+        "2.1.200-fixes-7",
+        "2.1.200-fixes-8"
+      ]
+    },
+    {
+      "title": "守护进程与名册修复",
+      "category": "修复",
+      "detail": "旧版本重装后不再接管守护进程，构建新旧按内嵌时间戳判断；名册临时损坏不再永久禁用孤儿清理，socket 认证 token 也不再被剥离。",
+      "action": null,
+      "example": null,
+      "version": "2.1.200",
+      "item_ids": [
+        "2.1.200-fixes-9",
+        "2.1.200-fixes-10"
+      ]
+    },
+    {
+      "title": "插件与 MCP 修复",
+      "category": "修复",
+      "detail": "修复 --plugin-dir 位于 agents 之后时插件 agent 与 skill 不显示、项目级插件在 git worktree 中加载失败，以及 .claude.json 中 MCP 服务器列表非数组导致启动崩溃。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude agents --plugin-dir <dir>",
+        "caption": "命令示例"
+      },
+      "version": "2.1.200",
+      "item_ids": [
+        "2.1.200-fixes-13",
+        "2.1.200-fixes-14",
+        "2.1.200-fixes-5"
+      ]
+    },
+    {
+      "title": "Sonnet 5 提醒发送方式调整",
+      "category": "改进",
+      "detail": "Claude Sonnet 5 的会话不再在对话中途插入 system 角色消息来发送 harness 提醒，对话结构更干净，减少对上下文的干扰。",
+      "action": null,
+      "example": null,
+      "version": "2.1.201",
+      "item_ids": [
+        "2.1.201-other-1"
+      ]
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "fc040508aa36be21a2692180a2b3309a53da1470d56d84a18328255572def9d8"
+}

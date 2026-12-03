@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "version": "2.1.204",
+  "date": "2026-07-08",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "b6f1e96f1eacabde0a35241763558ff903df2fb66d34162e8e1b19392bf166d1",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:34:05+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.204-other-1",
+          "en": "Fixed hook events not streaming during SessionStart hooks in headless sessions, which could cause remote workers to be idle-reaped mid-hook",
+          "zh": "修复无头 session 中 SessionStart hook 执行期间 hook 事件不流式传输的问题，该问题可能导致远程 worker 在 hook 执行中途因空闲被回收",
+          "hash": "b5242980d6f947dfd36ce51fcee40e19338dde26812117e3dfeb201b5b061c54",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "修复无头 session 中 SessionStart hook 事件不流式传输的问题，避免远程 worker 被误回收。",
+    "highlights": [
+      {
+        "title": "修复 hook 事件流式传输",
+        "category": "修复",
+        "detail": "无头 session 中 SessionStart hook 执行期间事件不再流式传输，可能导致远程 worker 在 hook 执行中途因空闲被回收；现已修复。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.204-other-1"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

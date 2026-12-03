@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "date": "2026-06-24",
+  "versions": [
+    "2.1.191",
+    "2.1.190"
+  ],
+  "tldr": "2026-06-24 发布 2.1.191 与 2.1.190：新增 /rewind 恢复 /clear 前对话，CPU 降低约 37%，MCP 网络错误自动重试；修复 hooks 逗号匹配器失效等多项问题。",
+  "highlights": [
+    {
+      "title": "新增 /rewind 恢复对话",
+      "category": "新功能",
+      "detail": "可恢复到执行 /clear 之前的对话状态，误清空后能找回上下文。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/rewind",
+        "caption": "命令示例"
+      },
+      "version": "2.1.191",
+      "item_ids": [
+        "2.1.191-added-1"
+      ]
+    },
+    {
+      "title": "修复 hooks 逗号匹配器失效",
+      "category": "修复",
+      "detail": "使用逗号分隔匹配器的 hooks 此前静默从不触发，现已修复；依赖此类配置的用户需确认 hooks 恢复执行。",
+      "action": "检查使用逗号分隔匹配器的 hooks 是否按预期触发",
+      "example": null,
+      "version": "2.1.191",
+      "item_ids": [
+        "2.1.191-fixes-16"
+      ]
+    },
+    {
+      "title": "降低 CPU 与内存占用",
+      "category": "改进",
+      "detail": "文本更新合并为每 100ms 一次，流式响应期间 CPU 降低约 37%；同时减少长 session 的内存增长。",
+      "action": null,
+      "example": null,
+      "version": "2.1.191",
+      "item_ids": [
+        "2.1.191-changed-2",
+        "2.1.191-changed-3"
+      ]
+    },
+    {
+      "title": "MCP 网络错误自动重试",
+      "category": "改进",
+      "detail": "能力发现与 OAuth 请求遇瞬时网络错误会短暂退避后重试；无头环境跳过浏览器弹窗直接提示粘贴 URL。",
+      "action": null,
+      "example": null,
+      "version": "2.1.191",
+      "item_ids": [
+        "2.1.191-improvements-5",
+        "2.1.191-improvements-6"
+      ]
+    },
+    {
+      "title": "修复滚动与后台 agent 问题",
+      "category": "修复",
+      "detail": "流式响应时阅读旧输出不再跳到底部；从任务面板停止后台 agent 现在永久生效，不再复活。",
+      "action": null,
+      "example": null,
+      "version": "2.1.191",
+      "item_ids": [
+        "2.1.191-fixes-9",
+        "2.1.191-fixes-10"
+      ]
+    },
+    {
+      "title": "修复缺陷提升可靠性",
+      "category": "修复",
+      "detail": "2.1.190 修复了若干缺陷并提升整体运行可靠性，未引入新功能或破坏性变更。",
+      "action": null,
+      "example": null,
+      "version": "2.1.190",
+      "item_ids": [
+        "2.1.190-other-1"
+      ]
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "c19b8d01829896f24ea3f43e1af4fcce4501a7147cd680ac25c9bd01c2d76911"
+}

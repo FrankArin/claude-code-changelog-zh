@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-17",
+  "versions": [
+    "2.1.212"
+  ],
+  "tldr": "新增自动模式重置与搜索/子代理会话上限，/fork 改为后台会话，修复计划模式越权执行等问题。",
+  "highlights": [
+    {
+      "title": "新增自动模式重置命令",
+      "category": "新功能",
+      "detail": "可用 claude auto-mode reset 恢复默认自动模式配置，默认带确认提示，避免误操作。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude auto-mode reset",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.212-added-1"
+      ],
+      "version": "2.1.212"
+    },
+    {
+      "title": "搜索与子代理会话上限",
+      "category": "新功能",
+      "detail": "WebSearch 与 subagent 派生默认每会话上限 200，防止失控循环；可用环境变量调整，/clear 重置额度。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION",
+        "caption": "相关环境变量"
+      },
+      "item_ids": [
+        "2.1.212-added-2",
+        "2.1.212-added-3"
+      ],
+      "version": "2.1.212"
+    },
+    {
+      "title": "/fork 改为后台会话",
+      "category": "破坏性变更",
+      "detail": "/fork 现在把对话复制到新的后台 session，原会话内 subagent 功能改由 /subtask 提供，习惯旧行为的用户需改用新命令。",
+      "action": "如需在会话内启动 subagent，请改用 /subtask；/fork 用于创建后台会话副本。",
+      "example": {
+        "lang": "bash",
+        "code": "/fork",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.212-changed-4"
+      ],
+      "version": "2.1.212"
+    },
+    {
+      "title": "MCP 长调用自动转后台",
+      "category": "改进",
+      "detail": "超过 2 分钟的 MCP 工具调用自动转入后台，保持会话可用；阈值可通过环境变量配置或禁用。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS",
+        "caption": "相关环境变量"
+      },
+      "item_ids": [
+        "2.1.212-changed-5"
+      ],
+      "version": "2.1.212"
+    },
+    {
+      "title": "修复计划模式越权执行",
+      "category": "安全",
+      "detail": "计划模式此前会在无权限提示或 SDK 回调时自动执行 touch、rm 等修改文件的 Bash 命令，现已修复。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.212-fixes-21"
+      ],
+      "version": "2.1.212"
+    },
+    {
+      "title": "修复 worktree 符号链接越界",
+      "category": "安全",
+      "detail": "创建 worktree 时不再跟随 .claude/worktrees 处已提交的符号链接，避免在仓库外创建文件。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.212-fixes-22"
+      ],
+      "version": "2.1.212"
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "4d4f04b99c0eea4278748611df5cc4ac687f658e5e1f954049e0f3e7710b802c"
+}

@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "version": "2.1.207",
+  "date": "2026-07-11",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "89b4b32ef46d5c62279aa0a9da6c5c75187b859a830ab3ac247fdaa70028c60a",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:33:40+00:00"
+  },
+  "groups": [
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.207-changed-1",
+          "en": "Auto mode is now available without `CLAUDE_CODE_ENABLE_AUTO_MODE` opt-in on Bedrock, Vertex AI, and Foundry; disable via `disableAutoMode` in settings",
+          "zh": "在 Bedrock、Vertex AI 和 Foundry 上，自动模式现在无需通过 `CLAUDE_CODE_ENABLE_AUTO_MODE` 选择启用即可使用；可通过设置中的 `disableAutoMode` 禁用",
+          "hash": "421999c07271dcd87744f68f8ee15d9f6eddc94188dfb738b274fc3d90c2239d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.207-changed-2",
+          "en": "Changed Bedrock, Vertex, and Claude Platform on AWS to default to Claude Opus 4.8",
+          "zh": "将 AWS 上的 Bedrock、Vertex 和 Claude Platform 的默认模型改为 Claude Opus 4.8",
+          "hash": "112d2f68d756de52b64ed98f32cade9d0f77dfbdf820cf83c50920f50994335c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.207-changed-3",
+          "en": "Changed auto mode to no longer read `autoMode` from `.claude/settings.local.json` (repo-resident); use `~/.claude/settings.json` instead",
+          "zh": "自动模式不再从 `.claude/settings.local.json`（位于仓库内）读取 `autoMode`；请改用 `~/.claude/settings.json`",
+          "hash": "22a99992135cde4d7fce335b7f8e4469766215809410700b3640c4967db61c02",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.207-changed-4",
+          "en": "Plugin hooks/monitors/MCP headersHelper: `${user_config.*}` in shell-form commands is now rejected (shell-injection fix). Hooks: use exec form (`args` array) or `$CLAUDE_PLUGIN_OPTION_<KEY>`; monitors and headersHelper: read the value inside the script (config file or the server's `env` block).",
+          "zh": "plugin 的 hooks/monitors/MCP headersHelper：shell 形式命令中的 `${user_config.*}` 现已被拒绝（shell 注入修复）。hooks：请使用 exec 形式（`args` 数组）或 `$CLAUDE_PLUGIN_OPTION_<KEY>`；monitors 和 headersHelper：请在脚本内部读取该值（配置文件或服务器的 `env` 块）。",
+          "hash": "f61ddad57a7a6eeeaf67690edfcc38ae8f1f3f95ebbca3977612375e66260ed3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.207-changed-5",
+          "en": "Plugin option values (`pluginConfigs`) are no longer read from project-level `.claude/settings.json`; only user, `--settings`, and managed settings are honored",
+          "zh": "plugin 选项值（`pluginConfigs`）不再从项目级 `.claude/settings.json` 读取；仅遵循用户设置、`--settings` 和托管设置",
+          "hash": "f2c1cc328d297ac1d3d9ecf5e9c0e8182e1414264606b79d5dc902c0b7af8422",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.207-improvements-6",
+          "en": "Improved agent view: pasting the same text again now expands the collapsed `[Pasted text #N]` placeholder instead of adding a second one",
+          "zh": "改进 agent 视图：再次粘贴相同文本时，现在会展开已折叠的 `[Pasted text #N]` 占位符，而不是再添加一个",
+          "hash": "c3bef1321da7a5d21b9f9ce2e3aee332859cf47648d7cc335f7e11f5c90449d1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.207-improvements-7",
+          "en": "Improved agent view: blocked session peeks now lead with the question and show a worded staleness clock (`waiting 3m`) instead of the same timestamp twice",
+          "zh": "改进 agent 视图：被阻塞的 session 预览现在会先显示问题，并显示带文字的陈旧计时（`waiting 3m`），而不是重复显示同一个时间戳",
+          "hash": "1bcc7041d6e441ef83099609caf2185d3003588d8fdb4af61acfc60919ad07ee",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "17 bug fixes",
+      "heading_zh": "17 项修复",
+      "items": [
+        {
+          "id": "2.1.207-fixes-8",
+          "en": "Fixed the terminal freezing and keystrokes lagging while streaming responses containing very long lists, tables, paragraphs, or code blocks",
+          "zh": "修复在流式输出包含超长列表、表格、段落或代码块的响应时，终端卡死、按键延迟的问题",
+          "hash": "71c44d2541133aab4fe9f319404a8a600aaf76b5899b22906dde496b39602cbd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.207-fixes-9",
+          "en": "Fixed remote managed settings from a non-interactive run (`claude -p`, the SDK) being permanently recorded as consented without ever showing the security consent dialog",
+          "zh": "修复非交互式运行（`claude -p`、SDK）中的远程托管设置从未显示安全同意对话框却被永久记录为已同意的问题",
+          "hash": "31b17d168c9122ed6ae7bcf677af164a254b34604c8572b3665e723b2841641e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.207-fixes-10",
+          "en": "Fixed spurious prompt-injection warnings triggered by benign system-generated conversation updates",
+          "zh": "修复由无害的系统生成对话更新触发的误报 prompt 注入警告",
+          "hash": "76bd6352219cdab2a63efffefb468a6dce3bcde1fb9004df3f172e70b39c5101",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.207-fixes-11",
+          "en": "Fixed the auto-updater overwriting a custom launcher script or symlink at `~/.local/bin/claude` on every release; `/doctor` now reports an externally managed launcher",
+          "zh": "修复自动更新器在每次发布时覆盖 `~/.local/bin/claude` 处的自定义启动脚本或符号链接的问题；`/doctor` 现在会报告外部管理的启动器",
+          "hash": "5ab2c3fdaf3b5652afa7ff2faca50f3a92e1e1e8afa154bc554b828c6747dfce",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.207-fixes-12",
+          "en": "Fixed compound commands with `cd` prompting for permission when the only output redirect was to `/dev/null`",
+          "zh": "修复当唯一的输出重定向指向 `/dev/null` 时，包含 `cd` 的复合命令仍会请求权限的问题",
+          "hash": "b71d1bc97af406061896c732ac143080572514b5ccf9ce78497d42f243686618",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.207-fixes-13",
+          "en": "Fixed the transcript jumping above the start of the answer when a response finishes streaming",
+          "zh": "修复响应完成流式输出时，对话记录跳到答案开头之上的问题",
+          "hash": "76cdcddc8c42f730283dae13d4b7cbb99feda81bb173c0ecf3211b47202d6644",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.207-fixes-14",
+          "en": "Fixed `extensions.worktreeConfig` being left in the repo's `.git/config` (breaking go-git tools like `tea`) after the last `worktree.sparsePaths` worktree was removed",
+          "zh": "修复在最后一个 `worktree.sparsePaths` worktree 被移除后，`extensions.worktreeConfig` 残留在仓库的 `.git/config` 中（导致 `tea` 等 go-git 工具出错）的问题",
+          "hash": "246388f20572eb4b0f2ea4897624d9c3934dbb1f287f11b35dbf24780424a4d2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.207-fixes-15",
+          "en": "Fixed malformed bracket patterns in rules globs, skill paths, `.ignore`, and `.worktreeinclude` breaking file reads, file suggestions, and worktree creation",
+          "zh": "修复规则 glob、skill 路径、`.ignore` 和 `.worktreeinclude` 中格式错误的方括号模式导致文件读取、文件建议和 worktree 创建失败的问题",
+          "hash": "747697a28722af02c9a13630cb427ded8d80850d00187fe012c4b4e5523ed2e6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.207-fixes-16",
+          "en": "Fixed a crash loop in agent teams where a malformed teammate mailbox message caused repeated errors every second until the mailbox file was manually deleted",
+          "zh": "修复 agent 团队中的崩溃循环：格式错误的队友邮箱消息会导致每秒重复报错，直到手动删除邮箱文件",
+          "hash": "d9112143e5f7c1eaa586cef0fc6db4681acb28457ccc2e1eda0166179f7217aa",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.207-fixes-17",
+          "en": "Fixed background sessions auto-named by accepting a plan not showing that name on their agent-view row",
+          "zh": "修复通过接受计划而自动命名的后台 session 在 agent 视图行中不显示该名称的问题",
+          "hash": "12b89b66554c6186b7c5142560aac1d5255081df06f8bee8ee9848f67ba3b641",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.207-fixes-18",
+          "en": "Fixed background sessions that entered a git worktree resuming blank after a cold reopen from the agent list",
+          "zh": "修复进入 git worktree 的后台 session 在从 agent 列表冷启动重新打开后恢复为空白的问题",
+          "hash": "959314e2ea549d3493173a0e85b8855bf8a2ad1f36078264e1749f7a6449af74",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.207-fixes-19",
+          "en": "Fixed Remote Control task status updates being lost when the connection recovered from a network interruption or credential refresh",
+          "zh": "修复 Remote Control 任务状态更新在连接从网络中断或凭据刷新中恢复时丢失的问题",
+          "hash": "a14f8f1f4db3cadf73fd7579ca51ee7405ab94dcf35c3fa36cc61cffdce02a6d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.207-fixes-20",
+          "en": "Fixed Remote Control sessions hosted by the desktop app not showing background agent and workflow progress on mobile and web",
+          "zh": "修复由桌面应用托管的 Remote Control session 在移动端和网页版上不显示后台 agent 和 workflow 进度的问题",
+          "hash": "87f0f58ab0f7792307fda43723763282a49e22d6e0cd1775dcdbde1c715118f9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.207-fixes-21",
+          "en": "Fixed Deep research runs labeling every Fetch-phase agent \"unknown\" — chips now show the source hostname",
+          "zh": "修复 Deep research 运行时将每个 Fetch 阶段的 agent 都标记为 \"unknown\" 的问题——标签现在会显示来源主机名",
+          "hash": "c061b6f1b458207e537ad06aee47d4632970dd5f60d56e1b25e294c1e0dc034e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.207-fixes-22",
+          "en": "Fixed Bedrock repeatedly requesting fresh AWS SSO credentials from IAM Identity Center on every API request",
+          "zh": "修复 Bedrock 在每次 API 请求时都反复向 IAM Identity Center 请求新的 AWS SSO 凭据的问题",
+          "hash": "68c7c05c6e2e3f649b6459041d27726e086ce8f2461531cf3daa89cdbd6265d7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.207-fixes-23",
+          "en": "Fixed an indefinite hang on Windows when AWS credential resolution stalls (e.g. a stuck `credential_process`): the 60-second stall guard now fires instead of waiting forever.",
+          "zh": "修复 Windows 上 AWS 凭据解析卡住（例如 `credential_process` 卡死）时无限挂起的问题：现在 60 秒卡顿保护会触发，而不是一直等待。",
+          "hash": "e3506b86c76ee3c48ddc4687591f2a7078902ce3e942d0577bbc01974d547e22",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.207-fixes-24",
+          "en": "Fixed `/usage-credits` amount inputs silently stripping malformed values (e.g. a pasted timestamp) to digits; malformed amounts are now rejected with an error, and amounts over \\$1,000 require a typed confirmation",
+          "zh": "修复 `/usage-credits` 金额输入会静默将格式错误的值（例如粘贴的时间戳）截取为数字的问题；格式错误的金额现在会报错拒绝，超过 \\$1,000 的金额需要手动输入确认",
+          "hash": "529b24e28120017ae8c9543372016d681cbdb4830a3000f3294bee88b0dfddef",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "自动模式在 Bedrock/Vertex/Foundry 默认启用，默认模型改为 Opus 4.8，并修复多项稳定性与安全问题。",
+    "highlights": [
+      {
+        "title": "自动模式默认启用",
+        "category": "改进",
+        "detail": "Bedrock、Vertex AI 和 Foundry 上自动模式无需再通过环境变量启用，可用 disableAutoMode 关闭。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_ENABLE_AUTO_MODE",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.207-changed-1"
+        ]
+      },
+      {
+        "title": "默认模型改为 Opus 4.8",
+        "category": "改进",
+        "detail": "AWS 上的 Bedrock、Vertex 和 Claude Platform 默认模型切换为 Claude Opus 4.8。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.207-changed-2"
+        ]
+      },
+      {
+        "title": "autoMode 配置位置变更",
+        "category": "破坏性变更",
+        "detail": "自动模式不再读取仓库内 .claude/settings.local.json 的 autoMode，需迁移到用户级设置。",
+        "action": "将 autoMode 配置从 .claude/settings.local.json 移至 ~/.claude/settings.json",
+        "example": null,
+        "item_ids": [
+          "2.1.207-changed-3"
+        ]
+      },
+      {
+        "title": "插件命令拒绝变量注入",
+        "category": "安全",
+        "detail": "shell 形式命令中的 ${user_config.*} 被拒绝以修复注入；hooks 改用 exec 形式或环境变量。",
+        "action": "hooks 改用 args 数组或 $CLAUDE_PLUGIN_OPTION_<KEY>；monitors 和 headersHelper 在脚本内读取配置",
+        "example": null,
+        "item_ids": [
+          "2.1.207-changed-4"
+        ]
+      },
+      {
+        "title": "插件选项不再读项目设置",
+        "category": "破坏性变更",
+        "detail": "pluginConfigs 不再从项目级 .claude/settings.json 读取，仅遵循用户设置、--settings 和托管设置。",
+        "action": "将 pluginConfigs 迁移到用户设置、--settings 或托管设置",
+        "example": null,
+        "item_ids": [
+          "2.1.207-changed-5"
+        ]
+      },
+      {
+        "title": "修复流式输出卡顿与安全同意",
+        "category": "修复",
+        "detail": "修复长列表/表格/代码块流式输出时终端卡死，以及非交互式运行中托管设置被误记为已同意的问题。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude -p",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.207-fixes-8",
+          "2.1.207-fixes-9"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

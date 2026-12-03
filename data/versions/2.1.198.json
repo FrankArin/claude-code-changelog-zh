@@ -1,0 +1,353 @@
+{
+  "schema_version": 1,
+  "version": "2.1.198",
+  "date": "2026-07-01",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "5830b1745d4620848fa8a9129bbb4db1c7b28ab9ee76af0b976b6e74253f9edd",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:34:59+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.198-added-1",
+          "en": "Added background agent notifications in `claude agents` — sessions that need input or finish now fire the `Notification` hook (`agent_needs_input` / `agent_completed`)",
+          "zh": "新增 `claude agents` 中的后台 agent 通知——需要输入或已完成的 session 现在会触发 `Notification` hook（`agent_needs_input` / `agent_completed`）",
+          "hash": "dcb11eabdfa7ee97c161c521de180b8e4073e2dec9a692519e70e1421ffa150c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.198-added-2",
+          "en": "Added `/dataviz` skill for chart and dashboard design guidance with a runnable color-palette validator",
+          "zh": "新增 `/dataviz` skill，提供图表和仪表盘设计指导，并附带可运行的调色板校验器",
+          "hash": "c8681d262aecebbd06b783645872c904e676ade5ab27c1b8680fe9aa23a9ae88",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.198-added-3",
+          "en": "Gateway: added Claude Platform on AWS (anthropicAws) as an upstream provider; model-not-found responses now advance the failover chain",
+          "zh": "网关：新增 Claude Platform on AWS（anthropicAws）作为上游提供商；模型未找到的响应现在会推进故障转移链",
+          "hash": "3dd49af1b2da32764897a0c9cd0ea90c1d12bf22ca26870cb45babff3c48fc96",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.198-changed-4",
+          "en": "Subagents now run in the background by default, so Claude keeps working while they run and is notified when they finish (previously a gradual rollout)",
+          "zh": "subagent 现在默认在后台运行，Claude 会在它们运行期间继续工作，并在它们完成时收到通知（此前为逐步推出）",
+          "hash": "d3d3df3c47ae53e930aa35c5a471e5e88b9451afd2bd0473d56007db4875183e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.198-changed-5",
+          "en": "Claude in Chrome is now generally available",
+          "zh": "Claude in Chrome 现已正式可用",
+          "hash": "facd70a24c3c39733289ac53cc9d731d8e1f41c2409695fad6d83cfe171eb08a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.198-changed-6",
+          "en": "Background agents launched from `claude agents` now commit, push, and open a draft PR when they finish code work in a worktree, instead of stopping to ask",
+          "zh": "从 `claude agents` 启动的后台 agent 在 worktree 中完成代码工作后，现在会提交、推送并创建草稿 PR，而不是停下来询问",
+          "hash": "d1d122c78c3e1a34da772c40672737d77fd7a75cd968f51bbd78394343b331cd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.198-changed-7",
+          "en": "The built-in Explore agent now inherits the main session's model (capped at opus) instead of running on haiku",
+          "zh": "内置 Explore agent 现在继承主 session 的模型（上限为 opus），不再使用 haiku 运行",
+          "hash": "39e13e1c8bc9a490bf42355c72c7ca3462a0c41d5ab7bd795aee06a4cc01a316",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.198-changed-8",
+          "en": "Subagents and context compaction now inherit the session's extended thinking configuration, improving output quality on delegated tasks",
+          "zh": "subagent 和上下文压缩现在继承 session 的扩展思考配置，提升委派任务的输出质量",
+          "hash": "46848ad71e144370e15f26946e90f3f4acf2278ce3c9214b9db95cdd20efeb78",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.198-changed-9",
+          "en": "Keyboard shortcut hints now show opt/cmd instead of alt/super when connected from a Mac over SSH",
+          "zh": "从 Mac 通过 SSH 连接时，键盘快捷键提示现在显示 opt/cmd 而非 alt/super",
+          "hash": "c4edf1257895f73a59a62cee40896dcfe153b37eaba04b35bb578af26fc06b34",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.198-changed-10",
+          "en": "`/login` now opens the sign-in dialog from the `claude agents` view instead of saying it isn't available",
+          "zh": "`/login` 现在会从 `claude agents` 视图打开登录对话框，而不再提示不可用",
+          "hash": "04c8e0d97f1d5d807a9e0d4a80df50ae351a50ac3778a118ec2ffbf696bcaa04",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.198-changed-11",
+          "en": "Subagents now treat messages from the agent that launched them as normal task direction; an agent's message is still never treated as the user's approval",
+          "zh": "subagent 现在将启动它的 agent 发来的消息视为正常任务指示；agent 的消息仍绝不会被视为用户的批准",
+          "hash": "5227600f227b08adcc8f4344248cac379469c20bed22cfd0ae0f0402d7296106",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.198-changed-12",
+          "en": "Removed the `/agents` wizard; ask Claude to create or manage subagents, or edit `.claude/agents/` directly",
+          "zh": "移除 `/agents` 向导；请让 Claude 创建或管理 subagent，或直接编辑 `.claude/agents/`",
+          "hash": "0ce3fb932a875458eb7c6eb2428f8e69e782f8ed8cea6e7d8693123afda059b4",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.198-improvements-13",
+          "en": "Improved focus mode: subagents launched in a turn now appear in its activity summary, and completed background notifications fold into a single count",
+          "zh": "改进专注模式：在一轮中启动的 subagent 现在会出现在该轮的活动摘要中，已完成的后台通知会合并为单个计数",
+          "hash": "246cc6541c61347b211920f706d76f9c3e5247f3b924ec581a6a88af732619c5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.198-improvements-14",
+          "en": "Improved syntax highlighting accuracy in code blocks, diffs, and file previews by upgrading to highlight.js 11",
+          "zh": "升级至 highlight.js 11，改进代码块、diff 和文件预览中的语法高亮准确性",
+          "hash": "81f516fdc9f891969304b0e4a5abe54ddec6cb9ab21e934469e3dbbcf5a8d83c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.198-improvements-15",
+          "en": "Improved API retry UX: the error reason is now shown after the second attempt, and a status page link replaces the spinner tip when the API is overloaded",
+          "zh": "改进 API 重试体验：现在会在第二次尝试后显示错误原因，API 过载时用状态页链接替代加载提示",
+          "hash": "dc9c4d17e32c4f9205d7b38f3775b123e01cd629ff7ee222e4df3e4dd5873f0a",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "18 bug fixes",
+      "heading_zh": "18 项修复",
+      "items": [
+        {
+          "id": "2.1.198-fixes-16",
+          "en": "Fixed brief network drops mid-response aborting the turn — transient errors like ECONNRESET now retry with backoff instead of failing",
+          "zh": "修复响应中途短暂网络中断导致本轮中止的问题——ECONNRESET 等瞬时错误现在会退避重试，而不是直接失败",
+          "hash": "f6df023015cf5109cdc6feaa7c33c56c698b534620f01c942f1beccc427cdc48",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.198-fixes-17",
+          "en": "Fixed excessive background classifier requests when sandboxed processes repeatedly accessed the same network host",
+          "zh": "修复沙箱进程反复访问同一网络主机时后台分类器请求过多的问题",
+          "hash": "6c757d5b494c62e14f38d9068c4b0d226bddb4ad86c12fe8572036e36db605c6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.198-fixes-18",
+          "en": "Fixed background tasks in web, desktop, and VS Code task panels getting stuck on \"Running\" after they finish or after resuming a session",
+          "zh": "修复网页版、桌面应用和 VS Code 任务面板中的后台任务在完成或恢复 session 后卡在“Running”状态的问题",
+          "hash": "575cbd191c5d955978c23361790060fb6941b9f5101c4d946b809453f63ef63b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.198-fixes-19",
+          "en": "Fixed agent teams: a teammate that dies on an API error now reports \"failed\" to the lead, and messaging a stuck teammate wakes it to retry immediately",
+          "zh": "修复 agent 团队：因 API 错误而终止的队友现在会向负责人报告“failed”，向卡住的队友发消息会唤醒它立即重试",
+          "hash": "ed198ceee5bcb4f2c77a3fb84710ba29043e7e2d05bbbaeb3868f9f9f540ceb8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.198-fixes-20",
+          "en": "Fixed the `/diff` panel not refreshing when you switch branches or commit outside the session",
+          "zh": "修复在 session 外切换分支或提交时 `/diff` 面板不刷新的问题",
+          "hash": "fa0b2da778a091b78d9c72af0b45d01893fd663e5451ae7c09469a3eb4faeebf",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.198-fixes-21",
+          "en": "Fixed markdown tables overflowing and wrapping their right border when rendered in fullscreen mode",
+          "zh": "修复了全屏模式下渲染 Markdown 表格时表格溢出、右边框折行的问题",
+          "hash": "765f0e41fe15cae76badf519e23cc178a753ba0c471b61123cda3492a4567a6f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.198-fixes-22",
+          "en": "Fixed Claude Platform on AWS and Mantle sessions dead-ending with \"Please run /login\" when the STS token expires — `awsAuthRefresh` now runs automatically",
+          "zh": "修复了 AWS 上的 Claude Platform 和 Mantle session 在 STS token 过期时以“Please run /login”报错终止的问题——现在会自动运行 `awsAuthRefresh`",
+          "hash": "08464d667af0cfae4dc0c367110a9340128971b34a58a504685bdd76116d7f5f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.198-fixes-23",
+          "en": "Fixed \"no route to host\" for local-network hosts in macOS background agent sessions by declaring Local Network entitlements",
+          "zh": "通过声明本地网络权限，修复了 macOS 后台 agent session 中访问本地网络主机时出现“no route to host”的问题",
+          "hash": "094f9c9775d3485c751a892e4d98f6910f4bcb3bbe79722ed82ddd49b367bdda",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.198-fixes-24",
+          "en": "Fixed `/desktop` failing with \"Cannot determine working directory\" after entering and exiting a worktree",
+          "zh": "修复了进入并退出 worktree 后 `/desktop` 报“Cannot determine working directory”错误的问题",
+          "hash": "d86da19e03928c51625bffb19610a7fcf9d3777e319f4460ed112b63c6c67a2c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.198-fixes-25",
+          "en": "Fixed background agents repeatedly showing \"Reconnecting…\" every \\~52 seconds on macOS while the agents view was open",
+          "zh": "修复了 macOS 上打开 agents 视图时后台 agent 每隔约 52 秒反复显示“Reconnecting…”的问题",
+          "hash": "8b2a0590e7448f9dccc0c3e232c85e374d190837e9b918580598bbd0ce807ce7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.198-fixes-26",
+          "en": "Fixed pressing `←` inside `claude attach <id>` exiting to the shell instead of opening the agent view",
+          "zh": "修复了在 `claude attach <id>` 中按 `←` 会退出到 shell 而不是打开 agent 视图的问题",
+          "hash": "a1f38c5c40801ebedfe9f9d8549773326e782b046d9035117fd52fe3cdab4c34",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.198-fixes-27",
+          "en": "Fixed `claude --bg` silently creating an unattachable session when combined with `--print`/`-p`; the conflicting flags are now rejected up front",
+          "zh": "修复了 `claude --bg` 与 `--print`/`-p` 组合使用时静默创建无法附加的 session 的问题；现在会提前拒绝冲突的 flag",
+          "hash": "7f36fbd7aa86f8dab9662633577a04f53e648d3fea01cec9f432586b8c7e7974",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.198-fixes-28",
+          "en": "Fixed the workflow progress view dropping the earliest agents from the list while the phase counter stayed correct in SDK and desktop-app sessions",
+          "zh": "修复了 SDK 和桌面应用 session 中工作流进度视图会从列表中丢弃最早的 agent、而阶段计数器仍保持正确的问题",
+          "hash": "26a9bab2d8495cdef62ffe65966f49dbdccc7b2db90fa1949336f2110820b56a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.198-fixes-29",
+          "en": "Fixed `.claude/rules/` conditional rules not loading when the target file is reached via a symlinked path",
+          "zh": "修复了通过符号链接路径访问目标文件时 `.claude/rules/` 条件规则不加载的问题",
+          "hash": "c944b8bb9f25075e4f4d31377eec16c79d12601cbdf4e0dc956b67265d26c195",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.198-fixes-30",
+          "en": "Fixed Cmd+click not opening URLs in fullscreen mode in Warp on macOS",
+          "zh": "修复了 macOS 上 Warp 中全屏模式下 Cmd+点击无法打开 URL 的问题",
+          "hash": "92792225834ae3013ca6c24b129a4e088182b5f946e791fe31d568a9129b22e2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.198-fixes-31",
+          "en": "Fixed double-click word selection in fullscreen mode to select the entire URL including the scheme",
+          "zh": "修复了全屏模式下双击选词应选中包含 scheme 的完整 URL 的问题",
+          "hash": "aa97f80068aec0493a4b525a58dba02454272f34f5a3e88c3155d04481f97218",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.198-fixes-32",
+          "en": "Fixed plan mode not auto-allowing read-only tool calls when a session starts in plan mode",
+          "zh": "修复了 session 以 plan mode 启动时 plan mode 未自动允许只读工具调用的问题",
+          "hash": "85482eafee665336a99f11f683b95896a85be459d2a11af5d6816a2cf9230f88",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.198-fixes-33",
+          "en": "Fixed `/branch` deriving its default fork name from the compaction summary instead of the first real prompt",
+          "zh": "修复了 `/branch` 从上下文压缩摘要而非首个真实 prompt 派生默认 fork 名称的问题",
+          "hash": "59d4f3b0a3842f60d075e6ee894cd923b4f1dc931a6b31c766795332c09ec231",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "后台 subagent 默认运行并新增通知，移除 /agents 向导，多项稳定性修复。",
+    "highlights": [
+      {
+        "title": "移除 /agents 向导",
+        "category": "破坏性变更",
+        "detail": "/agents 向导已删除，需改为让 Claude 创建或管理 subagent，或直接编辑 .claude/agents/ 目录。",
+        "action": "改用 Claude 或手动编辑 .claude/agents/ 管理 subagent",
+        "example": {
+          "lang": "bash",
+          "code": "/agents",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.198-changed-12"
+        ]
+      },
+      {
+        "title": "subagent 默认后台运行",
+        "category": "改进",
+        "detail": "subagent 现默认在后台执行，Claude 可并行继续工作并在完成时收到通知，不再逐步推出。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.198-changed-4"
+        ]
+      },
+      {
+        "title": "后台 agent 通知 hook",
+        "category": "新功能",
+        "detail": "claude agents 中的后台 session 需要输入或完成时会触发 Notification hook，便于外部集成感知状态。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude agents",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.198-added-1"
+        ]
+      },
+      {
+        "title": "后台 agent 自动建草稿 PR",
+        "category": "改进",
+        "detail": "从 claude agents 启动的后台 agent 在 worktree 完成代码工作后会直接提交、推送并创建草稿 PR，不再停下询问。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude agents",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.198-changed-6"
+        ]
+      },
+      {
+        "title": "网络中断自动重试",
+        "category": "修复",
+        "detail": "响应中途的 ECONNRESET 等瞬时网络错误现在会退避重试，不再直接中止本轮对话。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.198-fixes-16"
+        ]
+      },
+      {
+        "title": "AWS STS 过期自动刷新",
+        "category": "修复",
+        "detail": "AWS 上的 Claude Platform 与 Mantle session 在 STS token 过期时会自动运行 awsAuthRefresh，不再报错终止。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.198-fixes-22"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

@@ -1,0 +1,373 @@
+{
+  "schema_version": 1,
+  "version": "2.1.211",
+  "date": "2026-07-15",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "01a05bd461ed1e4fdb0d5a5d80ebe3df1e5a11b411282eb0d6f638a68c245e40",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:32:54+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.211-added-1",
+          "en": "Added `--forward-subagent-text` flag and `CLAUDE_CODE_FORWARD_SUBAGENT_TEXT` environment variable to include subagent text and thinking in stream-json output",
+          "zh": "新增 `--forward-subagent-text` 标志和 `CLAUDE_CODE_FORWARD_SUBAGENT_TEXT` 环境变量，用于在 stream-json 输出中包含 subagent 的文本和思考内容",
+          "hash": "5278f03dbb8cafeb190a3565d5ebeb72eccf1e3ededefc318ad346e77a1797f3",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.211-changed-2",
+          "en": "Hardened synced skill/plugin directory naming on Windows and kept CCR web fetch/search proxies working after `/clear`",
+          "zh": "加固了 Windows 上同步的 skill/plugin 目录命名，并确保 CCR 网页抓取/搜索代理在 `/clear` 后仍正常工作",
+          "hash": "d990feadbe79122e01f5d887b1276a85e6bdb0c31aec3c6d472652824a3ccd69",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.211-changed-3",
+          "en": "Updated integer environment variables (timeouts, token budgets, retry counts) to accept scientific notation and digit-separator spellings like `1e6` and `64_000`",
+          "zh": "更新了整数环境变量（超时、token 预算、重试次数），使其接受科学计数法和数字分隔符写法，如 `1e6` 和 `64_000`",
+          "hash": "d2648a8ca26f12f0ab2ddb607cfceb029bbe21d66f6aeee15b050080251081d8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.211-changed-4",
+          "en": "Updated documentation links to the current docs sites",
+          "zh": "将文档链接更新为当前文档站点",
+          "hash": "7ea197a0c5a5e687300a7a982f1fad42144c6a9d51fb121238908902abe6065c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.211-changed-5",
+          "en": "Changed \"always allow\" permission rules to save at the repository root, so approvals granted in a git worktree persist across sessions and worktrees",
+          "zh": "将“始终允许”权限规则改为保存在仓库根目录，使在 git worktree 中授予的批准可跨 session 和 worktree 保留",
+          "hash": "2dca9e03e106eafef6903eda274b77c6b5bcd2f9854e38d75e243b7b12d14f21",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.211-changed-6",
+          "en": "Changed `/usage-credits` to ask for confirmation before sending a request to organization admins",
+          "zh": "将 `/usage-credits` 改为在向组织管理员发送请求前先请求确认",
+          "hash": "69223050eaa41e7cea121f81cebb594e1247a50a3a3dba7c71fa75d4d5ff2c1f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.211-changed-7",
+          "en": "Changed Vim mode `s` and `S` (substitute char/line) to work in NORMAL mode, matching vim behavior",
+          "zh": "将 Vim 模式的 `s` 和 `S`（替换字符/行）改为在 NORMAL 模式下生效，与 vim 行为一致",
+          "hash": "69df921c2d3109fa0018608d23eb59e91b42dc1aef6df6402249849e73aa5234",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.211-changed-8",
+          "en": "\\[VSCode] Updated the Remote Control banner to describe what it does",
+          "zh": "\\[VSCode] 更新了远程控制横幅，说明其功能",
+          "hash": "3d72eee9ebc7428e8d38df9f5dad03adfd2ea84f0f16e758e71652e0c9f90568",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.211-changed-9",
+          "en": "Claude in Chrome: hardened file-upload path validation",
+          "zh": "Claude in Chrome：加固了文件上传路径校验",
+          "hash": "b027ee14143507ab2b746e9991ab687600a180e02547e2f4ebc19b90d4a593e6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.211-changed-10",
+          "en": "Claude in Chrome: `save_to_disk` on screenshot actions now writes the image to disk and returns the path; previously it did nothing",
+          "zh": "Claude in Chrome：截图操作中的 `save_to_disk` 现在会将图像写入磁盘并返回路径；此前该选项不执行任何操作",
+          "hash": "e4ff7edfd53f041e2bc1a33dd8eb6220b555371f880e5a6f5bb797d52ab63b6b",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.211-improvements-11",
+          "en": "Improved terminal layout and rendering performance",
+          "zh": "改进了终端布局和渲染性能",
+          "hash": "773f4090c11b1fb34a9b4bbb0b3623e22774c80e8727c7b4a1b2fcf439ea5415",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.211-improvements-12",
+          "en": "Improved background agent result reporting — Claude now reports the status of still-running agents and waits for the real completion instead of fabricating results",
+          "zh": "改进了后台 agent 的结果报告——Claude 现在会报告仍在运行的 agent 的状态，并等待真正完成，而不是编造结果",
+          "hash": "2254d063bf6abd7b5232f647ae1403fc943991baece50ea4a13b375e2468a28a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.211-improvements-13",
+          "en": "Improved the memory index over-limit warning to measure only loaded content, excluding frontmatter and HTML comments",
+          "zh": "改进了记忆索引超限警告，仅统计已加载内容，排除 frontmatter 和 HTML 注释",
+          "hash": "5f7c145143a7a5e1fe50575dd3b4bc0cd53984fe137809311527a6215cf5cc24",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "24 bug fixes",
+      "heading_zh": "24 项修复",
+      "items": [
+        {
+          "id": "2.1.211-fixes-14",
+          "en": "Fixed permission previews relayed to chat channels not neutralizing bidirectional-override, zero-width, and look-alike quote characters, so tool inputs cannot visually alter the approval message",
+          "zh": "修复了转发到聊天频道的权限预览未中和双向覆盖、零宽及形近引号字符的问题，使工具输入无法在视觉上篡改批准消息",
+          "hash": "b3f68a71a8830ac6bbd6e821faf241dbc5e7d9d016271f762d6281ef78c4776f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.211-fixes-15",
+          "en": "Fixed auto mode overriding a PreToolUse hook's `ask` decision for unsandboxed Bash — a hook `ask` now floors the decision at a prompt",
+          "zh": "修复了自动模式覆盖 PreToolUse hook 对非沙箱 Bash 的 `ask` 决定的问题——hook 的 `ask` 现在会将决定下限设为权限提示",
+          "hash": "2c479c0deab8fb7ff34b0ba395671a3cd8314709715cd2108d4e1a34cb0a5b1d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.211-fixes-16",
+          "en": "Fixed parallel Claude Code sessions all logging out simultaneously after wake-from-sleep when many sessions share one credential store",
+          "zh": "修复了多个并行 Claude Code session 共享同一凭据存储时，在休眠唤醒后同时登出的问题",
+          "hash": "c58e78a8d11ed4142bc6ea1d445eb71da9e4e52283801dcf94381de9b78b8c43",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.211-fixes-17",
+          "en": "Fixed plugin MCP servers not reconnecting after an idle web session woke, leaving MCP calls failing until the next message",
+          "zh": "修复了 plugin MCP server 在空闲网页 session 唤醒后未重新连接、导致 MCP 调用在下一条消息前持续失败的问题",
+          "hash": "ee1e21d8ce224d54120089d216a80fca3083aaacece0cc241400e5f8f1aeca7e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.211-fixes-18",
+          "en": "Fixed Claude Code on Vertex and Bedrock attempting the default Opus model at startup and printing a spurious fallback notice when a model is explicitly configured",
+          "zh": "修复了 Vertex 和 Bedrock 上的 Claude Code 在启动时尝试默认 Opus 模型，并在已显式配置模型时打印虚假回退提示的问题",
+          "hash": "817171a885a8127fd3ce18b9ed6e99c4489b41ba1e829d5d3ab6a9030613fa25",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.211-fixes-19",
+          "en": "Fixed subagents spawned with an explicit model override reverting to the parent's model when resumed or sent a follow-up message",
+          "zh": "修复了以显式模型覆盖创建的 subagent 在恢复或收到后续消息时回退到父级模型的问题",
+          "hash": "c0dcc310ab68ee6cd7bd633470df943bf6a97bccd37ff3f8fc3292b3fbb08724",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.211-fixes-20",
+          "en": "Fixed nested `.claude/rules/*.md` files loading even when setting sources exclude project settings",
+          "zh": "修复了即使设置来源排除项目设置，嵌套的 `.claude/rules/*.md` 文件仍会被加载的问题",
+          "hash": "45bbd34ef6c4f2911938b3934e1e9b1a38f05c442fd647f2bae4a0a39f7fe0fc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.211-fixes-21",
+          "en": "Fixed file upload validation: filenames ending in a DOS device suffix (`.prn`) or trailing dot are now accepted, and files with multiple hard links are refused",
+          "zh": "修复文件上传校验：现在接受以 DOS 设备后缀（`.prn`）或结尾点号命名的文件名，并拒绝具有多个硬链接的文件",
+          "hash": "48fdaea6522772704ad9eb62edf494a975042064bc7edcd47990eef133f2e315",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.211-fixes-22",
+          "en": "Fixed file uploads to Claude in Chrome from remote and CLI sessions",
+          "zh": "修复从远程和 CLI session 向 Claude in Chrome 上传文件的问题",
+          "hash": "88fbf5d23ef420ed9e782b061799d60d960cbc41a4353ac07f0738e5d1f2d471",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.211-fixes-23",
+          "en": "Fixed edits that leave the input as \"?\" being silently swallowed and toggling the shortcuts panel",
+          "zh": "修复将输入编辑为“?”时被静默吞掉并切换快捷键面板的问题",
+          "hash": "80f74e5cf4173003a01b4638f2bee326448160f9c513f77420fa5b5ce97a0f5f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.211-fixes-24",
+          "en": "Fixed a startup hang when the Claude in Chrome extension is enabled but Chrome is not running",
+          "zh": "修复启用 Claude in Chrome 扩展但 Chrome 未运行时启动卡住的问题",
+          "hash": "fc0e7f0832bb9cdae1db5b724466fe8fbec877be9471a4c447c8ab24c569c3ce",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.211-fixes-25",
+          "en": "Fixed a 300ms delay revealing async content (Settings tabs, Stats, diff views, and other loading states)",
+          "zh": "修复异步内容（Settings 标签页、Stats、diff 视图及其他加载状态）显示延迟 300ms 的问题",
+          "hash": "176bf80ed84f96a56a2ffada5df470c3cd5df13d7117b2b06225c03ab1d83d13",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.211-fixes-26",
+          "en": "Fixed reopening a just-stopped background session from the agents view starting a blank conversation under the same session id",
+          "zh": "修复从 agents 视图重新打开刚停止的后台 session 时，在同一 session id 下启动空白对话的问题",
+          "hash": "85df1bd95839b9897cd1b868fc5574eca19e0f7951f4d85928e5a49161b019b6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.211-fixes-27",
+          "en": "Fixed `/loop` hiding the session from `/resume` after a single use",
+          "zh": "修复 `/loop` 使用一次后导致该 session 从 `/resume` 中隐藏的问题",
+          "hash": "d740cc01921c84649ab7f310039f648bd53f199531de1c0ffbf9b5feec6d5cd2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.211-fixes-28",
+          "en": "Fixed screen reader users losing the audible terminal bell after `/terminal-setup` or onboarding terminal setup",
+          "zh": "修复屏幕阅读器用户在 `/terminal-setup` 或引导流程中的终端设置后听不到终端响铃的问题",
+          "hash": "0c9e053a8ac6e7818f40e1f6fbb00a905d53d256e157141c7d2698a9c1a52ddb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.211-fixes-29",
+          "en": "Fixed background jobs on LLM gateway auth (`ANTHROPIC_AUTH_TOKEN` + `ANTHROPIC_BASE_URL`) coming back \"Not logged in\" after the daemon respawns them",
+          "zh": "修复在 LLM 网关认证（`ANTHROPIC_AUTH_TOKEN` + `ANTHROPIC_BASE_URL`）下，后台任务在守护进程重新拉起后返回“Not logged in”的问题",
+          "hash": "7283462cc30f2b2bf2e1a45180d5e5cae8cefd066322d3bca0b96d538e1bddd5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.211-fixes-30",
+          "en": "Fixed `claude agents` jobs becoming permanently undeletable when git no longer recognizes their worktree — the row now shows why the delete was refused instead of silently reappearing",
+          "zh": "修复当 git 不再识别其 worktree 时 `claude agents` 任务永久无法删除的问题——现在该行会显示删除被拒绝的原因，而不是静默重新出现",
+          "hash": "adca5d838fa1a7df586a63ab7b66a0372cb7a8ff5349e87f474e0d0a14f81de2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.211-fixes-31",
+          "en": "Fixed `/clear` not resetting the session cost counter — the statusline's cost now starts at \\$0 after `/clear`",
+          "zh": "修复 `/clear` 未重置 session 费用计数器的问题——现在 `/clear` 后状态栏的费用从 \\$0 开始",
+          "hash": "76d3351a2566647a267e6d6a76fae820277b91957f26f6e82f981e77bf632302",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.211-fixes-32",
+          "en": "Fixed Claude in Chrome setup pages failing to open in the browser on Windows",
+          "zh": "修复 Windows 上 Claude in Chrome 设置页面无法在浏览器中打开的问题",
+          "hash": "7107666a561a6f15590746ef93bc88247f38dfb5af7dce89a9f6e224aa805ee9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.211-fixes-33",
+          "en": "Fixed headless print-mode sessions on Windows crashing or silently exiting when stdin is unreadable",
+          "zh": "修复 Windows 上无头 print 模式 session 在 stdin 不可读时崩溃或静默退出的问题",
+          "hash": "28cfdc118fe329db692b3ede0def548435962baecf04ffd41a9fd564f7e2762a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.211-fixes-34",
+          "en": "Fixed background session titles in the agents view showing the naming model's refusal text when the prompt contains a link",
+          "zh": "修复当 prompt 包含链接时，agents 视图中后台 session 标题显示命名模型的拒绝文本的问题",
+          "hash": "8bd23c5ecbcfc724c98a4113e333fbb997479702237db586f858c8f1e6e396f5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.211-fixes-35",
+          "en": "Fixed background agents killed by the user auto-respawning, and revived agents re-running stale prompts from old sessions",
+          "zh": "修复被用户终止的后台 agents 自动重新拉起，以及恢复的 agents 重新运行旧 session 中过期 prompts 的问题",
+          "hash": "b9cc9fa8bebe35d64a58f50a83a151e36372095d6e5c216a78760927b324d922",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.211-fixes-36",
+          "en": "Fixed routines with no schedule reporting a next run time in the year 1",
+          "zh": "修复无调度的例程报告下次运行时间为公元 1 年的问题",
+          "hash": "61c7e44fd2e37438b70c902e881044023c8d125843d7d15adb8cb79886960e4e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.211-fixes-37",
+          "en": "Fixed a prompt-caching regression on Bedrock, Vertex, Mantle, and Foundry that billed the trailing system context block as fresh input tokens on every request.",
+          "zh": "修复 Bedrock、Vertex、Mantle 和 Foundry 上的 prompt 缓存回归问题：该问题导致每次请求都将末尾的系统上下文块按全新输入 tokens 计费。",
+          "hash": "b3f8020f8d147f680d2ff731c2d81e79779227267fbde13a8c8f03513a9ab16b",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 subagent 文本转发标志，修复权限预览篡改、凭据登出及多项稳定性问题。",
+    "highlights": [
+      {
+        "title": "新增 subagent 文本转发",
+        "category": "新功能",
+        "detail": "新增 --forward-subagent-text 标志与环境变量，可在 stream-json 输出中包含 subagent 的文本和思考内容，便于外部集成获取完整信息。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_FORWARD_SUBAGENT_TEXT",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.211-added-1"
+        ]
+      },
+      {
+        "title": "权限预览防篡改加固",
+        "category": "安全",
+        "detail": "修复转发到聊天频道的权限预览未中和双向覆盖、零宽及形近引号字符的问题，防止工具输入在视觉上篡改批准消息。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.211-fixes-14"
+        ]
+      },
+      {
+        "title": "hook ask 决定不再被覆盖",
+        "category": "修复",
+        "detail": "自动模式不再覆盖 PreToolUse hook 对非沙箱 Bash 的 ask 决定，hook 的 ask 现在会将决定下限设为权限提示。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.211-fixes-15"
+        ]
+      },
+      {
+        "title": "修复共享凭据同时登出",
+        "category": "修复",
+        "detail": "多个并行 session 共享同一凭据存储时，休眠唤醒后不再同时登出，避免工作中断。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.211-fixes-16"
+        ]
+      },
+      {
+        "title": "修复 prompt 缓存回归",
+        "category": "修复",
+        "detail": "修复 Bedrock、Vertex、Mantle 和 Foundry 上每次请求都将末尾系统上下文块按全新输入 tokens 计费的问题，可降低费用。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.211-fixes-37"
+        ]
+      },
+      {
+        "title": "始终允许规则跨 worktree 保留",
+        "category": "改进",
+        "detail": "“始终允许”权限规则改为保存在仓库根目录，在 git worktree 中授予的批准可跨 session 和 worktree 保留。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.211-changed-5"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

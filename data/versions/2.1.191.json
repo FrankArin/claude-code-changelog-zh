@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "version": "2.1.191",
+  "date": "2026-06-24",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "bc67e0fc7a874bf9f86cae6e6592edb255cc2b17a84e05bb12cd56450c59f11a",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:35:37+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.191-added-1",
+          "en": "Added `/rewind` support for resuming a conversation from before `/clear` was run",
+          "zh": "新增 `/rewind` 支持，可恢复到执行 `/clear` 之前的对话状态",
+          "hash": "a787cda3e317a27611c5161871134f2d763ef0069ab376edd325e237117ec9b4",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.191-changed-2",
+          "en": "Reduced CPU usage during streaming responses by \\~37% by coalescing text updates to 100ms",
+          "zh": "将文本更新合并为每 100ms 一次，使流式响应期间的 CPU 占用降低约 37%",
+          "hash": "3c9eed4873a3b7167c9a8b63ecb6c504a5d04c9207bfd62c3c4a17fd497b7d28",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.191-changed-3",
+          "en": "Reduced long-session memory growth from terminal output cache",
+          "zh": "减少终端输出缓存导致的长 session 内存增长",
+          "hash": "da34e0be81e4a33b0773119b4299241704d057f5ab153d9806130facde97873d",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "5 improvements",
+      "heading_zh": "5 项改进",
+      "items": [
+        {
+          "id": "2.1.191-improvements-4",
+          "en": "Improved sandbox network permission dialog: hosts you allow with \"Yes\" are now remembered for the rest of the session instead of re-prompting on every connection",
+          "zh": "改进沙箱网络权限对话框：选择“Yes”允许的主机现在会在本次 session 剩余时间内被记住，不再每次连接都重新提示",
+          "hash": "913a4d54f2527804e9f40e7cbd55281639c2910d36e32a16a503a648ad51579f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.191-improvements-5",
+          "en": "Improved MCP server reliability: capability discovery (`tools/list`, `prompts/list`, `resources/list`) now retries transient network errors with short backoff",
+          "zh": "改进 MCP 服务器可靠性：能力发现（`tools/list`、`prompts/list`、`resources/list`）现在会对瞬时网络错误进行短暂退避后重试",
+          "hash": "1a94eece9572d652da51858c28edf50bdd77161d0fd332d266304da89dd951cd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.191-improvements-6",
+          "en": "Improved MCP OAuth: discovery and token requests now retry once after transient network errors, and headless environments skip the browser popup and go straight to the paste-the-URL prompt",
+          "zh": "改进 MCP OAuth：发现和 token 请求现在会在瞬时网络错误后重试一次；无头环境会跳过浏览器弹窗，直接进入粘贴 URL 的提示",
+          "hash": "11bc0941c30e131a25bed351369cbb6f5fd0a11f4c653e1882276ee46063eef3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.191-improvements-7",
+          "en": "Improved MCP error messages: HTTP 404 errors now show the URL and point to your MCP config",
+          "zh": "改进 MCP 错误信息：HTTP 404 错误现在会显示 URL，并指向你的 MCP 配置",
+          "hash": "e889a843d31658e772de46968fdcd7e8bff086b8298bc2fc3b0e708832c26d1d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.191-improvements-8",
+          "en": "Improved vim mode prompt-history search (NORMAL `/`) to hint how to reach slash commands",
+          "zh": "改进 vim 模式的 prompt 历史搜索（NORMAL 模式下 `/`），提示如何访问斜杠命令",
+          "hash": "89a8625b55dabbe75d7674a3f0ed60ecd472cb85f1581fbf5b5f0bcf2dc5fff4",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "12 bug fixes",
+      "heading_zh": "12 项修复",
+      "items": [
+        {
+          "id": "2.1.191-fixes-9",
+          "en": "Fixed scroll position jumping to the bottom while reading earlier output during a streaming response",
+          "zh": "修复流式响应期间阅读较早输出时滚动位置跳到最底部的问题",
+          "hash": "0d97e2799919b1b812e027f6ce8b27644a6fde91a091a35e5964f6f53a30e6c2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.191-fixes-10",
+          "en": "Fixed background agents resurrecting after being stopped — stopping an agent from the tasks panel is now permanent",
+          "zh": "修复后台 agent 被停止后又复活的问题——从任务面板停止 agent 现在会永久生效",
+          "hash": "6366c0b6d7c7f7dcc11abfc83a09828955a544c5b7cbdc4f6652797ca03105c9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.191-fixes-11",
+          "en": "Fixed `/voice` showing a generic \"not available\" message when disabled by an organization's policy — it now explains the restriction",
+          "zh": "修复 `/voice` 因组织策略被禁用时只显示笼统的“不可用”消息的问题——现在会说明具体限制",
+          "hash": "c13424838256bcb1db168bd9fa18a3a5f1c4269e2ba1b569f2c69b7aafa4ee5f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.191-fixes-12",
+          "en": "Fixed `/login` URL opening truncated in Windows Terminal when it wraps across lines",
+          "zh": "修复 Windows Terminal 中 `/login` URL 换行时被截断的问题",
+          "hash": "8a3db89a81a0aabe83a0bb70879a6830d0bab6051118d75630258bbbe3996983",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.191-fixes-13",
+          "en": "Fixed Cmd+click on links in fullscreen mode for Ghostty over ssh/tmux",
+          "zh": "修复通过 ssh/tmux 使用 Ghostty 时，全屏模式下 Cmd+点击链接无效的问题",
+          "hash": "040d2832959661e431c2f71ec40c70a50cfdf5d9abb8b35b34a8656723f29bec",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.191-fixes-14",
+          "en": "Fixed `claude agents` sending builtin slash commands like `/usage` to background sessions as prompt text instead of showing a hint",
+          "zh": "修复 `claude agents` 将 `/usage` 等内置斜杠命令作为 prompt 文本发送给后台 session 而不显示提示的问题",
+          "hash": "9c150acf55323d56e6c6293a0822235f3a5762a7a7379fac0fbebf2e891d082c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.191-fixes-15",
+          "en": "Fixed `claude agents` job rows showing full filesystem paths for pasted images instead of the `[Image #N]` placeholder",
+          "zh": "修复 `claude agents` 任务行对粘贴的图片显示完整文件系统路径而非 `[Image #N]` 占位符的问题",
+          "hash": "0016459ec3ab9fde55d48805f0a741295539d9b3240574293a00f737474e8347",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.191-fixes-16",
+          "en": "Fixed hooks with comma-separated matchers (e.g. `\"Bash,PowerShell\"`) silently never firing",
+          "zh": "修复使用逗号分隔匹配器的 hooks（如 `\"Bash,PowerShell\"`）静默地从不触发的问题",
+          "hash": "e343a360841ff81cb6832afb834037215ad1b096eb47c31584b8f7486e55aa99",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.191-fixes-17",
+          "en": "Fixed `/permissions` Recently-denied tab: approving a denial now persists on close instead of being silently discarded",
+          "zh": "修复 `/permissions` 的“最近被拒绝”标签页：批准某项拒绝后，关闭时现在会持久保存，而不再被静默丢弃",
+          "hash": "de607d7da29ab830e378030b72367b90ee6f0796bcb38632db1e4f058804600c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.191-fixes-18",
+          "en": "Fixed the agent panel jumping by one row when scrolling the roster past the overflow cap",
+          "zh": "修复滚动 agent 名单超过溢出上限时 agent 面板跳动一行的问题",
+          "hash": "a7ace9abfc2394a06fd499a56ee9e5472b5afbff2ef0e71a53066f6ee1e23f45",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.191-fixes-19",
+          "en": "Fixed the welcome splash art overflowing the default 80×24 macOS Terminal window",
+          "zh": "修复欢迎启动画面在默认 80×24 的 macOS Terminal 窗口中溢出的问题",
+          "hash": "9338a837cc7c0d7377ff42ec03f6c991c068eb0d36c5deab419221784b18d623",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.191-fixes-20",
+          "en": "Fixed managed settings: `forceRemoteSettingsRefresh` now takes effect when set via MDM or file policy, and the fetch sends `Cache-Control: no-cache` to prevent proxies from serving stale responses",
+          "zh": "修复托管设置：通过 MDM 或文件策略设置的 `forceRemoteSettingsRefresh` 现在会生效，且拉取时会发送 `Cache-Control: no-cache`，防止代理返回过期响应",
+          "hash": "6b4623c5e382de4055d5b1742f9628f93c292b1475b8ba5c618f120335586aea",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 /rewind 恢复 /clear 前对话，降低 CPU 与内存占用，并修复多项 MCP、hooks 与终端问题。",
+    "highlights": [
+      {
+        "title": "新增 /rewind 恢复对话",
+        "category": "新功能",
+        "detail": "可恢复到执行 /clear 之前的对话状态，误清空后能找回上下文。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/rewind",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.191-added-1"
+        ]
+      },
+      {
+        "title": "降低 CPU 与内存占用",
+        "category": "改进",
+        "detail": "文本更新合并为每 100ms 一次，流式响应期间 CPU 降低约 37%；同时减少长 session 的内存增长。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.191-changed-2",
+          "2.1.191-changed-3"
+        ]
+      },
+      {
+        "title": "MCP 网络错误自动重试",
+        "category": "改进",
+        "detail": "能力发现与 OAuth 请求遇瞬时网络错误会短暂退避后重试；无头环境跳过浏览器弹窗直接提示粘贴 URL。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.191-improvements-5",
+          "2.1.191-improvements-6"
+        ]
+      },
+      {
+        "title": "沙箱主机权限按 session 记忆",
+        "category": "改进",
+        "detail": "在沙箱网络权限对话框选择 Yes 后，该主机在本次 session 内不再重复提示。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.191-improvements-4"
+        ]
+      },
+      {
+        "title": "修复 hooks 逗号匹配器失效",
+        "category": "修复",
+        "detail": "使用逗号分隔匹配器的 hooks 此前静默从不触发，现已修复；依赖此类配置的用户需确认 hooks 恢复执行。",
+        "action": "检查使用逗号分隔匹配器的 hooks 是否按预期触发",
+        "example": null,
+        "item_ids": [
+          "2.1.191-fixes-16"
+        ]
+      },
+      {
+        "title": "修复滚动与后台 agent 问题",
+        "category": "修复",
+        "detail": "流式响应时阅读旧输出不再跳到底部；从任务面板停止后台 agent 现在永久生效，不再复活。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.191-fixes-9",
+          "2.1.191-fixes-10"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

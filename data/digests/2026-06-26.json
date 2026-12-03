@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "date": "2026-06-26",
+  "versions": [
+    "2.1.195"
+  ],
+  "tldr": "新增禁用鼠标点击的环境变量，修复 hook 匹配、语音听写与后台任务等多项问题。",
+  "highlights": [
+    {
+      "title": "新增禁用鼠标点击开关",
+      "category": "新功能",
+      "detail": "设置 CLAUDE_CODE_DISABLE_MOUSE_CLICKS 可在全屏模式下禁用鼠标点击、拖拽与悬停，滚轮滚动仍可用。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_DISABLE_MOUSE_CLICKS",
+        "caption": "相关环境变量"
+      },
+      "item_ids": [
+        "2.1.195-added-1"
+      ],
+      "version": "2.1.195"
+    },
+    {
+      "title": "hook 匹配改为精确匹配",
+      "category": "修复",
+      "detail": "带连字符的标识符不再被子串误匹配，依赖旧行为的 hook 可能不再触发，需改用通配写法。",
+      "action": "检查使用连字符标识符的 hook 匹配器，必要时改为显式通配模式。",
+      "example": {
+        "lang": "bash",
+        "code": "mcp__brave-search__.*",
+        "caption": "匹配带连字符 MCP 服务器的全部工具"
+      },
+      "item_ids": [
+        "2.1.195-fixes-5"
+      ],
+      "version": "2.1.195"
+    },
+    {
+      "title": "插件同意与开关修复",
+      "category": "安全",
+      "detail": "仅由项目 settings.json 启用的外部插件现在所有加载路径都要求显式安装同意；同时修复 plugin.json 名称与 marketplace 条目不一致时启用/禁用失效。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/plugin",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.195-fixes-8",
+        "2.1.195-fixes-9"
+      ],
+      "version": "2.1.195"
+    },
+    {
+      "title": "语音听写多项修复",
+      "category": "修复",
+      "detail": "修复 macOS 长时间会话切换默认输入设备后录到静音，以及中日泰等无空格语言从不触发自动提交的问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.195-fixes-6",
+        "2.1.195-fixes-7"
+      ],
+      "version": "2.1.195"
+    },
+    {
+      "title": "后台任务稳定性修复",
+      "category": "修复",
+      "detail": "修复后台任务从 claude agents 消失或跨版本写入丢数据、崩溃任务重开显示空白、控制套接字失败阻塞重启等问题。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude agents",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.195-fixes-10",
+        "2.1.195-fixes-11",
+        "2.1.195-fixes-12"
+      ],
+      "version": "2.1.195"
+    },
+    {
+      "title": "界面与启动体验改进",
+      "category": "改进",
+      "detail": "claude agents 已完成列表填满垂直空间，矮终端压缩标题栏保留活动 session；Remote session 启动时显示配置检查清单；Linux 语音模式可区分无麦克风与未装 SoX。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude agents",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.195-improvements-2",
+        "2.1.195-improvements-3",
+        "2.1.195-improvements-4"
+      ],
+      "version": "2.1.195"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "17bfb96f78d7a3e032e25dc34a9d41d4a36b99ccd647a110e96545f3051fabd5"
+}

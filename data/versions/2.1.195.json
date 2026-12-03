@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "version": "2.1.195",
+  "date": "2026-06-26",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "93f57fec0c637e5e71b6820f4e7cb090373bc3d583f65cae0005284b5bcbf3e1",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:35:21+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.195-added-1",
+          "en": "Added `CLAUDE_CODE_DISABLE_MOUSE_CLICKS` to disable mouse click/drag/hover in fullscreen mode while keeping wheel scroll",
+          "zh": "新增 `CLAUDE_CODE_DISABLE_MOUSE_CLICKS`，用于在全屏模式下禁用鼠标点击/拖拽/悬停，同时保留滚轮滚动",
+          "hash": "2f059322b5de46cfa0fedece63126ae31a0f9bf3ed80a303e1a88dee5bacf95b",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.195-improvements-2",
+          "en": "Improved voice mode on Linux: now distinguishes \"no microphone\" from \"SoX not installed\" when SoX is present but no audio capture device exists",
+          "zh": "改进 Linux 上的语音模式：当 SoX 已安装但不存在音频采集设备时，现在可区分“无麦克风”与“未安装 SoX”",
+          "hash": "e72975c122a2ea35272c330a630b0570047ea9302666deca46557d66a742b2f4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.195-improvements-3",
+          "en": "Improved `claude agents` completed list to fill available vertical space; on short terminals the header compacts so live sessions stay visible",
+          "zh": "改进 `claude agents` 已完成列表，使其填满可用的垂直空间；在较矮的终端中，标题栏会压缩，以便活动 session 保持可见",
+          "hash": "16a8fb3eba729e705fbc198935bb70b1fc5ad986fb032f2d6dc3d28c7d7ecc97",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.195-improvements-4",
+          "en": "Improved Remote session startup with a provisioning checklist while the container starts",
+          "zh": "改进 Remote session 启动：容器启动期间显示配置检查清单",
+          "hash": "41e7437e9ece0d0f980eeeb05eda33b6c82ee667be1508bbe0908a432895f7a2",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "8 bug fixes",
+      "heading_zh": "8 项修复",
+      "items": [
+        {
+          "id": "2.1.195-fixes-5",
+          "en": "Fixed hook matchers with hyphenated identifiers (e.g. `code-reviewer`, `mcp__brave-search`) accidentally substring-matching — they now exact-match. Use `mcp__brave-search__.*` to match all tools from a hyphenated MCP server.",
+          "zh": "修复带连字符标识符（如 `code-reviewer`、`mcp__brave-search`）的 hook 匹配器意外进行子串匹配的问题——现在改为精确匹配。使用 `mcp__brave-search__.*` 可匹配带连字符的 MCP 服务器提供的所有工具。",
+          "hash": "d6501f03c185a60b963b1fa2ea4455743cc0e6cf5ae9c857561d027bec51637c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.195-fixes-6",
+          "en": "Fixed voice dictation on macOS capturing silence in long-running sessions after the default input device changes",
+          "zh": "修复 macOS 上语音听写在长时间运行的 session 中、默认输入设备变更后采集到静音的问题",
+          "hash": "982df039c61da29a7d8c6c6ab3ecac72ac72a941e054a10caa05f7b9248a266d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.195-fixes-7",
+          "en": "Fixed voice dictation auto-submit never firing for languages written without spaces (Japanese, Chinese, Thai)",
+          "zh": "修复语音听写对不使用空格分隔的语言（日语、中文、泰语）从不触发自动提交的问题",
+          "hash": "4a925a42ae0381697a60af7a0e31ee40d35bcab6301a0034211ddc0b92efb021",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.195-fixes-8",
+          "en": "Fixed external plugins enabled only by project `.claude/settings.json` not requiring explicit install consent on every loader path",
+          "zh": "修复仅由项目 `.claude/settings.json` 启用的外部 plugin 在所有加载路径上未要求显式安装同意的问题",
+          "hash": "db4b59567bc2b87130e486514e6c8860a31493a7b3e8b0eb79e0edeab2f6bad0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.195-fixes-9",
+          "en": "Fixed `/plugin` Enable/Disable not working when a plugin's `plugin.json` `name` differs from its marketplace entry name",
+          "zh": "修复当 plugin 的 `plugin.json` 中 `name` 与其 marketplace 条目名称不一致时，`/plugin` 的启用/禁用不生效的问题",
+          "hash": "b6a2816a5a02d7c68bcdb4c20caae61af7a6ab730986da9b3c3b448ece7e1d45",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.195-fixes-10",
+          "en": "Fixed background jobs disappearing from `claude agents` or losing data when written by a newer Claude Code version",
+          "zh": "修复后台任务从 `claude agents` 中消失，或在被较新版本 Claude Code 写入时丢失数据的问题",
+          "hash": "65b19d8cab8e5db289a2c0825ddf4f4b5af862266507dcf945ee5710899a7a7e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.195-fixes-11",
+          "en": "Fixed reopening a crashed background task showing a blank screen for up to 5 seconds instead of its restart",
+          "zh": "修复重新打开已崩溃的后台任务时，最多 5 秒内显示空白屏幕而非其重启状态的问题",
+          "hash": "1956deebefa820062e80587e4cc7fcd17299eeb50d1e7163a8c9f9e3c631c409",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.195-fixes-12",
+          "en": "Fixed background agent daemons running unreachable when the control socket fails to start, blocking restarts",
+          "zh": "修复控制套接字启动失败时后台 agent 守护进程无法访问、阻塞重启的问题",
+          "hash": "20d6fea89745faecde701ddaf2239c8515fd4bbc5a31ea3391d2180e10522ecc",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增禁用鼠标点击的环境变量，修复 hook 匹配、语音听写与后台任务等多项问题。",
+    "highlights": [
+      {
+        "title": "新增禁用鼠标点击开关",
+        "category": "新功能",
+        "detail": "设置 CLAUDE_CODE_DISABLE_MOUSE_CLICKS 可在全屏模式下禁用鼠标点击、拖拽与悬停，滚轮滚动仍可用。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_DISABLE_MOUSE_CLICKS",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.195-added-1"
+        ]
+      },
+      {
+        "title": "hook 匹配改为精确匹配",
+        "category": "修复",
+        "detail": "带连字符的标识符不再被子串误匹配，依赖旧行为的 hook 可能不再触发，需改用通配写法。",
+        "action": "检查使用连字符标识符的 hook 匹配器，必要时改为显式通配模式。",
+        "example": {
+          "lang": "bash",
+          "code": "mcp__brave-search__.*",
+          "caption": "匹配带连字符 MCP 服务器的全部工具"
+        },
+        "item_ids": [
+          "2.1.195-fixes-5"
+        ]
+      },
+      {
+        "title": "插件同意与开关修复",
+        "category": "安全",
+        "detail": "仅由项目 settings.json 启用的外部插件现在所有加载路径都要求显式安装同意；同时修复 plugin.json 名称与 marketplace 条目不一致时启用/禁用失效。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/plugin",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.195-fixes-8",
+          "2.1.195-fixes-9"
+        ]
+      },
+      {
+        "title": "语音听写多项修复",
+        "category": "修复",
+        "detail": "修复 macOS 长时间会话切换默认输入设备后录到静音，以及中日泰等无空格语言从不触发自动提交的问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.195-fixes-6",
+          "2.1.195-fixes-7"
+        ]
+      },
+      {
+        "title": "后台任务稳定性修复",
+        "category": "修复",
+        "detail": "修复后台任务从 claude agents 消失或跨版本写入丢数据、崩溃任务重开显示空白、控制套接字失败阻塞重启等问题。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude agents",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.195-fixes-10",
+          "2.1.195-fixes-11",
+          "2.1.195-fixes-12"
+        ]
+      },
+      {
+        "title": "界面与启动体验改进",
+        "category": "改进",
+        "detail": "claude agents 已完成列表填满垂直空间，矮终端压缩标题栏保留活动 session；Remote session 启动时显示配置检查清单；Linux 语音模式可区分无麦克风与未装 SoX。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude agents",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.195-improvements-2",
+          "2.1.195-improvements-3",
+          "2.1.195-improvements-4"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

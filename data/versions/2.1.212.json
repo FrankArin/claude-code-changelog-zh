@@ -1,0 +1,463 @@
+{
+  "schema_version": 1,
+  "version": "2.1.212",
+  "date": "2026-07-17",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "2ed01263e898c02143469d07da467107ee526146fdbb02426c95af500d85ed6b",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:32:40+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.212-added-1",
+          "en": "Added `claude auto-mode reset` to restore the default auto-mode configuration, with a confirmation prompt (pass `--yes` to skip)",
+          "zh": "新增 `claude auto-mode reset`，用于恢复默认的自动模式配置，并带有确认提示（传入 `--yes` 可跳过）",
+          "hash": "b7b9f0c7d044c5610c59ed1998ab03d38ed9aa5882d5b452ae5855405f73bf04",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-added-2",
+          "en": "Added a session-wide limit on WebSearch tool calls (default 200, tunable via `CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION`) to stop runaway search loops",
+          "zh": "新增 WebSearch 工具调用的会话级上限（默认 200，可通过 `CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION` 调整），以阻止失控的搜索循环",
+          "hash": "2869aceb06b79d0ebe41907550a9ac42c4499425eceaf0958669a4975b7b236d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-added-3",
+          "en": "Added a per-session cap on subagent spawns (default 200, override with `CLAUDE_CODE_MAX_SUBAGENTS_PER_SESSION`) to stop runaway delegation loops; `/clear` resets the budget",
+          "zh": "新增 subagent 派生数量的每会话上限（默认 200，可通过 `CLAUDE_CODE_MAX_SUBAGENTS_PER_SESSION` 覆盖），以阻止失控的委派循环；`/clear` 会重置该额度",
+          "hash": "ce295b42321974f3bc87ae319dcfebd7e1ed5d6e15d0a3e6ab0169e277b1d5c4",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.212-changed-4",
+          "en": "`/fork` now copies your conversation into a new background session (its own row in `claude agents`) while you keep working; the in-session subagent it used to launch is now `/subtask`",
+          "zh": "`/fork` 现在会将你的对话复制到一个新的后台 session（在 `claude agents` 中有独立一行），同时你可以继续工作；它原先启动的会话内 subagent 现改为 `/subtask`",
+          "hash": "fe50a53a71d5549089585243142680b36440b1a51a86e6b9abe70a54370c02b2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-changed-5",
+          "en": "MCP tool calls running longer than 2 minutes now move to the background automatically so the session stays usable; configure the threshold or disable with `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS`",
+          "zh": "运行超过 2 分钟的 MCP 工具调用现在会自动转入后台，使 session 保持可用；可通过 `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS` 配置该阈值或将其禁用",
+          "hash": "e0dd6a3516798d4b90e2545a505be9aeee1d7ed56318afbac1d7774eed5afb70",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-changed-6",
+          "en": "Typing `/resume` in the agent view now opens a picker of past sessions — including sessions deleted from the list — and resumes your pick as a background session",
+          "zh": "在 agent 视图中输入 `/resume` 现在会打开历史 session 选择器——包括已从列表中删除的 session——并将你选中的 session 作为后台 session 恢复",
+          "hash": "a341814cfde9e0482b6c30507555b15685359b2aea0576da2b1e88ffd102abce",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-changed-7",
+          "en": "Reduced token usage in inter-agent messaging: `SendMessage` bodies are no longer duplicated into replayed history and tool results",
+          "zh": "减少 agent 间消息传递的 token 用量：`SendMessage` 的消息体不再被重复写入重放的历史记录和工具结果中",
+          "hash": "dcae15dccae29af75db2ea45ad2b8a4c2648922c9a2ffef3a7b46a8fd902dfbe",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-changed-8",
+          "en": "Changed `/fork` to name the copy after your prompt when the session has no title, so the row is recognizable in the agent view",
+          "zh": "变更 `/fork`：当 session 没有标题时，以你的 prompt 为副本命名，使其在 agent 视图中易于辨认",
+          "hash": "86e55b716cc91d88693c1148b220ec7d3cdfef6e1598b324344e9783c0ab75bc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-changed-9",
+          "en": "Changed bare `/btw` to reopen the side-question panel on your most recent exchange so you can browse earlier answers",
+          "zh": "变更单独输入 `/btw` 的行为：现在会针对你最近一次交流重新打开侧边提问面板，以便你浏览此前的回答",
+          "hash": "29c9ccb91ba7eed97d31bad77063aae993e4410b42644fc1e73fb28ebad4e33f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-changed-10",
+          "en": "Changed the `←` footer hint to pulse `N done` for a moment when a background agent finishes while nothing needs your input",
+          "zh": "变更 `←` 页脚提示：当后台 agent 完成且无需你输入时，短暂闪烁显示 `N done`",
+          "hash": "dbbb332489a03cffb356602f7b3036fa94b42889e7cfcc603e8c2a6deff81c79",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-changed-11",
+          "en": "Deprecated the Task tool's `mode` parameter (now ignored); subagents inherit the parent session's permission mode by default",
+          "zh": "弃用 Task 工具的 `mode` 参数（现已被忽略）；subagent 默认继承父 session 的权限模式",
+          "hash": "59d7f356cf2d91b4951e6507368938a51036e6ef314ab984207ec97bfccf5016",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-changed-12",
+          "en": "Changed Enterprise `forceLoginMethod` to be enforced for VS Code extension, SDK, `setup-token`, and `install-github-app` logins, not just the terminal",
+          "zh": "变更 Enterprise 的 `forceLoginMethod`：现在对 VS Code 扩展、SDK、`setup-token` 和 `install-github-app` 登录同样强制执行，而不再仅限于终端",
+          "hash": "fb26ce663206c9364c960ffb3e8e67bd05edfc793f4e80324042b9d8ea264583",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-changed-13",
+          "en": "Changed session transcripts to record the reasoning effort level on each assistant message",
+          "zh": "变更 session 记录：现在会在每条 assistant 消息中记录推理强度级别",
+          "hash": "abed5ec1f26590c57f4148d962c1d4104434015bb0354dae863c579fdacfe2e5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-changed-14",
+          "en": "Changed headless/SDK sessions to apply a `set_model` control request mid-turn; the next model round-trip uses the new model instead of waiting for the next turn",
+          "zh": "变更 headless/SDK session：现在会在回合进行中应用 `set_model` 控制请求；下一次模型往返即使用新模型，而无需等到下一回合",
+          "hash": "1514b6b6997fd1382a7cf0edf8a274d76de29af3699c5b273e13bf67e13268c4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-changed-15",
+          "en": "Changed agent view / `claude agents --json`: sessions waiting on a sandbox, MCP-input, or managed-settings prompt now show as \"Needs input\" instead of \"Working\"",
+          "zh": "变更 agent 视图 / `claude agents --json`：等待沙箱、MCP 输入或托管设置提示的 session 现在显示为“Needs input”，而非“Working”",
+          "hash": "1b5a9063521ff30ed89fbc10f5aa3229660be11ebc56d6dcc056300e7424abea",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-changed-16",
+          "en": "Updated the auth status panel title from \"Cloud authentication\" to \"Authentication\"",
+          "zh": "将认证状态面板标题从“Cloud authentication”更新为“Authentication”",
+          "hash": "353de79a02d759079fb40f63e7b1f1f1817d6cf7c5abe70a65a13a2e6e3afe2b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-changed-17",
+          "en": "Corrected an earlier release note (2.1.200): tmux through the 3.6 series lacks synchronized output; newer tmux with support is detected automatically",
+          "zh": "更正了此前的一条发布说明（2.1.200）：tmux 3.6 系列及更早版本不支持同步输出；支持该特性的较新 tmux 会被自动检测",
+          "hash": "bc408fcdea66a0f06051708af927a4ff5aa5da23fd9466e8367ceb4f915a5708",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.212-improvements-18",
+          "en": "Improved web search and web fetch reliability by retrying 529 errors and rate-limited requests with bounded backoff",
+          "zh": "改进网页搜索和网页抓取的可靠性：对 529 错误和受速率限制的请求进行有界退避重试",
+          "hash": "48efacfdaa7ec3b90cae9d1e96c60cef6f044dc4bad28f5c4743490e9d351115",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-improvements-19",
+          "en": "Improved prompt caching: the mid-conversation system block now works behind LLM gateways and custom base URLs (Bedrock, Vertex, 1P)",
+          "zh": "改进 prompt 缓存：对话中段的 system 块现在可在 LLM 网关和自定义 base URL（Bedrock、Vertex、1P）后正常工作",
+          "hash": "d73a415388579b2265d8e87f8f5612dfa63c3591dbe753921b3ef0de1bc70767",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-improvements-20",
+          "en": "Improved background agent attach: cold-attaching now instantly shows the formatted transcript while the session boots, instead of a blank wait",
+          "zh": "改进后台 agent 接入：冷接入现在会在 session 启动时立即显示格式化后的记录，而不再是空白等待",
+          "hash": "8ba6d615d2dd2c2d7f3d3de7024213f6e3ec102cb138497362b6ae13cefe5aba",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "28 bug fixes",
+      "heading_zh": "28 项修复",
+      "items": [
+        {
+          "id": "2.1.212-fixes-21",
+          "en": "Fixed plan mode auto-running file-modifying Bash commands (e.g. `touch`, `rm`) without a permission prompt or SDK `canUseTool` callback",
+          "zh": "修复计划模式在没有权限提示或 SDK `canUseTool` 回调的情况下自动执行修改文件的 Bash 命令（如 `touch`、`rm`）的问题",
+          "hash": "75a149ba111219988bc0a3dec75198530d4711573be36a7805e4c2749a2a4f3c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-fixes-22",
+          "en": "Fixed worktree creation following a repository-committed symlink at `.claude/worktrees`, which could create files outside the repository",
+          "zh": "修复创建 worktree 时跟随 `.claude/worktrees` 处仓库已提交的符号链接、可能在仓库外创建文件的问题",
+          "hash": "8f55fb5177d3e02d3d08bd0f9e5abf8b05f4324bc5f5a46764bf71976b54947c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-fixes-23",
+          "en": "Fixed a `continue:false` hook's halt being dropped when the tool fails or completes mid-stream, and hook infrastructure errors being misreported as user rejections",
+          "zh": "修复 `continue:false` hook 的停止指令在工具失败或流中途完成时被丢弃，以及 hook 基础设施错误被误报为用户拒绝的问题",
+          "hash": "14a6131c6790e498c301b300cd6f3e51e1a935c36f209531f1071e4d4e29ac5b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-fixes-24",
+          "en": "Fixed SIGTERM during a running Bash tool orphaning the command's process tree in print/SDK mode; the CLI now aborts the turn, kills the tree, and exits 143",
+          "zh": "修复在 print/SDK 模式下运行 Bash 工具期间收到 SIGTERM 导致命令的进程树成为孤儿的问题；CLI 现在会中止该轮次、终止进程树并以 143 退出",
+          "hash": "840e9ba24a3e6b472c9107ad42c56d1ad100d2d76083721cfd46014ec79ad050",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-fixes-25",
+          "en": "Fixed `/background` and `claude --bg` failing with \"EUNKNOWN: unknown error, uv\\_spawn\" on Windows when Group Policy blocks PowerShell 5.1; the daemon now prefers PowerShell 7",
+          "zh": "修复 Windows 上组策略阻止 PowerShell 5.1 时，`/background` 和 `claude --bg` 因 \"EUNKNOWN: unknown error, uv\\_spawn\" 失败的问题；守护进程现在优先使用 PowerShell 7",
+          "hash": "4f93efb980534ce3e7eea3da1c9782d130078c46be05ed56aa311817227bde20",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-fixes-26",
+          "en": "Fixed shell mode (`!`) not executing commands containing file paths while the path autocomplete popup was open",
+          "zh": "修复路径自动补全弹窗打开时，shell 模式（`!`）无法执行包含文件路径的命令的问题",
+          "hash": "bd5c56fda3f1d05547560fbf98dc8a9dd797a5bd2305f9899657dad06cf910cf",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-fixes-27",
+          "en": "Fixed auto-mode denial notifications rendering broken characters when a long denial reason was truncated mid-emoji",
+          "zh": "修复自动模式拒绝通知在较长的拒绝原因于 emoji 中间被截断时显示乱码的问题",
+          "hash": "1956fccfebc6d5a26d38b42bd0993c661461c08e7db7b7a4476aec5af1f1fa27",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-fixes-28",
+          "en": "Fixed Ctrl+J not inserting a newline in the agent view dispatch input on terminals with extended key reporting, and surfaced the newline shortcut in the `?` help overlay",
+          "zh": "修复在支持扩展按键上报的终端中，agent 视图派发输入框内 Ctrl+J 无法插入换行的问题，并在 `?` 帮助浮层中展示该换行快捷键",
+          "hash": "27bcec6460b09221c1f9c3a0efa8d99088f82209687a1974a1c3f761e66e32f4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-fixes-29",
+          "en": "Fixed `/ultrareview` rejecting PR references like `#123`, `PR 123`, and pasted PR URLs; error hints now name the command you actually typed",
+          "zh": "修复 `/ultrareview` 拒绝 `#123`、`PR 123` 及粘贴的 PR URL 等 PR 引用的问题；错误提示现在会显示你实际输入的命令",
+          "hash": "b9db0ba804ad99b5d436ba8ed2992c9226630688cab47895ef0b912d787e6396",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-fixes-30",
+          "en": "Fixed `/ultrareview <branch>` not fetching the branch from origin when it exists remotely; it now suggests the closest branch name on typos",
+          "zh": "修复 `/ultrareview <branch>` 在分支存在于远程时未从 origin 拉取的问题；拼写错误时现在会建议最接近的分支名",
+          "hash": "1b4a29c8838961f32bd89268dde4533333e4045027dcbfe48b5f8de1fae1cb55",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-fixes-31",
+          "en": "Fixed `/ultrareview` skipping the billing confirmation in a new conversation after `/clear`",
+          "zh": "修复 `/clear` 后在新对话中 `/ultrareview` 跳过计费确认的问题",
+          "hash": "dd481e5349c017670f4dbcecd23828c4ac94e36ff21d8d5ffce593f9461ffe56",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-fixes-32",
+          "en": "Fixed `/ultrareview`'s \"not a git repository\" error on Claude Desktop now suggesting the project's repository folder instead of terminal commands",
+          "zh": "修复 Claude Desktop 上 `/ultrareview` 的 \"not a git repository\" 错误现在会建议项目的仓库文件夹，而非终端命令",
+          "hash": "4d161165499925a8976a472ae4b98775241b3ca0100237808559d66ec19dcaab",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-fixes-33",
+          "en": "Fixed hosted (host-managed) sessions failing at startup when repository settings configured mTLS certs, extra CA bundles, or OAuth scopes; these transport settings are now ignored with a warning",
+          "zh": "修复仓库设置配置了 mTLS 证书、额外 CA 证书包或 OAuth 作用域时，托管（host-managed）session 启动失败的问题；这些传输设置现在会被忽略并给出警告",
+          "hash": "96f97fd8c05df031214eca55c60ae54432572c4de8acb0d7880786057bbbf4e5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-fixes-34",
+          "en": "Fixed a spurious \"File has not been read yet\" error when editing a file that had been read with offset/limit before resuming a session",
+          "zh": "修复在恢复 session 前以 offset/limit 读取过文件后，编辑该文件时误报 \"File has not been read yet\" 错误的问题",
+          "hash": "1ee146eec228c6de7ab5ae1053917f4fd250c4eaf5637f263ae0b75c01a61e4d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-fixes-35",
+          "en": "Fixed `ExitWorktree` failing with \"no active EnterWorktree session\" after resuming a session with `--continue`/`--resume` in print/SDK mode",
+          "zh": "修复在 print/SDK 模式下用 `--continue`/`--resume` 恢复 session 后，`ExitWorktree` 因 \"no active EnterWorktree session\" 失败的问题",
+          "hash": "c90c426ac20de67e3783fc02d05328937906e5463abf2e3194197bfc39ce3bbb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-fixes-36",
+          "en": "Fixed the workflow agent grid staying empty for Remote Control clients that join a session mid-run",
+          "zh": "修复在运行中途加入 session 的远程控制客户端上，工作流 agent 网格始终为空的问题",
+          "hash": "60e800abf3f8a0fdf08ac5311e2419a4da5775a2a2ee495dca8b862f008b6ef9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-fixes-37",
+          "en": "Fixed streaming-mode control requests being marked complete before their handler finished, which could lose the request on session restart",
+          "zh": "修复流式模式的控制请求在处理程序完成前就被标记为完成，导致 session 重启时可能丢失该请求的问题",
+          "hash": "5c64cf93e684492655431edd58ac740350a3091a3cb8cf75ba3c0210bbe8201a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-fixes-38",
+          "en": "Fixed background sessions created with `/fork` losing their live-parent protection after a state write failure",
+          "zh": "修复用 `/fork` 创建的后台 session 在状态写入失败后失去其活动父级保护的问题",
+          "hash": "fc8d46151814e0ab783f6e6a503083b14238ef45d3a1f7cc06ad833a426686f6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-fixes-39",
+          "en": "Fixed reopening a stopped background session from the agent view failing silently — it now resumes the session, or shows why it can't and lets you force a restart",
+          "zh": "修复从 agent 视图重新打开已停止的后台 session 时静默失败的问题——现在会恢复该 session，或说明无法恢复的原因并允许强制重启",
+          "hash": "55828941e0ea47fceaed8717f722abb12078eb8e29af487a2a4d5e20139b3e3a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-fixes-40",
+          "en": "Fixed agent teams: a stopping teammate could send the leader duplicate idle notifications when team initialization re-ran within a session",
+          "zh": "修复 agent 团队中，当团队初始化在 session 内重新运行时，正在停止的队友可能向负责人发送重复空闲通知的问题",
+          "hash": "580b086b4876707941223e16fe9faa8c92f560f47ed9ecdbd69b64419f083602",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-fixes-41",
+          "en": "Fixed the plan-approval dialog footer splitting \"ctrl+g to edit in `<editor>`\" apart when the file path is long",
+          "zh": "修复了文件路径较长时，计划审批对话框底部将“ctrl+g to edit in `<editor>`”拆开显示的问题",
+          "hash": "81ccc157d4b59fbe49fd767a01d0206a06859d1d8ba7f4c9fbf49ee943e9258c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-fixes-42",
+          "en": "Fixed the welcome banner keeping its old panel widths after a combined width+height terminal resize in fullscreen mode",
+          "zh": "修复了全屏模式下同时调整终端宽度和高度后，欢迎横幅仍保留旧面板宽度的问题",
+          "hash": "6b567c45ec3f4e471a9fe21a20806aa3825a69ece6d1916826424e6a8ed0386f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-fixes-43",
+          "en": "Fixed diff previews losing their line numbers and +/- markers in narrow layouts",
+          "zh": "修复了窄布局下 diff 预览丢失行号和 +/- 标记的问题",
+          "hash": "3bfe0cb280301a653e221c91060509323ff0f8c5cbcf09e2586612d6e74385e4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-fixes-44",
+          "en": "Fixed @-mentions attaching nothing after a partial file read, plugin uninstall targeting the wrong marketplace, and false \"Command timed out\" on exit code 143",
+          "zh": "修复了部分读取文件后 @ 提及未附加任何内容、plugin 卸载指向错误的 marketplace，以及退出码 143 时误报“Command timed out”的问题",
+          "hash": "2c0bff4a74add039feaa460948d9b4c2d012233eb5db059469c80efa991c4813",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-fixes-45",
+          "en": "Fixed OpenTelemetry HTTP exports being rejected with 411/400 by Azure Monitor and other endpoints that don't accept chunked transfer encoding",
+          "zh": "修复了 OpenTelemetry HTTP 导出被 Azure Monitor 及其他不接受分块传输编码的端点以 411/400 拒绝的问题",
+          "hash": "8a52ce38069a0399624f0349727b16879985adc60808eb072d2b349b0e1e0b80",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-fixes-46",
+          "en": "Fixed OTLP event log records missing `trace_id`/`span_id` when `TRACEPARENT` is set in SDK/headless mode",
+          "zh": "修复了 SDK/headless 模式下设置 `TRACEPARENT` 时 OTLP 事件日志记录缺少 `trace_id`/`span_id` 的问题",
+          "hash": "63a3da443dda08a05d73a7a7e3b16c6d83d2c531253510db6c75d504ed660eb8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-fixes-47",
+          "en": "Fixed conversations with many images incorrectly failing with \"Request too large\" errors, and improved the error message to explain the actual cause",
+          "zh": "修复了包含大量图片的对话错误地以“Request too large”报错失败的问题，并改进错误信息以说明实际原因",
+          "hash": "38435c1e5973a95be998f5ad9470a20266ccd98c884095ff7249980eb6a82f07",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.212-fixes-48",
+          "en": "Fixed web search and web fetch returning \"API Error\" text as search results or page content when the API was overloaded",
+          "zh": "修复了 API 过载时 web search 和 web fetch 将“API Error”文本作为搜索结果或页面内容返回的问题",
+          "hash": "241fa3b2ad81001535767cd71966bde5ae804941a9bdeca09ed48fb5cb6a2272",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增自动模式重置与搜索/子代理会话上限，/fork 改为后台会话，修复计划模式越权执行等问题。",
+    "highlights": [
+      {
+        "title": "新增自动模式重置命令",
+        "category": "新功能",
+        "detail": "可用 claude auto-mode reset 恢复默认自动模式配置，默认带确认提示，避免误操作。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude auto-mode reset",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.212-added-1"
+        ]
+      },
+      {
+        "title": "搜索与子代理会话上限",
+        "category": "新功能",
+        "detail": "WebSearch 与 subagent 派生默认每会话上限 200，防止失控循环；可用环境变量调整，/clear 重置额度。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.212-added-2",
+          "2.1.212-added-3"
+        ]
+      },
+      {
+        "title": "/fork 改为后台会话",
+        "category": "破坏性变更",
+        "detail": "/fork 现在把对话复制到新的后台 session，原会话内 subagent 功能改由 /subtask 提供，习惯旧行为的用户需改用新命令。",
+        "action": "如需在会话内启动 subagent，请改用 /subtask；/fork 用于创建后台会话副本。",
+        "example": {
+          "lang": "bash",
+          "code": "/fork",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.212-changed-4"
+        ]
+      },
+      {
+        "title": "MCP 长调用自动转后台",
+        "category": "改进",
+        "detail": "超过 2 分钟的 MCP 工具调用自动转入后台，保持会话可用；阈值可通过环境变量配置或禁用。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.212-changed-5"
+        ]
+      },
+      {
+        "title": "修复计划模式越权执行",
+        "category": "安全",
+        "detail": "计划模式此前会在无权限提示或 SDK 回调时自动执行 touch、rm 等修改文件的 Bash 命令，现已修复。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.212-fixes-21"
+        ]
+      },
+      {
+        "title": "修复 worktree 符号链接越界",
+        "category": "安全",
+        "detail": "创建 worktree 时不再跟随 .claude/worktrees 处已提交的符号链接，避免在仓库外创建文件。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.212-fixes-22"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

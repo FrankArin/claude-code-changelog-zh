@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "en": "Added `claude_code.assistant_response` OpenTelemetry log event containing the model's response text. Redacted unless `OTEL_LOG_ASSISTANT_RESPONSES=1`; when that var is unset it follows `OTEL_LOG_USER_PROMPTS`, so deployments that already log prompt content will start receiving response content on upgrade — set `OTEL_LOG_ASSISTANT_RESPONSES=0` to keep prompts-only.",
+  "zh": "新增 `claude_code.assistant_response` OpenTelemetry 日志事件，包含模型的响应文本。除非设置 `OTEL_LOG_ASSISTANT_RESPONSES=1`，否则内容会被脱敏；未设置该变量时，其行为跟随 `OTEL_LOG_USER_PROMPTS`，因此已记录 prompt 内容的部署在升级后将开始收到响应内容——如需仅保留 prompt 记录，请设置 `OTEL_LOG_ASSISTANT_RESPONSES=0`。",
+  "provider": "api.deepseek.com",
+  "model": "deepseek-chat",
+  "prompt_version": "v1",
+  "glossary_version": "v2",
+  "created_at": "2026-12-03T09:35:29+00:00"
+}

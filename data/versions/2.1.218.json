@@ -1,0 +1,371 @@
+{
+  "schema_version": 1,
+  "version": "2.1.218",
+  "date": "2026-07-22",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "be2b62fc47cfc8e313927f13bf7fcaf735b22d5ceed28195dfde70178cddbd72",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:31:35+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.218-added-1",
+          "en": "Added screen-reader announcements of deleted text for word and line deletions (`Option+Delete`, `Ctrl+W`, `Cmd+Backspace`, `Ctrl+U`, `Ctrl+K`) in `--ax-screen-reader` mode",
+          "zh": "新增在 `--ax-screen-reader` 模式下，按词和按行删除（`Option+Delete`、`Ctrl+W`、`Cmd+Backspace`、`Ctrl+U`、`Ctrl+K`）时对已删除文本的屏幕阅读器播报",
+          "hash": "7d23b8fedafcf63bcea9de8ee9b1eab0dbe1d32605bb46b978261effb7301f4e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.218-added-2",
+          "en": "Added an announcement when fast mode changes as a result of switching models via `/config model=<x>` or Remote Control",
+          "zh": "新增当通过 `/config model=<x>` 或远程控制切换模型导致快速模式变化时的播报",
+          "hash": "d1afac81883d0dd4626ed380adf3cdb7353f11a0bc33fa896546b91eca50544e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.218-added-3",
+          "en": "Added `yes`/`no`/`on`/`off`/`1`/`0` (case-insensitive) as accepted values for skill and plugin frontmatter booleans, alongside `true`/`false`",
+          "zh": "新增 `yes`/`no`/`on`/`off`/`1`/`0`（不区分大小写）作为 skill 和 plugin frontmatter 布尔值的可接受取值，与 `true`/`false` 并列",
+          "hash": "2defb0c351b080fcc664c404e956c0979358b6f7e3d96bd81686057fa0c6be5f",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.218-changed-4",
+          "en": "Changed `/code-review` to run as a background subagent, so review work no longer fills your conversation and keeps stacked slash commands as its review target",
+          "zh": "变更 `/code-review` 改为作为后台 subagent 运行，审查工作不再占满对话，并保留叠加的斜杠命令作为审查目标",
+          "hash": "5898b808f2babccca91ea73996d390bc8fe2e9c72b115c423aa4566f8a00392a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.218-changed-5",
+          "en": "Changed `/deep-research` to start only when invoked manually; Claude no longer launches it on its own",
+          "zh": "变更 `/deep-research` 仅在手动调用时启动；Claude 不再自行启动它",
+          "hash": "ff4de3f97f41d764a0aece4bfecf74f5cd7685b44eaf8f04f3be465e85eeee79",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.218-changed-6",
+          "en": "Changed plan mode with auto to no longer prompt for Bash commands the static analyzer can't prove read-only; the auto-mode classifier judges them instead",
+          "zh": "变更自动模式下的计划模式不再为静态分析器无法证明只读的 Bash 命令弹出提示；改由自动模式分类器判定",
+          "hash": "752606e62ea54ec148c48e18d21b20cace496c0ec74497c9e2f49d353f5d63ef",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.218-changed-7",
+          "en": "Changed server-managed settings so benign feature and cost toggles no longer trigger the settings-approval prompt",
+          "zh": "变更服务器管理的设置，使无害的功能和成本开关不再触发设置审批提示",
+          "hash": "9cb79f6188b1a9e0f44996fad1bef2e1c47f6233c256b1a5245ac226bb31b8d8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.218-changed-8",
+          "en": "Changed agent markdown files to reject agent names containing `:`, which is reserved for plugin namespacing",
+          "zh": "变更 agent markdown 文件，拒绝包含 `:` 的 agent 名称，该字符保留用于 plugin 命名空间",
+          "hash": "8cbdc7d55d596242f9f72e58e52a6e57fa09628cd4f23a52c178119d87969519",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.218-changed-9",
+          "en": "Changed skills with `context: fork` to run in the background by default; opt out per skill with `background: false`",
+          "zh": "变更带 `context: fork` 的 skill 默认在后台运行；可通过 `background: false` 按 skill 关闭",
+          "hash": "e7bc3cfb3572674a50b3f1998b77bad16c04a3f07f5d415e777caea2d2292ce4",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.218-improvements-10",
+          "en": "Improved `/ultrareview` error feedback so Claude can correct an invalid argument instead of retrying it unchanged",
+          "zh": "改进 `/ultrareview` 的错误反馈，使 Claude 能纠正无效参数，而不是原样重试",
+          "hash": "7d279e1d03d982365eb9a27d487d0004f6bc4eeeb91cb6ede520691e2249fd02",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.218-improvements-11",
+          "en": "Improved auto mode: the dangerous-rm, background-`&`, and suspicious-Windows-path checks no longer open permission dialogs; the auto-mode classifier adjudicates them instead",
+          "zh": "改进自动模式：危险 rm、后台 `&` 和可疑 Windows 路径检查不再弹出权限对话框；改由自动模式分类器裁定",
+          "hash": "112de0c2dfe0c0fcbafc45dfd91168e30d3b13cc301e8920381d315f1c7880a7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.218-improvements-12",
+          "en": "Improved sandbox command restrictions for IDE interactions",
+          "zh": "改进 IDE 交互的沙箱命令限制",
+          "hash": "ecfce505e56dd3a7b4d25c321f41dfc3e68d1f43dde8844ce79fb44cc1800b7c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.218-improvements-13",
+          "en": "Improved trust dialogs to name the repository root the grant covers",
+          "zh": "改进信任对话框，标明授权覆盖的仓库根目录",
+          "hash": "b983dbd2cc83705bb8ec9a665bb4bc24c98e4b831e1fb1fd7845065e642a4b62",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "23 bug fixes",
+      "heading_zh": "23 项修复",
+      "items": [
+        {
+          "id": "2.1.218-fixes-14",
+          "en": "Fixed Windows paths with `\\u`-prefixed segments (like `C:\\Users\\unicorn`) being corrupted into CJK characters in tool inputs, which made those files inaccessible",
+          "zh": "修复 Windows 路径中带 `\\u` 前缀的片段（如 `C:\\Users\\unicorn`）在工具输入中被损坏为 CJK 字符、导致这些文件无法访问的问题",
+          "hash": "21e758786157c95080aa4bfdbbe2b31e3b19590c6b0bd5716e83dc2d2cb85bd3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.218-fixes-15",
+          "en": "Fixed the left arrow key discarding the conversation with no undo: presses right after editing now ask to confirm, and Esc in the agent view returns to the conversation it backgrounded",
+          "zh": "修复左方向键在无法撤销的情况下丢弃对话的问题：编辑后立即按下现在会要求确认，agent 视图中的 Esc 会返回被转入后台的对话",
+          "hash": "085cb1e2ef8f4132f52d7d2fba0931b9ddb4dd08b276225dfbde49df5e26c84f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.218-fixes-16",
+          "en": "Fixed multi-line paste collapsing into one line with `j` in place of newlines in terminals that encode pasted newlines as Ctrl+J",
+          "zh": "修复在将粘贴的换行编码为 Ctrl+J 的终端中，多行粘贴折叠为一行、换行被替换为 `j` 的问题",
+          "hash": "eefb0f500b7bdbc7aa24d73e1717c7db0dde93eedfb1c4d5db174778a69e9a45",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.218-fixes-17",
+          "en": "Fixed `/context` reporting stale pre-compact token usage after compacting from the message picker",
+          "zh": "修复从消息选择器执行上下文压缩后，`/context` 报告压缩前的过期 token 用量的问题",
+          "hash": "f279e853df221ea7fef82153d80fc3acea69203522e5bdbb2c1b4aef40a0f844",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.218-fixes-18",
+          "en": "Fixed `/ultrareview` failing on descriptive arguments like \"review my auth changes\" — they now run a review of your current branch with the text applied as a note to the findings",
+          "zh": "修复 `/ultrareview` 在诸如 \"review my auth changes\" 这类描述性参数下失败的问题——现在会审查当前分支，并将该文本作为说明附加到发现中",
+          "hash": "fe472fad32a1be322e0b9372ece55f7213bbd1c39fb3618e6572c91febf8062a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.218-fixes-19",
+          "en": "Fixed `/code-review ultra` silently running a local review in non-interactive sessions — it now launches the cloud review",
+          "zh": "修复 `/code-review ultra` 在非交互 session 中静默执行本地审查的问题——现在会启动云端审查",
+          "hash": "5d2acd5dc9cea2709c729b69e89fefd1ed4774e0a02919b93518cfca2b4bba40",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.218-fixes-20",
+          "en": "Fixed gateway spend metering to price Bedrock application-inference-profile ARNs and other config-mapped upstream model IDs at the configured model's rates",
+          "zh": "修复网关费用计量，使 Bedrock application-inference-profile ARN 及其他按配置映射的上游模型 ID 按所配置模型的费率计价",
+          "hash": "c3be1c8fb7502a16f87502bc5f83bcb609877e981fdb079fce37bb208d99c863",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.218-fixes-21",
+          "en": "Fixed mojibake when a long IDE selection was truncated mid-emoji, and a case where a tool executor error could be silently dropped",
+          "zh": "修复了长 IDE 选区在 emoji 中间被截断时出现乱码的问题，以及工具执行器错误可能被静默丢弃的情况",
+          "hash": "8170ec173f952001a4add175bb13b83d313ee0af8fa8a96343636497b19b4e40",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.218-fixes-22",
+          "en": "Fixed an engine teardown race that could start and abandon a phantom turn, and made input pushed after close consistently rejected",
+          "zh": "修复了引擎拆卸竞态可能启动并遗弃一个幽灵轮次的问题，并让关闭后推入的输入被一致地拒绝",
+          "hash": "d7b9a5ef86d258e2530b36e4117a80d018a46644292d1cd6aa32ae14b7d941da",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.218-fixes-23",
+          "en": "Fixed spurious \"\\[Request interrupted by user]\" messages after interrupted tool calls, and an unpaired `tool_use` block left in the transcript when a tool aborted mid-response",
+          "zh": "修复了工具调用被中断后出现虚假的“\\[Request interrupted by user]”消息的问题，以及工具在响应中途中止时转录中残留未配对的 `tool_use` 块的问题",
+          "hash": "2cf539a517555d563355abf3fe11d5889037e34f1bfb9b917d7a240b7f29dd7a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.218-fixes-24",
+          "en": "Fixed VoiceOver reading \"new line\" instead of echoing the typed space at the end of the input in `--ax-screen-reader` mode",
+          "zh": "修复了在 `--ax-screen-reader` 模式下 VoiceOver 朗读“new line”而不是回显输入末尾所键入空格的问题",
+          "hash": "587ad5ea8e3cf5e7771b43c5478eeebb8ebd6e01c5fb99ba00dc3bbf9589c782",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.218-fixes-25",
+          "en": "Fixed plugin and settings panels not moving the terminal cursor to the focused row, so screen readers and magnifiers can follow arrow-key navigation",
+          "zh": "修复了 plugin 和设置面板未将终端光标移到聚焦行的问题，使屏幕阅读器和放大镜能跟随方向键导航",
+          "hash": "d9a17b7d77354989d29483b6168a333080884c8139e5f2d78addf0174019912e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.218-fixes-26",
+          "en": "Fixed crashes (maximum call stack exceeded) when a deeply nested watched directory tree was deleted or moved, and when rendering deeply nested UI trees",
+          "zh": "修复了删除或移动深度嵌套的受监视目录树时，以及渲染深度嵌套 UI 树时发生的崩溃（超出最大调用栈）",
+          "hash": "d297f9d98cfe34d7694e37a2dae01d8b94ad7f3fc72d3a26cd33587742242703",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.218-fixes-27",
+          "en": "Fixed pull request events occasionally being lost when a session exited immediately after creating or linking a PR",
+          "zh": "修复了 session 在创建或关联 PR 后立即退出时，拉取请求事件偶尔丢失的问题",
+          "hash": "cd0dc9509e60acc531c0afcc886571129939576bd0a3be15cb185bd8dd58650c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.218-fixes-28",
+          "en": "Fixed the Bedrock setup wizard failing profile verification for assume-role profiles in partitioned AWS regions and on proxy-only networks",
+          "zh": "修复了 Bedrock 设置向导在分区 AWS 区域和仅代理网络中无法通过 assume-role 配置文件的配置文件验证的问题",
+          "hash": "03475052201283f262f81c93be14477ded11c8686e3c893f396bf3a6ccb390da",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.218-fixes-29",
+          "en": "Fixed rare negative or incorrect turn duration measurements after a system clock adjustment by timing turns with a monotonic clock",
+          "zh": "修复了系统时钟调整后轮次时长测量偶尔为负或不正确的问题，改用单调时钟计时轮次",
+          "hash": "6adca1aa001db701b7da9a831367ddac2808b8b76eaa8625ab1f78af8fc595c5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.218-fixes-30",
+          "en": "Fixed the \"N MCP servers need authentication\" startup notice over-counting claude.ai connectors that aren't connected in claude.ai",
+          "zh": "修复了“N MCP servers need authentication”启动提示多计了未在 claude.ai 中连接的 claude.ai connector 的问题",
+          "hash": "9663f4a4111a7142f36215bff7738e255927199de897e221948f1d9ab5bd0a95",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.218-fixes-31",
+          "en": "Fixed prompt history entries being dropped or duplicated when history writes raced or failed",
+          "zh": "修复了历史记录写入发生竞态或失败时 prompt 历史条目被丢弃或重复的问题",
+          "hash": "ea8ef30718af157ed8123416af2d21ee18af47d23eab8f9f206368c89cf0ab39",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.218-fixes-32",
+          "en": "Fixed a retry loop that re-sent identical doomed requests after a context-overflow error with a large thinking budget; `Ctrl+B` backgrounding now applies the same background-shell caps as other paths",
+          "zh": "修复了在大量 thinking 预算下发生上下文溢出错误后，重试循环重复发送注定失败的相同请求的问题；`Ctrl+B` 转入后台现在会应用与其他路径相同的后台 shell 上限",
+          "hash": "aa296a1c2da89794af44a5e0569b8486587adbf01f62d4bbb4b18c8b73867328",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.218-fixes-33",
+          "en": "Fixed agent frontmatter hooks running from untrusted folders: hooks now require the agent file's own folder to have accepted workspace trust",
+          "zh": "修复了 agent frontmatter 中的 hook 从不受信任文件夹运行的问题：hook 现在要求 agent 文件所在文件夹已接受工作区信任",
+          "hash": "71a2a239ac2ddd84b2d524670ea8e6d34b1d5a264784599ed3523ffb5faed07f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.218-fixes-34",
+          "en": "Fixed fork-session lineage being lost after compaction in headless and SDK sessions",
+          "zh": "修复了无头模式和 SDK session 中上下文压缩后 fork-session 谱系丢失的问题",
+          "hash": "909bf41f2eb9cee7badbb27b6029039b6c2e81c733c50cad5cbd8a682b5527e5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.218-fixes-35",
+          "en": "Fixed a resumed session failing every turn, or crashing on resume, when its history held a malformed delta attachment",
+          "zh": "修复了恢复的 session 在其历史记录包含格式错误的增量附件时每轮都失败或恢复时崩溃的问题",
+          "hash": "3948931576ac3212c72a7d9f5a2dd891810ea1296436ec8c378fb387cc721ad9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.218-fixes-36",
+          "en": "Fixed remote sessions continuing to send heartbeats after their worker was replaced, which left long-lived desktop and IDE processes retrying a rejected request every few seconds forever",
+          "zh": "修复了远程 session 在其 worker 被替换后仍继续发送心跳的问题，该问题导致长期运行的桌面应用和 IDE 进程每隔几秒就永远重试一个被拒绝的请求",
+          "hash": "292c323996f3760fb3b57b9f5d955595789c5ccd6c3a4c359deeed5fa019cbcf",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "优化后台审查与自动模式，修复 Windows 路径损坏、粘贴换行等多项问题。",
+    "highlights": [
+      {
+        "title": "审查与深度研究改为后台",
+        "category": "改进",
+        "detail": "/code-review 改为后台 subagent 运行，不再占满对话；/deep-research 仅在手动调用时启动，Claude 不再自行触发。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/code-review",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.218-changed-4",
+          "2.1.218-changed-5"
+        ]
+      },
+      {
+        "title": "自动模式减少权限弹窗",
+        "category": "改进",
+        "detail": "计划模式与自动模式下，静态分析器无法证明只读的 Bash 命令、危险 rm、后台 & 等改由自动模式分类器裁定，不再弹窗。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.218-changed-6",
+          "2.1.218-improvements-11"
+        ]
+      },
+      {
+        "title": "修复 Windows 路径损坏",
+        "category": "修复",
+        "detail": "含 \\u 前缀的路径片段（如 C:\\Users\\unicorn）曾被误转为 CJK 字符导致文件无法访问，现已修复。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.218-fixes-14"
+        ]
+      },
+      {
+        "title": "修复多行粘贴与撤销丢对话",
+        "category": "修复",
+        "detail": "修复终端中多行粘贴被折叠为一行、换行变 j 的问题；左方向键在无法撤销时不再直接丢弃对话，改为要求确认。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.218-fixes-16",
+          "2.1.218-fixes-15"
+        ]
+      },
+      {
+        "title": "agent 名称与 hook 信任收紧",
+        "category": "改进",
+        "detail": "agent 名称不再允许包含 :（保留给 plugin 命名空间）；agent frontmatter 中的 hook 需所在文件夹已接受工作区信任才会运行。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.218-changed-8",
+          "2.1.218-fixes-33"
+        ]
+      },
+      {
+        "title": "skill 后台运行与布尔值扩展",
+        "category": "新功能",
+        "detail": "带 context: fork 的 skill 默认后台运行，可用 background: false 关闭；frontmatter 布尔值新增 yes/no/on/off/1/0。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.218-changed-9",
+          "2.1.218-added-3"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

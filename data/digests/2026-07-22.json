@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-22",
+  "versions": [
+    "2.1.218"
+  ],
+  "tldr": "优化后台审查与自动模式，修复 Windows 路径损坏、粘贴换行等多项问题。",
+  "highlights": [
+    {
+      "title": "审查与深度研究改为后台",
+      "category": "改进",
+      "detail": "/code-review 改为后台 subagent 运行，不再占满对话；/deep-research 仅在手动调用时启动，Claude 不再自行触发。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/code-review",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.218-changed-4",
+        "2.1.218-changed-5"
+      ],
+      "version": "2.1.218"
+    },
+    {
+      "title": "自动模式减少权限弹窗",
+      "category": "改进",
+      "detail": "计划模式与自动模式下，静态分析器无法证明只读的 Bash 命令、危险 rm、后台 & 等改由自动模式分类器裁定，不再弹窗。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.218-changed-6",
+        "2.1.218-improvements-11"
+      ],
+      "version": "2.1.218"
+    },
+    {
+      "title": "修复 Windows 路径损坏",
+      "category": "修复",
+      "detail": "含 \\u 前缀的路径片段（如 C:\\Users\\unicorn）曾被误转为 CJK 字符导致文件无法访问，现已修复。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.218-fixes-14"
+      ],
+      "version": "2.1.218"
+    },
+    {
+      "title": "修复多行粘贴与撤销丢对话",
+      "category": "修复",
+      "detail": "修复终端中多行粘贴被折叠为一行、换行变 j 的问题；左方向键在无法撤销时不再直接丢弃对话，改为要求确认。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.218-fixes-16",
+        "2.1.218-fixes-15"
+      ],
+      "version": "2.1.218"
+    },
+    {
+      "title": "agent 名称与 hook 信任收紧",
+      "category": "改进",
+      "detail": "agent 名称不再允许包含 :（保留给 plugin 命名空间）；agent frontmatter 中的 hook 需所在文件夹已接受工作区信任才会运行。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.218-changed-8",
+        "2.1.218-fixes-33"
+      ],
+      "version": "2.1.218"
+    },
+    {
+      "title": "skill 后台运行与布尔值扩展",
+      "category": "新功能",
+      "detail": "带 context: fork 的 skill 默认后台运行，可用 background: false 关闭；frontmatter 布尔值新增 yes/no/on/off/1/0。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.218-changed-9",
+        "2.1.218-added-3"
+      ],
+      "version": "2.1.218"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "997ebefd442404996f643b011d40cf0cbc5a3cf29058c710daf7debe3714ebc5"
+}

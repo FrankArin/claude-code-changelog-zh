@@ -1,0 +1,312 @@
+{
+  "schema_version": 1,
+  "version": "2.1.196",
+  "date": "2026-06-29",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "bea26249bb91c29810e63a78ed1c47fa257c7e3631985796350ad83070955dc0",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:35:14+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.196-added-1",
+          "en": "Added support for organization default models — admins set it in the org console; it shows as \"Org default\" (or \"Role default\") in `/model` when you haven't picked one yourself",
+          "zh": "新增组织默认模型支持——管理员在组织控制台中设置；当你尚未自行选择模型时，`/model` 中会显示为 \"Org default\"（或 \"Role default\"）",
+          "hash": "db71ad1889087876f1b71cc5cdd04329a40373cd8cc3ee31dbfe7f67f90f767e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.196-added-2",
+          "en": "Added readable default names for sessions at start, making them easier to identify and message",
+          "zh": "新增 session 启动时的可读默认名称，便于识别和发消息",
+          "hash": "89e54088ef40f2bcc0386879cc96d44acf24c6b6dae040368b0618ea97fe93a9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.196-added-3",
+          "en": "Added clickable file attachments in chat — Cmd/Ctrl-click reveals the file in Finder/Explorer",
+          "zh": "新增聊天中可点击的文件附件——Cmd/Ctrl-点击可在 Finder/资源管理器中显示该文件",
+          "hash": "c94368aff68e6ccd50e4642fecc269f3f336196e0b65b89471cbe4f37120cb13",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.196-changed-4",
+          "en": "Security: `claude mcp list`/`get` no longer spawn `.mcp.json` servers that a repo self-approved via a committed `.claude/settings.json`; untrusted workspaces show `⏸ Pending approval`",
+          "zh": "安全：`claude mcp list`/`get` 不再启动由仓库通过提交的 `.claude/settings.json` 自行批准的 `.mcp.json` 服务器；不受信任的工作区会显示 `⏸ Pending approval`",
+          "hash": "2060d0722f0aba227b399579322e2267626b145428550e15b549e105c07a66a6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.196-changed-5",
+          "en": "Reduced per-frame rendering work in the terminal UI by skipping no-op subtree walks during streaming",
+          "zh": "通过跳过流式传输期间的空操作子树遍历，减少终端 UI 中每帧的渲染开销",
+          "hash": "5d68f6805cf16f59fedc12f7afe31cadf47ac2ffbdc63945879a132b926fdf1a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.196-changed-6",
+          "en": "The streaming idle watchdog is now on by default for all providers — it aborts and retries when a response stream produces no events for 5 minutes. Set `CLAUDE_ENABLE_STREAM_WATCHDOG=0` to disable.",
+          "zh": "流式空闲看门狗现对所有提供商默认开启——当响应流 5 分钟内未产生任何事件时，会中止并重试。设置 `CLAUDE_ENABLE_STREAM_WATCHDOG=0` 可禁用。",
+          "hash": "40c20221c25f9585a24b5f7c04c7f303edeb3a9b709fbfbb67653cb93725af78",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.196-changed-7",
+          "en": "Remote Control is now disabled when `ANTHROPIC_BASE_URL` points at a non-Anthropic host, matching the existing behavior under `CLAUDE_CODE_USE_BEDROCK`/`_VERTEX`/`_FOUNDRY`",
+          "zh": "当 `ANTHROPIC_BASE_URL` 指向非 Anthropic 主机时，远程控制现被禁用，与 `CLAUDE_CODE_USE_BEDROCK`/`_VERTEX`/`_FOUNDRY` 下的现有行为一致",
+          "hash": "40be88c1f3c23fe04f8afed94b2b401bf078a8e77b3ae8d17a0e063dd2b9f8ab",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.196-changed-8",
+          "en": "Changed opening the agents view from a foreground session to require a single `←` press instead of two, matching the behavior in background sessions",
+          "zh": "变更：从前台 session 打开 agents 视图现在只需按一次 `←` 而非两次，与后台 session 中的行为一致",
+          "hash": "255acf00b20a34aeeaab78abf736d2d2e7959be66ef4ef73f7e84b266a788633",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.196-improvements-9",
+          "en": "Improved background session reliability: long-running commands and workflows now survive the session's process being stopped, restarted, or updated — including on Windows, where background shells are handed off instead of being killed",
+          "zh": "改进后台 session 可靠性：长时间运行的命令和工作流现在能在 session 进程被停止、重启或更新后继续存活——包括在 Windows 上，后台 shell 会被移交而非被终止",
+          "hash": "f89f0cffd3031f9a60e55f6ddb9a04084bdeabe0da58dee2888ebee5049ce7a6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.196-improvements-10",
+          "en": "Improved background agents: workers killed by a daemon restart are now automatically resumed from where they left off the next time the agents view opens",
+          "zh": "改进后台 agents：因守护进程重启而被终止的 worker 现在会在下次打开 agents 视图时自动从断点恢复",
+          "hash": "f0ecfffeabb1465affae3ea2e08445efd9a8dcb162251118d58075761e3d9fb4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.196-improvements-11",
+          "en": "Improved `/code-review` workflow: merged five cleanup finders into one, cutting token usage by roughly 25%",
+          "zh": "改进 `/code-review` 工作流：将五个清理查找器合并为一个，token 用量减少约 25%",
+          "hash": "c2366bc11d40eaf361998a451d17e8261f956f3c7fcd518ce140a00b13ecc497",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "16 bug fixes",
+      "heading_zh": "16 项修复",
+      "items": [
+        {
+          "id": "2.1.196-fixes-12",
+          "en": "Fixed waking a background job permanently deleting its conversation and re-running the original prompt when the transcript probe misread a real transcript; the file is now set aside, never deleted",
+          "zh": "修复：当 transcript 探测误读真实 transcript 时，唤醒后台任务会永久删除其对话并重新运行原始 prompt；该文件现在会被搁置，绝不删除",
+          "hash": "bb7bf7bd8c3f48f816a0954df12eabe62eb8fc38b71001f53c9774819127e2ee",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.196-fixes-13",
+          "en": "Fixed the rate-limit warning flickering off and rate-limit telemetry being over-counted when multiple parallel requests were in flight at the moment a usage limit was hit",
+          "zh": "修复：当命中用量限制的瞬间有多个并行请求在途时，速率限制警告闪烁消失以及速率限制遥测被多计的问题",
+          "hash": "3936f0ffe1d0a4398f0abb159654c045eaa15d8c4eef887615cbab31c688c69c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.196-fixes-14",
+          "en": "Fixed duplicate recap lines after a background session's turn: a schema-rejected StructuredOutput attempt no longer renders alongside its retry",
+          "zh": "修复后台 session 回合结束后出现重复摘要行的问题：被 schema 拒绝的 StructuredOutput 尝试不再与其重试一同渲染",
+          "hash": "36ac1da01ddd16058075343335166b8d1256be65c4ae1fa23df17abb05dc9af6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.196-fixes-15",
+          "en": "Fixed PowerShell `git diff`/`git grep`, `egrep`/`fgrep`, and quoted search patterns containing `|` being reported as failures when they exit 1, matching Bash behavior",
+          "zh": "修复 PowerShell 中 `git diff`/`git grep`、`egrep`/`fgrep` 以及包含 `|` 的带引号搜索模式在退出码为 1 时被报告为失败的问题，与 Bash 行为保持一致",
+          "hash": "660b7f9cd309830288f36ca4abe4278014739f4450b4434818d9bb74374213ab",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.196-fixes-16",
+          "en": "Fixed multiple `claude agents` side panel issues: keyboard focus getting stuck when opening an agent, background jobs losing their subagent types on every open, and sessions showing incorrect status while actively running",
+          "zh": "修复 `claude agents` 侧边栏的多个问题：打开 agent 时键盘焦点卡住、后台任务每次打开时丢失其 subagent 类型，以及 session 在活跃运行时显示错误状态",
+          "hash": "72218300f02a9835defe721fabefa3b021095e6ff574341b45e4e1c943de1b29",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.196-fixes-17",
+          "en": "Fixed `claude agents --dangerously-skip-permissions` silently falling back to auto mode instead of showing the bypass disclaimer and applying bypass mode to spawned agents",
+          "zh": "修复 `claude agents --dangerously-skip-permissions` 静默回退到自动模式的问题，现在会显示绕过免责声明并对生成的 agents 应用绕过模式",
+          "hash": "d1805cdee110cea5d2f04e670ecaf78c29feef46046fa66a948d2d361f95d41c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.196-fixes-18",
+          "en": "Fixed mid-turn crash recovery for Remote sessions — sessions interrupted by a server restart now auto-resume on the next worker",
+          "zh": "修复 Remote session 的回合中途崩溃恢复——被服务器重启中断的 session 现在会在下一个 worker 上自动恢复",
+          "hash": "00d86f970a2f521e85a11f51670dcdf01092406945efb6ddbeb80a97520b7244",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.196-fixes-19",
+          "en": "Fixed sessions moved with `/cd` reappearing in the old directory's resume list after a non-graceful exit when the old path contained special characters",
+          "zh": "修复：当旧路径包含特殊字符时，通过 `/cd` 移动的 session 在非正常退出后会重新出现在旧目录的恢复列表中",
+          "hash": "469405d5ad407416caf48edb1ee01f29c5680a46b02e0491c4c5b7332b619895",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.196-fixes-20",
+          "en": "Fixed `claude plugin validate` skipping local plugins whose source is \".\" and stopping after the first error class",
+          "zh": "修复 `claude plugin validate` 跳过源为 \".\" 的本地 plugins 以及在遇到第一类错误后即停止的问题",
+          "hash": "d3cb3e7925e518c3583c9a77bb4e067d15e5755f22ad81ac8530e622b58ff9ea",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.196-fixes-21",
+          "en": "Fixed Esc Esc at an idle prompt not opening the rewind menu (regression); use Ctrl+C or Ctrl+X Ctrl+K to stop background agents",
+          "zh": "修复了在空闲提示符下按 Esc Esc 无法打开回退菜单的问题（回归）；请使用 Ctrl+C 或 Ctrl+X Ctrl+K 停止后台 agent",
+          "hash": "00ce3aa2b720a165ba0f57611d609c9e7df4df3f381738ca138aa54e56b86178",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.196-fixes-22",
+          "en": "Fixed MCP OAuth requesting the authorization server's full `scopes_supported` catalog when no scope is specified, causing `invalid_scope` failures on GitLab self-hosted and other enterprise IdPs",
+          "zh": "修复了 MCP OAuth 在未指定 scope 时请求授权服务器的完整 `scopes_supported` 目录，导致 GitLab 自托管及其他企业 IdP 上出现 `invalid_scope` 失败的问题",
+          "hash": "2cbb82665353e0c28aa843299670bc299c975888fb8de8d05c58c2bcef56614e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.196-fixes-23",
+          "en": "Fixed `/context` showing 0 tokens for all tool groups on Bedrock",
+          "zh": "修复了 `/context` 在 Bedrock 上将所有工具组显示为 0 tokens 的问题",
+          "hash": "abee213ad102440d219fc8df29d1dc70a37ea2602e67850c2cb77cd4d57164a6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.196-fixes-24",
+          "en": "Fixed `/deep-research` misreporting verifier failures as \"all claims refuted\" instead of `unverified`",
+          "zh": "修复了 `/deep-research` 将验证器失败误报为“所有声明均被驳斥”而非 `unverified` 的问题",
+          "hash": "881eb0d2391b3dc96dcdaa5dddb90061dd6ac07e18505efb2d05e28376059f5f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.196-fixes-25",
+          "en": "Fixed plugin dependency version pins not being honored when the marketplace was added as a local folder path backed by a git repo",
+          "zh": "修复了当 marketplace 以由 git 仓库支持的本地文件夹路径添加时，plugin 依赖版本固定未被遵循的问题",
+          "hash": "735694cdd567016ba146345b51b7b83bef79e776fe90e0855a1c691bcb51fea0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.196-fixes-26",
+          "en": "Fixed `claude agents` session status: completed rows no longer flip between \"Done\" and \"Needs your input\", stalled agents are now labeled \"Needs attention\", and results that mention a PR show a clickable link",
+          "zh": "修复了 `claude agents` 的 session 状态：已完成的行不再在“Done”和“Needs your input”之间来回切换，停滞的 agent 现在标记为“Needs attention”，提及 PR 的结果会显示可点击链接",
+          "hash": "67016d87d597a63de303d15a61b1ec3e63cab10dbdab1c3115ac2e234b733d54",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.196-fixes-27",
+          "en": "Fixed voice dictation swallowing spaces and spuriously starting a recording during very fast typing when voice mode is enabled",
+          "zh": "修复了启用语音模式时，语音听写吞掉空格以及在极快输入时误触发录音的问题",
+          "hash": "86c4d1d9dc5e30de8931a1502a2748b5893a6ebb951f8f90bdd6893091474d43",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增组织默认模型与文件附件，强化 MCP 安全，修复后台任务与 agents 多项问题。",
+    "highlights": [
+      {
+        "title": "组织默认模型",
+        "category": "新功能",
+        "detail": "管理员可在组织控制台设置默认模型，未自行选择时 /model 中显示为 Org default 或 Role default。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/model",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.196-added-1"
+        ]
+      },
+      {
+        "title": "MCP 列表安全收紧",
+        "category": "安全",
+        "detail": "claude mcp list/get 不再启动由仓库提交的 .claude/settings.json 自行批准的 .mcp.json 服务器，不受信任工作区显示待批准。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude mcp list",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.196-changed-4"
+        ]
+      },
+      {
+        "title": "流式看门狗默认开启",
+        "category": "改进",
+        "detail": "所有提供商默认启用，响应流 5 分钟无事件会中止并重试；如需关闭可设置环境变量。",
+        "action": "若依赖长时间静默的流式响应，可设置 CLAUDE_ENABLE_STREAM_WATCHDOG=0 禁用看门狗。",
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_ENABLE_STREAM_WATCHDOG=0",
+          "caption": "禁用流式空闲看门狗"
+        },
+        "item_ids": [
+          "2.1.196-changed-6"
+        ]
+      },
+      {
+        "title": "后台任务更可靠",
+        "category": "改进",
+        "detail": "长时间运行的命令和工作流在 session 进程停止、重启或更新后仍能存活，Windows 上后台 shell 改为移交；被守护进程重启终止的 worker 会自动恢复。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.196-improvements-9",
+          "2.1.196-improvements-10"
+        ]
+      },
+      {
+        "title": "修复后台对话被删",
+        "category": "修复",
+        "detail": "唤醒后台任务时若 transcript 探测误读真实文件，曾会永久删除对话并重跑原始 prompt；现在该文件会被搁置而非删除。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.196-fixes-12"
+        ]
+      },
+      {
+        "title": "修复 MCP OAuth 范围",
+        "category": "修复",
+        "detail": "未指定 scope 时不再请求完整 scopes_supported 目录，解决 GitLab 自托管及企业 IdP 上的 invalid_scope 失败。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.196-fixes-22"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

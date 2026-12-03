@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "version": "2.1.217",
+  "date": "2026-07-21",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "801c481e970ecf6a6a5bb29d6fbca37c6c9b8d2f53236839f31905b7d7ea9603",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:31:46+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.217-added-1",
+          "en": "Added emoji shortcode autocomplete in the prompt input: type `:heart:` to insert ❤️, or `:hea` for suggestions — disable with the `emojiCompletionEnabled` setting",
+          "zh": "在 prompt 输入框中新增 emoji 短代码自动补全：输入 `:heart:` 可插入 ❤️，输入 `:hea` 可显示建议——可通过 `emojiCompletionEnabled` 设置禁用",
+          "hash": "8e991bfdde5cd1717cf761c12f6e6882818b152b3fe310933ad60a870ba8802a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.217-added-2",
+          "en": "Added warnings when transcript writes are failing (e.g. disk full) or when session saving is off due to an inherited environment variable, instead of losing transcripts silently",
+          "zh": "新增警告：当对话记录写入失败（例如磁盘已满），或因继承的环境变量导致 session 保存被关闭时，会给出警告，而不是静默丢失对话记录",
+          "hash": "92e58650da850c2c5c685c4b576851446116bb2f2405336ca6c04411a65f88d6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.217-added-3",
+          "en": "Added a cap on concurrently-running subagents (default 20, override with `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`) so one message can't fan out unbounded background agents",
+          "zh": "新增同时运行的 subagent 数量上限（默认 20，可通过 `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` 覆盖），避免一条消息无限制地派生后台 agent",
+          "hash": "2b47a2a5b56e89a406c93468050df54e55cb08fe66032957abca26a463aed75b",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.217-changed-4",
+          "en": "Changed the login-expiry warning to appear 3 days before expiry instead of 5",
+          "zh": "变更登录过期警告的显示时间，从过期前 5 天改为过期前 3 天",
+          "hash": "7597cb01294e01cdb519abf3f9e2aa071428af67af2172e7475e74d27704a2b8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.217-changed-5",
+          "en": "Capped the frontend-design plugin suggestion tip at 3 lifetime impressions instead of repeating indefinitely",
+          "zh": "将 frontend-design plugin 建议提示限制为终身最多展示 3 次，不再无限重复",
+          "hash": "fa94ffd483cacd4e9621cb3fbffd5321a9eca563cdba7144d261a9bfcb9e8561",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.217-changed-6",
+          "en": "Changed subagents to no longer spawn nested subagents by default; set `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` to allow deeper nesting",
+          "zh": "变更 subagent 的默认行为：不再默认派生子级 subagent；可设置 `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` 以允许更深的嵌套",
+          "hash": "4de0645931255315ee461684b87467a6e9109cce225e4ac25b094c3d1cc959e6",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.217-improvements-7",
+          "en": "Improved footer PR badge links to be clickable hyperlinks even when terminal support can't be detected (e.g. over ssh/tmux); set `FORCE_HYPERLINK=0` to opt out",
+          "zh": "改进页脚 PR 徽章链接：即使无法检测到终端支持（例如通过 ssh/tmux），也可作为可点击的超链接；设置 `FORCE_HYPERLINK=0` 可退出此行为",
+          "hash": "a33a79d887bb7aa27ce3a64af698467b470c66116e7171a9d8f9727ec7e411b2",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "13 bug fixes",
+      "heading_zh": "13 项修复",
+      "items": [
+        {
+          "id": "2.1.217-fixes-8",
+          "en": "Fixed a memory leak where truncated MCP tool outputs kept the full untruncated result in memory for the rest of the session",
+          "zh": "修复内存泄漏：被截断的 MCP 工具输出会在 session 剩余时间内一直将未截断的完整结果保留在内存中",
+          "hash": "7b07cfc4c1964c068c4f5fcf2829189c61079df98b3fb97a959aaada9b2668a1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.217-fixes-9",
+          "en": "Fixed Windows auto-update failures that could leave `claude.exe` missing; failed updates now restore the preserved executable automatically",
+          "zh": "修复 Windows 自动更新失败可能导致 `claude.exe` 缺失的问题；更新失败时现在会自动恢复保留的可执行文件",
+          "hash": "6c1216eb14de8b8194f5bd21aac3064e4fb7b8b58772df223c14c815b967e2a8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.217-fixes-10",
+          "en": "Fixed background session isolation not canonicalizing symlinked working directories, which could let sessions escape their workspace folder",
+          "zh": "修复后台 session 隔离未规范化符号链接的工作目录的问题，该问题可能导致 session 逃出其工作区文件夹",
+          "hash": "914d3cf89669ea217271b5b0d811d6d0989a1ee3d60ec3def9609a74ff7ea295",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.217-fixes-11",
+          "en": "Fixed auto-compact never triggering for Claude Opus 4.8 on Bedrock and `/compact` failing once over the limit",
+          "zh": "修复 Bedrock 上的 Claude Opus 4.8 从不触发自动上下文压缩，以及超出限制后 `/compact` 失败的问题",
+          "hash": "5aade80935e95c7f42141a1f4f36d6e5593509e08c9e12cb82d0d042a8df10a4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.217-fixes-12",
+          "en": "Fixed corporate mTLS, TLS-verify, OAuth scope, and proxy settings being ignored in Claude Desktop sessions",
+          "zh": "修复 Claude Desktop session 中企业 mTLS、TLS 校验、OAuth scope 和代理设置被忽略的问题",
+          "hash": "94f381078e399f2f0ac84af7a25341436e40718c830cdfc8d730de9a4cafc628",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.217-fixes-13",
+          "en": "Fixed screen reader mode's startup announcement being cut off by the first prompt render, and the thinking status row re-rendering every few seconds to update elapsed time and token counts",
+          "zh": "修复屏幕阅读器模式的启动播报被首次 prompt 渲染截断的问题，以及思考状态行每隔几秒重新渲染以更新已用时间和 token 数的问题",
+          "hash": "92688cb3be9d868366ed88bf1256373cb471f0cc15c29899ca6a6c1b15b8a3d7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.217-fixes-14",
+          "en": "Fixed managed settings that set `OTEL_EXPORTER_OTLP_ENDPOINT` not governing all signals — lower-scope signal-specific overrides no longer redirect telemetry away from the managed endpoint",
+          "zh": "修复设置 `OTEL_EXPORTER_OTLP_ENDPOINT` 的托管设置未能管控所有信号的问题——较低作用域的按信号覆盖不再将遥测重定向到托管端点之外",
+          "hash": "8e6be7555a96b6c4d1c88eba4660f0a3a74f9555769f5a6950fb9b81c07fff95",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.217-fixes-15",
+          "en": "Fixed `--resume`/`--continue` and `/resume` failing with a TypeError when a transcript has a malformed attachment entry",
+          "zh": "修复当对话记录中存在格式错误的附件条目时，`--resume`/`--continue` 和 `/resume` 因 TypeError 失败的问题",
+          "hash": "4fd0283ec39bb52b279140a3405b1b9eddefece5614f59542fa66b4867e4073b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.217-fixes-16",
+          "en": "Fixed Remote Control sessions not showing a pending permission prompt or dialog to viewers that connected after it appeared",
+          "zh": "修复 Remote Control session 不向在其出现之后才连接的查看者显示待处理的权限提示或对话框的问题",
+          "hash": "8602fffddeabee9d803b1d6b3bad076ebd773ef7b717da953cc513238487cd92",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.217-fixes-17",
+          "en": "Fixed background shells sometimes becoming impossible to stop after a session is sent to the background (`/background` or `←`) or when the session exits on a heavily loaded machine, most visible on Windows",
+          "zh": "修复在 session 被转入后台（`/background` 或 `←`）后，或在机器负载很高时 session 退出后，后台 shell 有时无法停止的问题，该问题在 Windows 上最为明显",
+          "hash": "1033db0d138fde29c7eb8a337463160277740d2348187193cddc8fa24a46af8b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.217-fixes-18",
+          "en": "Fixed a `CLAUDE.md` or `SKILL.md` paths frontmatter value with many brace groups OOM-killing or stalling the CLI at startup — brace expansion is now budget-bounded",
+          "zh": "修复 `CLAUDE.md` 或 `SKILL.md` 的 paths frontmatter 值包含大量花括号组时导致 CLI 在启动时被 OOM 杀死或卡住的问题——花括号展开现在有预算上限",
+          "hash": "38b2405dc774d67a9f548965f031f5ef4f1c7502a81f91c3019a9e2cc2a75c3b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.217-fixes-19",
+          "en": "Fixed the transcript preview sitting flush against the input area when attaching to a starting background session; it now leaves the same one-line gap as the live layout, so the transcript no longer shifts when the session takes over",
+          "zh": "修复在连接到正在启动的后台 session 时，对话记录预览紧贴输入区域的问题；现在它与实时布局保持相同的一行间距，因此 session 接管时对话记录不再发生位移",
+          "hash": "8efabff3a642011f5d6d843c107c6ffc6b9fbe51f89e913fb3c66fc1b91798eb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.217-fixes-20",
+          "en": "Fixed `--max-budget-usd` not stopping background subagents: once the cap is reached, new spawns are denied and running background agents are halted",
+          "zh": "修复 `--max-budget-usd` 无法停止后台 subagent 的问题：达到上限后，新的派生会被拒绝，正在运行的后台 agent 会被中止",
+          "hash": "adb93088507d967fab96b2c95867110c2f971525c6aa3cc4f7b31f2bfb5d8d43",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 emoji 补全与 subagent 并发上限，默认不再派生子级 subagent，并修复多项内存与稳定性问题。",
+    "highlights": [
+      {
+        "title": "输入框支持 emoji 补全",
+        "category": "新功能",
+        "detail": "在 prompt 输入框中输入 :heart: 可插入 ❤️，输入 :hea 会显示建议；可通过 emojiCompletionEnabled 设置禁用。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.217-added-1"
+        ]
+      },
+      {
+        "title": "subagent 并发与嵌套限制",
+        "category": "改进",
+        "detail": "同时运行的 subagent 默认上限为 20，可避免一条消息无限制派生后台 agent；默认不再派生子级 subagent，需设置环境变量才允许更深嵌套。",
+        "action": "如需更深的 subagent 嵌套，请设置 CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH；如需调整并发上限，请设置 CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS。",
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.217-added-3",
+          "2.1.217-changed-6"
+        ]
+      },
+      {
+        "title": "对话记录写入失败告警",
+        "category": "改进",
+        "detail": "磁盘已满或环境变量导致 session 保存被关闭时，现在会给出警告，而不是静默丢失对话记录。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.217-added-2"
+        ]
+      },
+      {
+        "title": "修复 MCP 输出内存泄漏",
+        "category": "修复",
+        "detail": "被截断的 MCP 工具输出不再在 session 剩余时间内一直保留完整结果，从而降低长时间会话的内存占用。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.217-fixes-8"
+        ]
+      },
+      {
+        "title": "修复 Windows 更新与后台隔离",
+        "category": "修复",
+        "detail": "Windows 自动更新失败不再导致 claude.exe 缺失，失败时会恢复保留的可执行文件；后台 session 隔离现在会规范化符号链接的工作目录，避免 session 逃出工作区。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.217-fixes-9",
+          "2.1.217-fixes-10"
+        ]
+      },
+      {
+        "title": "修复启动卡死与恢复失败",
+        "category": "修复",
+        "detail": "CLAUDE.md 或 SKILL.md 的 paths frontmatter 含大量花括号组时不再导致启动 OOM 或卡住；对话记录含格式错误附件时 --resume/--continue 与 /resume 不再报 TypeError。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/resume",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.217-fixes-18",
+          "2.1.217-fixes-15"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

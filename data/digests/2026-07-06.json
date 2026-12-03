@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-06",
+  "versions": [
+    "2.1.202"
+  ],
+  "tldr": "新增动态工作流规模设置与 OTel 工作流属性，/review 恢复快速单遍审查，修复多项崩溃与远程控制问题。",
+  "highlights": [
+    {
+      "title": "新增动态工作流规模设置",
+      "category": "新功能",
+      "detail": "在 /config 中可设置 Claude 通常将动态工作流扩展到多大（小/中/大 agent 数量），仅为建议性指引，不强制限制。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/config",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.202-added-1"
+      ],
+      "version": "2.1.202"
+    },
+    {
+      "title": "工作流遥测新增 OTel 属性",
+      "category": "新功能",
+      "detail": "工作流派生的 agent 遥测带上 workflow.run_id 与 workflow.name，可从 OTel 数据重建某次工作流运行的活动。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.202-added-2"
+      ],
+      "version": "2.1.202"
+    },
+    {
+      "title": "/review 恢复快速单遍审查",
+      "category": "改进",
+      "detail": "/review <pr> 改回快速单遍审查；需要按指定投入级别做多 agent 审查时改用 /code-review <level> <pr#>。",
+      "action": "如需多 agent 深度审查，请改用 /code-review <level> <pr#>",
+      "example": {
+        "lang": "bash",
+        "code": "/review <pr>",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.202-changed-3"
+      ],
+      "version": "2.1.202"
+    },
+    {
+      "title": "修复远程控制命令与附件丢失",
+      "category": "修复",
+      "detail": "修复移动端/网页版发送到交互式 session 的命令报 Unknown command，以及无说明文字的图片和文件被静默丢弃的问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.202-fixes-9",
+        "2.1.202-fixes-10"
+      ],
+      "version": "2.1.202"
+    },
+    {
+      "title": "修复历史搜索与 session 问题",
+      "category": "修复",
+      "detail": "修复内联 Ctrl+R 历史搜索在扫描中接受或取消导致的崩溃，以及后台 session 的 /rename 在任务重启后被还原的问题。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/rename",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.202-fixes-6",
+        "2.1.202-fixes-7"
+      ],
+      "version": "2.1.202"
+    },
+    {
+      "title": "安装更新支持断线重试",
+      "category": "修复",
+      "detail": "代理或网络在下载中途断开时，安装程序和更新程序不再立即报 aborted，瞬时中断会自动重试。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.202-fixes-17"
+      ],
+      "version": "2.1.202"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "1d1d342c4df548d33f4ae2922f6493bebcac5310f432896d83a70903d074a78d"
+}

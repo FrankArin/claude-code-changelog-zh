@@ -1,0 +1,321 @@
+{
+  "schema_version": 1,
+  "version": "2.1.206",
+  "date": "2026-07-09",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "3223611191d7125d1ded1a58f7c4822c32ef8f15137d3942c997ab48940ed9f6",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:33:51+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.206-added-1",
+          "en": "Added directory path suggestions to `/cd`, matching `/add-dir` behavior",
+          "zh": "为 `/cd` 新增目录路径建议，与 `/add-dir` 行为一致",
+          "hash": "791a71a4e92f3eb4503ee5ebeb3cf6da99500126c3633f138281b52f59e3cb04",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.206-added-2",
+          "en": "Added a `/doctor` check that proposes trimming checked-in `CLAUDE.md` files by cutting content Claude could derive from the codebase",
+          "zh": "新增 `/doctor` 检查，建议精简已提交的 `CLAUDE.md` 文件，删去 Claude 可从代码库推导出的内容",
+          "hash": "4eec566a6c458f8c71055d350ec928dae6cfc03572d9d5242d8e862587699d53",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.206-changed-3",
+          "en": "`/commit-push-pr` now auto-allows `git push` to the repo's configured push remote (`remote.pushDefault`, or the sole remote when only one is configured) in addition to `origin`",
+          "zh": "`/commit-push-pr` 现在除 `origin` 外，还会自动允许 `git push` 推送到仓库配置的推送远程（`remote.pushDefault`，或仅配置了一个远程时的该远程）",
+          "hash": "f522a0cbd39f1432cc671911758a507a2432a3e2c5b1de450b00f8cf0adc9b89",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.206-changed-4",
+          "en": "Gateway: `/login` now supports Anthropic-operated public gateway endpoints",
+          "zh": "网关：`/login` 现在支持 Anthropic 运营的公共网关端点",
+          "hash": "f4a4ad0e282a0727ca856d0298ea14a055b5f1cafa36929f79a1022b92db28d4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.206-changed-5",
+          "en": "`EnterWorktree` now asks for confirmation before entering a git worktree outside the project's `.claude/worktrees/` directory",
+          "zh": "`EnterWorktree` 现在在进入项目 `.claude/worktrees/` 目录之外的 git worktree 前会请求确认",
+          "hash": "810868d5682b6248f7cc01ea56e5fc2d167efcc5e2c2b46c7293110aacfdb94d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.206-changed-6",
+          "en": "Background agents now upgrade to a new version in the background right after a Claude Code update, instead of paying a slow stale-session upgrade when you attach",
+          "zh": "后台 agent 现在会在 Claude Code 更新后立即在后台升级到新版本，而不再在附加时承受缓慢的过期 session 升级",
+          "hash": "3b6cf7785f5c2bf25a242e1d71e421339fe3d469f5a724be0d78c5e2e1f28b17",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.206-changed-7",
+          "en": "Changed agents view: Ctrl+X now permanently removes a completed session, and sessions no longer render twice; deleted background jobs stay deleted",
+          "zh": "变更 agents 视图：Ctrl+X 现在会永久移除已完成的 session，session 不再重复渲染；已删除的后台任务保持删除状态",
+          "hash": "6032c291eaab86727f69adf5291f6ec29311eadb4e0655a0968baf352ce60587",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.206-improvements-8",
+          "en": "Improved `/code-review` findings quality on claude-opus-4-8 across all effort levels",
+          "zh": "改进 `/code-review` 在 claude-opus-4-8 上各 effort 级别的发现质量",
+          "hash": "9358dc726bc77c4a48665985f99c6d9cd10ed8819ad3b2430ca8ae43972d2aa6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.206-improvements-9",
+          "en": "Improved agents view: status column now uses full terminal width instead of truncating at 64 characters",
+          "zh": "改进 agents 视图：状态列现在使用终端完整宽度，不再在 64 个字符处截断",
+          "hash": "0e5fc4ac5ea13d1f2a91cd8fdf19f7f0b0a84e21ff2ade7b8564d78f2c46270b",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "18 bug fixes",
+      "heading_zh": "18 项修复",
+      "items": [
+        {
+          "id": "2.1.206-fixes-10",
+          "en": "Fixed an expired login failing every model with a misleading \"There's an issue with the selected model\" error instead of prompting to run `/login`",
+          "zh": "修复登录过期时所有模型都报出误导性的“There's an issue with the selected model”错误，而不是提示运行 `/login`",
+          "hash": "f7a5386483b897f73685d9475dc2aa3705607e8fbf58a0006d3f76463e2d799f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.206-fixes-11",
+          "en": "Fixed `claude --resume` and `--continue` not responding to keyboard input on startup",
+          "zh": "修复 `claude --resume` 和 `--continue` 在启动时不响应键盘输入",
+          "hash": "f4d6e2d33d359767dfb8b4bb9c334b5008eb3f3185906c1e1ce4e0b44b2c66e6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.206-fixes-12",
+          "en": "Fixed MCP servers configured via `--mcp-config` or `.mcp.json` ignoring a per-server `request_timeout_ms`, which caused long-running MCP tool calls to time out at the 60s default in fresh sessions",
+          "zh": "修复通过 `--mcp-config` 或 `.mcp.json` 配置的 MCP 服务器忽略每个服务器的 `request_timeout_ms`，导致新 session 中长时间运行的 MCP 工具调用在默认 60 秒时超时",
+          "hash": "0a6c2b3897280ed069b7d0ac876756758297d9854e8a86ed897b77cefcb233bc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.206-fixes-13",
+          "en": "Fixed `CLAUDE_CODE_EXTRA_BODY` being silently ignored by `claude agents` / `--bg` background workers; the shell-exported override now follows the dispatching session",
+          "zh": "修复 `CLAUDE_CODE_EXTRA_BODY` 被 `claude agents` / `--bg` 后台 worker 静默忽略；shell 导出的覆盖值现在会跟随发起调度的 session",
+          "hash": "fb39d5e65367228189d4715c26db65f227d38ddc52a233e9547f77f4da3239e0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.206-fixes-14",
+          "en": "Fixed OAuth MCP servers requiring manual re-authentication after a single failed token refresh",
+          "zh": "修复 OAuth MCP 服务器在单次 token 刷新失败后需要手动重新认证",
+          "hash": "041a2b51cdedf9d7fda9d1a39b30d1c5ee341b66a3a639b7151394e4e5dc26b9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.206-fixes-15",
+          "en": "Fixed `--permission-prompt-tool` pointing at an MCP server crashing with \"MCP tool not found\" on cold start before the server finishes connecting",
+          "zh": "修复 `--permission-prompt-tool` 指向 MCP 服务器时，在冷启动阶段服务器尚未连接完成就崩溃并报“MCP tool not found”",
+          "hash": "8cbcdb47b704a718769dd5e9cc8deab47b9fcfcb8be05fdbfbe7f75518d9f447",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.206-fixes-16",
+          "en": "Fixed `/model` picker rows printing a price for a different model than the row named, and stopped quoting first-party list prices on providers that don't bill them",
+          "zh": "修复 `/model` 选择器各行显示的价格与所标模型不符，并停止在不对其计费的提供商上引用第一方标价",
+          "hash": "fe8ed40319d7b2105b693b89bac13aac255d211c3400bef3f1762d6f7a0582dc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.206-fixes-17",
+          "en": "Fixed server-provided model rows being misplaced in the `/model` picker when an entitlement or allowlist restriction drops the row they were positioned against",
+          "zh": "修复当授权或允许列表限制移除了某行所依据的行时，服务器提供的模型行在 `/model` 选择器中被放错位置",
+          "hash": "90c9bf02edcc12907c13408fc3821091a92e32f38fd1e1467128f7475ea13e24",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.206-fixes-18",
+          "en": "Fixed desktop sessions getting stuck showing \"running\" after a slash command was sent mid-turn",
+          "zh": "修复桌面 session 在回合中途发送斜杠命令后卡在显示“running”状态",
+          "hash": "2f933e1baf47f152f65cf4fcfe33ad1d18a2cc7a6acea1b1c02e4dd51aacb789",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.206-fixes-19",
+          "en": "Fixed keyboard input being ignored in the agents view when a setup prompt appeared before a bare `claude --resume` on Windows",
+          "zh": "修复 Windows 上在裸 `claude --resume` 之前出现设置提示时，agents 视图忽略键盘输入",
+          "hash": "b78a15aedc6d79771b162408c1ea50e93b746e0ff695f6ec80821ec3a7de1b48",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.206-fixes-20",
+          "en": "Fixed `claude rm` leaving the removed job in the daemon roster, causing the row to reappear in `claude agents`",
+          "zh": "修复 `claude rm` 将已移除的任务留在守护进程名册中，导致该行在 `claude agents` 中重新出现",
+          "hash": "dcb9d2457ee18f78efad4e2fabdcbff0dc838704afdae1e8fad259c0508e4ee8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.206-fixes-21",
+          "en": "Fixed `/remote-control` showing \"Unknown command\" when logged out — it now explains how to sign in",
+          "zh": "修复登出状态下 `/remote-control` 显示“Unknown command”的问题——现在会说明如何登录",
+          "hash": "fd13cd2db6af071ef151aee98a4d7ab3be885fbd4684f993e1d156a558b580a8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.206-fixes-22",
+          "en": "Fixed left arrow not stepping back out of a phase or agent in the workflow detail view",
+          "zh": "修复在工作流详情视图中按左箭头无法退回上一阶段或 agent 的问题",
+          "hash": "7e1415887fd4b93f02defb3ca79c8be96850e1d2856f28bc5f37dafd8c141290",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.206-fixes-23",
+          "en": "Fixed `/status` listing the same broken-install warning twice",
+          "zh": "修复 `/status` 重复列出同一条安装损坏警告的问题",
+          "hash": "2a4a173339058700da232d890ed49b43940eefdf0d47b3033f444c11a89a82c7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.206-fixes-24",
+          "en": "Fixed false \"disused plugin\" tips and skewed disuse telemetry for LSP plugins",
+          "zh": "修复 LSP plugin 误报“disused plugin”提示以及停用遥测数据偏差的问题",
+          "hash": "a60bca59862ef021f5c890437d923bb4fc6fd420d0c8661ee813cc2c8c81ad76",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.206-fixes-25",
+          "en": "Fixed `/doctor`'s update check to compare Homebrew installs against their cask's channel instead of the settings channel",
+          "zh": "修复 `/doctor` 的更新检查：Homebrew 安装改为对比其 cask 的频道，而非设置中的频道",
+          "hash": "a712e4c9aeb0f9b301c0d516b5b97fb2276471a75a4c066d197e556193d5af4e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.206-fixes-26",
+          "en": "Fixed the fullscreen jump-to-bottom pill suggesting Ctrl+End on macOS, not showing rebound chords, and wrapping over the transcript",
+          "zh": "修复全屏模式下跳到底部提示条的问题：在 macOS 上错误提示 Ctrl+End、不显示重新绑定的快捷键，以及覆盖在对话记录之上",
+          "hash": "21f5e5cf7b05a7800db1d4e454f8dc8abe1a2041ba2ea77a60f5944c7a15d70b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.206-fixes-27",
+          "en": "Bedrock: fixed a multi-minute startup hang when using an `awsCredentialExport` helper on networks with restricted egress",
+          "zh": "Bedrock：修复在出站受限的网络上使用 `awsCredentialExport` 辅助程序时启动卡住数分钟的问题",
+          "hash": "f9b1139319ad413964b827b4062d3fac917572db6adc817e2839e6b13b6f71ec",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 /cd 路径建议与 /doctor 精简 CLAUDE.md 检查，修复登录过期提示、MCP 超时及多项交互问题。",
+    "highlights": [
+      {
+        "title": "/cd 支持路径建议",
+        "category": "新功能",
+        "detail": "输入 /cd 时会给出目录路径建议，行为与 /add-dir 一致，切换目录更省事。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/cd",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.206-added-1"
+        ]
+      },
+      {
+        "title": "/doctor 建议精简 CLAUDE.md",
+        "category": "新功能",
+        "detail": "新增检查项，提示删去 Claude 可从代码库自行推导的内容，让已提交的 CLAUDE.md 更精简。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/doctor",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.206-added-2"
+        ]
+      },
+      {
+        "title": "登录过期提示更准确",
+        "category": "修复",
+        "detail": "登录过期时不再对所有模型误报“所选模型有问题”，而是正确提示运行 /login。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/login",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.206-fixes-10"
+        ]
+      },
+      {
+        "title": "MCP 请求超时配置生效",
+        "category": "修复",
+        "detail": "通过 --mcp-config 或 .mcp.json 配置的每个服务器 request_timeout_ms 不再被忽略，长时间工具调用不会在 60 秒默认值超时。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.206-fixes-12"
+        ]
+      },
+      {
+        "title": "恢复会话键盘输入修复",
+        "category": "修复",
+        "detail": "claude --resume 与 --continue 启动后不再无响应键盘输入，Windows 上 agents 视图的同类问题也已修复。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude --resume",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.206-fixes-11",
+          "2.1.206-fixes-19"
+        ]
+      },
+      {
+        "title": "推送远程与网关支持扩展",
+        "category": "改进",
+        "detail": "/commit-push-pr 除 origin 外也允许推送到配置的推送远程；/login 支持 Anthropic 公共网关端点。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/commit-push-pr",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.206-changed-3",
+          "2.1.206-changed-4"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

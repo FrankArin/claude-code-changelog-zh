@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-07",
+  "versions": [
+    "2.1.203"
+  ],
+  "tldr": "修复后台会话多项回归，新增登录过期警告与 MCP roots 支持，二进制体积减小约 7MB。",
+  "highlights": [
+    {
+      "title": "后台会话多项修复",
+      "category": "修复",
+      "detail": "修复 token 过期后会话永久无响应、返回 agents 视图丢失 subagent 成果、守护进程升级失败终止会话、Windows PATH 与 ANTHROPIC_BASE_URL 继承错误等问题。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude agents",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.203-fixes-13",
+        "2.1.203-fixes-14",
+        "2.1.203-fixes-16",
+        "2.1.203-fixes-17",
+        "2.1.203-fixes-22"
+      ],
+      "version": "2.1.203"
+    },
+    {
+      "title": "登录过期预警",
+      "category": "新功能",
+      "detail": "登录即将过期时提前警告，可在后台 session 被中断前重新认证。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.203-added-1"
+      ],
+      "version": "2.1.203"
+    },
+    {
+      "title": "MCP roots 支持",
+      "category": "新功能",
+      "detail": "session 的额外工作目录会加入 MCP roots/list，集合变化时发送 list_changed 通知，便于 MCP 服务感知工作区。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.203-added-3"
+      ],
+      "version": "2.1.203"
+    },
+    {
+      "title": "体积与性能优化",
+      "category": "改进",
+      "detail": "大型内置依赖改为延迟加载，二进制与启动内存各减少约 7MB；长回复流式预览不再重绘整屏，交互式 session 不再每轮重析对话记录。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.203-changed-5",
+        "2.1.203-improvements-10",
+        "2.1.203-fixes-15"
+      ],
+      "version": "2.1.203"
+    },
+    {
+      "title": "左方向键不再关闭视图",
+      "category": "改进",
+      "detail": "左方向键不再关闭后台任务、diff 和工作流详情视图，需改用 Esc 关闭，习惯用左键退出的用户需调整操作。",
+      "action": "改用 Esc 关闭后台任务、diff 和工作流详情视图",
+      "example": null,
+      "item_ids": [
+        "2.1.203-changed-6"
+      ],
+      "version": "2.1.203"
+    },
+    {
+      "title": "macOS 卡顿回归修复",
+      "category": "修复",
+      "detail": "修复 2.1.196 引入的误判低内存问题，打开或切换后台 agent session 不再卡顿 15–20 秒。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.203-fixes-12"
+      ],
+      "version": "2.1.203"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "5db4a06762df5d5fa372590631a655b9ea2e3169d8e696e0c584ac7a04974196"
+}
