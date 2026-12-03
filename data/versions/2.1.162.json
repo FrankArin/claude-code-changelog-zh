@@ -1,0 +1,312 @@
+{
+  "schema_version": 1,
+  "version": "2.1.162",
+  "date": "2026-06-03",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "8c011bd57bfcb18f4ad23e31e217db1dfec1952263bee149f3c2e89b3b652315",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:39:35+00:00"
+  },
+  "groups": [
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.162-changed-1",
+          "en": "`claude agents --json` now includes `waitingFor` showing what a waiting session is blocked on (e.g. permission prompt)",
+          "zh": "`claude agents --json` 现在包含 `waitingFor`，用于显示等待中的 session 被什么阻塞（例如权限提示）",
+          "hash": "cb6e9cbdfa3aa317d558089c0f0cf12fd2a6eede8754e61619895142bc41f579",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.162-changed-2",
+          "en": "`--tools`: explicitly listing Grep/Glob now provides the dedicated search tools on native builds with embedded search (previously these names were silently ignored)",
+          "zh": "`--tools`：显式列出 Grep/Glob 现在会在带内嵌搜索的原生构建上提供专用搜索工具（此前这些名称会被静默忽略）",
+          "hash": "d89205b30de1c28ed4e0f103779e8663d92281170e08e82e15605a8b6bfb663e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.162-changed-3",
+          "en": "`/effort` now confirms when your chosen level will persist as the default for new sessions",
+          "zh": "`/effort` 现在会确认你所选的级别将作为新 session 的默认值持久保留",
+          "hash": "adfe1a17fc23a4a868a4f7917d8e2cc91c7138cd086067230c600a89300253c8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.162-changed-4",
+          "en": "Clicking a slash command in the autocomplete menu now fills it into your prompt instead of running it immediately; press Enter to run",
+          "zh": "在自动补全菜单中点击斜杠命令现在会将其填入 prompt，而不是立即运行；按 Enter 运行",
+          "hash": "02ff628748c80063236e112b63d1f859e5a420d49b9c0a863217c9fa941769ec",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.162-changed-5",
+          "en": "Remote Control now shows as a persistent footer pill (with a link to the session) instead of a startup message",
+          "zh": "远程控制现在显示为常驻的底部胶囊（带指向该 session 的链接），而不是启动消息",
+          "hash": "8711df24de7463ba25d92dae10cf428ec8c2b1758880dd3df167941ed79e7d9a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.162-changed-6",
+          "en": "Renamed Windsurf to Devin Desktop in the `/ide` menu, `/terminal-setup`, and `/scroll-speed`, following the editor's rebrand",
+          "zh": "跟随编辑器品牌更名，在 `/ide` 菜单、`/terminal-setup` 和 `/scroll-speed` 中将 Windsurf 重命名为 Devin Desktop",
+          "hash": "0656e661820178687dc2df6e2165e037cd43afd002a309f6b0a3fd0b5175af32",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.162-changed-7",
+          "en": "Quieter startup: notices group by severity, and session info and announcements share a single line per launch",
+          "zh": "启动更安静：通知按严重程度分组，session 信息和公告每次启动共用一行",
+          "hash": "aa25b23831726007ab1238f8e1f2bad50cbeecc11a23c39beb670d7fa407b030",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.162-changed-8",
+          "en": "Startup warnings rewritten to be shorter and clearer, each with a concrete fix",
+          "zh": "启动警告改写得更简短清晰，每条都附带具体修复方法",
+          "hash": "856738460b1bb97c1004360e69ef37d0ce3557249606511695e9192c1383c23d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.162-changed-9",
+          "en": "Launch-prompt warnings (deep link/pre-filled prompt) now stay pinned below the input until you act instead of scrolling away",
+          "zh": "启动 prompt 警告（深链接/预填 prompt）现在会固定在输入框下方，直到你处理为止，而不再滚走",
+          "hash": "2ce4e900aea85ed55568ad88219bf9c89ca44c7f689541f0b533fa695f7d9728",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.162-changed-10",
+          "en": "Failed turns now show a compact warning line instead of a multi-line red error block",
+          "zh": "失败的轮次现在显示一行紧凑警告，而不是多行红色错误块",
+          "hash": "d8dc00b4a7b9a5268ff233155ddc917de5d7fb081f23aee4de045a0bd770f728",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.162-changed-11",
+          "en": "Background dispatch spawn failures now report the error class name when no errno is available",
+          "zh": "后台派发启动失败时，若没有 errno 可用，现在会报告错误类名",
+          "hash": "c78aee3a440a887d08f80a7fb6d09232f10cc0723d3d4eb4639b141efbddb53a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.162-changed-12",
+          "en": "Removed the \"Claude in Chrome enabled\" and \"marketplace installed\" startup messages; model auto-updates and the team-onboarding tip now show as quiet notices under the logo",
+          "zh": "移除了“Claude in Chrome enabled”和“marketplace installed”启动消息；模型自动更新和团队入门提示现在以安静通知的形式显示在 logo 下方",
+          "hash": "427995f0aafe33e3931a12b10065693a77f754c150ec31046e880ac6acf21140",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.162-improvements-13",
+          "en": "Improved background service startup and `claude update` verification to wait out endpoint-security scanning of new binaries instead of failing after 5 seconds",
+          "zh": "改进后台服务启动和 `claude update` 校验，改为等待端点安全扫描完成对新二进制的检查，而不是在 5 秒后失败",
+          "hash": "46ff9c72f452c5d994b987d196c8f12877c06fae41015ed627147e84e5c6fbae",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "15 bug fixes",
+      "heading_zh": "15 项修复",
+      "items": [
+        {
+          "id": "2.1.162-fixes-14",
+          "en": "Fixed a silent startup hang when the config directory is read-only or unwritable — Claude Code now starts with in-memory config and surfaces startup errors instead of showing a blank screen",
+          "zh": "修复配置目录只读或不可写时启动静默挂起的问题——Claude Code 现在会以内存中的配置启动并显示启动错误，而不是显示空白屏幕",
+          "hash": "91304f7c882c23ca8df3fbcb6e4b76d8b56f6a6e94b597e4814531a791f79770",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.162-fixes-15",
+          "en": "Fixed WebFetch permission rules not being applied to built-in preapproved domains; explicit `WebFetch(domain:...)` deny/ask/allow rules now take precedence over the preapproved-host auto-allow",
+          "zh": "修复 WebFetch 权限规则未应用于内置预批准域名的问题；显式的 `WebFetch(domain:...)` deny/ask/allow 规则现在优先于预批准主机的自动允许",
+          "hash": "3a6de2d2a777308696c0439f9de99ce1c9c454fed1b10f2811d169b1859f1835",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.162-fixes-16",
+          "en": "Fixed Windows permission rules never matching when spelled with backslashes (`~\\`, `\\\\server\\share`) or case-variant paths, and Read deny rules not hiding files from Glob/Grep results",
+          "zh": "修复 Windows 上权限规则在使用反斜杠（`~\\`、`\\\\server\\share`）或大小写不同的路径书写时始终无法匹配的问题，以及 Read deny 规则未从 Glob/Grep 结果中隐藏文件的问题",
+          "hash": "9d67df9064762fdd03ebed1dc184b123eab08f9ecb362b32b76e4d5f349ee60d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.162-fixes-17",
+          "en": "Fixed an interrupt (Esc) sent at the very start of a turn being silently dropped in stream-json/SDK sessions, leaving the turn running with no \"Interrupted\" feedback",
+          "zh": "修复在轮次最开始发送的中断（Esc）在 stream-json/SDK session 中被静默丢弃、导致该轮次继续运行且没有“Interrupted”反馈的问题",
+          "hash": "ab0ba7a981cd24162a180f92c9b9defb57edf1f79df4e636ab38f285b0fc5cd5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.162-fixes-18",
+          "en": "Fixed API 400 `no low surrogate in string` errors for classifier side-queries and MCP server descriptions containing emoji near a truncation boundary",
+          "zh": "修复分类器侧查询和 MCP server 描述在截断边界附近包含 emoji 时出现的 API 400 `no low surrogate in string` 错误",
+          "hash": "79b5ccebf79f93bd8f5d2a9ef7faa21c52d5581a66046799ce2db0c9624a4e06",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.162-fixes-19",
+          "en": "Fixed MCP per-server `timeout` config values below 1000 ms being floored to a 1-second watchdog that aborted every tool call; sub-1000 ms values are now ignored (falling back to `MCP_TOOL_TIMEOUT` or default), and `claude mcp get` annotates them accordingly",
+          "zh": "修复 MCP 每 server 的 `timeout` 配置值低于 1000 ms 时被向下取整为 1 秒看门狗、导致每次工具调用都被中止的问题；低于 1000 ms 的值现在会被忽略（回退到 `MCP_TOOL_TIMEOUT` 或默认值），`claude mcp get` 会相应标注",
+          "hash": "1fd9a4f282f2fa04fb1c7c21f25d5dd3ae7d19c59e0e56870c003d59975214bd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.162-fixes-20",
+          "en": "Fixed the LSP tool's `workspaceSymbol` operation returning no results; it now accepts a `query` parameter and passes it to the language server",
+          "zh": "修复 LSP 工具的 `workspaceSymbol` 操作返回空结果的问题；它现在接受 `query` 参数并将其传递给语言服务器",
+          "hash": "ed95eeb41eb30bd612b2f832021a6b76d59da44367b3cbd59e4c66e7951ba6c9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.162-fixes-21",
+          "en": "Fixed `claude agents` cutting live status text (tool args, replies, prompts, exec output) at 60–120 columns on wide terminals; the status detail now uses the full terminal width",
+          "zh": "修复 `claude agents` 在宽终端上将实时状态文本（工具参数、回复、prompt、exec 输出）截断在 60–120 列的问题；状态详情现在使用完整的终端宽度",
+          "hash": "255ba7dbd768dbb613e5ab70badf0cf190997824dcdc29bf7e113a70dee418a3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.162-fixes-22",
+          "en": "Fixed `claude agents` truncating long session names at 40 columns; the name column now grows with terminal width",
+          "zh": "修复 `claude agents` 将长 session 名称截断在 40 列的问题；名称列现在随终端宽度增长",
+          "hash": "c66939dcf3b4cdb56e45eff5d48b9ac321b4367a03eb0588746636c2d9e403f5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.162-fixes-23",
+          "en": "Fixed `claude agents` attach occasionally bouncing straight back to the session list on the first try after a background-service restart",
+          "zh": "修复 `claude agents` 在后台服务重启后首次尝试附加时偶尔直接跳回 session 列表的问题",
+          "hash": "9eb108ab70c26b403ac4b63c43230e938c542e8188dc616475fcd96e7d62da73",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.162-fixes-24",
+          "en": "Fixed `claude agents` Ctrl+V image paste doing nothing in the dispatch input and the session reply box; pasting with no image now shows a hint",
+          "zh": "修复 `claude agents` 中 Ctrl+V 粘贴图片在派发输入框和 session 回复框中无反应的问题；未粘贴图片时会显示提示",
+          "hash": "aea1676071c81a911a1776c31505d857817b6eb3cb0ef55d1965c6fc8c7752cb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.162-fixes-25",
+          "en": "Fixed backgrounding a session with ← silently losing the conversation when the background service cannot start; the session stays in the list as a failed row you can wake with Enter",
+          "zh": "修复后台服务无法启动时用 ← 将 session 转入后台会静默丢失对话的问题；该 session 会以失败行保留在列表中，可按 Enter 唤醒",
+          "hash": "f5672d6d395b03f97447b41e93370f01ab304e59a984c6a6cdb0c04ca32b43bd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.162-fixes-26",
+          "en": "Fixed replies from the agents view that fail to send being lost; they are now queued for delivery on the next session start",
+          "zh": "修复 agents 视图中发送失败的回复会丢失的问题；现在会排队在下次 session 启动时投递",
+          "hash": "f97386c41b28c91421cbd6a14a6c0f7fe13a159cdc762bcdde320084e6c50154",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.162-fixes-27",
+          "en": "Fixed cross-session messaging (`SendMessage`) silently breaking when `CLAUDE_CODE_TMPDIR` or `$TMPDIR` points at a deep directory",
+          "zh": "修复 `CLAUDE_CODE_TMPDIR` 或 `$TMPDIR` 指向深层目录时跨 session 消息（`SendMessage`）静默失效的问题",
+          "hash": "af7d6b99851f64659c77acdc95fcbb1c87f2ea58125e9e4d039caeafc1c2ec5a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.162-fixes-28",
+          "en": "Fixed opening a running background session from `claude agents` stalling for 5 seconds before attaching",
+          "zh": "修复从 `claude agents` 打开正在运行的后台 session 时附加前卡顿 5 秒的问题",
+          "hash": "11d429fcef33d75582a9496b479a6b90f95a50d875ab728f390d57c8954d95f4",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "优化启动与 agents 视图体验，修复权限规则、中断与 MCP 超时等多项问题。",
+    "highlights": [
+      {
+        "title": "WebFetch 权限规则生效",
+        "category": "修复",
+        "detail": "显式 WebFetch(domain:...) 的 deny/ask/allow 规则现在优先于内置预批准域名的自动允许，避免权限被绕过。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.162-fixes-15"
+        ]
+      },
+      {
+        "title": "Windows 权限路径匹配修复",
+        "category": "修复",
+        "detail": "反斜杠路径（~\\、\\\\server\\share）和大小写不同的路径现在能正确匹配权限规则，Read deny 也会从 Glob/Grep 结果中隐藏文件。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.162-fixes-16"
+        ]
+      },
+      {
+        "title": "MCP 超时配置修正",
+        "category": "修复",
+        "detail": "低于 1000 ms 的每 server timeout 不再被取整为 1 秒导致工具调用被中止，而是被忽略并回退到 MCP_TOOL_TIMEOUT 或默认值。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude mcp get",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.162-fixes-19"
+        ]
+      },
+      {
+        "title": "只读配置目录不再挂起",
+        "category": "修复",
+        "detail": "配置目录只读或不可写时，Claude Code 会以内存配置启动并显示错误，而不是空白屏幕静默挂起。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.162-fixes-14"
+        ]
+      },
+      {
+        "title": "agents 视图与状态改进",
+        "category": "改进",
+        "detail": "claude agents --json 新增 waitingFor 字段；状态详情和 session 名称使用完整终端宽度，修复附加卡顿与粘贴图片无响应。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude agents --json",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.162-changed-1",
+          "2.1.162-fixes-21",
+          "2.1.162-fixes-22",
+          "2.1.162-fixes-28"
+        ]
+      },
+      {
+        "title": "启动信息更简洁",
+        "category": "改进",
+        "detail": "通知按严重程度分组，session 信息与公告共用一行，警告附带具体修复方法，失败的轮次改为紧凑单行提示。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.162-changed-7",
+          "2.1.162-changed-8",
+          "2.1.162-changed-10"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "version": "2.1.166",
+  "date": "2026-06-06",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "2ebe730dc85e36d039b9b152959ed4e7d29ec411714c87ca90d385e13571e79f",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:39:10+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.166-added-1",
+          "en": "Added `fallbackModel` setting to configure up to three fallback models tried in order when the primary model is overloaded or unavailable; `--fallback-model` now also applies to interactive sessions",
+          "zh": "新增 `fallbackModel` 设置，可配置最多三个回退模型，在主模型过载或不可用时按顺序尝试；`--fallback-model` 现在也适用于交互式 session",
+          "hash": "9b696a76d2ca97d7285cc3735cfeeb28ccf40b7c4bad163ab78eb58139961a32",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.166-added-2",
+          "en": "Added glob pattern support in deny rule tool-name position (`\"*\"` denies all tools); allow rules reject non-MCP globs, and unknown tool names in deny rules warn at startup",
+          "zh": "新增在拒绝规则的工具名位置支持 glob 模式（`\"*\"` 拒绝所有工具）；允许规则会拒绝非 MCP 的 glob，拒绝规则中的未知工具名会在启动时发出警告",
+          "hash": "b9cd14a8bc81a9713107c91d26c14b5f9f91afb44699e971331a028031737aed",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.166-changed-3",
+          "en": "Hardened cross-session messaging: messages relayed via `SendMessage` from other Claude sessions no longer carry user authority — receivers refuse relayed permission requests, and auto mode blocks them",
+          "zh": "加固跨 session 消息传递：通过 `SendMessage` 从其他 Claude session 转发的消息不再具有用户权限——接收方会拒绝转发的权限请求，自动模式会阻止这些请求",
+          "hash": "c9f2bee7b1252f34c3cb871f49dd852a6ad32f5438d08bcb17b002c236a8efda",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.166-changed-4",
+          "en": "`MAX_THINKING_TOKENS=0`, `--thinking disabled`, and the per-model thinking toggle now disable thinking on models that think by default via the Claude API (3P providers unchanged)",
+          "zh": "`MAX_THINKING_TOKENS=0`、`--thinking disabled` 以及按模型的 thinking 开关现在可以关闭通过 Claude API 默认进行 thinking 的模型的 thinking（第三方提供商不变）",
+          "hash": "2a2042ad5d3173b12de5381fc9ff6d62dc40f1d9c07fce76b8b513cfd7b98c24",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.166-changed-5",
+          "en": "Claude Code now retries a turn once on the fallback model when the API rejects an unexpected non-retryable error; auth, rate-limit, request-size, and transport errors still surface immediately",
+          "zh": "当 API 拒绝一个意外的不可重试错误时，Claude Code 现在会在回退模型上重试一轮；认证、速率限制、请求大小和传输错误仍会立即暴露",
+          "hash": "6b9a198a60c6f19918ee5b8e63ba1ee601910cf1e47919bde647f30053895edc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.166-changed-6",
+          "en": "`claude update` now announces the target version before downloading instead of going silent",
+          "zh": "`claude update` 现在会在下载前公布目标版本，而不是静默进行",
+          "hash": "ce55a64269913346df2bcc1661e87774027f7db7f0e1b6c1ee3b916d9762ff70",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.166-changed-7",
+          "en": "`claude agents`: typing a URL into the list now filters to the session whose first prompt contained it",
+          "zh": "`claude agents`：在列表中输入 URL 现在会筛选出首个 prompt 包含该 URL 的 session",
+          "hash": "3001e1ecf0a54d0fb655bb39b294b6d316d4bee5c4a862b78a658d037762a643",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "14 bug fixes",
+      "heading_zh": "14 项修复",
+      "items": [
+        {
+          "id": "2.1.166-fixes-8",
+          "en": "Fixed a recurring \"image could not be processed\" error and extra token usage when an unprocessable image was sent in a session",
+          "zh": "修复了在 session 中发送无法处理的图片时反复出现“image could not be processed”错误并额外消耗 token 的问题",
+          "hash": "fe7f8eb9ccc789c037817a7b779aac303715ee6c9b785d35903d7f486a751a7a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.166-fixes-9",
+          "en": "Fixed remote sessions becoming permanently stuck when a brief backend disruption occurred during worker registration at startup",
+          "zh": "修复了启动时 worker 注册期间出现短暂后端中断导致远程 session 永久卡住的问题",
+          "hash": "71bf4c9a39f4b23098fbdc62deac0afc8c0d184361b80303a51dab46f3c3cf32",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.166-fixes-10",
+          "en": "Fixed flickering in JetBrains IDE terminals (IntelliJ, PyCharm, WebStorm, etc.) on 2026.1+ by enabling synchronized output",
+          "zh": "通过启用同步输出，修复了 2026.1+ 版本 JetBrains IDE 终端（IntelliJ、PyCharm、WebStorm 等）中的闪烁问题",
+          "hash": "fb1aefab457084b39ab1adf4bb29507085f7ec223c29a44d61b01c1e5cd5589f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.166-fixes-11",
+          "en": "Fixed Shift+non-ASCII characters (e.g. Shift+ä → Ä) being dropped in terminals using the Kitty keyboard protocol (WezTerm, Ghostty, kitty)",
+          "zh": "修复了在使用 Kitty 键盘协议的终端（WezTerm、Ghostty、kitty）中 Shift+非 ASCII 字符（例如 Shift+ä → Ä）被丢弃的问题",
+          "hash": "19413787dd96c7ae09bb5b7cd6c28a9b9f3db2322b341f112e0887e5b9ddecbe",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.166-fixes-12",
+          "en": "Fixed PowerShell command validation occasionally hanging far past its time budget on Windows when a killed process's children held its output pipes",
+          "zh": "修复了 Windows 上 PowerShell 命令校验偶尔因被终止进程的子进程占用其输出管道而远超时间预算挂起的问题",
+          "hash": "0330d0db9618ab3fe1116f1782ed293244e235f173b82735cf16d4b2cf226bfb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.166-fixes-13",
+          "en": "Fixed orphaned `claude --bg-pty-host` processes spinning at 100% CPU after the daemon dies while connected on macOS",
+          "zh": "修复了 macOS 上守护进程在连接状态下死亡后，孤立的 `claude --bg-pty-host` 进程以 100% CPU 空转的问题",
+          "hash": "120e8b6e991199be48ab26d0458caaef41f794fa101544cf2adac9d9ab44515c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.166-fixes-14",
+          "en": "Fixed voice mode requiring `/login` to clear a stale auth check after toggling `/voice`",
+          "zh": "修复了切换 `/voice` 后语音模式需要 `/login` 才能清除过期认证检查的问题",
+          "hash": "4b0b7201091c046b07deab0ff36cffdf7772339cb767118bae95281af4e61be7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.166-fixes-15",
+          "en": "Fixed managed settings with an invalid entry silently disabling enforcement of their remaining valid policies",
+          "zh": "修复了包含无效条目的托管设置会静默禁用其余有效策略执行的问题",
+          "hash": "9637e2e9a9f33980e223fc77f11b70dfc686981f219aa1a7f3ebd63ec5d4e1db",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.166-fixes-16",
+          "en": "Fixed managed-settings `allowedMcpServers`/`deniedMcpServers` predicates not matching when they use `${VAR}` references",
+          "zh": "修复了托管设置中的 `allowedMcpServers`/`deniedMcpServers` 谓词在使用 `${VAR}` 引用时无法匹配的问题",
+          "hash": "a23103684253f8d64d2fc5031dd76d3a864943e58447d7cca1484e3106c80bda",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.166-fixes-17",
+          "en": "Fixed background agent sessions that entered a git worktree crash-looping with \"No conversation found\" when reopened from `claude agents`",
+          "zh": "修复了进入 git worktree 的后台 agent session 从 `claude agents` 重新打开时因“No conversation found”而崩溃循环的问题",
+          "hash": "e8a8da95b0fb784d4a0a4d6b4dbfa1c91355b59dc7602c4413bb99647b8b6ca8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.166-fixes-18",
+          "en": "Fixed duplicated thinking text in the Ctrl+O transcript view while streaming",
+          "zh": "修复了 Ctrl+O 转录视图中流式输出时 thinking 文本重复的问题",
+          "hash": "a16c8bf250ebe00ab6e666d6a2ef0470b6ab19dae4c899fca7073b10782ec3d9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.166-fixes-19",
+          "en": "Fixed `/doctor` showing a contradictory failed \"Not inside a remote session\" check when run inside a remote session",
+          "zh": "修复了在远程 session 内运行 `/doctor` 时显示自相矛盾的失败检查“Not inside a remote session”的问题",
+          "hash": "f9375d719a138b0314d508a943c0be9ddcae8acb9a542f8b13df180a5b2bbfbd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.166-fixes-20",
+          "en": "Fixed the cursor sticking at the end of the first line when typing a multiline prompt in the `claude agents` dispatch and reply inputs",
+          "zh": "修复了在 `claude agents` 的派发和回复输入框中输入多行 prompt 时光标卡在第一行末尾的问题",
+          "hash": "526c1b9a11718bac11163b914f9ee7a00ec32b0f7fa9ab30af7c1d6c439c2aa6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.166-fixes-21",
+          "en": "Fixed blank lines appearing between background agent rows in the task list on terminals without Unicode support",
+          "zh": "修复在不支持 Unicode 的终端上，任务列表中后台 agent 各行之间出现空行的问题",
+          "hash": "49717e536454b7936d4806e825d18c77ea940cd707f246e2977f8914b532de83",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 fallbackModel 多级回退与拒绝规则 glob，加固跨 session 权限，修复多项终端与 session 问题。",
+    "highlights": [
+      {
+        "title": "新增多级回退模型",
+        "category": "新功能",
+        "detail": "可配置最多三个回退模型，主模型过载或不可用时按序尝试；--fallback-model 也适用于交互式 session。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.166-added-1"
+        ]
+      },
+      {
+        "title": "拒绝规则支持 glob",
+        "category": "新功能",
+        "detail": "拒绝规则的工具名位置可用 glob（如 \"*\" 拒绝所有工具）；允许规则会拒绝非 MCP 的 glob，未知工具名启动时告警。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.166-added-2"
+        ]
+      },
+      {
+        "title": "加固跨 session 消息权限",
+        "category": "安全",
+        "detail": "经 SendMessage 从其他 session 转发的消息不再具有用户权限，接收方拒绝转发的权限请求，自动模式也会阻止。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.166-changed-3"
+        ]
+      },
+      {
+        "title": "可关闭默认 thinking",
+        "category": "改进",
+        "detail": "MAX_THINKING_TOKENS=0、--thinking disabled 及按模型开关现可关闭 Claude API 默认 thinking 模型的思考，第三方提供商不变。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "MAX_THINKING_TOKENS=0",
+          "caption": "配置示例"
+        },
+        "item_ids": [
+          "2.1.166-changed-4"
+        ]
+      },
+      {
+        "title": "修复图片错误重复消耗",
+        "category": "修复",
+        "detail": "发送无法处理的图片时不再反复报错并额外消耗 token。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.166-fixes-8"
+        ]
+      },
+      {
+        "title": "修复终端与 session 问题",
+        "category": "修复",
+        "detail": "修复 JetBrains 终端闪烁、Kitty 协议下 Shift+非 ASCII 丢字、远程 session 卡死及后台 agent 重开崩溃等问题。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude agents",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.166-fixes-9",
+          "2.1.166-fixes-10",
+          "2.1.166-fixes-11",
+          "2.1.166-fixes-17"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

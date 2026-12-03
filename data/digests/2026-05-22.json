@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "date": "2026-05-22",
+  "versions": [
+    "2.1.149",
+    "2.1.148"
+  ],
+  "tldr": "2.1.149 修复 PowerShell 权限绕过与 worktree 沙箱写入范围，并新增企业 MCP 托管设置、改进 /usage 与 /diff；2.1.148 修复 2.1.147 引入的 Bash 工具退出码 127 回归。建议尽快升级。",
+  "highlights": [
+    {
+      "title": "修复 PowerShell 权限绕过",
+      "category": "安全",
+      "detail": "内置 cd 函数可静默切换工作目录，使后续命令读取工作区外内容；现已修复，建议尽快升级。",
+      "action": "尽快升级至 2.1.149",
+      "example": null,
+      "version": "2.1.149",
+      "item_ids": [
+        "2.1.149-fixes-6"
+      ]
+    },
+    {
+      "title": "收紧 worktree 沙箱写入范围",
+      "category": "安全",
+      "detail": "git worktree 中写入允许列表不再覆盖整个主仓库根目录，仅限共享 .git 目录并拒绝 hooks 与 config。",
+      "action": null,
+      "example": null,
+      "version": "2.1.149",
+      "item_ids": [
+        "2.1.149-fixes-7"
+      ]
+    },
+    {
+      "title": "修复 Bash 工具退出码 127",
+      "category": "修复",
+      "detail": "2.1.147 引入的回归导致部分用户通过 Bash 工具执行的所有命令都返回退出码 127，本次已修复，Bash 工具恢复正常执行。",
+      "action": "若仍停留在 2.1.147，请升级至 2.1.148 或更高版本",
+      "example": null,
+      "version": "2.1.148",
+      "item_ids": [
+        "2.1.148-other-1"
+      ]
+    },
+    {
+      "title": "企业版 MCP 托管设置",
+      "category": "新功能",
+      "detail": "新增 allowAllClaudeAiMcps，可在 managed-mcp.json 之外同时加载 claude.ai 云端 MCP connector。",
+      "action": null,
+      "example": null,
+      "version": "2.1.149",
+      "item_ids": [
+        "2.1.149-added-1"
+      ]
+    },
+    {
+      "title": "/usage 展示用量构成",
+      "category": "改进",
+      "detail": "按类别拆分用量限制来源，包括 skill、subagent、plugin 及各 MCP 服务器的开销，便于定位消耗。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/usage",
+        "caption": "命令示例"
+      },
+      "version": "2.1.149",
+      "item_ids": [
+        "2.1.149-changed-2"
+      ]
+    },
+    {
+      "title": "/diff 支持键盘滚动",
+      "category": "改进",
+      "detail": "详情视图可用方向键、j/k、PgUp/PgDn、Space、Home/End 滚动，长 diff 查看更顺手。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/diff",
+        "caption": "命令示例"
+      },
+      "version": "2.1.149",
+      "item_ids": [
+        "2.1.149-changed-3"
+      ]
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "d7054f0b36f90167e9a382b73370790c100bedb416c6abf045b6775e84c8b0b4"
+}

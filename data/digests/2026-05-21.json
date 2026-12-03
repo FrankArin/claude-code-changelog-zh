@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "date": "2026-05-21",
+  "versions": [
+    "2.1.147"
+  ],
+  "tldr": "将 /simplify 重命名为 /code-review，并修复大量 Windows、PowerShell 与后台会话问题。",
+  "highlights": [
+    {
+      "title": "/simplify 改为 /code-review",
+      "category": "破坏性变更",
+      "detail": "原清理并修复行为被移除，改为按 effort 级别报告正确性 bug，可用 --comment 发布内联 PR 评论。依赖旧行为的用户需调整用法。",
+      "action": "改用 /code-review，如需 PR 评论加 --comment",
+      "example": {
+        "lang": "bash",
+        "code": "/code-review high",
+        "caption": "按 high effort 级别审查"
+      },
+      "item_ids": [
+        "2.1.147-changed-2"
+      ],
+      "version": "2.1.147"
+    },
+    {
+      "title": "固定后台会话更稳定",
+      "category": "改进",
+      "detail": "Ctrl+T 固定的后台会话空闲时保持存活，更新后原地重启，内存压力下最后才被释放。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude agents",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.147-changed-1"
+      ],
+      "version": "2.1.147"
+    },
+    {
+      "title": "企业登录限制覆盖更全",
+      "category": "安全",
+      "detail": "forceLoginOrgUUID 与 forceLoginMethod 托管设置现在对第三方提供商和 API key 会话同样生效，堵住绕过路径。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.147-fixes-6"
+      ],
+      "version": "2.1.147"
+    },
+    {
+      "title": "PowerShell 与 Windows 多项修复",
+      "category": "修复",
+      "detail": "修复 winget/Store 安装 pwsh 时退出码 1、hook if 条件无法匹配、输出被丢弃、后台会话闪烁与卡死等问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.147-fixes-12",
+        "2.1.147-fixes-15",
+        "2.1.147-fixes-18",
+        "2.1.147-fixes-24"
+      ],
+      "version": "2.1.147"
+    },
+    {
+      "title": "粘贴与命令输入修复",
+      "category": "修复",
+      "detail": "粘贴文本不再以占位符传给 agent；斜杠命令后跟制表符或换行符不再被判为未知命令；未知命令在无头模式会报错。",
+      "action": null,
+      "example": {
+        "lang": "json",
+        "code": "[Pasted text #N]",
+        "caption": "配置示例"
+      },
+      "item_ids": [
+        "2.1.147-fixes-26",
+        "2.1.147-fixes-31",
+        "2.1.147-fixes-8"
+      ],
+      "version": "2.1.147"
+    },
+    {
+      "title": "自动更新器更可靠",
+      "category": "改进",
+      "detail": "重试瞬时网络故障，失败时报告错误类别与系统错误码，并显示当前版本，便于排查。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.147-improvements-4"
+      ],
+      "version": "2.1.147"
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "04de48155058f3276377471a6e59ef617037a9909fa5b29b9da2bf0e0b16dea8"
+}

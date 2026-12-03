@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "en": "Fixed MCP per-server `timeout` config values below 1000 ms being floored to a 1-second watchdog that aborted every tool call; sub-1000 ms values are now ignored (falling back to `MCP_TOOL_TIMEOUT` or default), and `claude mcp get` annotates them accordingly",
+  "zh": "修复 MCP 每 server 的 `timeout` 配置值低于 1000 ms 时被向下取整为 1 秒看门狗、导致每次工具调用都被中止的问题；低于 1000 ms 的值现在会被忽略（回退到 `MCP_TOOL_TIMEOUT` 或默认值），`claude mcp get` 会相应标注",
+  "provider": "api.deepseek.com",
+  "model": "deepseek-chat",
+  "prompt_version": "v1",
+  "glossary_version": "v2",
+  "created_at": "2026-12-03T09:39:35+00:00"
+}

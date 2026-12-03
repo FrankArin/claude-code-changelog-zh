@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "version": "2.1.152",
+  "date": "2026-05-27",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "7b2226e0430a908b53cabc4912cc4bb0cffb0a19d9a7e682d0ae9ca9b8d55f22",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:41:05+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.152-added-1",
+          "en": "Added `/reload-skills` command to re-scan skill directories without restarting the session",
+          "zh": "新增 `/reload-skills` 命令，无需重启 session 即可重新扫描 skill 目录",
+          "hash": "0e087716fbb26766e2923d40449862e969cb80de44acab6dc82cc26380e3974f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.152-added-2",
+          "en": "Added a `MessageDisplay` hook event that lets hooks transform or hide assistant message text as it is displayed",
+          "zh": "新增 `MessageDisplay` hook 事件，允许 hook 在显示助手消息文本时对其进行转换或隐藏",
+          "hash": "1ea13f6ae8a1a0d2af2a869911807e7e38dcb02e4772e784d7277c3fd3c15915",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.152-added-3",
+          "en": "Added `pluginSuggestionMarketplaces` managed setting: admins can allowlist org marketplaces whose plugins may be suggested via context-aware tips",
+          "zh": "新增 `pluginSuggestionMarketplaces` 托管设置：管理员可将组织 marketplace 加入允许列表，使其 plugin 可通过上下文感知提示被推荐",
+          "hash": "45412a692918475e9577b672436a6f8b5b2e340046ecee32fe19c21b1a0166f9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.152-added-4",
+          "en": "Added the session entrypoint as an OpenTelemetry metric attribute (`app.entrypoint`, opt-in via `OTEL_METRICS_INCLUDE_ENTRYPOINT=true`)",
+          "zh": "新增 session 入口点作为 OpenTelemetry 指标属性（`app.entrypoint`，通过 `OTEL_METRICS_INCLUDE_ENTRYPOINT=true` 选择启用）",
+          "hash": "7cdadef028d6744df8f4d32c6b43d8a9c4c4c79eaaeba85325966e39f7c8aab9",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.152-changed-5",
+          "en": "`/code-review --fix` now applies review findings to your working tree after the review, surfacing reuse, simplification, and efficiency suggestions; `/simplify` now invokes `/code-review --fix`",
+          "zh": "`/code-review --fix` 现在会在审查后将审查发现应用到你的工作区，并给出复用、简化和效率方面的建议；`/simplify` 现在会调用 `/code-review --fix`",
+          "hash": "e5c72a100ecf767b3177bf3836001ebb65a5f9d38a9cb6d37e221865eab29950",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.152-changed-6",
+          "en": "Skills and slash commands can now set `disallowed-tools` in frontmatter to remove tools from the model while the skill is active",
+          "zh": "skill 和斜杠命令现在可在 frontmatter 中设置 `disallowed-tools`，在 skill 激活期间从模型中移除相应工具",
+          "hash": "d0f10acc5d2eebb23fdda9d90aac5fcd1238dd201120485c5c6bb0e903dd29b2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.152-changed-7",
+          "en": "`SessionStart` hooks can now return `reloadSkills: true` to re-scan skill directories, making skills installed by the hook available in the same session",
+          "zh": "`SessionStart` hook 现在可返回 `reloadSkills: true` 以重新扫描 skill 目录，使该 hook 安装的 skill 在同一 session 中即可使用",
+          "hash": "8bb5d89299735f99249b21bb8f7425e11e38dd563e3fb92f1ffee5a163b2f112",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.152-changed-8",
+          "en": "`SessionStart` hooks can now set the session title via `hookSpecificOutput.sessionTitle` on startup and resume",
+          "zh": "`SessionStart` hook 现在可在启动和恢复时通过 `hookSpecificOutput.sessionTitle` 设置 session 标题",
+          "hash": "571c5791687578155eccca709ed0c4e3ab186158ad20988c31c970846bf04690",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.152-changed-9",
+          "en": "`claude plugin marketplace remove` now accepts `--scope user|project|local` for symmetry with `marketplace add`, `install`, and `uninstall`",
+          "zh": "`claude plugin marketplace remove` 现在接受 `--scope user|project|local`，与 `marketplace add`、`install` 和 `uninstall` 保持一致",
+          "hash": "759ad747785952acc8ae6fedcfa121d61902a85008680658b431727a347b0d47",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.152-changed-10",
+          "en": "Claude Code now switches to your configured `--fallback-model` for the rest of the session when the primary model is not found, instead of failing every request",
+          "zh": "当找不到主模型时，Claude Code 现在会在本次 session 剩余时间内切换到已配置的 `--fallback-model`，而不是让每个请求都失败",
+          "hash": "cbafcda7c8e53f33e6d5224a8fd410ecf051a2e28f93dedacd199764fbee8e36",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.152-changed-11",
+          "en": "Auto mode no longer requires opt-in consent",
+          "zh": "自动模式不再需要选择加入同意",
+          "hash": "61724a15f89643f3a917e5011bbb89b1f4c7979a5f76bf8328649295a3bdb194",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.152-changed-12",
+          "en": "Vim mode: `/` in NORMAL mode now opens reverse history search (like Ctrl+R), matching bash/zsh vi-mode",
+          "zh": "Vim 模式：NORMAL 模式下的 `/` 现在会打开反向历史搜索（类似 Ctrl+R），与 bash/zsh 的 vi 模式一致",
+          "hash": "799d8b9a2fb8f1c8d86b4f6fdfa5a9cc9ca179840e5bcafc485378b849ae079c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.152-changed-13",
+          "en": "The `/usage` breakdown now includes large session files; files are scanned with a streaming read so memory usage stays flat",
+          "zh": "`/usage` 明细现在包含大型 session 文件；文件通过流式读取扫描，内存占用保持平稳",
+          "hash": "f674da3a3cd9f9f40406d86590175d7da8179de8a9af4790e17c01e6387e729b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.152-changed-14",
+          "en": "Thinking summaries in the collapsed group now stay readable for at least 3 seconds, render as markdown, and cap at 10 lines (`Ctrl+O` shows the full thinking)",
+          "zh": "折叠分组中的思考摘要现在至少保持 3 秒可读，以 markdown 渲染，并最多显示 10 行（`Ctrl+O` 显示完整思考内容）",
+          "hash": "d8ce733d5aa038da348c2fa3a7afbef2848e7ad526c57247241839332de5b9db",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.152-changed-15",
+          "en": "In fullscreen mode, the \"Thinking for Ns\" indicator now counts up live while the model is thinking, and keeps its value if you interrupt mid-thought",
+          "zh": "在全屏模式下，\"Thinking for Ns\" 指示器现在会在模型思考时实时累加，若在思考中途中断则保留当前值",
+          "hash": "a36734bda3b192f1a3b8caaaa4abfb318ad3dc0c8319ae9b74c1e75a5e1874cb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.152-changed-16",
+          "en": "Simplified the Workflow tool's inline progress display — live agent counts now show only in the persistent workflow status row below the prompt",
+          "zh": "简化了 Workflow 工具的内联进度显示——实时 agent 数量现在仅在 prompt 下方的常驻 workflow 状态行中显示",
+          "hash": "0569e86f9dc775ecbdb204b8fc1834430e6bf23998c8feab8738442119cbb9a5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.152-changed-17",
+          "en": "The post-response timer now shows \"Waiting for N background agents/workflows to finish\" when backgrounded agents or workflows are still running, and reports the cumulative time once their results are processed",
+          "zh": "当后台 agent 或 workflow 仍在运行时，响应后计时器现在会显示 \"Waiting for N background agents/workflows to finish\"，并在处理完其结果后报告累计时间",
+          "hash": "e4c5756e5ceb222b911cd6f15945d8ac9ff632059fba0f1969e49575d7303735",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "16 bug fixes",
+      "heading_zh": "16 项修复",
+      "items": [
+        {
+          "id": "2.1.152-fixes-18",
+          "en": "Fixed terminal styling degrading in very long sessions by recycling the renderer's style pool",
+          "zh": "通过回收渲染器的样式池，修复了超长 session 中终端样式退化的问题",
+          "hash": "61d6a431f005231e0c0fb99071ff3bf82dd92517e501aba61fac92a2f87120ae",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.152-fixes-19",
+          "en": "Fixed the sandbox-enabled warning not appearing in condensed startup mode — it now shows in every layout",
+          "zh": "修复了精简启动模式下不显示沙箱启用警告的问题——现在所有布局中都会显示",
+          "hash": "90743fbf0a33c82d8d0ea798acf9e1b7db9a659dcaaa40558e70614a679beddf",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.152-fixes-20",
+          "en": "Fixed the loading spinner showing \"still thinking\"/\"almost done thinking\" while a tool is running, and reset the thinking status to \"thinking\" after each tool",
+          "zh": "修复了工具运行期间加载动画显示 \"still thinking\"/\"almost done thinking\" 的问题，并在每个工具执行后将思考状态重置为 \"thinking\"",
+          "hash": "7ebdacf10daedc7eaa3c583b5380f4cf081cbbca16baf2e2145b76c4e39f2bf4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.152-fixes-21",
+          "en": "Fixed focus mode showing a spurious \"N messages hidden\" count on turns with no hidden activity",
+          "zh": "修复专注模式在没有隐藏活动的轮次中错误显示“N 条消息已隐藏”计数的问题",
+          "hash": "85860a22e193241a68203a96fc8be3a0d6d4247dd8b4bc462a05a1f423d9a00a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.152-fixes-22",
+          "en": "Fixed clicking a link inside an expanded tool result collapsing the section instead of opening the link",
+          "zh": "修复点击展开的工具结果中的链接时折叠该区块而非打开链接的问题",
+          "hash": "daeca9030f99510faeeeeebb674581665c6be544ce11b4ad1f510e3e75f98eb2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.152-fixes-23",
+          "en": "Fixed markdown table cell borders inheriting the color of inline code, wrapped continuation lines losing their style, and empty header cells showing a label in the narrow-terminal stacked layout",
+          "zh": "修复 Markdown 表格单元格边框继承行内代码颜色、换行续行丢失样式，以及窄终端堆叠布局中空表头单元格显示标签的问题",
+          "hash": "39ddbf824b86d4f44171237408e917107942620b9f4990fb2d9e99fa523d8560",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.152-fixes-24",
+          "en": "Fixed plugin MCP servers with the same command but different environment variables being incorrectly deduplicated",
+          "zh": "修复命令相同但环境变量不同的 plugin MCP 服务器被错误去重的问题",
+          "hash": "4f55c54dffaaaa08ac0c3279f2f553270be5123cdeb3a5ffe241e4f648687f62",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.152-fixes-25",
+          "en": "Fixed `/doctor` reporting \"marketplace not found\" or \"plugin not found\" for stale `enabledPlugins` entries referencing removed marketplaces or dropped plugins",
+          "zh": "修复 `/doctor` 对引用已移除 marketplace 或已删除 plugin 的过期 `enabledPlugins` 条目报告“marketplace not found”或“plugin not found”的问题",
+          "hash": "cb7e1446f452ed521a86c37e8825ccab0ac0fa5acb5b637a442d4268cdaf2d92",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.152-fixes-26",
+          "en": "Fixed plugins that track a git branch silently no longer receiving updates after the plugin registry was rebuilt",
+          "zh": "修复跟踪 git 分支的 plugin 在 plugin 注册表重建后静默不再接收更新的问题",
+          "hash": "4ceaf8bac65c2f8c78ece30424b5466c834cad1bdccfd3c4ad4bbe64adac7661",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.152-fixes-27",
+          "en": "Fixed remote MCP servers failing to connect in Claude Code Remote sessions when the egress proxy is enabled",
+          "zh": "修复启用出口代理时远程 MCP 服务器在 Claude Code Remote session 中无法连接的问题",
+          "hash": "0f8f8984cec36144c233e216e5933ada8e3d177049a20e8a1485f5d86910521e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.152-fixes-28",
+          "en": "Fixed the effort-change confirmation dialog appearing when the conversation has no messages or when switching between effort levels that resolve to the same underlying value",
+          "zh": "修复在对话没有消息时，或在解析为同一底层值的 effort 级别之间切换时，出现 effort 变更确认对话框的问题",
+          "hash": "1870f25060d6b0427d0b282a983cdb3011a6cee95a00f25df64df9178fcff2d7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.152-fixes-29",
+          "en": "Fixed the Agent tool description referencing an agent list that is never delivered when running with `--bare` or with attachments disabled",
+          "zh": "修复 Agent 工具描述引用了在使用 `--bare` 运行或禁用附件时从未下发的 agent 列表的问题",
+          "hash": "7c455e08e791f4514ad425601d936c3eb69445ecfa447e8b5251cbe6cf8552e4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.152-fixes-30",
+          "en": "Fixed a background worker crash in `claude agents` when accepting a stale permission prompt after a subagent was cancelled",
+          "zh": "修复在 subagent 被取消后接受过期权限提示时 `claude agents` 中后台 worker 崩溃的问题",
+          "hash": "5918c8d746513eba57e26babbb693241c09d52af1fad40936cbeb8d808b762a2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.152-fixes-31",
+          "en": "Fixed `cache_creation_input_tokens` reporting as 0 in transcript and result usage when the API reports cache writes only via the nested `cache_creation` breakdown",
+          "zh": "修复当 API 仅通过嵌套的 `cache_creation` 明细报告缓存写入时，transcript 和结果用量中 `cache_creation_input_tokens` 报告为 0 的问题",
+          "hash": "fc8a2075a92084cd10ecf92066ba889e3a6ca6fed9d24164b2672e4a5c5db455",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.152-fixes-32",
+          "en": "Fixed the PushNotification tool incorrectly reporting \"Mobile push not sent (Remote Control inactive)\" in SDK-hosted sessions when Remote Control is enabled",
+          "zh": "修复启用远程控制时 PushNotification 工具在 SDK 托管的 session 中错误报告“Mobile push not sent (Remote Control inactive)”的问题",
+          "hash": "698c198c689777133d618de0d84e2ef9e2f13de55d14d2202952ae90e1f4dd98",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.152-fixes-33",
+          "en": "Fixed sessions getting stuck after a model or login switch left stale thinking-block signatures in history; now stripped proactively with a retry safety-net",
+          "zh": "修复模型或登录切换后历史中残留过期的 thinking 块签名导致 session 卡住的问题；现在会主动清除，并以重试作为安全兜底",
+          "hash": "47d1aaf3e21f24a9d4ac512f3515a260b7304dd3e6d5c4ab5407c4e46da4bc5a",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 /reload-skills 与 MessageDisplay hook，/code-review --fix 会直接应用修复，并修复多项显示与插件问题。",
+    "highlights": [
+      {
+        "title": "新增 /reload-skills 命令",
+        "category": "新功能",
+        "detail": "无需重启 session 即可重新扫描 skill 目录，方便在开发或安装 skill 后立即生效。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/reload-skills",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.152-added-1"
+        ]
+      },
+      {
+        "title": "新增 MessageDisplay hook",
+        "category": "新功能",
+        "detail": "hook 可在显示助手消息文本时对其进行转换或隐藏，便于自定义输出呈现。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.152-added-2"
+        ]
+      },
+      {
+        "title": "/code-review --fix 直接应用修复",
+        "category": "改进",
+        "detail": "审查后会把发现应用到工作区并给出复用、简化与效率建议；/simplify 改为调用它，行为随之改变。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/code-review --fix",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.152-changed-5"
+        ]
+      },
+      {
+        "title": "主模型缺失时自动回退",
+        "category": "改进",
+        "detail": "找不到主模型时，本次 session 剩余时间改用配置的 --fallback-model，避免每个请求都失败。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.152-changed-10"
+        ]
+      },
+      {
+        "title": "修复长 session 样式退化",
+        "category": "修复",
+        "detail": "通过回收渲染器样式池，解决超长 session 中终端样式逐渐退化的问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.152-fixes-18"
+        ]
+      },
+      {
+        "title": "修复插件 MCP 去重与更新",
+        "category": "修复",
+        "detail": "命令相同但环境变量不同的 plugin MCP 服务器不再被误去重；跟踪 git 分支的 plugin 重建注册表后仍能收到更新。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.152-fixes-24",
+          "2.1.152-fixes-26"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

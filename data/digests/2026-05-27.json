@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "date": "2026-05-27",
+  "versions": [
+    "2.1.152"
+  ],
+  "tldr": "新增 /reload-skills 与 MessageDisplay hook，/code-review --fix 会直接应用修复，并修复多项显示与插件问题。",
+  "highlights": [
+    {
+      "title": "新增 /reload-skills 命令",
+      "category": "新功能",
+      "detail": "无需重启 session 即可重新扫描 skill 目录，方便在开发或安装 skill 后立即生效。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/reload-skills",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.152-added-1"
+      ],
+      "version": "2.1.152"
+    },
+    {
+      "title": "新增 MessageDisplay hook",
+      "category": "新功能",
+      "detail": "hook 可在显示助手消息文本时对其进行转换或隐藏，便于自定义输出呈现。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.152-added-2"
+      ],
+      "version": "2.1.152"
+    },
+    {
+      "title": "/code-review --fix 直接应用修复",
+      "category": "改进",
+      "detail": "审查后会把发现应用到工作区并给出复用、简化与效率建议；/simplify 改为调用它，行为随之改变。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/code-review --fix",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.152-changed-5"
+      ],
+      "version": "2.1.152"
+    },
+    {
+      "title": "主模型缺失时自动回退",
+      "category": "改进",
+      "detail": "找不到主模型时，本次 session 剩余时间改用配置的 --fallback-model，避免每个请求都失败。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.152-changed-10"
+      ],
+      "version": "2.1.152"
+    },
+    {
+      "title": "修复长 session 样式退化",
+      "category": "修复",
+      "detail": "通过回收渲染器样式池，解决超长 session 中终端样式逐渐退化的问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.152-fixes-18"
+      ],
+      "version": "2.1.152"
+    },
+    {
+      "title": "修复插件 MCP 去重与更新",
+      "category": "修复",
+      "detail": "命令相同但环境变量不同的 plugin MCP 服务器不再被误去重；跟踪 git 分支的 plugin 重建注册表后仍能收到更新。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.152-fixes-24",
+        "2.1.152-fixes-26"
+      ],
+      "version": "2.1.152"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "be0bb7a2cfb0a70cd3e2c3fe84091098abd4b60c4b0d188626fc5d785889aad0"
+}

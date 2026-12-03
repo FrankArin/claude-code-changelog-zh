@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "date": "2026-06-17",
+  "versions": [
+    "2.1.181"
+  ],
+  "tldr": "新增 /config 语法与沙箱 Apple Events 设置，修复缓存、文件写入与多项启动问题。",
+  "highlights": [
+    {
+      "title": "新增 /config 设置语法",
+      "category": "新功能",
+      "detail": "可在 prompt 中用 /config key=value 直接设置任意配置项，交互模式、-p 与远程控制均可用。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/config thinking=false",
+        "caption": "在 prompt 中关闭思考"
+      },
+      "item_ids": [
+        "2.1.181-added-1"
+      ],
+      "version": "2.1.181"
+    },
+    {
+      "title": "新增沙箱与推送设置",
+      "category": "新功能",
+      "detail": "新增 sandbox.allowAppleEvents 允许沙箱命令在 macOS 发送 Apple Events；新增 CLAUDE_CLIENT_PRESENCE_FILE 标记文件，在电脑前时抑制移动端推送。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CLIENT_PRESENCE_FILE",
+        "caption": "相关环境变量"
+      },
+      "item_ids": [
+        "2.1.181-added-2",
+        "2.1.181-added-3"
+      ],
+      "version": "2.1.181"
+    },
+    {
+      "title": "修复 prompt 缓存失效",
+      "category": "修复",
+      "detail": "认证 token 每轮变化导致自定义 ANTHROPIC_BASE_URL 和 Foundry 上无法读取 prompt 缓存，现已修复。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "ANTHROPIC_BASE_URL",
+        "caption": "相关环境变量"
+      },
+      "item_ids": [
+        "2.1.181-fixes-11"
+      ],
+      "version": "2.1.181"
+    },
+    {
+      "title": "修复文件写入截断",
+      "category": "修复",
+      "detail": "Write/Edit 在网络驱动器和云同步文件夹中可能产生 0 字节或截断文件，现已修复。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.181-fixes-12"
+      ],
+      "version": "2.1.181"
+    },
+    {
+      "title": "修复启动卡顿与崩溃",
+      "category": "修复",
+      "detail": "修复启动性能回退、网络差时设置拉取阻塞 15 秒、.claude.json 含 null 条目崩溃及 Spotlight 索引时 TUI 卡死等问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.181-fixes-14",
+        "2.1.181-fixes-15",
+        "2.1.181-fixes-16",
+        "2.1.181-fixes-17"
+      ],
+      "version": "2.1.181"
+    },
+    {
+      "title": "全屏打开 URL 方式变更",
+      "category": "改进",
+      "detail": "全屏模式下打开 URL 改为 Cmd+点击（macOS）/ Ctrl+点击，与原生终端行为一致，习惯旧方式的用户需注意。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.181-changed-5"
+      ],
+      "version": "2.1.181"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "be2e46d8bb721cf4d98e817ed40d360f13dc2cb5f2362d7a91c924cdc580fadd"
+}

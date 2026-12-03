@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "date": "2026-06-12",
+  "versions": [
+    "2.1.176",
+    "2.1.175",
+    "2.1.174"
+  ],
+  "tldr": "2026-06-12 共发布 3 个版本（2.1.174–2.1.176），无破坏性变更。新增页脚链接徽章、模型白名单强制设置、滚轮加速开关与用量归因；重点修复模型白名单绕过、hook 路径条件匹配、Bedrock GovCloud 报错及后台会话环境变量泄漏等问题。",
+  "highlights": [
+    {
+      "title": "新增模型白名单强制设置",
+      "category": "新功能",
+      "detail": "启用 enforceAvailableModels 后，availableModels 白名单也会约束 Default 模型：若 Default 解析为不允许的模型，将回退到第一个允许的模型；用户或项目设置也无法再扩大托管的 availableModels 列表。",
+      "action": null,
+      "example": null,
+      "version": "2.1.175",
+      "item_ids": [
+        "2.1.175-other-1"
+      ]
+    },
+    {
+      "title": "修复模型白名单绕过",
+      "category": "修复",
+      "detail": "别名模型不再能通过 ANTHROPIC_DEFAULT_*_MODEL 重定向到被阻止模型，/fast 越界切换也会被拒绝。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "ANTHROPIC_DEFAULT_*_MODEL",
+        "caption": "相关环境变量"
+      },
+      "version": "2.1.176",
+      "item_ids": [
+        "2.1.176-fixes-5"
+      ]
+    },
+    {
+      "title": "修复 hook 路径条件匹配",
+      "category": "修复",
+      "detail": "Read/Edit/Write 工具的 hook if 条件现可正确匹配 Edit(src/**)、Read(~/.ssh/**)、Read(.env) 等模式。",
+      "action": null,
+      "example": null,
+      "version": "2.1.176",
+      "item_ids": [
+        "2.1.176-fixes-7"
+      ]
+    },
+    {
+      "title": "修复 Bedrock GovCloud 报错",
+      "category": "修复",
+      "detail": "us-gov-* 区域此前推导出错误的推理配置文件前缀，导致派生模型 ID 返回 400，现已修正为 us-gov。",
+      "action": null,
+      "example": null,
+      "version": "2.1.174",
+      "item_ids": [
+        "2.1.174-fixes-6"
+      ]
+    },
+    {
+      "title": "修复后台会话环境变量泄漏",
+      "category": "修复",
+      "detail": "后台 session 不再从启动守护进程的 shell 继承其他 session 的 ANTHROPIC_* 提供商变量（网关 URL、请求头、模型别名）。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "ANTHROPIC_*",
+        "caption": "相关环境变量"
+      },
+      "version": "2.1.174",
+      "item_ids": [
+        "2.1.174-fixes-7"
+      ]
+    },
+    {
+      "title": "新增页脚链接徽章与滚轮加速等设置",
+      "category": "新功能",
+      "detail": "可通过用户或托管设置配置 footerLinksRegexes，用正则匹配在页脚行显示链接徽章；新增 wheelScrollAccelerationEnabled 设置，可在全屏模式下关闭鼠标滚轮滚动加速；VSCode 的 /usage 对话框新增用量归因细分。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/usage",
+        "caption": "命令示例"
+      },
+      "version": "2.1.176",
+      "item_ids": [
+        "2.1.176-added-1",
+        "2.1.174-added-1",
+        "2.1.174-added-2"
+      ]
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "c39990a391e5783816b95b9924ca4ae59d8d4e7243fb466dababc7f9096543d2"
+}

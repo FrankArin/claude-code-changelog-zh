@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "date": "2026-06-23",
+  "versions": [
+    "2.1.187"
+  ],
+  "tldr": "新增沙箱凭据保护与组织模型限制，修复结构化输出、MCP 挂起及多项稳定性问题。",
+  "highlights": [
+    {
+      "title": "沙箱凭据保护",
+      "category": "新功能",
+      "detail": "新增 sandbox.credentials 设置，阻止沙箱命令读取凭据文件和密钥环境变量，降低敏感信息泄露风险。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.187-added-1"
+      ],
+      "version": "2.1.187"
+    },
+    {
+      "title": "组织模型限制",
+      "category": "新功能",
+      "detail": "模型选择器、--model、/model 和 ANTHROPIC_MODEL 会遵循组织配置的模型限制，选择受限模型时给出提示。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/model",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.187-added-2"
+      ],
+      "version": "2.1.187"
+    },
+    {
+      "title": "结构化输出修复",
+      "category": "修复",
+      "detail": "修复 --json-schema 与工作流 agent({schema}) 中模型重复调用 StructuredOutput 的问题，后续轮次可可靠返回结构化输出。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.187-fixes-8"
+      ],
+      "version": "2.1.187"
+    },
+    {
+      "title": "MCP 调用不再无限挂起",
+      "category": "修复",
+      "detail": "远程 MCP 工具调用超时后会中止并报错，而非阻塞 5 分钟；可用 CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT 覆盖超时。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT",
+        "caption": "相关环境变量"
+      },
+      "item_ids": [
+        "2.1.187-fixes-9"
+      ],
+      "version": "2.1.187"
+    },
+    {
+      "title": "全屏菜单支持鼠标",
+      "category": "改进",
+      "detail": "全屏模式下权限提示、/model、/config 等选择菜单支持鼠标点击，操作更便捷。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/model",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.187-added-3"
+      ],
+      "version": "2.1.187"
+    },
+    {
+      "title": "多项稳定性修复",
+      "category": "修复",
+      "detail": "修复 --resume 报错、CJK 粘贴乱码、channel 断连、worktree 泄漏、VSCode 大 session 卡死等问题。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/bg",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.187-fixes-7",
+        "2.1.187-fixes-11",
+        "2.1.187-fixes-14",
+        "2.1.187-fixes-17",
+        "2.1.187-fixes-21"
+      ],
+      "version": "2.1.187"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "ff90a2cf4ce3e3d8eaf94abe4c6ca049e0338c7194737343718f3d61710f46be"
+}

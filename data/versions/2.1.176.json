@@ -1,0 +1,275 @@
+{
+  "schema_version": 1,
+  "version": "2.1.176",
+  "date": "2026-06-12",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "8702194f346bbe8ecf0f92c55f5113bd129daa5a4915baa91f329ce4fe455f2a",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:38:15+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.176-added-1",
+          "en": "Added `footerLinksRegexes` setting for regex-matched link badges in the footer row, configurable via user or managed settings",
+          "zh": "新增 `footerLinksRegexes` 设置，用于在页脚行中显示正则匹配的链接徽章，可通过用户设置或托管设置配置",
+          "hash": "61cee8ecd235003a8bf54508b8b49bdb1520eaeda4f90f53446f34b37ec08856",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.176-changed-2",
+          "en": "Session titles are now generated in the language of your conversation (set the `language` setting to pin a specific language)",
+          "zh": "session 标题现在按对话语言生成（设置 `language` 可固定为指定语言）",
+          "hash": "56dbe065bc781ed8e2c75061b6e7f775e57f1cc8d988ea47f755982a55bb0076",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.176-changed-3",
+          "en": "Background sessions now show clearer guidance when a window left open across an auto-update can't submit a reply, and `claude daemon status` explains version-skew behavior",
+          "zh": "当跨自动更新保持打开的窗口无法提交回复时，后台 session 现在会显示更清晰的指引，`claude daemon status` 也会说明版本偏差行为",
+          "hash": "7c7d67a3ceb17c07d90e43fe53da1ec84a15781522042991d803dcb075730ecf",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.176-improvements-4",
+          "en": "Improved Bedrock credential caching: credentials from `awsCredentialExport` are now cached until their `Expiration` instead of a fixed 1 hour",
+          "zh": "改进 Bedrock 凭证缓存：来自 `awsCredentialExport` 的凭证现在缓存至其 `Expiration`，而非固定 1 小时",
+          "hash": "76b2c0fac3d7af195f42a3bd0ef7efc64d2067f17ff2738e0dd929142eab1dcf",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "18 bug fixes",
+      "heading_zh": "18 项修复",
+      "items": [
+        {
+          "id": "2.1.176-fixes-5",
+          "en": "Fixed `availableModels` enforcement: alias model picks can no longer be redirected to a blocked model via `ANTHROPIC_DEFAULT_*_MODEL` environment variables, and `/fast` now refuses to toggle when it would switch to a model outside the allowlist",
+          "zh": "修复 `availableModels` 的强制执行：别名模型选择不再能通过 `ANTHROPIC_DEFAULT_*_MODEL` 环境变量重定向到被阻止的模型，且当 `/fast` 会切换到允许列表之外的模型时，现在会拒绝切换",
+          "hash": "b528e62ad58eb4cf2e7245fc029015dcc92762141450118162ea818bcc99a7ea",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.176-fixes-6",
+          "en": "Fixed auto mode failing on Fable 5 for organizations without Opus 4.8 enabled — the classifier now falls back to the best available Opus model",
+          "zh": "修复未启用 Opus 4.8 的组织在 Fable 5 上自动模式失败的问题——分类器现在会回退到可用的最佳 Opus 模型",
+          "hash": "29d3097780bfd24246345d3308772005d938858e811d3be3a3d0bde0d60561ac",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.176-fixes-7",
+          "en": "Fixed hook `if` conditions for Read/Edit/Write tool paths: documented patterns like `Edit(src/**)`, `Read(~/.ssh/**)`, and `Read(.env)` now match correctly",
+          "zh": "修复 Read/Edit/Write 工具路径的 hook `if` 条件：`Edit(src/**)`、`Read(~/.ssh/**)`、`Read(.env)` 等文档中说明的模式现在能正确匹配",
+          "hash": "95162ed8c57450ba87b5471d91aec7e55384aa8811a663a73d5b48131ecb7fa1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.176-fixes-8",
+          "en": "Fixed Linux sandbox failing to start when `.claude/settings.json` is a symlink with an absolute target",
+          "zh": "修复当 `.claude/settings.json` 是指向绝对路径的符号链接时 Linux 沙箱无法启动的问题",
+          "hash": "1f6a54d475cea46921f863ca34b83bcca37985fa6a39a4ac1bfa6dc6a435f0f9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.176-fixes-9",
+          "en": "Fixed `/copy` and mouse-selection copy not reaching the system clipboard inside tmux over SSH, and tmux paste buffer not loading on versions older than 3.2",
+          "zh": "修复通过 SSH 在 tmux 中使用时 `/copy` 和鼠标选择复制无法写入系统剪贴板的问题，以及 tmux 3.2 之前版本粘贴缓冲区无法加载的问题",
+          "hash": "71ead0ea1a8a42d2131e5eae470921cebbec4b4b79ea0bac8b4cfe8577f7e59e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.176-fixes-10",
+          "en": "Fixed Remote Control connecting from web/mobile silently switching the session's model",
+          "zh": "修复从网页版/移动端应用连接远程控制时会静默切换 session 模型的问题",
+          "hash": "ba00d60272ce716ddfeeb0b6fadb4838057cf3db5b68a11bdcdf3634f1422173",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.176-fixes-11",
+          "en": "Fixed Remote Control disconnect notifications showing a bare numeric code instead of a human-readable reason, and connection failures adding a duplicate line to the conversation transcript",
+          "zh": "修复远程控制断开通知只显示纯数字代码而非可读原因的问题，以及连接失败时在对话记录中重复添加一行的问题",
+          "hash": "83ba01b9671518977ed8d7c61d2f9a1328774cdb846705c07c229be94fb098bb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.176-fixes-12",
+          "en": "Fixed Remote Control sessions not disconnecting when you sign in to a different account",
+          "zh": "修复登录其他账号时远程控制 session 未断开的问题",
+          "hash": "fac696a0f50880b2c3ac8431af5e1904eb51701e64770d3fd8eb66c775dd8c8a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.176-fixes-13",
+          "en": "Fixed `/cd` and worktree moves leaving the session reporting the previous directory's git branch",
+          "zh": "修复 `/cd` 和 worktree 移动后 session 仍报告上一目录 git 分支的问题",
+          "hash": "a08b4047a3e4d5d12b5bdc4542f3a66937b2f2024f47cc00b3932eb541e0ce09",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.176-fixes-14",
+          "en": "Fixed `claude agents`: pressing back in one window no longer detaches other windows attached to the same session",
+          "zh": "修复 `claude agents`：在一个窗口中按返回不再会分离其他附加到同一 session 的窗口",
+          "hash": "c4c077238e130c82eccad008f9706f26df6ef984331033e835e7e3cf09fada21",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.176-fixes-15",
+          "en": "Fixed backgrounded sessions showing \"Working\" forever when `/bg` mid-turn had nothing left to continue",
+          "zh": "修复在回合中途执行 `/bg` 后已无内容可继续时，转入后台的 session 一直显示“Working”的问题",
+          "hash": "a2c71c40aa2717d1536cc1dcacf28aecaf04cabce4f6deab6ac1e1a58348f669",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.176-fixes-16",
+          "en": "Fixed background agent search by PR URL: PRs opened during scheduled wakeups or while a job was blocked now appear in `claude agents` search",
+          "zh": "修复按 PR URL 搜索后台 agent：在定时唤醒期间或任务被阻塞期间打开的 PR 现在会出现在 `claude agents` 搜索中",
+          "hash": "fedd4889f88b5002a65d36a5b0c90faf06cb425cf873d8b98c50dfccbfcce892",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.176-fixes-17",
+          "en": "Fixed the agents view input showing no text cursor on Windows",
+          "zh": "修复 Windows 上 agents 视图输入框不显示文本光标的问题",
+          "hash": "3a44800248d719b533605436870ec1ac74947d0f68a6125473966b24b11f5f77",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.176-fixes-18",
+          "en": "Fixed `claude --bg -cn <name>` not seeding the session name",
+          "zh": "修复 `claude --bg -cn <name>` 未设置 session 名称的问题",
+          "hash": "a24ed17ee087190a458c324d76720fe9c368e6610c589734ac431451b8b1d18c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.176-fixes-19",
+          "en": "Fixed background sessions to neutralize Windows network paths in persisted state before respawn",
+          "zh": "修复后台 session 在重新启动前未在持久化状态中处理 Windows 网络路径的问题",
+          "hash": "57e9ad03716d3603e5eb3e6e73390a5ce7ab6c12d7a7aeeb7ffcc643edc80142",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.176-fixes-20",
+          "en": "Fixed background-session respawn rejecting malformed resume IDs from corrupted state files",
+          "zh": "修复后台 session 重新启动时因损坏的状态文件而拒绝格式错误的恢复 ID 的问题",
+          "hash": "b5810dfefa68fe925aa343bea4388dc99a2b62772f40fd09aa886b61b8803b8d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.176-fixes-21",
+          "en": "Fixed the Windows background-service daemon not starting when `~/.claude/daemon` has the ReadOnly attribute set",
+          "zh": "修复了 `~/.claude/daemon` 设置了 ReadOnly 属性时 Windows 后台服务守护进程无法启动的问题",
+          "hash": "bd40e8a7033e5053a8dd2ff6f11ee98647149c04ec93e989bef4dd6eeb19732f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.176-fixes-22",
+          "en": "Fixed cloud sessions failing with \"Could not resolve authentication method\" when idle for too long before being claimed",
+          "zh": "修复了云端 session 在被认领前空闲过久时因“Could not resolve authentication method”而失败的问题",
+          "hash": "941646f1032b2b90dd39b564bf67797a136bd3fdd97388afa0a30b4f2f5a2976",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增页脚链接徽章设置，修复模型白名单、hook 条件、剪贴板与后台 session 等多项问题。",
+    "highlights": [
+      {
+        "title": "新增页脚链接徽章设置",
+        "category": "新功能",
+        "detail": "可通过用户或托管设置配置 footerLinksRegexes，用正则匹配在页脚行显示链接徽章。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.176-added-1"
+        ]
+      },
+      {
+        "title": "session 标题按对话语言生成",
+        "category": "改进",
+        "detail": "标题默认跟随对话语言，可用 language 设置固定为指定语言。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.176-changed-2"
+        ]
+      },
+      {
+        "title": "Bedrock 凭证缓存更精确",
+        "category": "改进",
+        "detail": "awsCredentialExport 凭证改为缓存至其 Expiration，不再固定 1 小时，减少过期或过早刷新。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.176-improvements-4"
+        ]
+      },
+      {
+        "title": "修复模型白名单绕过",
+        "category": "修复",
+        "detail": "别名模型不再能通过 ANTHROPIC_DEFAULT_*_MODEL 重定向到被阻止模型，/fast 越界切换也会被拒绝。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "ANTHROPIC_DEFAULT_*_MODEL",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.176-fixes-5"
+        ]
+      },
+      {
+        "title": "修复 hook 路径条件匹配",
+        "category": "修复",
+        "detail": "Read/Edit/Write 工具的 hook if 条件现可正确匹配 Edit(src/**)、Read(~/.ssh/**)、Read(.env) 等模式。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.176-fixes-7"
+        ]
+      },
+      {
+        "title": "修复剪贴板与后台 session 问题",
+        "category": "修复",
+        "detail": "修复 SSH+tmux 下 /copy 无法写系统剪贴板、远程控制静默切换模型、/cd 后 git 分支过期及后台 session 卡在 Working 等问题。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/copy",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.176-fixes-9",
+          "2.1.176-fixes-10",
+          "2.1.176-fixes-13",
+          "2.1.176-fixes-15"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "version": "2.1.163",
+  "date": "2026-06-04",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "a8a3a8909188cce885496e19dd657043da352104fa09411caa30c798f96c1a5a",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:39:22+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.163-added-1",
+          "en": "Added `requiredMinimumVersion` and `requiredMaximumVersion` managed settings — Claude Code refuses to start if its version is outside the allowed range and directs the user to an approved version",
+          "zh": "新增 `requiredMinimumVersion` 和 `requiredMaximumVersion` 托管设置——当 Claude Code 的版本超出允许范围时，它会拒绝启动，并引导用户使用已批准的版本",
+          "hash": "bb469f1469181ab215f1661b129be07126830a42be435f1fe93c13db81e5ffb0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.163-added-2",
+          "en": "Added `/plugin list` command to list installed plugins, with `--enabled`/`--disabled` filters",
+          "zh": "新增 `/plugin list` 命令，用于列出已安装的 plugin，支持 `--enabled`/`--disabled` 过滤",
+          "hash": "a6fc6adaff978426afd928509f57ed48af9457dc2d152cd223f96edc75f39fee",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.163-added-3",
+          "en": "Added a \"c to copy\" shortcut to `/btw` that copies the raw markdown answer to the clipboard, preserving formatting when pasted elsewhere",
+          "zh": "为 `/btw` 新增“c to copy”快捷键，可将原始 markdown 答案复制到剪贴板，粘贴到其他位置时保留格式",
+          "hash": "efbc469293169bf512bbb978755188f8ad230a36568f9151d9f3ac016a42b7d2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.163-added-4",
+          "en": "Skills: added `\\$` escape syntax to include a literal `$` before a digit in command bodies",
+          "zh": "Skills：新增 `\\$` 转义语法，可在命令正文中数字前插入字面量 `$`",
+          "hash": "6c13cdcb069ab0cb333acb4d6b2e9fcb38a53bd7bada8fdeb2b0899d9aa6511d",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.163-changed-5",
+          "en": "Hooks: Stop and SubagentStop hooks can now return `hookSpecificOutput.additionalContext` to give Claude feedback and keep the turn going without being labeled a hook error",
+          "zh": "Hooks：Stop 和 SubagentStop hook 现在可以返回 `hookSpecificOutput.additionalContext`，向 Claude 提供反馈并让本轮继续，而不会被标记为 hook 错误",
+          "hash": "57d8a28a1db628dc0aedaa5df48bdb1364d52c4344f2646b75f04b728a593851",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.163-changed-6",
+          "en": "stdio MCP servers now receive the same `CLAUDE_CODE_SESSION_ID` as hooks/Bash on `--resume`",
+          "zh": "stdio MCP server 现在在 `--resume` 时收到的 `CLAUDE_CODE_SESSION_ID` 与 hooks/Bash 一致",
+          "hash": "de82f1c8b098d7e0417cd660b63646dc809438e5d05a545f1243a183c86fc5eb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.163-changed-7",
+          "en": "Background agent sessions now update to a new Claude Code version in the background, so opening a session after an update no longer waits on a cold restart",
+          "zh": "后台 agent session 现在会在后台更新到新的 Claude Code 版本，因此更新后打开 session 不再需要等待冷启动",
+          "hash": "4ae0310d18b0cb8d8b79d4c7664a589c46dfb497e73147da69241e4732c183a6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.163-changed-8",
+          "en": "Clearer descriptions for built-in commands and skills in the / menu",
+          "zh": "/ 菜单中内置命令和 skill 的描述更清晰",
+          "hash": "f25a5b873d26a65fa2e536575351784a5810fd97a47cc16897306ce6ef0863f4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.163-changed-9",
+          "en": "The subscription-switch suggestion now shows in the startup announcement slot instead of a toast",
+          "zh": "订阅切换建议现在显示在启动公告位置，而不再以 toast 形式弹出",
+          "hash": "e2c817ebc5119368e66b6b422da0e9f4a0cdc687a350f109eab11c3abdae7656",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.163-changed-10",
+          "en": "`claude agents` dispatching from the state-grouped view now starts the session in the directory the agent view was opened from",
+          "zh": "`claude agents` 从按状态分组的视图派发时，现在会在打开 agent 视图时所在的目录中启动 session",
+          "hash": "94363a7de60d522fc3a653be6dd2c3fea5f538380d7811056ce4e247a35c3efd",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "12 bug fixes",
+      "heading_zh": "12 项修复",
+      "items": [
+        {
+          "id": "2.1.163-fixes-11",
+          "en": "Fixed `claude -p` hanging forever after its final result when a backgrounded command never exits — background shells are now stopped \\~5s after the result once stdin closes",
+          "zh": "修复了 `claude -p` 在输出最终结果后，因某个后台命令永不退出而永久挂起的问题——现在 stdin 关闭后，后台 shell 会在结果输出约 5 秒后停止",
+          "hash": "b8965eafb0c189f94e1e8f9b18d5bf59c36d802f25194d7cf274ab657e82349b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.163-fixes-12",
+          "en": "Fixed `claude -p` failing with \"ANTHROPIC\\_API\\_KEY required\" on Bedrock/Vertex/Foundry when `CI=true` and no Anthropic API key is set",
+          "zh": "修复了在 Bedrock/Vertex/Foundry 上，当 `CI=true` 且未设置 Anthropic API key 时，`claude -p` 报“ANTHROPIC\\_API\\_KEY required”失败的问题",
+          "hash": "2a2fe8b34429849a51189bbeae1081791c6cd921f0d0fc958eb268549ac068c7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.163-fixes-13",
+          "en": "Fixed bash commands failing under bazel and EDR-protected Go workflows: `$TMPDIR` was overridden to `/tmp/claude-{uid}` for all commands instead of only sandboxed ones (regression in 2.1.154)",
+          "zh": "修复了 bash 命令在 bazel 和受 EDR 保护的 Go 工作流下失败的问题：此前 `$TMPDIR` 被对所有命令都覆盖为 `/tmp/claude-{uid}`，而非仅对沙箱内的命令生效（2.1.154 引入的回归）",
+          "hash": "aef63c9c4969a6cb4f3d10148e4feadbc9277dd68f56b1ab5bbe1228b640fff8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.163-fixes-14",
+          "en": "Fixed Bash commands failing on Windows with \"EEXIST: file already exists\" on the session-env directory when it has the read-only attribute or is inside OneDrive",
+          "zh": "修复了 Windows 上 Bash 命令在 session-env 目录带有只读属性或位于 OneDrive 内时报“EEXIST: file already exists”失败的问题",
+          "hash": "66c8efe3fc5af073e5dd7b2b69c50e92261d226723c5842b1201cd1b563374f9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.163-fixes-15",
+          "en": "Fixed org-managed permission rules not applying for the entire session when the managed settings fetch completed during startup on a fresh config directory",
+          "zh": "修复了在全新配置目录下启动时，若托管设置拉取在启动期间完成，组织托管的权限规则在整个 session 中不生效的问题",
+          "hash": "6215ddb10576cdc7baf921b42ad911abd94d2d41ae65f58177bfb42d22f62a2b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.163-fixes-16",
+          "en": "Fixed background sessions in `claude agents` losing their running background tasks when reattached after a Claude Code update",
+          "zh": "修复了 `claude agents` 中的后台 session 在 Claude Code 更新后重新连接时丢失正在运行的后台任务的问题",
+          "hash": "57539e59d333d70cde47b6766c4a85f689c862c7a8a1257a58c5ba67f1d39179",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.163-fixes-17",
+          "en": "Fixed terminal misalignment and a multi-second hang when exiting the agent view by pressing Esc",
+          "zh": "修复了按 Esc 退出 agent 视图时终端错位以及数秒卡顿的问题",
+          "hash": "5fea3604f7dfb09a8b48e29e9782f87c619a962555fee9e916368aad68746072",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.163-fixes-18",
+          "en": "Fixed clicking Stop on a background-task chip in the desktop app not clearing the chip when the underlying process was already gone",
+          "zh": "修复了在桌面应用中点击后台任务标签上的 Stop 时，若底层进程已不存在，标签未被清除的问题",
+          "hash": "0c9a34cd4bdb5c395adda52db513a2ed225b84d33269528b9c94928634a3693e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.163-fixes-19",
+          "en": "Fixed keyboard input becoming permanently unresponsive after a paste operation whose end marker is dropped by the terminal",
+          "zh": "修复了粘贴操作因终端丢弃结束标记而导致键盘输入永久无响应的问题",
+          "hash": "8500b05abf543c6eba2391b4a812534fdc6b7f3172bb654c4783a1010f58473e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.163-fixes-20",
+          "en": "Fixed hook `if: \"Bash(...)\"` conditions firing on every Bash command containing `$()` or `$VAR`; the pattern now matches against commands inside subshells and backticks too",
+          "zh": "修复了 hook 的 `if: \"Bash(...)\"` 条件对每条包含 `$()` 或 `$VAR` 的 Bash 命令都触发的问题；该模式现在也会匹配子 shell 和反引号内的命令",
+          "hash": "2cd1f63f58222983607fddb1ac6b5e873357830448d30a553c8aedab23741ca9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.163-fixes-21",
+          "en": "Fixed deny rules on home-directory paths (e.g. `Read(~/Desktop/**)`) not blocking Bash commands that reference the path via `$HOME`",
+          "zh": "修复主目录路径上的拒绝规则（例如 `Read(~/Desktop/**)`）无法阻止通过 `$HOME` 引用该路径的 Bash 命令的问题",
+          "hash": "fbb9f942c316bb5aed130755c207ee4f23571ec3f777d0d36235f49f06e08d88",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.163-fixes-22",
+          "en": "Fixed a stray \"(no content)\" line left in the transcript after closing panel dialogs like /mcp and /plugins",
+          "zh": "修复关闭 /mcp、/plugins 等面板对话框后，对话记录中残留一行多余的“(no content)”的问题",
+          "hash": "78034a96c29b10cb667c45181017d061f49b0585cb01e382e36528bde4ba94ec",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增版本范围托管设置与 /plugin list，修复 claude -p 挂起、权限规则失效等多项问题。",
+    "highlights": [
+      {
+        "title": "新增版本范围托管设置",
+        "category": "新功能",
+        "detail": "requiredMinimumVersion 和 requiredMaximumVersion 可限制允许运行的版本，超出范围时 Claude Code 拒绝启动并提示使用已批准版本。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.163-added-1"
+        ]
+      },
+      {
+        "title": "新增 /plugin list 命令",
+        "category": "新功能",
+        "detail": "可直接列出已安装 plugin，并用 --enabled/--disabled 过滤，便于排查插件启用状态。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/plugin list",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.163-added-2"
+        ]
+      },
+      {
+        "title": "修复 claude -p 永久挂起",
+        "category": "修复",
+        "detail": "后台命令不退出时，claude -p 输出结果后会一直挂起；现在 stdin 关闭后约 5 秒停止后台 shell。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude -p",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.163-fixes-11"
+        ]
+      },
+      {
+        "title": "修复托管权限规则失效",
+        "category": "修复",
+        "detail": "全新配置目录下若托管设置拉取在启动期间完成，组织权限规则整个 session 不生效，现已修复。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.163-fixes-15"
+        ]
+      },
+      {
+        "title": "修复 TMPDIR 覆盖回归",
+        "category": "修复",
+        "detail": "此前 $TMPDIR 对所有命令都被覆盖为 /tmp/claude-{uid}，导致 bazel 和受 EDR 保护的 Go 工作流失败，现仅对沙箱内命令生效。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/tmp/claude-{uid}",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.163-fixes-13"
+        ]
+      },
+      {
+        "title": "Hooks 可返回上下文继续本轮",
+        "category": "改进",
+        "detail": "Stop 和 SubagentStop hook 可返回 hookSpecificOutput.additionalContext 向 Claude 反馈并继续本轮，不再被标记为 hook 错误。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.163-changed-5"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

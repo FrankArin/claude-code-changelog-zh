@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "date": "2026-06-19",
+  "versions": [
+    "2.1.183"
+  ],
+  "tldr": "新增模型弃用警告与 sessionUrl 设置，强化自动模式对破坏性 git/terraform 命令的拦截，并修复多项问题。",
+  "highlights": [
+    {
+      "title": "模型弃用警告",
+      "category": "新功能",
+      "detail": "请求的模型已弃用或被自动升级时显示警告，打印模式输出到 stderr，并覆盖 agent frontmatter 中设置的模型。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.183-added-1"
+      ],
+      "version": "2.1.183"
+    },
+    {
+      "title": "新增 sessionUrl 设置",
+      "category": "新功能",
+      "detail": "可通过 attribution.sessionUrl 在网页版和远程控制 session 的提交与 PR 中省略 claude.ai session 链接。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.183-added-2"
+      ],
+      "version": "2.1.183"
+    },
+    {
+      "title": "自动模式拦截破坏性命令",
+      "category": "安全",
+      "detail": "未明确要求丢弃本地工作时阻止 git reset --hard、git clean -fd 等；非本 session 提交的 amend 及未指定的 destroy 命令也会被阻止。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "git reset --hard",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.183-improvements-6"
+      ],
+      "version": "2.1.183"
+    },
+    {
+      "title": "/config 交互行为变更",
+      "category": "改进",
+      "detail": "Enter 和 Space 均可更改所选设置，Esc 现在保存并关闭而非还原；启动 setup issues 行已移除，改用 /doctor 或 --debug 查看。",
+      "action": "习惯用 Esc 还原配置的用户需注意，Esc 现在会保存更改。",
+      "example": {
+        "lang": "bash",
+        "code": "/config",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.183-changed-4",
+        "2.1.183-changed-5"
+      ],
+      "version": "2.1.183"
+    },
+    {
+      "title": "修复多项运行问题",
+      "category": "修复",
+      "detail": "修复 thinking 配置 400 错误、subagent 中 WebSearch 空结果、仅返回 thinking 块时无输出、Windows Terminal TUI 错乱及 skill 重复补全等问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.183-fixes-7",
+        "2.1.183-fixes-8",
+        "2.1.183-fixes-10",
+        "2.1.183-fixes-11",
+        "2.1.183-fixes-12"
+      ],
+      "version": "2.1.183"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "9e1cc90291089f2e0b5189459ddf9a2edce9900003fe974678fc10e1d7ddd2f6"
+}

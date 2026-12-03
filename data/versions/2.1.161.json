@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "version": "2.1.161",
+  "date": "2026-06-02",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "a9dbb6db2fc0ca758cb46dce3cae2b3b1939f3a0550d551d31dfdcb6de29ad75",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:39:46+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.161-added-1",
+          "en": "\\[VSCode] Added a tip suggesting disabling terminal GPU acceleration (or running `/terminal-setup`) to fix garbled glyphs",
+          "zh": "\\[VSCode] 新增提示，建议关闭终端 GPU 加速（或运行 `/terminal-setup`）以修复字形乱码",
+          "hash": "551c3385ba7276e21bd3d725f2cf86ed104b23876f15516f5e5b7f702ee62401",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.161-changed-2",
+          "en": "`OTEL_RESOURCE_ATTRIBUTES` values are now included as labels on metric datapoints, so you can slice usage metrics by custom dimensions like team or repo",
+          "zh": "`OTEL_RESOURCE_ATTRIBUTES` 的值现在会作为标签包含在指标数据点上，因此可以按团队或仓库等自定义维度切分用量指标",
+          "hash": "9eb99ea94afafd1a4755f96fa12a0b09e25ceef90abf461214bc8a020236a499",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.161-changed-3",
+          "en": "`claude agents` rows now show `done/total` before the detail when work is fanned out; peek shows the longest-running item",
+          "zh": "`claude agents` 的行在任务分发时现在会在详情前显示 `done/total`；peek 会显示运行时间最长的条目",
+          "hash": "0589766f184320e09b7032dd5922d6f10e860e959ff876bc90a25b9cbe24339f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.161-changed-4",
+          "en": "`/mcp` now collapses claude.ai connectors you've never signed in to behind a \"Show unused connectors\" row",
+          "zh": "`/mcp` 现在会将你从未登录过的 claude.ai connectors 折叠到“Show unused connectors”行之后",
+          "hash": "1e7903b58401696c0e599ba737ec599fdb4228655e9c8bd91fe1879105e0df24",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.161-changed-5",
+          "en": "Parallel tool calls: a failed Bash command no longer cancels other calls in the same batch — each tool returns its own result independently",
+          "zh": "并行工具调用：失败的 Bash 命令不再取消同一批次中的其他调用——每个工具独立返回各自的结果",
+          "hash": "ce40bfeac256f813427bd310def68188ae720e13fe752a877ef9144c2f0dbd7b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.161-changed-6",
+          "en": "Fullscreen mode: clipboard now uses `wl-copy`/`xclip`/`xsel` on Linux when available, copies to both the clipboard and PRIMARY selection for middle-click paste, and the \"hold `{key}` for native selection\" hint now shows the correct key per terminal",
+          "zh": "全屏模式：在 Linux 上可用时，剪贴板现在使用 `wl-copy`/`xclip`/`xsel`，同时复制到剪贴板和 PRIMARY 选区以支持中键粘贴；“按住 `{key}` 进行原生选择”提示现在会按终端显示正确的按键",
+          "hash": "581faa3906df07e68bc144e7024c1284756c8acfc9dd7ae50e01fae54e70a5b0",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.161-improvements-7",
+          "en": "Improved terminal rendering performance by stabilizing the layout engine's JIT compilation profile",
+          "zh": "通过稳定布局引擎的 JIT 编译配置，改进终端渲染性能",
+          "hash": "41c6d32f6e614836de33b0a38e156200b783c84749d8d44b3e24093199a9de99",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.161-improvements-8",
+          "en": "Improved rendering performance for large file writes",
+          "zh": "改进大文件写入的渲染性能",
+          "hash": "d877ddf7119ffd5654f382a9d1d08790420ddc33f3c04a7f455ee6010a2bbff4",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "14 bug fixes",
+      "heading_zh": "14 项修复",
+      "items": [
+        {
+          "id": "2.1.161-fixes-9",
+          "en": "Fixed the `/effort` dialog, workflow animations, and prompt keyword shimmer not honoring the \"Reduce motion\" setting",
+          "zh": "修复 `/effort` 对话框、工作流动画和 prompt 关键词微光效果不遵循“Reduce motion”设置的问题",
+          "hash": "07dbefcb204e392d985fd3e28a679140d34a3389ae0091f65b0acb7d9df4de8f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.161-fixes-10",
+          "en": "Fixed `forceLoginOrgUUID`/`forceLoginMethod` managed-settings policies blocking third-party provider sessions (Bedrock, Vertex, Foundry, Mantle) alongside the org pin (regression in 2.1.146)",
+          "zh": "修复 `forceLoginOrgUUID`/`forceLoginMethod` 托管设置策略在组织固定之外阻止第三方提供商 session（Bedrock、Vertex、Foundry、Mantle）的问题（2.1.146 中的回归）",
+          "hash": "1b4a19af571fe57346a5238b6db0d7666b27b3fd19953aaecc5243fb582c752a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.161-fixes-11",
+          "en": "Fixed background subagent output corrupting `claude -p` stdout when using `--output-format text` or `json`",
+          "zh": "修复使用 `--output-format text` 或 `json` 时，后台 subagent 输出破坏 `claude -p` stdout 的问题",
+          "hash": "32779d5f8d630d9f70b6e81cf04f14feb955e11cf5012f2f305d3fd3db42e372",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.161-fixes-12",
+          "en": "Fixed `/usage-credits` starting a re-login for Team and Enterprise admins instead of pointing to the organization's usage settings page",
+          "zh": "修复 `/usage-credits` 对 Team 和 Enterprise 管理员启动重新登录，而不是指向组织的用量设置页面的问题",
+          "hash": "6ade9cd3357914129feda2ef998a0965ceea95bcb343a29edc16fc67cf40aee6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.161-fixes-13",
+          "en": "Fixed `/autofix-pr` reporting \"cannot run on the default branch\" when the session is inside a git worktree or another repository",
+          "zh": "修复当 session 位于 git worktree 或其他仓库内时，`/autofix-pr` 报告“cannot run on the default branch”的问题",
+          "hash": "98527711aa5d42c7d7a419c938441724b175b81a2496ded026a3a2867cf19706",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.161-fixes-14",
+          "en": "Fixed `--resume` picker not showing sessions from the current directory when it isn't a git worktree (e.g., jj workspaces)",
+          "zh": "修复当当前目录不是 git worktree（例如 jj 工作区）时，`--resume` 选择器不显示该目录下 session 的问题",
+          "hash": "f3790550116254e14f1e830dac3610edef1724565e1e34702525e9de3e3a549c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.161-fixes-15",
+          "en": "Fixed Windows hooks that invoke bash explicitly (e.g., `/usr/bin/bash script.sh`) failing with \"command not found\" or \"cannot execute binary file\"",
+          "zh": "修复 Windows 上显式调用 bash 的 hooks（例如 `/usr/bin/bash script.sh`）失败并报“command not found”或“cannot execute binary file”的问题",
+          "hash": "8c188ff7742ea4b4f7de7468f1b4b8dde895f816f4b9414544c35dad69b00b3f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.161-fixes-16",
+          "en": "Fixed OpenTelemetry log events (`user_prompt`, `api_request`, `tool_result`, `tool_decision`) being silently dropped when emitted before telemetry initialization completed",
+          "zh": "修复 OpenTelemetry 日志事件（`user_prompt`、`api_request`、`tool_result`、`tool_decision`）在遥测初始化完成前发出时被静默丢弃的问题",
+          "hash": "4ebe092cfb056680b95e2719be6f01479f7f4a3c3b3c436a75cc1ff5f456b186",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.161-fixes-17",
+          "en": "Fixed `claude mcp` list/get/add printing secrets to the terminal: `${VAR}` references are no longer expanded, and credential headers and URL secrets are redacted",
+          "zh": "修复 `claude mcp` list/get/add 将密钥打印到终端的问题：`${VAR}` 引用不再展开，凭据请求头和 URL 中的密钥会被脱敏",
+          "hash": "86a56514af7e4d7dfe165b816f1a8237b9613b06226ce09e53ac0bad770358ca",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.161-fixes-18",
+          "en": "Fixed Workflow agents spawned with `isolation: \"worktree\"` in background sessions being blocked from editing files inside their own worktree",
+          "zh": "修复在后台 session 中以 `isolation: \"worktree\"` 启动的 Workflow agents 被阻止编辑其自身 worktree 内文件的问题",
+          "hash": "1dc50bd35cc8ee47d6b78592c1df02073cebc539f07fd4c14b0404550751e598",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.161-fixes-19",
+          "en": "Fixed background sessions dispatched from `claude agents` booting on a stale model from the daemon's environment instead of the model in `settings.json`",
+          "zh": "修复从 `claude agents` 分发的后台 session 使用守护进程环境中的过期模型启动，而不是使用 `settings.json` 中的模型的问题",
+          "hash": "d3fe616d0210bff26aa4aa8a8835a3e9920c74271d13a74bbe1d572fd081cd72",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.161-fixes-20",
+          "en": "Fixed a potential crash when rendering Write tool results after resuming a session",
+          "zh": "修复恢复 session 后渲染 Write 工具结果时可能崩溃的问题",
+          "hash": "3aa536f637d8bdb653e6c71de62347e055e382f8ea96c0286e044134eff209e7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.161-fixes-21",
+          "en": "Fixed completed subagents getting stuck showing as running when an error occurs while finalizing their result",
+          "zh": "修复已完成 subagent 在最终确定结果时出错会一直显示为运行中的问题",
+          "hash": "110f367625fbb6d27f51c5f3257f28173b85085339de0c21f509d356959dfcca",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.161-fixes-22",
+          "en": "Fixed `EADDRINUSE` errors from tools that bind Unix sockets under `$TMPDIR` when `CLAUDE_CODE_TMPDIR` is set to a deep path",
+          "zh": "修复当 `CLAUDE_CODE_TMPDIR` 设为较深路径时，在 `$TMPDIR` 下绑定 Unix socket 的工具出现 `EADDRINUSE` 错误的问题",
+          "hash": "4bb0f043ea011dc4ad0e32ccd6c319d71166b0268a60a11cf7629ef821e60860",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "修复 MCP 密钥泄露、托管策略回归等问题，并改进渲染性能与并行工具调用",
+    "highlights": [
+      {
+        "title": "MCP 命令不再打印密钥",
+        "category": "安全",
+        "detail": "claude mcp list/get/add 不再展开 ${VAR} 引用，凭据请求头和 URL 中的密钥会被脱敏，避免终端泄露。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude mcp",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.161-fixes-17"
+        ]
+      },
+      {
+        "title": "修复托管策略回归",
+        "category": "修复",
+        "detail": "forceLoginOrgUUID/forceLoginMethod 不再阻止 Bedrock、Vertex、Foundry、Mantle 等第三方提供商 session。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.161-fixes-10"
+        ]
+      },
+      {
+        "title": "并行工具调用独立返回",
+        "category": "改进",
+        "detail": "失败的 Bash 命令不再取消同批次其他调用，每个工具各自返回结果，提升并行执行可靠性。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.161-changed-5"
+        ]
+      },
+      {
+        "title": "OTEL 资源属性作为标签",
+        "category": "改进",
+        "detail": "OTEL_RESOURCE_ATTRIBUTES 的值会作为标签附加到指标数据点，可按团队或仓库等维度切分用量。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.161-changed-2"
+        ]
+      },
+      {
+        "title": "修复后台输出污染 stdout",
+        "category": "修复",
+        "detail": "使用 --output-format text 或 json 时，后台 subagent 输出不再破坏 claude -p 的 stdout。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude -p",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.161-fixes-11"
+        ]
+      },
+      {
+        "title": "渲染性能提升",
+        "category": "改进",
+        "detail": "通过稳定布局引擎的 JIT 编译配置及大文件写入优化，改善终端渲染性能。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.161-improvements-7",
+          "2.1.161-improvements-8"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "version": "2.1.174",
+  "date": "2026-06-12",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "71aa2f53cc2bf41ce36b0d4c8c11eb47b34d6faac9be7d28b60a7563d7dfbb11",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:38:25+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.174-added-1",
+          "en": "Added `wheelScrollAccelerationEnabled` setting to disable mouse-wheel scroll acceleration in fullscreen mode",
+          "zh": "新增 `wheelScrollAccelerationEnabled` 设置，用于在全屏模式下禁用鼠标滚轮滚动加速",
+          "hash": "3f0133a306fe688488d104954884b3d792840e37a29a32718d4f8964e07ab1d0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.174-added-2",
+          "en": "\\[VSCode] Added usage attribution to the Account & usage dialog (`/usage`) showing cache misses, long context, subagents, and per-skill/agent/plugin/MCP breakdowns over the last 24h or 7d",
+          "zh": "\\[VSCode] 在“账户与用量”对话框（`/usage`）中新增用量归因，展示最近 24 小时或 7 天内的缓存未命中、长上下文、subagents，以及按 skill/agent/plugin/MCP 的细分",
+          "hash": "7748455949ba063ba655e10f3981b15713110b3802dcdfcc2a9377120f5d31c3",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "11 bug fixes",
+      "heading_zh": "11 项修复",
+      "items": [
+        {
+          "id": "2.1.174-fixes-3",
+          "en": "Fixed the `/model` picker hiding the model family that Default resolves to — Opus now appears as its own row on Max/Team Premium/Enterprise plans, Sonnet on Pro/Team plans, and Opus on pay-as-you-go API accounts",
+          "zh": "修复 `/model` 选择器隐藏 Default 所解析到的模型系列的问题——现在在 Max/Team Premium/Enterprise 套餐下 Opus 会单独显示为一行，Pro/Team 套餐下显示 Sonnet，按量付费的 API 账户下显示 Opus",
+          "hash": "da3ac7ce4613aaf944992854ff811c9632cd5ea356ff7382b80cdf3ff00f13d1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.174-fixes-4",
+          "en": "Fixed `/model` picker showing a hardcoded Sonnet version label when `ANTHROPIC_DEFAULT_SONNET_MODEL` pins a different Sonnet",
+          "zh": "修复当 `ANTHROPIC_DEFAULT_SONNET_MODEL` 指定了其他 Sonnet 时，`/model` 选择器仍显示硬编码 Sonnet 版本标签的问题",
+          "hash": "06cfb449e3365161d7e8525ff866bf64ffa0df77cc5700b873f42ad99f45c794",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.174-fixes-5",
+          "en": "Fixed the \"Fable 5 is now consuming usage credits\" banner incorrectly showing for enterprise accounts with usage-based billing",
+          "zh": "修复“Fable 5 is now consuming usage credits”横幅在采用按用量计费的企业账户上错误显示的问题",
+          "hash": "a61c1f1b51f63b2be1cf59248cfb4eb74d8382a6c680eb3b14cb7e6fb234c57c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.174-fixes-6",
+          "en": "Fixed Bedrock GovCloud regions (`us-gov-*`) deriving the wrong inference profile prefix (`global` instead of `us-gov`), causing 400 errors on derived model IDs",
+          "zh": "修复 Bedrock GovCloud 区域（`us-gov-*`）推导出错误的推理配置文件前缀（`global` 而非 `us-gov`），导致派生模型 ID 出现 400 错误的问题",
+          "hash": "3fdfdd313c785afd407877eea4aac746d55ac471c22e7d1a6737c8dd517ff226",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.174-fixes-7",
+          "en": "Fixed background sessions inheriting another session's `ANTHROPIC_*` provider env (gateway URL, custom headers, `/model` aliases) from the shell that started the background daemon",
+          "zh": "修复后台 session 从启动后台守护进程的 shell 继承另一个 session 的 `ANTHROPIC_*` 提供商环境变量（网关 URL、自定义请求头、`/model` 别名）的问题",
+          "hash": "9b211b22635d3cd210b9b7024dca0545438cad7911728338d5275fe18d8d1556",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.174-fixes-8",
+          "en": "Fixed a 1-2 second pause when exiting Claude Code shortly after a shell command was interrupted or killed on macOS and Linux",
+          "zh": "修复在 macOS 和 Linux 上，shell 命令被中断或终止后不久退出 Claude Code 时出现 1-2 秒停顿的问题",
+          "hash": "670d4506c72dfb0ab3eb4ee38b892fbd160f24620d4cf5dcdb57c1bd48e9b36b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.174-fixes-9",
+          "en": "Fixed git commit co-author attribution showing an incorrect model name for some models",
+          "zh": "修复 git 提交共同作者署名对部分模型显示错误模型名称的问题",
+          "hash": "98be1e091258e7650e89d99a3011e6f5024bdc155833d944f525b7bce1d8c6c9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.174-fixes-10",
+          "en": "Fixed the `/advisor` dialog pre-selecting a saved advisor model that is blocked by the `availableModels` allowlist",
+          "zh": "修复 `/advisor` 对话框预选了一个被 `availableModels` 允许列表阻止的已保存 advisor 模型的问题",
+          "hash": "47cfde629077649275f95d99d77154d246165994c9c0f846e433d2d8202ba8ad",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.174-fixes-11",
+          "en": "Fixed skill hot-reload re-sending the entire skill listing when a single skill changed; only changed skills are now re-announced",
+          "zh": "修复单个 skill 变更时 skill 热重载会重新发送整个 skill 列表的问题；现在只重新通告发生变更的 skills",
+          "hash": "071b92c299ab674b8cce229f38af645cc5bc74b49bbdca16854dc0bcc5caa4a8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.174-fixes-12",
+          "en": "Fixed Workflow tool `agent()` subagents missing per-agent attribution headers",
+          "zh": "修复 Workflow 工具中 `agent()` 的 subagents 缺少按 agent 区分的归因请求头的问题",
+          "hash": "5f3bc6f382a739903573a160277183943a25c0b112dcc4400abd302d04647c94",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.174-fixes-13",
+          "en": "Fixed pre-warmed background workers failing with \"Could not resolve authentication method\" when claimed after sitting idle",
+          "zh": "修复预热的后台工作进程在空闲后被认领时因“Could not resolve authentication method”而失败的问题",
+          "hash": "923e79adfa3e1b96939239f248c6d093a281944c65d2597efe349ddd835a3a5b",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增滚轮加速开关与用量归因，修复模型选择器、Bedrock GovCloud 及后台会话环境变量等问题。",
+    "highlights": [
+      {
+        "title": "新增滚轮加速开关",
+        "category": "新功能",
+        "detail": "新增 wheelScrollAccelerationEnabled 设置，可在全屏模式下关闭鼠标滚轮滚动加速，改善滚动体验。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.174-added-1"
+        ]
+      },
+      {
+        "title": "用量归因细分",
+        "category": "新功能",
+        "detail": "VSCode 的 /usage 对话框新增用量归因，展示近 24 小时或 7 天的缓存未命中、长上下文、subagents 及按 skill/agent/plugin/MCP 的细分。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/usage",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.174-added-2"
+        ]
+      },
+      {
+        "title": "修复模型选择器显示",
+        "category": "修复",
+        "detail": "/model 选择器不再隐藏 Default 所解析的模型系列，并按套餐正确显示 Opus 或 Sonnet；自定义 Sonnet 时也不再显示硬编码版本标签。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/model",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.174-fixes-3",
+          "2.1.174-fixes-4"
+        ]
+      },
+      {
+        "title": "修复 Bedrock GovCloud 报错",
+        "category": "修复",
+        "detail": "us-gov-* 区域此前推导出错误的推理配置文件前缀，导致派生模型 ID 返回 400，现已修正为 us-gov。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.174-fixes-6"
+        ]
+      },
+      {
+        "title": "修复后台会话环境变量泄漏",
+        "category": "修复",
+        "detail": "后台 session 不再从启动守护进程的 shell 继承其他 session 的 ANTHROPIC_* 提供商变量（网关 URL、请求头、模型别名）。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "ANTHROPIC_*",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.174-fixes-7"
+        ]
+      },
+      {
+        "title": "其他稳定性修复",
+        "category": "修复",
+        "detail": "修复退出时 1-2 秒停顿、计费横幅误显示、共同作者署名模型名错误、skill 热重载全量重发及预热工作进程认证失败等问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.174-fixes-5",
+          "2.1.174-fixes-8",
+          "2.1.174-fixes-9",
+          "2.1.174-fixes-11",
+          "2.1.174-fixes-13"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

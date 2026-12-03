@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "version": "2.1.149",
+  "date": "2026-05-22",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "73f49c121f1907d64a29ee0c7c0cccad935b14009894ed4fbad0c98676215885",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:41:17+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.149-added-1",
+          "en": "Enterprise: added the `allowAllClaudeAiMcps` managed setting to load claude.ai cloud MCP connectors alongside `managed-mcp.json`",
+          "zh": "企业版：新增 `allowAllClaudeAiMcps` 托管设置，用于在 `managed-mcp.json` 之外同时加载 claude.ai 云端 MCP connector",
+          "hash": "396ea00b9b873361ba1d22830b98e4a55bd570fed26b03ae2b6d1d944e267bad",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.149-changed-2",
+          "en": "`/usage` now shows a per-category breakdown of what's driving your limits usage — skills, subagents, plugins, and per-MCP-server cost",
+          "zh": "`/usage` 现在按类别展示用量限制的构成明细——skill、subagent、plugin 以及各 MCP 服务器的开销",
+          "hash": "51d03d0effc6cf358c737f7507126441d9b34a64612e6afc24ba28d691fafad3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.149-changed-3",
+          "en": "`/diff` detail view can now be scrolled with the keyboard (arrows, `j`/`k`, `PgUp`/`PgDn`, `Space`, `Home`/`End`)",
+          "zh": "`/diff` 详情视图现在可用键盘滚动（方向键、`j`/`k`、`PgUp`/`PgDn`、`Space`、`Home`/`End`）",
+          "hash": "38c291a84396c8704f34dfd71889875c4c14ddd8f0d26a740a6fea1e34dd54ac",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.149-changed-4",
+          "en": "Markdown output now renders GFM task list checkboxes (`- [ ] todo` / `- [x] done`) instead of plain bullets",
+          "zh": "Markdown 输出现在渲染 GFM 任务列表复选框（`- [ ] todo` / `- [x] done`），不再显示为普通项目符号",
+          "hash": "6b13c7508e4e3e6708b3546c738435c821fafd81c49b91fa4eb0e1488f333036",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.149-improvements-5",
+          "en": "Improved `/feedback` reports to include the conversation that happened before context compaction, making issues from earlier in long sessions easier to triage",
+          "zh": "改进 `/feedback` 报告，纳入上下文压缩之前发生的对话，便于排查长 session 早期出现的问题",
+          "hash": "d6a1b8a8b1b4a2b31cc00886a93e2aec7e7efac8bfcaca3a756b01288bce3f4b",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "21 bug fixes",
+      "heading_zh": "21 项修复",
+      "items": [
+        {
+          "id": "2.1.149-fixes-6",
+          "en": "Fixed a PowerShell permission bypass: built-in `cd` functions (`cd..`, `cd\\`, `cd~`, `X:`) changed the working directory undetected, letting a later command read outside the workspace",
+          "zh": "修复 PowerShell 权限绕过：内置 `cd` 函数（`cd..`、`cd\\`、`cd~`、`X:`）在未被检测的情况下切换工作目录，使后续命令能读取工作区之外的内容",
+          "hash": "df88bdddfc10c18b90dc1433117b44d9e491488c64e2acaf4ee07b08af88e244",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.149-fixes-7",
+          "en": "Fixed the sandbox write allowlist in git worktrees covering the entire main repository root instead of only the shared `.git` directory (with `hooks/` and `config` denied)",
+          "zh": "修复 git worktree 中沙箱写入允许列表覆盖整个主仓库根目录的问题，现在仅覆盖共享的 `.git` 目录（并拒绝 `hooks/` 和 `config`）",
+          "hash": "01d23bd25623846e028f41c9043ab2a81a944391772f63fcae9e98cac8274701",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.149-fixes-8",
+          "en": "Fixed PowerShell prefix/wildcard allow rules (e.g. `PowerShell(dotnet.exe build *)`) not pre-approving native executables and scripts",
+          "zh": "修复 PowerShell 前缀/通配符允许规则（如 `PowerShell(dotnet.exe build *)`）无法预先批准原生可执行文件和脚本的问题",
+          "hash": "34072f7049125d2194084d0deb1e6974d3bd27b6c617f4186f824598e9cecf5e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.149-fixes-9",
+          "en": "Fixed a permission-analysis gap where the parser trusted stale variable-tracking values for `PWD`/`OLDPWD`/`DIRSTACK` across `cd`/`pushd`/`popd`",
+          "zh": "修复权限分析中的一处缺口：解析器在 `cd`/`pushd`/`popd` 之后仍信任 `PWD`/`OLDPWD`/`DIRSTACK` 的过期变量跟踪值",
+          "hash": "0067cd29f598725177831c9d532532e3d4b834966248da267e59a538cc0576b9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.149-fixes-10",
+          "en": "Fixed `find` in the Bash tool exhausting the macOS system file/vnode table and crashing the host on large directory trees",
+          "zh": "修复 Bash 工具中的 `find` 在大型目录树上耗尽 macOS 系统文件/vnode 表并导致主机崩溃的问题",
+          "hash": "2de5bf0f2d3ec55888c3c569af38a646b5c1d78328fc4785a9c8ebf3b809a159",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.149-fixes-11",
+          "en": "Fixed the managed-settings approval dialog leaving the terminal frozen after accepting at startup",
+          "zh": "修复启动时接受托管设置审批对话框后终端卡死的问题",
+          "hash": "6664e3eaa26c39f9d39ac0fd6b79af69799b546f5dd8910dac8d313eadb2e73f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.149-fixes-12",
+          "en": "Fixed `/ultraplan` and remote session creation failing with \"Could not capture uncommitted changes\" when the working tree has no real changes",
+          "zh": "修复工作树没有实际变更时，`/ultraplan` 和远程 session 创建因“Could not capture uncommitted changes”而失败的问题",
+          "hash": "762f3196d016385609aa118f0e69b964e4b6e7d60efb397e01a296c0d16ad1e0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.149-fixes-13",
+          "en": "Fixed `otelHeadersHelper` failing silently when the script path contains spaces; helper failures are now reported in `/doctor` and the debug log",
+          "zh": "修复脚本路径包含空格时 `otelHeadersHelper` 静默失败的问题；helper 失败现在会显示在 `/doctor` 和调试日志中",
+          "hash": "bcb594aafbc84d681a9cbd2886e8bb92d7a97ab03d30458138fa22f8b9ed5b29",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.149-fixes-14",
+          "en": "Fixed the thinking spinner staying amber across tool calls and onto fresh thinking bursts",
+          "zh": "修复思考指示器在多次工具调用之间以及新一轮思考开始时仍保持琥珀色的问题",
+          "hash": "6077449cee03aa4d37d07e5aa11bf10706e18e995389aa9228c8a073d432a633",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.149-fixes-15",
+          "en": "Fixed collapsed Bash output reporting the wrong hidden-line count for outputs with many short lines",
+          "zh": "修复折叠的 Bash 输出在包含大量短行时隐藏行数统计错误的问题",
+          "hash": "eebcb8368b18f5640e6dd6b80dca73c3fdedbc840b92aeb07342d8fd1f5172f4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.149-fixes-16",
+          "en": "Fixed slash-command argument-hint clipping trailing typed characters when the hint overflows the input box",
+          "zh": "修复斜杠命令的参数提示超出输入框时截断已输入尾部字符的问题",
+          "hash": "2476a9e43cc0de35c0a9d732dc285ae26797d183abd0a946f1a34279538d9bc5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.149-fixes-17",
+          "en": "Fixed argument-hint and progressive arg suggestions not appearing after Tab-completing a skill whose frontmatter `name:` differs from its directory basename",
+          "zh": "修复对 frontmatter 中 `name:` 与目录基名不一致的 skill 进行 Tab 补全后，参数提示和渐进式参数建议不显示的问题",
+          "hash": "fbe741b40df6a3c053a39ca211e2161d4e2dddc4fd574f5591686590d3560190",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.149-fixes-18",
+          "en": "Fixed the status bar showing the user's baseline `/effort` setting instead of the effort level applied by skill/agent `effort:` frontmatter",
+          "zh": "修复状态栏显示用户基线 `/effort` 设置、而非 skill/agent 的 `effort:` frontmatter 所应用的努力级别的问题",
+          "hash": "ea508e35185cf6e5f247c64058674cb84fa107636a968ede8a53cf6412376d38",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.149-fixes-19",
+          "en": "Fixed Ctrl+O transcript view freezing at the moment it was opened instead of tailing new messages",
+          "zh": "修复 Ctrl+O 对话记录视图停留在打开时的状态、不跟随新消息的问题",
+          "hash": "38284afb67163cb1fe1b31daafc2181f136847411d5132aa74c3b48577707e9b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.149-fixes-20",
+          "en": "Fixed editing a recalled prompt-history entry losing the edit when navigating further up/down with arrow keys",
+          "zh": "修复编辑从历史中召回的 prompt 后，再用方向键继续向上/向下浏览时编辑丢失的问题",
+          "hash": "e7274bcbab9392268d6cb09d41b89d07414500cfe02d4e6ccae2252ddd66b0fb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.149-fixes-21",
+          "en": "Fixed `/config` exit summary reporting phantom changes to auto-compact and theme when toggling unrelated settings",
+          "zh": "修复 `/config` 退出摘要会在切换无关设置时误报自动压缩和主题发生变更的问题",
+          "hash": "79e28253b05649af3430c6a69e2fed2ee8973cdb9c91b946212b1acb90ef6fbe",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.149-fixes-22",
+          "en": "Fixed `/insights` crashing when cached session-meta files are missing optional fields",
+          "zh": "修复缓存 session-meta 文件缺少可选字段时 `/insights` 崩溃的问题",
+          "hash": "cb61fcf8c45292d9e16f490f6331f8568ba48dc076782cdc97b3f722457fb504",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.149-fixes-23",
+          "en": "Fixed malformed PowerShell and History tool calls with missing input being misclassified as reads in transcript collapsing",
+          "zh": "修复格式错误的 PowerShell 和 History 工具调用在缺少输入时，在对话记录折叠中被误判为读取操作的问题",
+          "hash": "7c5b04fa38e79d50edd7811539ed0d9c0805f49ba2145666c3d99e43d95a9355",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.149-fixes-24",
+          "en": "Fixed renaming a Remote Control session from claude.ai or the Claude mobile app not updating the local session name for `claude --resume`",
+          "zh": "修复从 claude.ai 或 Claude 移动端应用重命名远程控制 session 后，`claude --resume` 使用的本地 session 名称未同步更新的问题",
+          "hash": "701dafdf52d3c1530220a7ddec1113d7fcd03ad4103bfe622e7bd55f0a2e2fe1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.149-fixes-25",
+          "en": "Fixed a race where a just-submitted prompt could appear twice in the up-arrow history",
+          "zh": "修复刚提交的 prompt 可能在上箭头历史中出现两次的竞态问题",
+          "hash": "ed9e085998c2c6d915dd82ccbed9219b30f4745f8a0430797bef852d4944557d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.149-fixes-26",
+          "en": "Fixed tapping the \"Jump to bottom\" pill in fullscreen mode not dismissing it immediately",
+          "zh": "修复全屏模式下点击“Jump to bottom”提示条后未能立即消失的问题",
+          "hash": "5c3cdf0ac7870975a8c4b3e4e5bc39511fb5e444fbf164f21ecce2726dac6356",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "修复 PowerShell 权限绕过与沙箱写入范围问题，并新增企业 MCP 设置、改进 /usage 与 /diff。",
+    "highlights": [
+      {
+        "title": "修复 PowerShell 权限绕过",
+        "category": "安全",
+        "detail": "内置 cd 函数可静默切换工作目录，使后续命令读取工作区外内容；现已修复，建议尽快升级。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.149-fixes-6"
+        ]
+      },
+      {
+        "title": "收紧 worktree 沙箱写入范围",
+        "category": "安全",
+        "detail": "git worktree 中写入允许列表不再覆盖整个主仓库根目录，仅限共享 .git 目录并拒绝 hooks 与 config。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.149-fixes-7"
+        ]
+      },
+      {
+        "title": "企业版 MCP 托管设置",
+        "category": "新功能",
+        "detail": "新增 allowAllClaudeAiMcps，可在 managed-mcp.json 之外同时加载 claude.ai 云端 MCP connector。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.149-added-1"
+        ]
+      },
+      {
+        "title": "/usage 展示用量构成",
+        "category": "改进",
+        "detail": "按类别拆分用量限制来源，包括 skill、subagent、plugin 及各 MCP 服务器的开销，便于定位消耗。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/usage",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.149-changed-2"
+        ]
+      },
+      {
+        "title": "/diff 支持键盘滚动",
+        "category": "改进",
+        "detail": "详情视图可用方向键、j/k、PgUp/PgDn、Space、Home/End 滚动，长 diff 查看更顺手。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/diff",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.149-changed-3"
+        ]
+      },
+      {
+        "title": "修复 find 导致 macOS 崩溃",
+        "category": "修复",
+        "detail": "Bash 工具中的 find 在大型目录树上耗尽 vnode 表并导致主机崩溃，现已修复。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.149-fixes-10"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

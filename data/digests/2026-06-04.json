@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "date": "2026-06-04",
+  "versions": [
+    "2.1.163"
+  ],
+  "tldr": "新增版本范围托管设置与 /plugin list，修复 claude -p 挂起、权限规则失效等多项问题。",
+  "highlights": [
+    {
+      "title": "新增版本范围托管设置",
+      "category": "新功能",
+      "detail": "requiredMinimumVersion 和 requiredMaximumVersion 可限制允许运行的版本，超出范围时 Claude Code 拒绝启动并提示使用已批准版本。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.163-added-1"
+      ],
+      "version": "2.1.163"
+    },
+    {
+      "title": "新增 /plugin list 命令",
+      "category": "新功能",
+      "detail": "可直接列出已安装 plugin，并用 --enabled/--disabled 过滤，便于排查插件启用状态。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/plugin list",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.163-added-2"
+      ],
+      "version": "2.1.163"
+    },
+    {
+      "title": "修复 claude -p 永久挂起",
+      "category": "修复",
+      "detail": "后台命令不退出时，claude -p 输出结果后会一直挂起；现在 stdin 关闭后约 5 秒停止后台 shell。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude -p",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.163-fixes-11"
+      ],
+      "version": "2.1.163"
+    },
+    {
+      "title": "修复托管权限规则失效",
+      "category": "修复",
+      "detail": "全新配置目录下若托管设置拉取在启动期间完成，组织权限规则整个 session 不生效，现已修复。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.163-fixes-15"
+      ],
+      "version": "2.1.163"
+    },
+    {
+      "title": "修复 TMPDIR 覆盖回归",
+      "category": "修复",
+      "detail": "此前 $TMPDIR 对所有命令都被覆盖为 /tmp/claude-{uid}，导致 bazel 和受 EDR 保护的 Go 工作流失败，现仅对沙箱内命令生效。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/tmp/claude-{uid}",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.163-fixes-13"
+      ],
+      "version": "2.1.163"
+    },
+    {
+      "title": "Hooks 可返回上下文继续本轮",
+      "category": "改进",
+      "detail": "Stop 和 SubagentStop hook 可返回 hookSpecificOutput.additionalContext 向 Claude 反馈并继续本轮，不再被标记为 hook 错误。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.163-changed-5"
+      ],
+      "version": "2.1.163"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "22e7d3f952862343497ffd24f46cdc61224513b7d7538abd443f78270fa94433"
+}

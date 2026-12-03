@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "date": "2026-06-02",
+  "versions": [
+    "2.1.161",
+    "2.1.160"
+  ],
+  "tldr": "2026-06-02 发布 2.1.161 与 2.1.160：修复 MCP 密钥泄露、托管策略回归、后台会话历史丢失等问题，并加强敏感文件写入提示；2.1.160 含破坏性变更，需移除旧环境变量并更换触发词。",
+  "highlights": [
+    {
+      "title": "移除旧环境变量与触发词",
+      "category": "破坏性变更",
+      "detail": "CLAUDE_CODE_OPUS_4_6_FAST_MODE_OVERRIDE 失效；动态工作流触发词由 workflow 改为 ultracode。",
+      "action": "删除对旧环境变量的依赖，并把触发词改为 ultracode。",
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_OPUS_4_6_FAST_MODE_OVERRIDE",
+        "caption": "相关环境变量"
+      },
+      "version": "2.1.160",
+      "item_ids": [
+        "2.1.160-changed-4",
+        "2.1.160-changed-6"
+      ]
+    },
+    {
+      "title": "MCP 命令不再打印密钥",
+      "category": "安全",
+      "detail": "claude mcp list/get/add 不再展开 ${VAR} 引用，凭据请求头和 URL 中的密钥会被脱敏，避免终端泄露。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude mcp",
+        "caption": "命令示例"
+      },
+      "version": "2.1.161",
+      "item_ids": [
+        "2.1.161-fixes-17"
+      ]
+    },
+    {
+      "title": "敏感文件写入前提示",
+      "category": "安全",
+      "detail": "写入 shell 启动文件或 git 配置目录前会先提示，避免被植入命令导致意外执行；acceptEdits 模式下写入可授予代码执行权限的构建工具配置文件前也会提示。",
+      "action": null,
+      "example": null,
+      "version": "2.1.160",
+      "item_ids": [
+        "2.1.160-added-1",
+        "2.1.160-changed-2"
+      ]
+    },
+    {
+      "title": "修复托管策略回归",
+      "category": "修复",
+      "detail": "forceLoginOrgUUID/forceLoginMethod 不再阻止 Bedrock、Vertex、Foundry、Mantle 等第三方提供商 session。",
+      "action": null,
+      "example": null,
+      "version": "2.1.161",
+      "item_ids": [
+        "2.1.161-fixes-10"
+      ]
+    },
+    {
+      "title": "修复后台会话丢失历史",
+      "category": "修复",
+      "detail": "恢复已完成或隔夜回收的后台会话时不再丢失对话、重跑原始 prompt。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude agents",
+        "caption": "命令示例"
+      },
+      "version": "2.1.160",
+      "item_ids": [
+        "2.1.160-fixes-11",
+        "2.1.160-fixes-12"
+      ]
+    },
+    {
+      "title": "并行工具调用独立返回",
+      "category": "改进",
+      "detail": "失败的 Bash 命令不再取消同批次其他调用，每个工具各自返回结果，提升并行执行可靠性。",
+      "action": null,
+      "example": null,
+      "version": "2.1.161",
+      "item_ids": [
+        "2.1.161-changed-5"
+      ]
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "6b0d3b5c8e0f6a40a600a145956a1ce28769e3cc8b02a8ce957ceb50c8f4c4c8"
+}

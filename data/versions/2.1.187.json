@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "version": "2.1.187",
+  "date": "2026-06-23",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "700f2579a78abb471c92ccd07cf23477f601f32c76529133db0f4c18cc6f1caa",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:37:08+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.187-added-1",
+          "en": "Added `sandbox.credentials` setting to block sandboxed commands from reading credential files and secret environment variables",
+          "zh": "新增 `sandbox.credentials` 设置，阻止沙箱命令读取凭据文件和密钥环境变量",
+          "hash": "af7cca944556a901a4e1c826de574d56e34f818831e72af665687375b2d08ac9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.187-added-2",
+          "en": "Added org-configured model restrictions to the model picker, `--model`, `/model`, and `ANTHROPIC_MODEL`, with a \"restricted by your organization's settings\" message when a restricted model is selected",
+          "zh": "在模型选择器、`--model`、`/model` 和 `ANTHROPIC_MODEL` 中新增组织配置的模型限制，选择受限模型时显示“restricted by your organization's settings”提示",
+          "hash": "a6fb522ce83f16b69deea89aed38a3aa7d574d9f82d2d05afab65067f62499ac",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.187-added-3",
+          "en": "Added mouse click support to select menus (permission prompts, `/model`, `/config`, etc.) in fullscreen mode",
+          "zh": "在全屏模式下为选择菜单（权限提示、`/model`、`/config` 等）新增鼠标点击支持",
+          "hash": "28b1974e9227a9e8b21562c1e4b218732f48bcdc6c28cfea55ee3bfe22fb41f5",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.187-improvements-4",
+          "en": "Improved `/install-github-app`: GitHub Actions workflow setup is now optional — you can install just the GitHub App and skip the workflow/secret steps",
+          "zh": "改进 `/install-github-app`：GitHub Actions 工作流设置现为可选——可以只安装 GitHub App，跳过工作流/密钥步骤",
+          "hash": "231ad68be1d209f8ec82ef61a8adeea3b07252b2044899d7088fefda79f3549e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.187-improvements-5",
+          "en": "Improved `/btw` with ←/→ arrow navigation to step through earlier answers",
+          "zh": "改进 `/btw`，支持用 ←/→ 方向键浏览此前的回答",
+          "hash": "2b12a7e69f55568aa7a03d072855741ff4e42b302173ebc29b6596b487a3b02d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.187-improvements-6",
+          "en": "Improved `/plugin` to surface plugins you haven't used recently so you can clean them up",
+          "zh": "改进 `/plugin`，展示近期未使用的 plugin，便于清理",
+          "hash": "10ea36ae4b4b3281b628637a7fa3afece7c6379560cdf361ff3aa95d7c189e9d",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "15 bug fixes",
+      "heading_zh": "15 项修复",
+      "items": [
+        {
+          "id": "2.1.187-fixes-7",
+          "en": "Fixed `--resume` failing with \"No conversation found\" when the original `-p` run produced no model turns",
+          "zh": "修复当原始 `-p` 运行未产生任何模型轮次时，`--resume` 报“No conversation found”失败的问题",
+          "hash": "d83d779b78819b7a60037709055c7c72595b890c3d5d9b89e0b090dd0fe889bd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.187-fixes-8",
+          "en": "Fixed `--json-schema` and workflow `agent({schema})` structured output: the model can no longer re-call `StructuredOutput` indefinitely after a successful call, and follow-up turns now reliably return structured output",
+          "zh": "修复 `--json-schema` 和工作流 `agent({schema})` 结构化输出：模型在成功调用后不再能无限重复调用 `StructuredOutput`，后续轮次现在能可靠返回结构化输出",
+          "hash": "defdf1682e9c734d86e2607dde5d50fd84e3be2669b0792a4b14027c42065d8d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.187-fixes-9",
+          "en": "Fixed remote MCP tool calls that hang with no response for 5 minutes — they now abort with an error instead of blocking indefinitely (override with `CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT`)",
+          "zh": "修复远程 MCP 工具调用挂起 5 分钟无响应的问题——现在会中止并报错，而不是无限阻塞（可通过 `CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT` 覆盖）",
+          "hash": "17658a28a699db10e61d88d6743de9d22b8c8cab33667ac0e7e5916c0a6b1408",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.187-fixes-10",
+          "en": "Fixed Claude Code Remote sessions taking \\~2.7s longer to start after the agent proxy CA system-trust install was added",
+          "zh": "修复在加入 agent 代理 CA 系统信任安装后，Claude Code Remote session 启动多耗时约 2.7 秒的问题",
+          "hash": "325a9ecb66c14fe2ac7ea11c6dda0e6acc257a79634d438fbe98dc3213f3f017",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.187-fixes-11",
+          "en": "Fixed pasted Korean/CJK text turning into mojibake in terminals that deliver paste as per-byte extended-key events",
+          "zh": "修复在按字节发送扩展按键事件的终端中，粘贴的韩文/CJK 文本变成乱码的问题",
+          "hash": "2d83310d3f266da121e6a23797cc473b4e3a200d00d68ea43b4adbade9d3281a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.187-fixes-12",
+          "en": "Fixed `/update` over Remote Control hanging when a startup trust dialog would have shown",
+          "zh": "修复当本应显示启动信任对话框时，通过远程控制执行 `/update` 挂起的问题",
+          "hash": "c7130e28d5c9db36854696a6f1d11939a511220ed4fe4632fdc3d611ba9743cf",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.187-fixes-13",
+          "en": "Fixed background jobs in the agents view getting stuck in \"working\" indefinitely when the agent ended a turn without producing structured output",
+          "zh": "修复 agents 视图中的后台任务在 agent 结束轮次但未产生结构化输出时无限卡在“working”状态的问题",
+          "hash": "419d558a17c36f02de570c9f8a32734ef142a7a13eee6fa509e4680ad92a51df",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.187-fixes-14",
+          "en": "Fixed channel connections dropping after navigating to the agents view and back, and after `/bg`, `/tui`, or `/update`",
+          "zh": "修复在进入 agents 视图再返回后，以及执行 `/bg`、`/tui` 或 `/update` 后，channel 连接断开的问题",
+          "hash": "622ce293e2ac41db2f490119c56d1b3b43f9b2991e7097f33b5f112215725595",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.187-fixes-15",
+          "en": "Fixed agent stop notifications not correctly attributing who stopped the agent, and improved wording (\"finished\"/\"stopped\" instead of \"came to rest\")",
+          "zh": "修复 agent 停止通知未正确标明停止者身份的问题，并改进措辞（用“finished”/“stopped”替代“came to rest”）",
+          "hash": "2dba7e9f31aea1d198984ad36f048aa23505cc84c08cc51ec598e66a813ece3b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.187-fixes-16",
+          "en": "Fixed subagent depth tracking: resumed subagents now restore their original spawn depth, and forked subagents now count toward the depth cap",
+          "zh": "修复 subagent 深度跟踪：恢复的 subagent 现在会还原其原始生成深度，fork 出的 subagent 现在也计入深度上限",
+          "hash": "ed6c530a55cac4fe3c655f265c88538ba3e35b5b6a332d3fe5bb8ef572391edf",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.187-fixes-17",
+          "en": "Fixed leaked agent worktree registrations: locked `.git/worktrees/` entries from killed agents are now cleaned up automatically",
+          "zh": "修复泄漏的 agent worktree 注册：被终止的 agent 遗留的锁定 `.git/worktrees/` 条目现在会自动清理",
+          "hash": "29319f71d8539266ae64bde7101184cd755b776216ab4b63c1383493272c89f6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.187-fixes-18",
+          "en": "Fixed Cmd+click not opening URLs in fullscreen mode in Ghostty on macOS",
+          "zh": "修复在 macOS 上的 Ghostty 中，全屏模式下 Cmd+点击无法打开 URL 的问题",
+          "hash": "9ea5738c8704dd9c718041bbef5bb512e6648ee794c73c58569cfa38a39b5618",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.187-fixes-19",
+          "en": "Fixed `claude --help` not listing the `--bg`/`--background` flag",
+          "zh": "修复 `claude --help` 未列出 `--bg`/`--background` 标志的问题",
+          "hash": "912d6d8490b7890470aa0f325cf41799cca530d9c6b2eeaf4b053bd8057e5eac",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.187-fixes-20",
+          "en": "Fixed Esc, Ctrl-C, and Ctrl-D not working while `/share` is uploading",
+          "zh": "修复 `/share` 上传期间 Esc、Ctrl-C 和 Ctrl-D 失效的问题",
+          "hash": "89f634ebe4d16e235726f3c1568c5840d90ce4f198ad8ec31a1a71873cdb19e0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.187-fixes-21",
+          "en": "\\[VSCode] Fixed extension becoming unresponsive when resuming a large session",
+          "zh": "\\[VSCode] 修复恢复大型 session 时扩展无响应的问题",
+          "hash": "6d1ee9c63554fdd7253d89f290315b4a870faefb0cc856ca1dd6560334ec67fd",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增沙箱凭据保护与组织模型限制，修复结构化输出、MCP 挂起及多项稳定性问题。",
+    "highlights": [
+      {
+        "title": "沙箱凭据保护",
+        "category": "新功能",
+        "detail": "新增 sandbox.credentials 设置，阻止沙箱命令读取凭据文件和密钥环境变量，降低敏感信息泄露风险。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.187-added-1"
+        ]
+      },
+      {
+        "title": "组织模型限制",
+        "category": "新功能",
+        "detail": "模型选择器、--model、/model 和 ANTHROPIC_MODEL 会遵循组织配置的模型限制，选择受限模型时给出提示。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/model",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.187-added-2"
+        ]
+      },
+      {
+        "title": "结构化输出修复",
+        "category": "修复",
+        "detail": "修复 --json-schema 与工作流 agent({schema}) 中模型重复调用 StructuredOutput 的问题，后续轮次可可靠返回结构化输出。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.187-fixes-8"
+        ]
+      },
+      {
+        "title": "MCP 调用不再无限挂起",
+        "category": "修复",
+        "detail": "远程 MCP 工具调用超时后会中止并报错，而非阻塞 5 分钟；可用 CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT 覆盖超时。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.187-fixes-9"
+        ]
+      },
+      {
+        "title": "全屏菜单支持鼠标",
+        "category": "改进",
+        "detail": "全屏模式下权限提示、/model、/config 等选择菜单支持鼠标点击，操作更便捷。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/model",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.187-added-3"
+        ]
+      },
+      {
+        "title": "多项稳定性修复",
+        "category": "修复",
+        "detail": "修复 --resume 报错、CJK 粘贴乱码、channel 断连、worktree 泄漏、VSCode 大 session 卡死等问题。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/bg",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.187-fixes-7",
+          "2.1.187-fixes-11",
+          "2.1.187-fixes-14",
+          "2.1.187-fixes-17",
+          "2.1.187-fixes-21"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

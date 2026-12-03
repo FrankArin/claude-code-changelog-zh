@@ -1,0 +1,440 @@
+{
+  "schema_version": 1,
+  "version": "2.1.154",
+  "date": "2026-05-28",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "66d9a5f7044518aa06f78c0f70ce29481e6c41e10952ee3ca3d06a226cf4bd33",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:40:37+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.154-added-1",
+          "en": "Introducing dynamic workflows: ask Claude to create a workflow and it orchestrates work across tens to hundreds of agents in the background, so you can take on larger, more complex tasks. Run `/workflows` to view your runs",
+          "zh": "推出动态工作流：让 Claude 创建一个工作流，它便会在后台编排数十到数百个 agent 的工作，让你能够承担更大、更复杂的任务。运行 `/workflows` 查看运行记录",
+          "hash": "6a44983880c9171c6554b1461643c20d356a2901ce266d7f7df5c94bb465d000",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.154-added-2",
+          "en": "Added Claude Opus 4.8 support and 4.7 → 4.8 migration guidance to the `/claude-api` skill",
+          "zh": "在 `/claude-api` skill 中新增 Claude Opus 4.8 支持以及 4.7 → 4.8 迁移指南",
+          "hash": "a390eb2a6f2be6418c086a811df8868beffacb207192b436bc16631488eeefba",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.154-changed-3",
+          "en": "Opus 4.8 is here! Now defaults to high effort · /effort xhigh for your hardest tasks",
+          "zh": "Opus 4.8 来了！现在默认使用 high effort · 对最困难的任务使用 /effort xhigh",
+          "hash": "eb3803ae97772c24fc4a066789e71c963902f292c2e92d1540b205b21c3b8dfc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.154-changed-4",
+          "en": "Fast mode on Opus 4.8 is now available at a fraction of its previous cost: 2x the standard rate for 2.5x the speed",
+          "zh": "Opus 4.8 上的快速模式现已可用，成本仅为之前的一小部分：按标准费率的 2 倍换取 2.5 倍的速度",
+          "hash": "31260735aabf80f24427cf37fb1a1231bc801170800a7cd23da64e57b4ac65f4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.154-changed-5",
+          "en": "The lean system prompt is now the default for all models except Haiku, Sonnet, and Opus 4.7 and earlier",
+          "zh": "精简系统 prompt 现已成为除 Haiku、Sonnet 和 Opus 4.7 及更早版本之外所有模型的默认设置",
+          "hash": "d2ef30bb8c223a88c8cde4d531721c0a0cb3934bc611c932b37f7b04c3b0380a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.154-changed-6",
+          "en": "Claude now reserves the multiple-choice question prompt for decisions it genuinely cannot make itself, instead of asking when it already has enough context to proceed",
+          "zh": "Claude 现在仅在确实无法自行做出决定时才使用选择题 prompt，而不再在已有足够上下文可以继续时发问",
+          "hash": "850d2dcc1c013d68d777b01ca1a79f4e381394c54ba3ea06d771554dcc97ef89",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.154-changed-7",
+          "en": "`/simplify` now runs a cleanup-only review (reuse, simplification, efficiency, altitude) and applies the fixes, instead of running the full `/code-review --fix` bug-hunting review",
+          "zh": "`/simplify` 现在运行仅做清理的审查（复用、简化、效率、抽象层次）并应用修复，而不再运行完整的 `/code-review --fix` 缺陷排查审查",
+          "hash": "2cdcbf136f63c6032362882006ebafa9e004fa98ea7379cfebc5a2e904b97562",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.154-changed-8",
+          "en": "Renamed the `/effort` slider labels from \"Speed\"/\"Intelligence\" to \"Faster\"/\"Smarter\" for clarity",
+          "zh": "为更清晰起见，将 `/effort` 滑块标签从“Speed”/“Intelligence”改为“Faster”/“Smarter”",
+          "hash": "6cd719eec336fdcebd7dc03385827dd3ece0433fd36a5e00127027598587b106",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.154-changed-9",
+          "en": "`claude agents`: type `! <command>` to run a shell command as a background session you can attach to and detach from. Also available as `claude --bg --exec '<command>'`",
+          "zh": "`claude agents`：输入 `! <command>` 可将 shell 命令作为后台 session 运行，你可以附加到该 session 或从中分离。也可通过 `claude --bg --exec '<command>'` 使用",
+          "hash": "c39a051fb13c99dbc3046477cb4adec140741458b0b28517c5be0a291cbb016e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.154-changed-10",
+          "en": "`claude agents`: `/logout` now signs you out instead of being sent to a background session",
+          "zh": "`claude agents`：`/logout` 现在会为你登出，而不再被发送到后台 session",
+          "hash": "179b80b96981f92bbfd07617c87897ac91e4eeb8ad13d43fde9959277568135d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.154-changed-11",
+          "en": "`←←` to open the agents view now works on Bedrock, Vertex, Foundry, and with telemetry disabled",
+          "zh": "`←←` 打开 agents 视图现在可在 Bedrock、Vertex、Foundry 上以及禁用遥测时使用",
+          "hash": "a8cf98a27106b685dfbacfed23fd58c84d3c4f522b483e1486287060e4af6e2b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.154-changed-12",
+          "en": "Claude in Chrome: pick which connected browser to use via `/chrome` → \"Select browser…\", or in-chat when a browser action runs with multiple connected",
+          "zh": "Claude in Chrome：通过 `/chrome` →“Select browser…”选择要使用的已连接浏览器，或在多个浏览器已连接时执行浏览器操作时在聊天中选择",
+          "hash": "bdf6ce89b5d989fa73bb74d21b876fb077c494b5712a923b9717daa43220d1fb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.154-changed-13",
+          "en": "Plugins can now declare `defaultEnabled: false` in `plugin.json` or a marketplace entry; enable them with `/plugin` or `claude plugin enable`. Dependencies of enabled plugins are still enabled automatically",
+          "zh": "plugin 现在可在 `plugin.json` 或 marketplace 条目中声明 `defaultEnabled: false`；通过 `/plugin` 或 `claude plugin enable` 启用它们。已启用 plugin 的依赖项仍会自动启用",
+          "hash": "257b76667e06181bbf26f2fe92885d282bb9f6cc9a5874baf2301a4513d4135c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.154-changed-14",
+          "en": "The `/plugin` Discover tab now pins plugins whose relevance signals match the current directory with a \"suggested for this directory\" annotation",
+          "zh": "`/plugin` 的 Discover 标签页现在会用“suggested for this directory”标注固定那些相关性信号与当前目录匹配的 plugin",
+          "hash": "0703870fd8167ed59c4a5a489b0e1dc2ac81bb7e350e627f1511f993c26108b7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.154-changed-15",
+          "en": "Streaming tool execution is now always enabled, including when telemetry is disabled or on Bedrock/Vertex/Foundry (previously behind a feature flag)",
+          "zh": "流式工具执行现在始终启用，包括在禁用遥测时或在 Bedrock/Vertex/Foundry 上（此前位于功能开关之后）",
+          "hash": "eb2a9394ce8fe9c1df6681018b6c4f8b1e413174ef6f54b15a214b5830bd0357",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.154-changed-16",
+          "en": "Stdio MCP server subprocesses now receive `CLAUDE_CODE_SESSION_ID` and `CLAUDECODE=1` in their environment",
+          "zh": "Stdio MCP 服务器子进程现在会在其环境中收到 `CLAUDE_CODE_SESSION_ID` 和 `CLAUDECODE=1`",
+          "hash": "9100d690258fd1776b07aa2efd301707f984a03451992876676936bc954035ba",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.154-changed-17",
+          "en": "`claude mcp list`/`get` now show unapproved `.mcp.json` servers as `⏸ Pending approval` instead of auto-approving and connecting when output is piped",
+          "zh": "`claude mcp list`/`get` 现在会将未批准的 `.mcp.json` 服务器显示为 `⏸ Pending approval`，而不再在输出被管道传输时自动批准并连接",
+          "hash": "b3c939de6d4c735fda72d6ec548ef3fc2b6230b1bca19d87dd77a306dfc3472c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.154-changed-18",
+          "en": "`/remote-control` autocomplete now shows \"Disconnect Remote Control\" when Remote Control is already active",
+          "zh": "当远程控制已处于活动状态时，`/remote-control` 自动补全现在会显示“Disconnect Remote Control”",
+          "hash": "4f5a4be67242900d52b49cbea4f841d00e810a06e9b8c6af47375b8401a65e45",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.154-changed-19",
+          "en": "Deprecated `CLAUDE_CODE_OPUS_4_6_FAST_MODE_OVERRIDE` (will be removed on 06/01). To use fast mode on Opus 4.6, switch with `/model claude-opus-4-6[1m]` and then `/fast on`",
+          "zh": "弃用 `CLAUDE_CODE_OPUS_4_6_FAST_MODE_OVERRIDE`（将于 06/01 移除）。要在 Opus 4.6 上使用快速模式，请先用 `/model claude-opus-4-6[1m]` 切换，然后执行 `/fast on`",
+          "hash": "6a76c50b47eb4f43a73b05e530fac2c627a0cf1b301ff69088d615a70f971fcf",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.154-changed-20",
+          "en": "Removed the stale \"& for background\" hint from the shortcuts help panel",
+          "zh": "从快捷键帮助面板中移除了过时的“& for background”提示",
+          "hash": "f919bce3c68b0ad436b8275a43c921f18c09c28d250ee4cd158120f109970b47",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.154-changed-21",
+          "en": "\\[VSCode] Auto mode no longer requires the bypass-permissions setting to appear in the mode picker, and a dismissable notice on the new-session screen explains auto mode the first time it's active",
+          "zh": "\\[VSCode] 自动模式不再需要启用 bypass-permissions 设置即可出现在模式选择器中；新会话界面会显示一条可关闭的提示，在首次启用自动模式时说明其用法",
+          "hash": "553ab69ee54ff064ccc08e1a03905cca1501a762ba16fa0257e1575abe51934e",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.154-improvements-22",
+          "en": "Improved the auto-mode classifier's detection of data exfiltration, particularly bulk transfers of repository contents",
+          "zh": "改进了自动模式分类器对数据外泄的检测，尤其是对仓库内容的大批量传输",
+          "hash": "a2e32ece067fcffd150e0a2bbb6b7ca9bdbe407cf05e1e333c1d653f4925463e",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "22 bug fixes",
+      "heading_zh": "22 项修复",
+      "items": [
+        {
+          "id": "2.1.154-fixes-23",
+          "en": "Fixed `rm -rf $HOME` not being blocked as a dangerous path when `HOME` has a trailing slash",
+          "zh": "修复了当 `HOME` 以斜杠结尾时，`rm -rf $HOME` 未被作为危险路径拦截的问题",
+          "hash": "fbe0fd013d7a2053200b8d9621c105c2cf08701703d1023b623fdfc50549a59a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.154-fixes-24",
+          "en": "Fixed `$TMPDIR` resolving to different directories in sandboxed vs unsandboxed Bash commands within the same session",
+          "zh": "修复了同一 session 内，`$TMPDIR` 在沙箱化与非沙箱化 Bash 命令中解析为不同目录的问题",
+          "hash": "486e2ec7cc0d536a5dc6102c0af77c08c672bc715bd84b0b3d45d27422d403f9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.154-fixes-25",
+          "en": "Fixed unreadable highlighted-row text in `claude agents` when the Claude Code theme doesn't match the terminal background",
+          "zh": "修复了当 Claude Code 主题与终端背景不匹配时，`claude agents` 中高亮行文字无法看清的问题",
+          "hash": "6538396a5e7432c02fc0039b3905ad2ba1e4b645b8e0510cf35c5e5e091637d3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.154-fixes-26",
+          "en": "Fixed background-agent completion notifications triggering premature \"out of context\" behavior on some 1M-context models",
+          "zh": "修复了后台 agent 完成通知在某些 1M 上下文模型上触发过早的“超出上下文”行为的问题",
+          "hash": "1c133263fcd399c4a7ec29279170524fe32171e0ffd53cb545ead330982bdaeb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.154-fixes-27",
+          "en": "Fixed background-session classifier losing the user's goal when a scheduled `/command` fires",
+          "zh": "修复了后台 session 分类器在定时 `/command` 触发时丢失用户目标的问题",
+          "hash": "534d8530f0df4cba80c4dc0937b17ac1cc498c6eed05d45f9cbbeb1910d3e062",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.154-fixes-28",
+          "en": "Fixed pinned background sessions respawning every minute after a Claude Code update, causing repeated agent-start notifications and process churn at idle",
+          "zh": "修复了 Claude Code 更新后，已固定的后台 session 每分钟重新生成，导致空闲时反复出现 agent 启动通知和进程频繁变动的问题",
+          "hash": "61bbaf5db7d424ed1474554b0eee8df5221fc03e2c7fe37c212ceccb64e87394",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.154-fixes-29",
+          "en": "Fixed background sessions stuck at \"blocked\", \"running\", or \"working\" not retiring after the idle grace period",
+          "zh": "修复了卡在“blocked”、“running”或“working”状态的后台 session 在空闲宽限期后未退出的问题",
+          "hash": "f5d7e1722398fa34f822e86d9a6eeb698485923aef82998cc86aaa9a7d9ad4de",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.154-fixes-30",
+          "en": "Fixed subagents in background sessions bypassing the worktree-isolation guard and writing to the shared checkout",
+          "zh": "修复了后台 session 中的 subagent 绕过 worktree 隔离防护并写入共享检出目录的问题",
+          "hash": "4d22a1c9a0b4a28d2aef38fffea67b0a6598f474b0afb2b80e7f023f0c00fe22",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.154-fixes-31",
+          "en": "Fixed orphaned `claude --bg-pty-host` processes spinning at 100% CPU after the daemon exits on macOS",
+          "zh": "修复了 macOS 上守护进程退出后，残留的 `claude --bg-pty-host` 进程占用 100% CPU 空转的问题",
+          "hash": "ca829afe7be01db1fb675f5845f46ba935bcf5d648da557747be3e1ab23c47d8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.154-fixes-32",
+          "en": "Fixed number key shortcuts not working for options shown below the divider in option dialogs",
+          "zh": "修复了数字键快捷键对选项对话框中分隔线下方显示的选项无效的问题",
+          "hash": "7e4ae4337165ac73dc383e639a47cdf660887f88fcd7c91988545372759867e5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.154-fixes-33",
+          "en": "Fixed `worktree.baseRef: \"head\"` resolving to the main checkout's HEAD instead of the current worktree's HEAD when spawning subagents or calling `EnterWorktree` from inside a linked worktree",
+          "zh": "修复了在关联 worktree 内启动 subagent 或调用 `EnterWorktree` 时，`worktree.baseRef: \"head\"` 解析为主检出目录的 HEAD 而非当前 worktree 的 HEAD 的问题",
+          "hash": "5dcb7c7479ab5c07d6e7a03bc1aa2ff4b5b201509523474669e6aac50e6c6631",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.154-fixes-34",
+          "en": "Fixed a stray leading space on wrapped lines when the previous line ended exactly at the terminal width",
+          "zh": "修复了当上一行恰好结束于终端宽度时，折行行首出现多余空格的问题",
+          "hash": "2ae7a26b9a0aaf20bceb9344dec41c3af774baaa90e54e696db985c5349944a0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.154-fixes-35",
+          "en": "Fixed intermittent terminal rendering corruption in VS Code by capping the number of distinct colors the thinking spinner produces",
+          "zh": "通过限制思考指示器产生的不同颜色数量，修复了 VS Code 中间歇性出现的终端渲染错乱问题",
+          "hash": "941a52101873c4e4ba89e8b75ebc7b486e173f70e7083b3688f7021bf2c31221",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.154-fixes-36",
+          "en": "Fixed plan file names including `[Image #N]` / `[Pasted text #N]` placeholders when a plan-mode prompt starts with pasted images or text",
+          "zh": "修复了当计划模式 prompt 以粘贴的图片或文本开头时，计划文件名包含 `[Image #N]` / `[Pasted text #N]` 占位符的问题",
+          "hash": "d59c08d34ab9d6a98ab9cf27b50c362105320f0a6c9fa5fb8808ecbee75d2b49",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.154-fixes-37",
+          "en": "Fixed a phantom expand/click affordance on colored tool output: short ANSI-colored lines that fit on screen no longer show a \"ctrl+o to expand\" hint",
+          "zh": "修复了彩色工具输出上虚假的展开/点击提示：屏幕上能完整显示的短 ANSI 彩色行不再显示“ctrl+o to expand”提示",
+          "hash": "6680b510c89057dcc5e5330a88c59c6174fc1aea13b2b88435d7a891e6f39202",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.154-fixes-38",
+          "en": "Fixed a single invalid `allowedMcpServers`/`deniedMcpServers` entry in managed settings discarding all managed-settings policy; the bad entry is now dropped with a `claude doctor` warning",
+          "zh": "修复了托管设置中单个无效的 `allowedMcpServers`/`deniedMcpServers` 条目导致所有托管设置策略被丢弃的问题；现在会丢弃该无效条目，并在 `claude doctor` 中给出警告",
+          "hash": "9ea020cb3d63597e81ae3da288c523000990847045de6eb53ca5560b7b448877",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.154-fixes-39",
+          "en": "Fixed API 400 errors on models that don't support the effort parameter when `CLAUDE_CODE_ALWAYS_ENABLE_EFFORT` is set",
+          "zh": "修复了在设置 `CLAUDE_CODE_ALWAYS_ENABLE_EFFORT` 时，对不支持 effort 参数的模型出现 API 400 错误的问题",
+          "hash": "155c5c5a6e09bb2886a6d486ee53f94aeba2f356e17d51fc9fea67257bdd3ed2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.154-fixes-40",
+          "en": "Windows: Fixed update failures caused by `claude.exe` being in use showing a generic error instead of telling you to close other sessions and retry",
+          "zh": "Windows：修复了因 `claude.exe` 被占用导致更新失败时，仅显示通用错误而未提示关闭其他 session 并重试的问题",
+          "hash": "13bbd17acf1baf23af25677cd19c794226e5c7d724f50e19a09de1b1e199958f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.154-fixes-41",
+          "en": "Fixed the task panel below the prompt showing a stray unselectable \"main\" row when only a workflow is running",
+          "zh": "修复了 prompt 下方的任务面板在仅有工作流运行时显示一行无法选中的多余“main”行的问题",
+          "hash": "c49d78d8cdd8c79200dbe3c3b93d41d118db97fed6369f12d57af6c22c7711c9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.154-fixes-42",
+          "en": "Fixed /mcp tools list and tool detail rendering when MCP servers have long or multi-line tool names or long descriptions",
+          "zh": "修复了 MCP 服务器的工具名称过长、跨多行或描述过长时，/mcp tools 列表和工具详情渲染异常的问题",
+          "hash": "096552ff18b894bb6c6bafd31cd2fbdc950ef0889c710c6bc32e8bfda7804287",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.154-fixes-43",
+          "en": "Fixed the /model picker not showing fast mode pricing on the Default option for API (pay-as-you-go) users when fast mode is on",
+          "zh": "修复了 API（按量付费）用户开启快速模式时，/model 选择器的 Default 选项未显示快速模式价格的问题",
+          "hash": "84cd4f558d1f665b9b75b81298fb66b8b44ddec49038eed10bbf1d6b6712dca6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.154-fixes-44",
+          "en": "Fixed auto mode incorrectly blocking actions with \"could not evaluate this action\" when the safety classifier ran out of output tokens while reasoning",
+          "zh": "修复了安全分类器在推理过程中输出 token 耗尽时，自动模式错误地以“could not evaluate this action”阻止操作的问题",
+          "hash": "6d2bc067ee5083f60b768adc479c03813d43c621d767972ac7f37329a69e04f0",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "Opus 4.8 成为默认模型，新增动态工作流与后台 shell 会话，并修复多项安全与稳定性问题。",
+    "highlights": [
+      {
+        "title": "动态工作流上线",
+        "category": "新功能",
+        "detail": "Claude 可在后台编排数十到数百个 agent 协同处理大型复杂任务，用 /workflows 查看运行记录。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/workflows",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.154-added-1"
+        ]
+      },
+      {
+        "title": "Opus 4.8 默认启用",
+        "category": "改进",
+        "detail": "默认使用 high effort，最困难任务可用 /effort xhigh；快速模式按 2 倍费率换取 2.5 倍速度。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/claude-api",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.154-changed-3",
+          "2.1.154-changed-4",
+          "2.1.154-added-2"
+        ]
+      },
+      {
+        "title": "后台 shell 会话",
+        "category": "新功能",
+        "detail": "在 claude agents 中输入 ! <command> 可将 shell 命令作为后台 session 运行并附加或分离。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude --bg --exec '<command>'",
+          "caption": "以后台 session 运行 shell 命令"
+        },
+        "item_ids": [
+          "2.1.154-changed-9"
+        ]
+      },
+      {
+        "title": "危险路径拦截修复",
+        "category": "安全",
+        "detail": "修复 HOME 以斜杠结尾时 rm -rf $HOME 未被识别为危险路径的问题，避免误删主目录。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.154-fixes-23"
+        ]
+      },
+      {
+        "title": "MCP 服务器不再自动批准",
+        "category": "改进",
+        "detail": "claude mcp list/get 将未批准的 .mcp.json 服务器显示为待批准，不再在管道输出时自动连接。",
+        "action": "检查依赖自动连接的脚本，必要时显式批准服务器",
+        "example": {
+          "lang": "bash",
+          "code": "claude mcp list",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.154-changed-17"
+        ]
+      },
+      {
+        "title": "弃用 Opus 4.6 快速模式变量",
+        "category": "破坏性变更",
+        "detail": "CLAUDE_CODE_OPUS_4_6_FAST_MODE_OVERRIDE 将于 06/01 移除，需改用模型切换加 /fast on。",
+        "action": "改用 /model claude-opus-4-6[1m] 后执行 /fast on",
+        "example": {
+          "lang": "bash",
+          "code": "/model claude-opus-4-6[1m]",
+          "caption": "切换到 Opus 4.6 后再开启快速模式"
+        },
+        "item_ids": [
+          "2.1.154-changed-19"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

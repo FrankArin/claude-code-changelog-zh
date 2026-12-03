@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "version": "2.1.173",
+  "date": "2026-06-11",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "a3715ae217bfe0e9071f0285ea8201586343e6ab642d3fddc12cba093ec9aefc",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:38:29+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.173-other-1",
+          "en": "Fixed Fable 5 model names with a `[1m]` suffix not being normalized — Fable 5 includes 1M context by default, so the suffix is now stripped automatically",
+          "zh": "修复带 `[1m]` 后缀的 Fable 5 模型名称未被规范化的问题——Fable 5 默认包含 1M 上下文，因此现在会自动去除该后缀",
+          "hash": "d16cf53c97fc91a4775126053e624f22416fd9119a8aab3c56e99e709fad6c11",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.173-other-2",
+          "en": "Fixed a spurious \"sandbox dependencies missing\" startup warning on Windows when sandbox was enabled in settings",
+          "zh": "修复在设置中启用沙箱时，Windows 上启动时误报“sandbox dependencies missing”警告的问题",
+          "hash": "1cabc1bdc03cac95b5b8c03d3fa17ac418027cd62cca5cf5936b38856f399010",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "修复 Fable 5 模型名后缀规范化及 Windows 沙箱误报警告两个问题。",
+    "highlights": [
+      {
+        "title": "修复 Fable 5 模型名后缀",
+        "category": "修复",
+        "detail": "带 [1m] 后缀的 Fable 5 模型名此前未被规范化；因 Fable 5 默认含 1M 上下文，现会自动去除该后缀，避免模型识别异常。",
+        "action": null,
+        "example": {
+          "lang": "json",
+          "code": "[1m]",
+          "caption": "配置示例"
+        },
+        "item_ids": [
+          "2.1.173-other-1"
+        ]
+      },
+      {
+        "title": "修复 Windows 沙箱误报",
+        "category": "修复",
+        "detail": "在设置中启用沙箱后，Windows 启动时不再误报“sandbox dependencies missing”警告，减少误导性提示。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.173-other-2"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "date": "2026-06-10",
+  "versions": [
+    "2.1.172"
+  ],
+  "tldr": "新增插件搜索与嵌套 subagent，修复 1M 上下文卡死、图片错误及多项权限与模型选择问题。",
+  "highlights": [
+    {
+      "title": "插件市场支持搜索",
+      "category": "新功能",
+      "detail": "在 /plugin 中浏览 marketplace 插件时可用搜索栏快速筛选，长列表查找更高效。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/plugin",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.172-added-1"
+      ],
+      "version": "2.1.172"
+    },
+    {
+      "title": "subagent 可嵌套生成",
+      "category": "改进",
+      "detail": "subagent 现在能再生成自己的 subagent，最多 5 层，便于拆分更复杂的多级任务。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.172-changed-3"
+      ],
+      "version": "2.1.172"
+    },
+    {
+      "title": "Bedrock 区域自动读取",
+      "category": "改进",
+      "detail": "未设置 AWS_REGION 时从 ~/.aws 配置文件读取区域，与 AWS SDK 优先级一致，/status 会显示区域来源。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/status",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.172-changed-4"
+      ],
+      "version": "2.1.172"
+    },
+    {
+      "title": "修复 1M 上下文卡死",
+      "category": "修复",
+      "detail": "使用 1M 上下文但无用量额度的 session 不再永久卡住，会自动压缩回标准上下文限制以内。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.172-fixes-13"
+      ],
+      "version": "2.1.172"
+    },
+    {
+      "title": "修复多图处理错误",
+      "category": "修复",
+      "detail": "对话包含多张图片时不再反复出现图片无法处理并被移除的错误。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.172-fixes-14"
+      ],
+      "version": "2.1.172"
+    },
+    {
+      "title": "修复权限与模型选择",
+      "category": "修复",
+      "detail": "修复通配符域名与文件权限规则匹配失败、availableModels 限制未覆盖 subagent 与 advisor 模型、Bedrock 模型选择器提供不支持模型等问题。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/model",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.172-fixes-25",
+        "2.1.172-fixes-20",
+        "2.1.172-fixes-22"
+      ],
+      "version": "2.1.172"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "0fb65dc72774c6e4261623bcfc5bea9433c7f8778289f70c4f5e223706a02ba0"
+}

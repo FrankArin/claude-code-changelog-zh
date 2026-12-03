@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "version": "2.1.183",
+  "date": "2026-06-19",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "cc60351558b20ee980132a32e8a78b521229a6901fed0589dbf8bf835dbc60dc",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:37:31+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.183-added-1",
+          "en": "Added a warning when the requested model is deprecated or automatically updated to a newer model, shown on stderr in print mode (`-p`) and now also covering models set in agent frontmatter",
+          "zh": "新增警告：当请求的模型已弃用或自动更新为更新的模型时显示警告，在打印模式（`-p`）下输出到 stderr，现在还覆盖在 agent frontmatter 中设置的模型",
+          "hash": "0a2462f94ccb20a321e65fef02b4cfc3b3cf3d24df1e3edffc3c20af350b4f10",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.183-added-2",
+          "en": "Added `attribution.sessionUrl` setting to omit the claude.ai session link from commits and PRs in web and Remote Control sessions",
+          "zh": "新增 `attribution.sessionUrl` 设置，用于在网页版和远程控制 session 中从提交和 PR 中省略 claude.ai session 链接",
+          "hash": "3aad76d00730eaeed16a8755379c2ce2ed11636a8936fcd39025c71599041cb5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.183-added-3",
+          "en": "Added `/config --help` to list all available shorthand keys for `/config key=value`",
+          "zh": "新增 `/config --help`，用于列出 `/config key=value` 所有可用的简写键",
+          "hash": "1f1a3bea2b7ba07c2046ea21fa419ae1ceccc1fa210b860091db9ff4cc48eb04",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.183-changed-4",
+          "en": "Changed `/config` toggle behavior: Enter and Space both change the selected setting, and Esc now saves and closes instead of reverting",
+          "zh": "变更 `/config` 切换行为：Enter 和 Space 均可更改所选设置，Esc 现在会保存并关闭，而不是还原",
+          "hash": "c3bee721b0df6f413b87b1fab54158f37cba4e1c80b07e32804bf82937926990",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.183-changed-5",
+          "en": "Removed the startup \"setup issues\" line under the logo — run `/doctor` to see configuration issues or use `--debug`",
+          "zh": "移除 logo 下方的启动“setup issues”行——运行 `/doctor` 查看配置问题，或使用 `--debug`",
+          "hash": "0386bdaee8e1d0bf11a14628eb6307d92d78deee98f0c0f30d6bc0c0ce03047a",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.183-improvements-6",
+          "en": "Improved auto mode safety: destructive git commands (`git reset --hard`, `git checkout -- .`, `git clean -fd`, `git stash drop`) are now blocked when you didn't ask to discard local work, `git commit --amend` is blocked when the commit wasn't made by the agent this session, and `terraform destroy`/`pulumi destroy`/`cdk destroy` are blocked unless you asked for the specific stack",
+          "zh": "改进自动模式安全性：当你未要求丢弃本地工作时，破坏性 git 命令（`git reset --hard`、`git checkout -- .`、`git clean -fd`、`git stash drop`）现在会被阻止；当提交不是由 agent 在本 session 中创建时，`git commit --amend` 会被阻止；除非你明确要求特定 stack，否则 `terraform destroy`/`pulumi destroy`/`cdk destroy` 会被阻止",
+          "hash": "0c73fdd5000195ff1d89679b88ba594435031f684e261cd09044ef7e16fe4c9d",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "11 bug fixes",
+      "heading_zh": "11 项修复",
+      "items": [
+        {
+          "id": "2.1.183-fixes-7",
+          "en": "Fixed `thinking.disabled.display: Extra inputs are not permitted` 400 errors on subagent spawns and session-title generation for affected configurations",
+          "zh": "修复受影响配置在 subagent 启动和 session 标题生成时出现的 `thinking.disabled.display: Extra inputs are not permitted` 400 错误",
+          "hash": "8b2573caa9f8a58ecc141f355ad92263e9165dba9b0c882aef556765b1302c73",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.183-fixes-8",
+          "en": "Fixed WebSearch returning empty results in subagents",
+          "zh": "修复 WebSearch 在 subagent 中返回空结果的问题",
+          "hash": "06f42e8932898445146edc50ee76e706dc424580b09713cb3f10c4bf20f87af0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.183-fixes-9",
+          "en": "Fixed the terminal cursor being stranded above the prompt after navigating history in vim mode with the native cursor enabled",
+          "zh": "修复在启用原生光标时，于 vim 模式下浏览历史后终端光标滞留在 prompt 上方的问题",
+          "hash": "ec979b2b7601a1bae08a33401123c7f16a48550d9bb839ee10304d9b5c297446",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.183-fixes-10",
+          "en": "Fixed fullscreen TUI corruption (statusline mid-screen, duplicated spinner rows, merged text) in Windows Terminal under heavy nested-subagent load",
+          "zh": "修复 Windows Terminal 在大量嵌套 subagent 负载下全屏 TUI 错乱的问题（状态栏出现在屏幕中部、spinner 行重复、文本合并）",
+          "hash": "e5d5872e28d2c1337463a480add32fb5ba5f6cb57cd09ef0ce62d94c9271937c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.183-fixes-11",
+          "en": "Fixed turns silently completing with no visible output when the model returned only a thinking block; Claude now re-prompts once",
+          "zh": "修复当模型仅返回 thinking 块时，轮次静默完成且无可见输出的问题；Claude 现在会重新发起一次 prompt",
+          "hash": "d81e4fe77ee1a8d3749702efd41cc78e0e2df665fd5b5d0ba16e7d0e2003efbd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.183-fixes-12",
+          "en": "Fixed user-level skills appearing multiple times in slash-command autocomplete when multiple plugins are enabled",
+          "zh": "修复启用多个 plugin 时，用户级 skill 在斜杠命令自动补全中多次出现的问题",
+          "hash": "9b261cc3ba9be3a2f3b95be35b3d058c8d65642d756fe6d2c0e597dd5380fc1f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.183-fixes-13",
+          "en": "Fixed MCP servers requiring authentication exposing auth-stub tools to the model in headless/SDK mode",
+          "zh": "修复需要认证的 MCP 服务器在无头/SDK 模式下向模型暴露 auth-stub 工具的问题",
+          "hash": "bb87bcbd021edddf554e5aa3eb060bce219e50226a3eb259673d226f2807f601",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.183-fixes-14",
+          "en": "Fixed tmux teammate panes failing to launch when the shell has slow rc-file initialization, and keystrokes typed during agent spawn leaking into the new tmux pane instead of the leader prompt",
+          "zh": "修复当 shell 的 rc 文件初始化较慢时 tmux 队友窗格无法启动的问题，以及 agent 启动期间输入的按键泄漏到新 tmux 窗格而非 leader prompt 的问题",
+          "hash": "b9901a52c0de319c9dace481388fd7f6e21ed02cc0d9a68cd7c5b795f16c7ac4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.183-fixes-15",
+          "en": "Fixed background tasks started by a teammate being killed when the teammate finishes a turn",
+          "zh": "修复由队友启动的后台任务在队友完成一轮后被终止的问题",
+          "hash": "8c2e1c85b9df6bb5df893ce7f4406b1db183bae5670d31a6195d426a30287442",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.183-fixes-16",
+          "en": "Fixed scheduled task and webhook trigger deliveries being treated as keyboard input; they now classify as task notifications and can no longer approve a pending action or set the session title in auto mode",
+          "zh": "修复计划任务和 webhook 触发投递被当作键盘输入处理的问题；它们现在归类为任务通知，且不再能在自动模式下批准待处理操作或设置 session 标题",
+          "hash": "d8880e378cd1c5b56e4110f7a6afefeca3a6d257adeee56c2d7b6e58357622ef",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.183-fixes-17",
+          "en": "Fixed focus mode showing \"Ran N PostToolUse hooks\" timing lines under each response",
+          "zh": "修复专注模式在每个响应下方显示“Ran N PostToolUse hooks”计时行的问题",
+          "hash": "7ce4f6b29f895aceec4b5be1de036065fdbb44bc690458e303a75f09e567c2ca",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增模型弃用警告与 sessionUrl 设置，强化自动模式对破坏性 git/terraform 命令的拦截，并修复多项问题。",
+    "highlights": [
+      {
+        "title": "模型弃用警告",
+        "category": "新功能",
+        "detail": "请求的模型已弃用或被自动升级时显示警告，打印模式输出到 stderr，并覆盖 agent frontmatter 中设置的模型。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.183-added-1"
+        ]
+      },
+      {
+        "title": "新增 sessionUrl 设置",
+        "category": "新功能",
+        "detail": "可通过 attribution.sessionUrl 在网页版和远程控制 session 的提交与 PR 中省略 claude.ai session 链接。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.183-added-2"
+        ]
+      },
+      {
+        "title": "自动模式拦截破坏性命令",
+        "category": "安全",
+        "detail": "未明确要求丢弃本地工作时阻止 git reset --hard、git clean -fd 等；非本 session 提交的 amend 及未指定的 destroy 命令也会被阻止。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "git reset --hard",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.183-improvements-6"
+        ]
+      },
+      {
+        "title": "/config 交互行为变更",
+        "category": "改进",
+        "detail": "Enter 和 Space 均可更改所选设置，Esc 现在保存并关闭而非还原；启动 setup issues 行已移除，改用 /doctor 或 --debug 查看。",
+        "action": "习惯用 Esc 还原配置的用户需注意，Esc 现在会保存更改。",
+        "example": {
+          "lang": "bash",
+          "code": "/config",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.183-changed-4",
+          "2.1.183-changed-5"
+        ]
+      },
+      {
+        "title": "修复多项运行问题",
+        "category": "修复",
+        "detail": "修复 thinking 配置 400 错误、subagent 中 WebSearch 空结果、仅返回 thinking 块时无输出、Windows Terminal TUI 错乱及 skill 重复补全等问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.183-fixes-7",
+          "2.1.183-fixes-8",
+          "2.1.183-fixes-10",
+          "2.1.183-fixes-11",
+          "2.1.183-fixes-12"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

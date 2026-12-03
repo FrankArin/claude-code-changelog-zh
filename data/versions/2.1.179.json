@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "version": "2.1.179",
+  "date": "2026-06-16",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "c4848345be70039355e88e472ff562d1e31dfc023cd8c21e63aa366555e85417",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:37:52+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.179-other-1",
+          "en": "Fixed mid-stream connection drops: partial responses are now preserved instead of showing a raw error, and the spinner no longer gets stuck at \"running tool\"",
+          "zh": "修复流式传输中途连接断开的问题：现在会保留部分响应，不再显示原始错误，加载指示器也不会再卡在“running tool”",
+          "hash": "d9703a5c74ab72b3847cac70070eb3bba40f81357c532b3d977145052ac865be",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.179-other-2",
+          "en": "Fixed mouse-wheel scrolling in WSL2 under Windows Terminal and VS Code (regression in 2.1.172)",
+          "zh": "修复在 Windows Terminal 和 VS Code 下 WSL2 中的鼠标滚轮滚动问题（2.1.172 引入的回归）",
+          "hash": "4b4f21601a8d06ecc0b8d262994dfd4d591bac5b4a001a761a37b86b254cb67d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.179-other-3",
+          "en": "Fixed a sandbox `denyRead`/`allowRead` glob over a large directory tree making the Bash tool description enormous and the session unusable on Linux",
+          "zh": "修复沙箱 `denyRead`/`allowRead` glob 覆盖大型目录树时导致 Bash 工具描述变得极大、使 session 在 Linux 上无法使用的问题",
+          "hash": "149e8bc7f710e0e58c9e52cae1031cf45a1c8f75e04b0260393c4b0deb2d3b0b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.179-other-4",
+          "en": "Fixed the feedback survey capturing a single-digit reply as a session rating immediately after a turn completes",
+          "zh": "修复反馈调查在一轮对话刚结束后将单个数字回复当作 session 评分的问题",
+          "hash": "74e244c181c6f67d4b80349e72062df8e16c422967fafee1036bdfd25c349bc6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.179-other-5",
+          "en": "Fixed the welcome screen stacking multiple promotional banners — at most one promo now shows per session",
+          "zh": "修复欢迎界面堆叠多个推广横幅的问题——现在每个 session 最多显示一个推广",
+          "hash": "32f374fc704c0d57cf1e7f246770c4c72e334dbdbac47b4ab363af4d3ff23ecd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.179-other-6",
+          "en": "Fixed Ctrl+O not showing the subagent's transcript when viewing a subagent",
+          "zh": "修复查看 subagent 时 Ctrl+O 不显示该 subagent 转录内容的问题",
+          "hash": "d00aabf31b9b445a7766f6fdbd07dee7de5fe64d2f8f188fb03f718e0b5a2085",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.179-other-7",
+          "en": "Fixed clicking the prompt input not returning focus from the subagent/footer panel",
+          "zh": "修复点击 prompt 输入框时无法从 subagent/页脚面板取回焦点的问题",
+          "hash": "4d528cdef2e16add392c7afb04d0174627bf63492ac36902b64b2101b23d44ec",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.179-other-8",
+          "en": "Fixed remote session background tasks appearing stuck as \"still running\" between turns",
+          "zh": "修复远程 session 的后台任务在轮次之间显示为“仍在运行”而看似卡住的问题",
+          "hash": "7bf2ecd6129ed12d104304990e0cd9373c723c98d7ba241b7b4fdcf51660350d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.179-other-9",
+          "en": "Improved plugin loading performance in remote sessions",
+          "zh": "改进远程 session 中的 plugin 加载性能",
+          "hash": "c99fade86c3597554bcba28f9bd0efb0ada60847b95661b0081a10792b570855",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "修复流式断连、WSL2 滚轮、沙箱 glob 等多项问题，并优化远程 session 插件加载。",
+    "highlights": [
+      {
+        "title": "流式断连保留部分响应",
+        "category": "修复",
+        "detail": "连接中途断开时保留已收到的部分响应，不再显示原始错误，加载指示器也不会卡在“running tool”。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.179-other-1"
+        ]
+      },
+      {
+        "title": "修复 WSL2 滚轮回归",
+        "category": "修复",
+        "detail": "恢复 Windows Terminal 和 VS Code 下 WSL2 中的鼠标滚轮滚动，该问题由 2.1.172 引入。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.179-other-2"
+        ]
+      },
+      {
+        "title": "修复沙箱 glob 撑爆描述",
+        "category": "修复",
+        "detail": "denyRead/allowRead glob 覆盖大型目录树时不再使 Bash 工具描述异常膨胀，避免 Linux 上 session 无法使用。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.179-other-3"
+        ]
+      },
+      {
+        "title": "修复 subagent 与焦点问题",
+        "category": "修复",
+        "detail": "查看 subagent 时 Ctrl+O 可正常显示其转录内容，点击输入框也能从 subagent/页脚面板取回焦点。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.179-other-6",
+          "2.1.179-other-7"
+        ]
+      },
+      {
+        "title": "远程 session 体验改进",
+        "category": "改进",
+        "detail": "后台任务不再在轮次之间误显示为“仍在运行”，同时提升远程 session 中的 plugin 加载性能。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.179-other-8",
+          "2.1.179-other-9"
+        ]
+      },
+      {
+        "title": "界面细节修复",
+        "category": "修复",
+        "detail": "反馈调查不再把单个数字回复当作评分，欢迎界面每个 session 最多显示一个推广横幅。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.179-other-4",
+          "2.1.179-other-5"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

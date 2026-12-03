@@ -1,0 +1,344 @@
+{
+  "schema_version": 1,
+  "version": "2.1.169",
+  "date": "2026-06-08",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "4d53acc9aff26c048316e3b06fd637360805929ec3e3f2b4a043892168ade683",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:38:57+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.169-added-1",
+          "en": "Added `--safe-mode` flag (and `CLAUDE_CODE_SAFE_MODE`) to start Claude Code with all customizations (CLAUDE.md, plugins, skills, hooks, MCP servers) disabled for troubleshooting",
+          "zh": "新增 `--safe-mode` 标志（以及 `CLAUDE_CODE_SAFE_MODE`），用于在禁用所有自定义项（CLAUDE.md、plugins、skills、hooks、MCP servers）的情况下启动 Claude Code，以便排查问题",
+          "hash": "ad3ab5142d3ed4f98ba0126f75cf6a9894152505d2ab04dfb5c4bcbd6431ad76",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.169-added-2",
+          "en": "Added `/cd` command to move a session to a new working directory without breaking the prompt cache mid-session",
+          "zh": "新增 `/cd` 命令，可将 session 移动到新的工作目录，且不会在 session 中途破坏 prompt 缓存",
+          "hash": "0e2a389cba6c9ded66a1fc281558fdd7d4733d21821222346dbf6686138536de",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.169-added-3",
+          "en": "Added a `disableBundledSkills` setting and `CLAUDE_CODE_DISABLE_BUNDLED_SKILLS` environment variable to hide bundled skills, workflows, and built-in slash commands from the model",
+          "zh": "新增 `disableBundledSkills` 设置和 `CLAUDE_CODE_DISABLE_BUNDLED_SKILLS` 环境变量，用于对模型隐藏内置 skills、workflows 和内置斜杠命令",
+          "hash": "a3e4b91d73213ac9ab849642643ea26aad890a32cb0e838faab1cb198b303d4d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.169-added-4",
+          "en": "Added a tip suggesting `claude agents` when running multiple concurrent sessions",
+          "zh": "新增提示：同时运行多个 session 时建议使用 `claude agents`",
+          "hash": "0eceb87481d767409db66a320bf524b97700115362d17862d2d1044bf75082c7",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.169-changed-5",
+          "en": "`/workflows` now opens immediately even while a turn is in progress",
+          "zh": "`/workflows` 现在即使在一轮对话进行中也能立即打开",
+          "hash": "c85b7e9f102ae056235c4ced07de8781b049c7b4eeb85a738e08ddd002f8ca5a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.169-changed-6",
+          "en": "Reduced CPU usage while responses stream and during spinner animations",
+          "zh": "降低了响应流式输出期间和加载动画期间的 CPU 占用",
+          "hash": "cb4fe4fab6d0960a4db2c347915f8f6266598495719014919464be155b8ea492",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.169-changed-7",
+          "en": "Restored a default 5-minute idle timeout on Vertex/Foundry so a stalled stream aborts instead of hanging indefinitely; set `API_FORCE_IDLE_TIMEOUT=0` to opt out",
+          "zh": "恢复了 Vertex/Foundry 上默认 5 分钟的空闲超时，使停滞的流会中止而不是无限挂起；设置 `API_FORCE_IDLE_TIMEOUT=0` 可退出该行为",
+          "hash": "3f501add8fc7676a8757ba1bfc9715a6cca7379d92b79d05974da3848d8c1186",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.169-changed-8",
+          "en": "Remote-managed settings with an invalid entry now apply their remaining valid policies and surface the validation error, instead of silently dropping the whole payload",
+          "zh": "远程管理的设置中存在无效条目时，现在会应用其余有效策略并显示校验错误，而不是静默丢弃整个配置",
+          "hash": "da98fe8571eab3db30fccd8a8f11cfdff2413e3c7b77d13b675d4050964ab173",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.169-changed-9",
+          "en": "Background sessions now preserve `--ide`, `--chrome`, `--bare`, `--remote-control`, and other flags across retire→wake, and respawn state validation was hardened",
+          "zh": "后台 session 现在在 retire→wake 过程中保留 `--ide`、`--chrome`、`--bare`、`--remote-control` 等标志，并加强了重新拉起时的状态校验",
+          "hash": "b75e75aa3c029ae55bb6e0fb8b2f891032486ab27ed554d3ff3aeedb493e0ff0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.169-changed-10",
+          "en": "Background sessions are now told that shared-checkout edits are blocked until they enter a worktree, avoiding a wasted rejected edit before `EnterWorktree`",
+          "zh": "后台 session 现在会被告知在进入 worktree 之前对共享检出目录的编辑会被阻止，从而避免在 `EnterWorktree` 之前浪费一次被拒绝的编辑",
+          "hash": "3fd0e208940fe7c10b23fe0ffe2343599e5af527475fa8beb7fcc81f4bff1a2b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.169-changed-11",
+          "en": "The \"CLAUDE.md is too long\" warning threshold now scales with the model's context window",
+          "zh": "“CLAUDE.md is too long”警告的阈值现在会随模型的上下文窗口缩放",
+          "hash": "76703e99c7cfd2a604bc41def02a582fa4dbb5a2cb2603cd4114e3582ce0ff6c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.169-changed-12",
+          "en": "Auto-updater on Windows now stops retrying within a session once `claude.exe` is held by another process",
+          "zh": "Windows 上的自动更新器现在在 `claude.exe` 被其他进程占用时，会在当前 session 内停止重试",
+          "hash": "04a6d972e582c2f5d7989f42b69b9c110d52cc192aeb17c37a756f58e5c2a1c1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.169-changed-13",
+          "en": "Promo credit claims for Apple/Google-billed subscribers without a payment method now explain where to add one",
+          "zh": "对于由 Apple/Google 计费且没有支付方式的订阅用户，促销额度领取现在会说明在哪里添加支付方式",
+          "hash": "e2ae33517c4eeb63a1db2a8a873e6a7e3b575b0f314588eab5bdb3c31dfe9e38",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.169-improvements-14",
+          "en": "Improved `TaskCreate` reliability: malformed inputs are repaired automatically and validation errors for unloaded tools include the schema",
+          "zh": "改进了 `TaskCreate` 的可靠性：格式错误的输入会被自动修复，未加载工具的校验错误会包含 schema",
+          "hash": "d298e751055c60fa0d9715dd57c2d84c42de363002be820258c1c25a3fdebfb6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.169-improvements-15",
+          "en": "Improved the error message shown when your organization has disabled API key authentication, with guidance based on where the active API key comes from",
+          "zh": "改进了组织已禁用 API key 认证时显示的错误信息，并根据当前生效的 API key 来源给出指引",
+          "hash": "eae0e846ee5ed8b7fc35916d06ea36e2b21328960bc76a174470bad25c6aec4e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.169-improvements-16",
+          "en": "Improved color contrast for skill tags in the slash-command menu",
+          "zh": "改进了斜杠命令菜单中 skill 标签的颜色对比度",
+          "hash": "377c6bcfc31c7660352c636e4e51a19d7fc14dd6bae79444c950fb74b9715eff",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "14 bug fixes",
+      "heading_zh": "14 项修复",
+      "items": [
+        {
+          "id": "2.1.169-fixes-17",
+          "en": "Fixed Up/Down arrows jumping to command history past the wrapped rows of a long input line — they now move through each visual row first, and history recall enters at the near edge",
+          "zh": "修复了上下方向键在长输入行换行后越过折行直接跳到命令历史的问题——现在会先逐行移动，历史回溯从靠近的一端进入",
+          "hash": "081a5b975f9b05cc2c7abe05d4a41454c64968dee1b8c7911c9b9f562a62eb9a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.169-fixes-18",
+          "en": "Fixed enterprise managed MCP policies (`allowedMcpServers`/`deniedMcpServers`) not being enforced on reconnect, IDE-typed configs, `--mcp-config` servers during the first session after install, or before remote settings loaded; also fixed slow cold starts for orgs without remote settings",
+          "zh": "修复了企业管理的 MCP 策略（`allowedMcpServers`/`deniedMcpServers`）在重连时、IDE 输入的配置中、安装后首个 session 期间的 `--mcp-config` servers 上，或在远程设置加载之前未被执行的问题；同时修复了没有远程设置的组织冷启动缓慢的问题",
+          "hash": "d4d44be8bc4a29ac5a376512d2ed2acb06bfd4ec5e0fd5742a4beee444bac05e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.169-fixes-19",
+          "en": "Fixed a \\~30-50ms UI stall at the start of each turn for macOS users logged in with claude.ai credentials",
+          "zh": "修复了使用 claude.ai 凭据登录的 macOS 用户在每轮对话开始时出现约 30-50ms 的 UI 卡顿",
+          "hash": "daa40f35fc078fa8946c13c5e2741fa3219cbf34bfbc87d74362c3a358c3a4b0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.169-fixes-20",
+          "en": "Fixed `claude -p` being slow or appearing to hang on Windows while waiting for the slash-command/skill scan (regression in 2.1.161)",
+          "zh": "修复了 Windows 上 `claude -p` 在等待斜杠命令/skill 扫描时变慢或看似挂起的问题（2.1.161 引入的回归）",
+          "hash": "1d187bfaef398b92dd339f8fe2f70640aa27d47e74141c0c5466e59692ca5304",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.169-fixes-21",
+          "en": "Fixed Remote Control getting stuck on \"reconnecting\" after resuming a session when an OAuth token refresh happened at the same time",
+          "zh": "修复了恢复 session 时若同时发生 OAuth token 刷新，远程控制会卡在“reconnecting”状态的问题",
+          "hash": "9634860fab1e9f6d34eb976d66a79acaefb35162a5e47e5c239131ae7f98c8ab",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.169-fixes-22",
+          "en": "Fixed Git Credential Manager's \"Connect to GitHub\" popup appearing on Windows at startup when background git commands ran without cached credentials",
+          "zh": "修复了在 Windows 上启动时，后台 git 命令在无缓存凭据的情况下运行，导致 Git Credential Manager 的“Connect to GitHub”弹窗出现的问题",
+          "hash": "c010b5f34ca78a40cc331e33395b363d6744a33aa0d0c8e9df279a1a33551c40",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.169-fixes-23",
+          "en": "Fixed footer hints (e.g. \"esc to interrupt\") not showing for users with a custom statusline",
+          "zh": "修复了使用自定义状态栏的用户看不到页脚提示（例如“esc to interrupt”）的问题",
+          "hash": "a243729d8de158362f97d0fb2c2c82cd37123bbe99c84e6b5218fb6f5ca10cd4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.169-fixes-24",
+          "en": "Fixed stale permission and dialog prompts reappearing every time you reattached to a remote session whose worker had died while waiting on them",
+          "zh": "修复了重新连接到远程 session 时，若其 worker 在等待权限提示和对话框提示期间已退出，这些过期的提示会反复出现的问题",
+          "hash": "5457a084cde48544b43f3cf4fb987203cb6211f3fbbac9be62e207fa480b2e40",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.169-fixes-25",
+          "en": "Fixed `claude agents --json` omitting blocked and just-dispatched background sessions; added `--all` to include completed sessions, plus new `id` and `state` fields",
+          "zh": "修复了 `claude agents --json` 遗漏被阻塞和刚派发的后台 session 的问题；新增 `--all` 以包含已完成的 session，并新增 `id` 和 `state` 字段",
+          "hash": "62ca0adf4c56fc4275c610214fbb4a5a8a2b082eb9a55c735f94399c181e1aef",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.169-fixes-26",
+          "en": "Fixed agents view leaving a stale/garbled frame after navigating back from an agent on WSL in Windows Terminal",
+          "zh": "修复了在 Windows Terminal 的 WSL 中从某个 agent 返回后，agents 视图残留过期或乱码画面的问题",
+          "hash": "050d3b66bf8862ae4649755e6dac40ed23dcf87d078460e8f9470d80495c6eb0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.169-fixes-27",
+          "en": "Fixed background agents ignoring project-level settings `env` values (e.g. `ANTHROPIC_MODEL`) when dispatched onto a pre-warmed worker",
+          "zh": "修复了后台 agent 被派发到预热 worker 时忽略项目级设置中 `env` 值（例如 `ANTHROPIC_MODEL`）的问题",
+          "hash": "efbfa501a7f8b1b4a5ef3eec8d245eac4e2a2febbff4cb7ab63660821535698c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.169-fixes-28",
+          "en": "Fixed MCPB plugin cache being spuriously invalidated on Windows, causing unnecessary re-extraction",
+          "zh": "修复了在 Windows 上 MCPB plugin 缓存被误判失效、导致不必要的重新解压的问题",
+          "hash": "faa139221c5c2c6c7baafd4b0c936151ca8929c8577ade6cdd95e0f4f5d927d8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.169-fixes-29",
+          "en": "Fixed plugin `.in_use` PID lock files accumulating without bound; stale markers from crashed sessions are now swept once per day",
+          "zh": "修复了 plugin 的 `.in_use` PID 锁文件无限累积的问题；来自崩溃 session 的过期标记现在每天清理一次",
+          "hash": "28f073a9a07976e943bdf17817b7d2738102ecae6cde8b33467034f3c8b2513e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.169-fixes-30",
+          "en": "Fixed untrusted project settings being able to set OTEL client-certificate paths without trust confirmation",
+          "zh": "修复了不受信任的项目设置无需信任确认即可设置 OTEL 客户端证书路径的问题",
+          "hash": "f520ebc54d6b464886de74d46fcde8840236ec5b88dedf1aee1c1b76a45a2ba6",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 --safe-mode 与 /cd 命令，修复多项问题并降低 CPU 占用",
+    "highlights": [
+      {
+        "title": "新增安全模式排查",
+        "category": "新功能",
+        "detail": "可用 --safe-mode 或 CLAUDE_CODE_SAFE_MODE 启动，禁用 CLAUDE.md、plugins、skills、hooks、MCP servers，便于定位自定义配置引发的问题。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_SAFE_MODE",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.169-added-1"
+        ]
+      },
+      {
+        "title": "新增 /cd 切换目录",
+        "category": "新功能",
+        "detail": "可在会话中把 session 移到新的工作目录，且不会破坏 prompt 缓存。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/cd",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.169-added-2"
+        ]
+      },
+      {
+        "title": "可隐藏内置 skills",
+        "category": "新功能",
+        "detail": "新增 disableBundledSkills 设置和 CLAUDE_CODE_DISABLE_BUNDLED_SKILLS 环境变量，对模型隐藏内置 skills、workflows 和斜杠命令。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.169-added-3"
+        ]
+      },
+      {
+        "title": "MCP 策略执行修复",
+        "category": "安全",
+        "detail": "修复企业管理 MCP 策略在重连、IDE 配置、首个 session 及远程设置加载前未被执行的问题；同时修复不受信任项目设置可设置 OTEL 证书路径的问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.169-fixes-18",
+          "2.1.169-fixes-30"
+        ]
+      },
+      {
+        "title": "Vertex/Foundry 空闲超时",
+        "category": "改进",
+        "detail": "恢复默认 5 分钟空闲超时，停滞的流会中止而非无限挂起；如需旧行为可设置 API_FORCE_IDLE_TIMEOUT=0。",
+        "action": "若依赖无限等待，请设置 API_FORCE_IDLE_TIMEOUT=0",
+        "example": {
+          "lang": "bash",
+          "code": "API_FORCE_IDLE_TIMEOUT=0",
+          "caption": "退出空闲超时"
+        },
+        "item_ids": [
+          "2.1.169-changed-7"
+        ]
+      },
+      {
+        "title": "性能与交互修复",
+        "category": "修复",
+        "detail": "降低流式输出和加载动画的 CPU 占用；修复长输入换行后方向键跳转、macOS 每轮约 30-50ms 卡顿及 Windows claude -p 变慢等回归。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude -p",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.169-changed-6",
+          "2.1.169-fixes-17",
+          "2.1.169-fixes-19",
+          "2.1.169-fixes-20"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

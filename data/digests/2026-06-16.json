@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "date": "2026-06-16",
+  "versions": [
+    "2.1.179"
+  ],
+  "tldr": "修复流式断连、WSL2 滚轮、沙箱 glob 等多项问题，并优化远程 session 插件加载。",
+  "highlights": [
+    {
+      "title": "流式断连保留部分响应",
+      "category": "修复",
+      "detail": "连接中途断开时保留已收到的部分响应，不再显示原始错误，加载指示器也不会卡在“running tool”。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.179-other-1"
+      ],
+      "version": "2.1.179"
+    },
+    {
+      "title": "修复 WSL2 滚轮回归",
+      "category": "修复",
+      "detail": "恢复 Windows Terminal 和 VS Code 下 WSL2 中的鼠标滚轮滚动，该问题由 2.1.172 引入。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.179-other-2"
+      ],
+      "version": "2.1.179"
+    },
+    {
+      "title": "修复沙箱 glob 撑爆描述",
+      "category": "修复",
+      "detail": "denyRead/allowRead glob 覆盖大型目录树时不再使 Bash 工具描述异常膨胀，避免 Linux 上 session 无法使用。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.179-other-3"
+      ],
+      "version": "2.1.179"
+    },
+    {
+      "title": "修复 subagent 与焦点问题",
+      "category": "修复",
+      "detail": "查看 subagent 时 Ctrl+O 可正常显示其转录内容，点击输入框也能从 subagent/页脚面板取回焦点。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.179-other-6",
+        "2.1.179-other-7"
+      ],
+      "version": "2.1.179"
+    },
+    {
+      "title": "远程 session 体验改进",
+      "category": "改进",
+      "detail": "后台任务不再在轮次之间误显示为“仍在运行”，同时提升远程 session 中的 plugin 加载性能。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.179-other-8",
+        "2.1.179-other-9"
+      ],
+      "version": "2.1.179"
+    },
+    {
+      "title": "界面细节修复",
+      "category": "修复",
+      "detail": "反馈调查不再把单个数字回复当作评分，欢迎界面每个 session 最多显示一个推广横幅。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.179-other-4",
+        "2.1.179-other-5"
+      ],
+      "version": "2.1.179"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "a8a59c4f06d305500011f77494a4c88230129e13cdccb43962615770ffdb6be5"
+}

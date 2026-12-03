@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "version": "2.1.178",
+  "date": "2026-06-15",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "3e51ffdb60dbff265f300d1a004d646f0a41adf2e4ec615a4b89ead4cfc4c8ec",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:38:04+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.178-added-1",
+          "en": "Added `Tool(param:value)` syntax for permission rules to match a tool's input parameters (with `*` wildcard), e.g. `Agent(model:opus)` to block Opus subagents",
+          "zh": "新增 `Tool(param:value)` 权限规则语法，用于匹配工具的输入参数（支持 `*` 通配符），例如 `Agent(model:opus)` 可阻止 Opus subagent",
+          "hash": "7cabcc511526c0d98014e84bd945be478cf2362109c2aa7b5cbadc08a54f98a2",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.178-changed-2",
+          "en": "Agent teams: removed the `TeamCreate` and `TeamDelete` tools. With `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` set, every session now has one implicit team — spawn teammates directly with the Agent tool's `name` parameter, no setup step needed. The `team_name` parameter on the Agent tool is still accepted but ignored.",
+          "zh": "Agent teams：移除 `TeamCreate` 和 `TeamDelete` 工具。设置 `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` 后，每个 session 现在都有一个隐式团队——直接用 Agent 工具的 `name` 参数生成队友，无需任何设置步骤。Agent 工具的 `team_name` 参数仍会被接受，但会被忽略。",
+          "hash": "2e0317d2dc90c2687eb52a1a0236850476e8397857ad92a9715ae10dcd080d3f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.178-changed-3",
+          "en": "Skills in nested `.claude/skills` directories now load when working on files there; on a name clash, the nested skill appears as `<dir>:<name>` so both stay available",
+          "zh": "嵌套 `.claude/skills` 目录中的 skill 现在会在处理该目录下的文件时加载；名称冲突时，嵌套 skill 显示为 `<dir>:<name>`，两者均保持可用",
+          "hash": "2f3a9c4ecdd5768d66007d52e5b801dacbe0e7f623d1cd1f8c8e2866ec66c59a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.178-changed-4",
+          "en": "Nested `.claude/` directories: the agent, workflow, and output-style closest to the working directory now wins when names collide; project-scope workflow saves now target the closest existing `.claude/workflows/`",
+          "zh": "嵌套 `.claude/` 目录：名称冲突时，离工作目录最近的 agent、workflow 和 output style 现在优先；项目范围的 workflow 保存现在指向最近的现有 `.claude/workflows/`",
+          "hash": "4abddc24cfb1c01d11ae7f5e487c2bd6a7470c6f08e1e5a28389dd0c5fec209c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.178-changed-5",
+          "en": "Changed the workflow prompt keyword to use a purple shimmer highlight and trigger only on explicit phrases like \"run a workflow\" or \"workflow:\", not on any mention of the word",
+          "zh": "变更 workflow prompt 关键词，改用紫色微光高亮，且仅在明确短语（如 \"run a workflow\" 或 \"workflow:\"）时触发，不再因任何提及该词而触发",
+          "hash": "02b93ec81e908204e31a9f7f030446732df43b3201193f8e855e570b2db92674",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.178-changed-6",
+          "en": "`/bug` now requires a description before submitting, and no longer uses model-refusal text as the GitHub issue title",
+          "zh": "`/bug` 现在提交前必须填写描述，且不再使用模型拒绝文本作为 GitHub issue 标题",
+          "hash": "d2a6c2f4a8fc9aa63073b15ea79914b2898d2c259cad7113c6904462ed8fea71",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.178-improvements-7",
+          "en": "Improved auto mode: subagent spawns are now evaluated by the classifier before launch, closing a gap where a subagent could request a blocked action without review",
+          "zh": "改进自动模式：subagent 生成现在会在启动前由分类器评估，堵住了 subagent 可请求被阻止操作而未经审查的缺口",
+          "hash": "8a1ae4408d5a2e5c80532f5e2f7fdfb3522495e2595359af76400dd1adb95879",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.178-improvements-8",
+          "en": "Improved `/doctor` with consistent flat tree layout across all sections, clearer section status icons, and highlighted command names",
+          "zh": "改进 `/doctor`：所有分区采用一致的扁平树布局，分区状态图标更清晰，命令名称高亮显示",
+          "hash": "a372b37e8237d1023419ebadca068556569c42f5c4f7e29d7dd719b0d2bae7fa",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.178-improvements-9",
+          "en": "Improved the skill listing truncation warning to show how many skill descriptions are affected",
+          "zh": "改进 skill 列表截断警告，显示受影响的 skill 描述数量",
+          "hash": "7ca6ffddf97c7da98575a516b16b242b2f863da1a917e0860a541278048b3380",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.178-improvements-10",
+          "en": "Improved Remote Control error messages: connection failures now show a persistent red \"/rc failed\" indicator in the footer, and the \"not yet enabled\" error now explains whether it's a gate, a check failure, stale entitlement, or org policy",
+          "zh": "改进 Remote Control 错误消息：连接失败时页脚现在显示常驻红色 \"/rc failed\" 指示；\"not yet enabled\" 错误现在会说明是门控、检查失败、权益过期还是组织策略所致",
+          "hash": "ffbea240984152df5c3f3e290215f0d968ac73aaebabbf01f0a20080d5549366",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "14 bug fixes",
+      "heading_zh": "14 项修复",
+      "items": [
+        {
+          "id": "2.1.178-fixes-11",
+          "en": "Fixed a crash (out-of-memory) when the CLI inherits a stale websocket/OAuth file-descriptor environment variable from a parent process",
+          "zh": "修复 CLI 从父进程继承过期的 websocket/OAuth 文件描述符环境变量时崩溃（内存耗尽）的问题",
+          "hash": "a35d3b2edd52685550fb840a5f846897b748c02679100df006ae4b03c7c6e292",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.178-fixes-12",
+          "en": "Fixed Claude in Chrome silently failing to connect when the OAuth token belongs to a different account than the Claude Code login",
+          "zh": "修复 Claude in Chrome 在 OAuth token 属于与 Claude Code 登录不同的账户时静默连接失败的问题",
+          "hash": "dd9bc6afceb5821c80ce49f83cae4a0eea6dbcc308674e4576e40fd6cea10e23",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.178-fixes-13",
+          "en": "Fixed nested `.claude/skills` skills with directory-qualified names being blocked by permission prompts in non-interactive runs",
+          "zh": "修复带目录限定名称的嵌套 `.claude/skills` skill 在非交互运行中被权限提示阻止的问题",
+          "hash": "c2ffd67f72873c33182d702c46613402f83f5a770a9672c40009f425663e236d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.178-fixes-14",
+          "en": "Fixed several subagent issues: viewing a subagent's transcript now shows tool results and live progress, messages sent while it finishes its turn are no longer dropped, and backgrounding a running subagent (ctrl+b) no longer restarts it from scratch",
+          "zh": "修复多个 subagent 问题：查看 subagent 的对话记录现在会显示工具结果和实时进度；在其结束回合期间发送的消息不再被丢弃；将运行中的 subagent 转入后台（ctrl+b）不再从头重启",
+          "hash": "2b65e42f1e1c83b9f1e88f7550713baa8f7941642c3a1e4ba34d0e4d56f40c95",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.178-fixes-15",
+          "en": "Fixed `claude agents` workers failing with `401 Invalid bearer token` when the daemon was started from a shell with a custom API gateway via `ANTHROPIC_BASE_URL` and `ANTHROPIC_AUTH_TOKEN`",
+          "zh": "修复 `claude agents` worker 在守护进程从通过 `ANTHROPIC_BASE_URL` 和 `ANTHROPIC_AUTH_TOKEN` 配置了自定义 API 网关的 shell 启动时，因 `401 Invalid bearer token` 失败的问题",
+          "hash": "a0d5c2a3994c1bf39a18d3460c2e4330d9eba07dbc657f9a0d70c5cf29b2eb51",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.178-fixes-16",
+          "en": "Fixed compaction not honoring `--fallback-model`: compaction now falls back to the configured fallback model chain on overload or model-availability errors",
+          "zh": "修复上下文压缩未遵循 `--fallback-model` 的问题：上下文压缩现在会在过载或模型不可用错误时回退到配置的回退模型链",
+          "hash": "ab45122519c51b9d66b289ea3a4903c76a5b37241fbcd9056e1f8857e1258afe",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.178-fixes-17",
+          "en": "Fixed model requests continuing to fail with auth errors after credentials were refreshed outside the session, due to a stale cached request configuration",
+          "zh": "修复凭据在 session 外刷新后，模型请求因缓存的请求配置过期而持续出现认证错误的问题",
+          "hash": "40861c47a785c62e49ecd218047787f832fc541717111b501c25cf26e61b0ef9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.178-fixes-18",
+          "en": "Fixed background sessions created with `/bg` or `←←` after a turn finished showing \"Working\" forever in the agents list",
+          "zh": "修复在回合结束后通过 `/bg` 或 `←←` 创建的后台 session 在 agents 列表中永远显示 \"Working\" 的问题",
+          "hash": "fb28f1492a8464fc017fb1ddc1f276cad685f4d1b0912ccd6e89499ae78ab8fd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.178-fixes-19",
+          "en": "Fixed Linux sandbox failing to start when `.claude/skills` or `.claude/hooks` is a symlink",
+          "zh": "修复当 `.claude/skills` 或 `.claude/hooks` 为符号链接时 Linux 沙箱无法启动的问题",
+          "hash": "b9cad5a9a60ec3237ba280fb6d84b044e178d1a877ee6805f50fa38f9b0acb3a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.178-fixes-20",
+          "en": "Fixed `CLAUDE_CODE_PLUGIN_KEEP_MARKETPLACE_ON_FAILURE=1` preventing fresh marketplace installs from cloning",
+          "zh": "修复 `CLAUDE_CODE_PLUGIN_KEEP_MARKETPLACE_ON_FAILURE=1` 阻止全新 marketplace 安装进行克隆的问题",
+          "hash": "9625fc35d1ade874eaff7e416176a7a82f4b8ba56c66eff9881dfb8df0cc1494",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.178-fixes-21",
+          "en": "Fixed MCP server-level specs (`mcp__server`, `mcp__server__*`, `mcp__*`) in subagent `disallowedTools` being silently ignored",
+          "zh": "修复 subagent 的 `disallowedTools` 中 MCP 服务器级规格（`mcp__server`、`mcp__server__*`、`mcp__*`）被静默忽略的问题",
+          "hash": "a4be9b911d6b0070ceb1d69defa191426f9f02daa61c4bda8c4b8b8df98cfd04",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.178-fixes-22",
+          "en": "Fixed vim mode undo: `u` now steps through NORMAL/VISUAL-mode commands one at a time instead of merging commands in quick succession into a single undo step",
+          "zh": "修复 vim 模式撤销：`u` 现在会逐条回退 NORMAL/VISUAL 模式下的命令，而不再把快速连续执行的命令合并为单个撤销步骤",
+          "hash": "49d2e8536bb25c341678f6eeafe09a9df3a2c850fb27c43a2f8c12ecc4ba3247",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.178-fixes-23",
+          "en": "Fixed statusline links with custom URI schemes (e.g. `vscode://`) not opening when clicked in `claude agents`",
+          "zh": "修复在 `claude agents` 中点击使用自定义 URI scheme（如 `vscode://`）的状态栏链接时无法打开的问题",
+          "hash": "4b3e7b16909efabaa4a379329cab83f90ccd1e172e8dfcaf7b030bb701c39813",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.178-fixes-24",
+          "en": "\\[VSCode] Fixed pressing Esc to dismiss a CJK IME candidate window canceling the running Claude task",
+          "zh": "\\[VSCode] 修复按 Esc 关闭 CJK 输入法候选窗口时会取消正在运行的 Claude 任务的问题",
+          "hash": "6332a7ef6e442832c0cd0dfd1db25b88a1aea4138c1499a0245ed00a8935657d",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增工具参数权限规则语法；Agent teams 移除 TeamCreate/TeamDelete 改为隐式团队；修复多项崩溃与 subagent 问题。",
+    "highlights": [
+      {
+        "title": "工具参数权限规则",
+        "category": "新功能",
+        "detail": "新增 `Tool(param:value)` 权限规则语法，可按工具输入参数匹配并支持 `*` 通配符，实现更细粒度的权限控制。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "Agent(model:opus)",
+          "caption": "阻止 Opus subagent"
+        },
+        "item_ids": [
+          "2.1.178-added-1"
+        ]
+      },
+      {
+        "title": "Agent teams 改为隐式团队",
+        "category": "破坏性变更",
+        "detail": "移除 `TeamCreate` 和 `TeamDelete` 工具；设置 `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` 后每个 session 自带隐式团队，直接用 Agent 工具的 `name` 参数生成队友，`team_name` 参数被忽略。",
+        "action": "若脚本或工作流依赖 TeamCreate/TeamDelete 或 team_name 参数，需改用 Agent 工具的 name 参数。",
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1",
+          "caption": "配置示例"
+        },
+        "item_ids": [
+          "2.1.178-changed-2"
+        ]
+      },
+      {
+        "title": "嵌套 skills 与 .claude 优先级",
+        "category": "改进",
+        "detail": "嵌套 `.claude/skills` 中的 skill 在处理该目录文件时加载，名称冲突显示为 `<dir>:<name>`；嵌套 `.claude/` 中离工作目录最近的 agent、workflow、output style 优先。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.178-changed-3",
+          "2.1.178-changed-4"
+        ]
+      },
+      {
+        "title": "自动模式审查 subagent 生成",
+        "category": "安全",
+        "detail": "subagent 生成现在会在启动前由分类器评估，堵住了 subagent 可请求被阻止操作而未经审查的缺口。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.178-improvements-7"
+        ]
+      },
+      {
+        "title": "修复崩溃与认证问题",
+        "category": "修复",
+        "detail": "修复继承过期 websocket/OAuth 环境变量导致的内存耗尽崩溃、凭据刷新后持续认证错误、以及自定义 API 网关下 `claude agents` 的 401 失败。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude agents",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.178-fixes-11",
+          "2.1.178-fixes-17",
+          "2.1.178-fixes-15"
+        ]
+      },
+      {
+        "title": "修复 subagent 与压缩回退",
+        "category": "修复",
+        "detail": "subagent 对话记录现显示工具结果与实时进度，结束回合期间消息不再丢失，转后台不再重启；上下文压缩现遵循 `--fallback-model` 回退链。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.178-fixes-14",
+          "2.1.178-fixes-16"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

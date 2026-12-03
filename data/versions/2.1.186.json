@@ -1,0 +1,350 @@
+{
+  "schema_version": 1,
+  "version": "2.1.186",
+  "date": "2026-06-22",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "eccaa9105fa450cad270a6d072d00de2a4863599e6bd7d200bf3bec463aacb11",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:37:20+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.186-added-1",
+          "en": "Added `claude mcp login <name>` and `claude mcp logout <name>` to authenticate MCP servers from the CLI without opening the interactive `/mcp` menu, with `--no-browser` stdin redirect support for completing over SSH",
+          "zh": "新增 `claude mcp login <name>` 和 `claude mcp logout <name>`，可在 CLI 中认证 MCP 服务器，无需打开交互式 `/mcp` 菜单；支持 `--no-browser` stdin 重定向，以便通过 SSH 完成认证",
+          "hash": "22b5a9364c3b38f9088d714b3634c7cd20302383dddf22c3faddd9b78d5b7e0c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.186-added-2",
+          "en": "Added status filtering (press `f`) to the `/workflows` agent detail view",
+          "zh": "在 `/workflows` agent 详情视图中新增状态筛选（按 `f`）",
+          "hash": "ed2ffae900b669e3c8f786fa7df62096a397ca706b76f7c6344ce91b0c0ff8f9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.186-added-3",
+          "en": "Added a \"Skills\" section to the `/plugin` Installed tab",
+          "zh": "在 `/plugin` 的 Installed 标签页新增“Skills”分区",
+          "hash": "7996a21cc4ad010a48e994c7deb3207d2f58ee2401f612d3d750b8b5a0f61b37",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.186-added-4",
+          "en": "Added `teammateMode: \"iterm2\"` setting with a warning when auto mode cannot find the `it2` CLI",
+          "zh": "新增 `teammateMode: \"iterm2\"` 设置，并在自动模式找不到 `it2` CLI 时给出警告",
+          "hash": "4b7ecf6815bc397f65fb3e99ebdd794043f633caa2045c2def1ac9df0da47a57",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.186-added-5",
+          "en": "Added \"Claude Platform on AWS - refresh credentials\" option to `/login` when `awsAuthRefresh` is configured",
+          "zh": "当配置了 `awsAuthRefresh` 时，在 `/login` 中新增“Claude Platform on AWS - refresh credentials”选项",
+          "hash": "a307479eacc715466a2385f38fd53a76c0aab354b34a997b40cea2dedfd0d377",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.186-changed-6",
+          "en": "`!` bash commands now trigger Claude to respond to the output automatically; set `\"respondToBashCommands\": false` in settings.json to keep the previous context-only behavior",
+          "zh": "`!` bash 命令现在会触发 Claude 自动响应输出；在 settings.json 中设置 `\"respondToBashCommands\": false` 可保留原先仅提供上下文的行为",
+          "hash": "692394bd9a1aabdbee0d4943fa68a2376bab67e2116d4a93b3765eee93b33dfc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.186-changed-7",
+          "en": "Changed `CLAUDE_CODE_MAX_RETRIES` to cap at 15; for unattended sessions, use `CLAUDE_CODE_RETRY_WATCHDOG` instead",
+          "zh": "将 `CLAUDE_CODE_MAX_RETRIES` 的上限改为 15；对于无人值守的 session，请改用 `CLAUDE_CODE_RETRY_WATCHDOG`",
+          "hash": "6f011aaa60b7c47e8c5f6e90a08a76d6c4551022caae899abab10660d7f9d391",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.186-changed-8",
+          "en": "Changed background subagents to surface permission prompts in the main session instead of auto-denying; the dialog shows which agent is asking, and Esc denies just that tool",
+          "zh": "后台 subagent 现在会在主 session 中显示权限提示，而不是自动拒绝；对话框会显示是哪个 agent 在请求，按 Esc 仅拒绝该工具",
+          "hash": "6571832c1e030c24b74201c6c8e119a577ba97a2c65294d2926df4fc1a106d9e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.186-changed-9",
+          "en": "Changed `/review <pr>` to use the same review engine as `/code-review medium`",
+          "zh": "将 `/review <pr>` 改为使用与 `/code-review medium` 相同的审查引擎",
+          "hash": "47fa517f5910a136050fb9be4a9877e4cd1db93febf88d98a4eee84f739942c9",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.186-improvements-10",
+          "en": "Improved `claude mcp get` and `claude mcp remove` to suggest the closest configured server name on a typo and truncate long server lists",
+          "zh": "改进 `claude mcp get` 和 `claude mcp remove`：拼写错误时提示最接近的已配置服务器名称，并截断过长的服务器列表",
+          "hash": "cbd7fea1a3916ac9f9cf5b8801086d0404364a4e765f9202a010dfec812b8942",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.186-improvements-11",
+          "en": "Improved memory: the agent is now reminded to compact its `MEMORY.md` index when nearing the size limit",
+          "zh": "改进记忆：当接近大小限制时，agent 现在会收到提醒以压缩其 `MEMORY.md` 索引",
+          "hash": "9224c694f27a087743ea2fcc0022117b2db51e49ea5297368b0cd449610a491e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.186-improvements-12",
+          "en": "Improved skill frontmatter: `display-name`, `default-enabled`, `fallback`, and `metadata.*` keys now accept kebab-case, snake\\_case, and camelCase",
+          "zh": "改进 skill frontmatter：`display-name`、`default-enabled`、`fallback` 和 `metadata.*` 键现在接受 kebab-case、snake\\_case 和 camelCase",
+          "hash": "98d9201ad717e7a235ce92cee2e210a7b7a0118c8f341602294640e02a0c808b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.186-improvements-13",
+          "en": "Improved malformed `SKILL.md` YAML frontmatter handling: loads the skill body with empty metadata instead of failing silently",
+          "zh": "改进对格式错误的 `SKILL.md` YAML frontmatter 的处理：以空元数据加载 skill 正文，而不是静默失败",
+          "hash": "5b5154f197ff55c41673abe34a7a3eeb2d62c7c014787e99d513bf9f2e352941",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "20 bug fixes",
+      "heading_zh": "20 项修复",
+      "items": [
+        {
+          "id": "2.1.186-fixes-14",
+          "en": "Fixed streaming requests failing with \"Content block not found\" or JSON parse errors after the machine wakes from sleep",
+          "zh": "修复机器从睡眠唤醒后，流式请求因“Content block not found”或 JSON 解析错误而失败的问题",
+          "hash": "4061c1df1be17435efd1668e393f6bf3c7d43ec7341dc0580b8f692b3d47cb91",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.186-fixes-15",
+          "en": "Fixed subagent transcript scroll position bleeding into the main transcript on exit",
+          "zh": "修复退出时 subagent 对话记录的滚动位置串到主对话记录的问题",
+          "hash": "7049e5526a3cc05a16416d61d6d6e996675a8ae15672a1ac3e60f4740414a06e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.186-fixes-16",
+          "en": "Fixed background task previews flashing raw tool names before the agent's plan loaded",
+          "zh": "修复后台任务预览在 agent 计划加载前闪现原始工具名称的问题",
+          "hash": "9f1ae0ff666e95b211a11fe86b68ce17c72ee7ee0e8298d0cb32eb35723a1b83",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.186-fixes-17",
+          "en": "Fixed Chrome tab-group isolation not applying when the in-product permissions gate is off for concurrent CLI sessions",
+          "zh": "修复并发 CLI session 下，产品内权限门控关闭时 Chrome 标签组隔离未生效的问题",
+          "hash": "ef5fa297f5516493b1e6520856e499f35dc72cf37a49ef46365a3536bfc9681c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.186-fixes-18",
+          "en": "Fixed background session recaps being duplicated; the agent's own end-of-turn summary now shows as the recap line",
+          "zh": "修复后台 session 摘要重复的问题；agent 自身在回合结束时生成的摘要现在会作为摘要行显示",
+          "hash": "6013dd632697c9dfb57b82024f11835fe59c5f2e4b8e7049493174e7eb195754",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.186-fixes-19",
+          "en": "Fixed opening a background session from `claude agents` leaving the previous screen painted behind it",
+          "zh": "修复从 `claude agents` 打开后台 session 时，上一屏内容残留在其后方的问题",
+          "hash": "0b1b5ce3ba924ba81353f5c041585fc632999385cfbb55eaadac28baa55ff2f9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.186-fixes-20",
+          "en": "Fixed `Agent(type)` deny rules and `Agent(x,y)` allowed-types restrictions not being enforced for named subagent spawns",
+          "zh": "修复 `Agent(type)` 拒绝规则和 `Agent(x,y)` 允许类型限制在生成具名 subagent 时未被执行的问题",
+          "hash": "548c37d7da8bb53be2b6d9440e37cac202e41ad29f29c486817cabcfa8ecf814",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.186-fixes-21",
+          "en": "Fixed Esc and Ctrl+C not responding while background agents are still running after the main turn ends",
+          "zh": "修复主回合结束后后台 agent 仍在运行时，Esc 和 Ctrl+C 无响应的问题",
+          "hash": "16f5d74a42bccf01137ccf0e6357732e004d6f3453884f128e13900501788f7a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.186-fixes-22",
+          "en": "Fixed misaligned option numbers in permission prompts when the option text overflows",
+          "zh": "修复权限提示中选项文本溢出时选项编号错位的问题",
+          "hash": "078c629150c70aea7ca52886ea1af5156f89ca7757bdd63306c59578d3b38f9f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.186-fixes-23",
+          "en": "Fixed pressing `x` on a finished subagent in the agent panel not dismissing it",
+          "zh": "修复在 agent 面板中对已完成的 subagent 按 `x` 无法将其关闭的问题",
+          "hash": "a21c45499d85e5c2269fe21671cb73a8344199a2fa2b8294c75872e46750bd9d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.186-fixes-24",
+          "en": "Fixed a misleading \"MCP server disconnected\" notice for intentionally retired tools when resuming older sessions",
+          "zh": "修复恢复较早 session 时，对已主动停用的工具误报“MCP server disconnected”提示的问题",
+          "hash": "8854466731a008fc5daa688f8c7cff860ec9ce4d4e3916d088e4fd8383a38acd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.186-fixes-25",
+          "en": "Fixed `/plugin` Installed showing a \"more above\" indicator when already scrolled to the top",
+          "zh": "修复 `/plugin` 的 Installed 页面在已滚动到顶部时仍显示“more above”指示的问题",
+          "hash": "68b768020e2ac1cfaee4b0e4b30bca18c6cf161b31bf90622175494daf797f51",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.186-fixes-26",
+          "en": "Fixed `~~strikethrough~~` showing literal tildes in assistant messages instead of rendering as strikethrough",
+          "zh": "修复助手消息中 `~~strikethrough~~` 显示为字面波浪线而非渲染为删除线的问题",
+          "hash": "32c5b9dcbf9433bd973717133e8821de77f3a8fb6b9c8525b712cbb69c08323c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.186-fixes-27",
+          "en": "Fixed `--tools` allowing feature-gated tools to slip through before flags loaded on a cold first launch",
+          "zh": "修复冷启动首次启动时，`--tools` 在标志加载前允许受功能开关限制的工具通过的问题",
+          "hash": "aa0211deebba56d4f86f79c940533c51a8b5126bb2101a5c5741655b05b9ea6e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.186-fixes-28",
+          "en": "Fixed background job status in `claude agents` showing a stale \"needs input\" message after replying",
+          "zh": "修复 `claude agents` 中后台任务状态在回复后仍显示过时的“needs input”消息的问题",
+          "hash": "e2c2eb805ce67f5e359643bee4df1642affdaa86f0147ad9bdd33461a3c1b6b9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.186-fixes-29",
+          "en": "Fixed a dark-theme flash when opening a background session from `claude agents` on a light terminal",
+          "zh": "修复在浅色终端中从 `claude agents` 打开后台 session 时出现深色主题闪烁的问题",
+          "hash": "6ecc82a63051eea6a8eccbe280e28184a87c8c95fb2584a361d00fe95fe128e2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.186-fixes-30",
+          "en": "Fixed mouse-selected text staying highlighted after deleting it in `claude agents`",
+          "zh": "修复在 `claude agents` 中删除鼠标选中的文本后该文本仍保持高亮的问题",
+          "hash": "47c26dedc8d6aaf80bde32d6bf428110c4efc42413c497ea98c449f7305f415e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.186-fixes-31",
+          "en": "Fixed session cost not showing for usage-based Enterprise and Team subscribers",
+          "zh": "修复按用量计费的 Enterprise 和 Team 订阅用户不显示 session 费用的问题",
+          "hash": "ed85668c93e3434a020a603c09ca081099bd03dc7d32ad5db4ac8bb339391ff9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.186-fixes-32",
+          "en": "Fixed agent teams: teammates spawned via tmux/pane backends now inherit the leader's `--effort` level",
+          "zh": "修复 agent teams：通过 tmux/pane 后端启动的队友现在会继承 leader 的 `--effort` 级别",
+          "hash": "909c800c5442d0ce2415cee873785e89ccc54f6155dd278db88f49365c8e7a28",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.186-fixes-33",
+          "en": "Fixed Workflow `agent({schema})` subagents looping forever on repeated schema validation failures instead of aborting after 5 attempts",
+          "zh": "修复 Workflow 中 `agent({schema})` subagents 在 schema 校验反复失败时无限循环、而非在 5 次尝试后中止的问题",
+          "hash": "8c330f54be56b2e7ed2aca57a8aa30d21ced3efe2bfc7a72cc0081836d13f0e8",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 MCP CLI 登录、后台 subagent 权限提示与多项修复，并调整 bash 命令响应和重试上限。",
+    "highlights": [
+      {
+        "title": "MCP 服务器 CLI 登录",
+        "category": "新功能",
+        "detail": "新增 claude mcp login/logout，可在 CLI 中认证 MCP 服务器，无需进入交互式 /mcp 菜单；支持 --no-browser 以便通过 SSH 完成认证。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude mcp login <name>",
+          "caption": "在 CLI 中登录 MCP 服务器"
+        },
+        "item_ids": [
+          "2.1.186-added-1"
+        ]
+      },
+      {
+        "title": "bash 命令触发自动响应",
+        "category": "改进",
+        "detail": "! bash 命令的输出现在会触发 Claude 自动响应；如需保留原先仅提供上下文的行为，需在 settings.json 中关闭该选项。",
+        "action": "如需保留旧行为，在 settings.json 中设置 \"respondToBashCommands\": false",
+        "example": null,
+        "item_ids": [
+          "2.1.186-changed-6"
+        ]
+      },
+      {
+        "title": "重试上限改为 15",
+        "category": "改进",
+        "detail": "CLAUDE_CODE_MAX_RETRIES 上限调整为 15；无人值守 session 应改用 CLAUDE_CODE_RETRY_WATCHDOG 控制重试。",
+        "action": "无人值守场景请改用 CLAUDE_CODE_RETRY_WATCHDOG",
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_MAX_RETRIES",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.186-changed-7"
+        ]
+      },
+      {
+        "title": "后台 subagent 权限提示",
+        "category": "改进",
+        "detail": "后台 subagent 不再自动拒绝权限请求，而是在主 session 中弹出提示并标明请求来源；按 Esc 仅拒绝该工具。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.186-changed-8"
+        ]
+      },
+      {
+        "title": "睡眠唤醒后流式请求修复",
+        "category": "修复",
+        "detail": "修复机器从睡眠唤醒后流式请求因“Content block not found”或 JSON 解析错误而失败的问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.186-fixes-14"
+        ]
+      },
+      {
+        "title": "subagent 规则与中断修复",
+        "category": "修复",
+        "detail": "修复 Agent(type) 拒绝规则和 Agent(x,y) 允许类型限制在生成具名 subagent 时未被执行，以及后台 agent 运行时 Esc/Ctrl+C 无响应的问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.186-fixes-20",
+          "2.1.186-fixes-21"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "version": "2.1.160",
+  "date": "2026-06-02",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "23e7834c1cfe82cb7d29a34417890ea906610ffc85311c20ecefc2ed9356d029",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:39:58+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.160-added-1",
+          "en": "Added a prompt before writing to shell startup files (`.zshenv`, `.zlogin`, `.bash_login`) and `~/.config/git/`, which could otherwise lead to unintended command execution",
+          "zh": "新增写入 shell 启动文件（`.zshenv`、`.zlogin`、`.bash_login`）和 `~/.config/git/` 前的提示，否则可能导致意外的命令执行",
+          "hash": "dfe1a68fe418f8e7e1f4140dc75ec63af7a0d7206dd606b353d42ec53dcdedb2",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.160-changed-2",
+          "en": "`acceptEdits` mode now prompts before writing build-tool config files that grant code execution (`.npmrc`, `.yarnrc*`, `bunfig.toml`, `.bazelrc`, `.pre-commit-config.yaml`, `.devcontainer/`, etc.)",
+          "zh": "`acceptEdits` 模式现在会在写入可授予代码执行权限的构建工具配置文件（`.npmrc`、`.yarnrc*`、`bunfig.toml`、`.bazelrc`、`.pre-commit-config.yaml`、`.devcontainer/` 等）前提示",
+          "hash": "3c2be43c4e02e432e3a4d8d9bf36fb8f30c1a23a7059da6adf5ed42ccfe17c9c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.160-changed-3",
+          "en": "Edit no longer requires a separate Read after viewing a file with `grep`: single-file `grep`/`egrep`/`fgrep` commands now satisfy the read-before-edit check",
+          "zh": "使用 `grep` 查看文件后，Edit 不再需要单独执行一次 Read：单文件 `grep`/`egrep`/`fgrep` 命令现在可满足编辑前先读取的检查",
+          "hash": "1b5e69f000262ef84015740f1b14ea44c953627ed4bd943c4d227fc818e7d978",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.160-changed-4",
+          "en": "Removed `CLAUDE_CODE_OPUS_4_6_FAST_MODE_OVERRIDE`; the environment variable is now a no-op",
+          "zh": "移除 `CLAUDE_CODE_OPUS_4_6_FAST_MODE_OVERRIDE`；该环境变量现在不再生效",
+          "hash": "20101f6c86e2043f41a4ef265ad2952013cd39d94dcd1e8149989a465254966f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.160-changed-5",
+          "en": "Removed the JetBrains plugin install suggestion from startup",
+          "zh": "移除启动时的 JetBrains 插件安装建议",
+          "hash": "53e08b8f829de7a269cda46fb799f612c122089ecf7da77e7543a6e7b3b6612c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.160-changed-6",
+          "en": "Renamed the dynamic-workflow trigger keyword from `workflow` to `ultracode`. The word \"workflow\" no longer triggers a run; asking for one in your own words still works. The trigger keyword is highlighted in violet in the prompt input",
+          "zh": "将动态工作流触发关键词从 `workflow` 重命名为 `ultracode`。“workflow”一词不再触发运行；用自己的话请求运行仍然有效。触发关键词在 prompt 输入中以紫色高亮显示",
+          "hash": "1c623d461379ca0176d5cdb3ba2d588f00e54165f16a956decb90a93d36174f5",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.160-improvements-7",
+          "en": "Improved performance of opening recently-inactive background agent sessions in `claude agents`",
+          "zh": "改进在 `claude agents` 中打开近期不活跃的后台 agent session 的性能",
+          "hash": "c814c477d0473afd8da72ef713d1e09accf0612220507b23d65aec4bc052e286",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.160-improvements-8",
+          "en": "Improved auto mode classifier latency by reducing reasoning on routine actions, lowering the chance of \"could not evaluate this action\" blocks",
+          "zh": "通过减少对例程操作的推理，改进自动模式分类器的延迟，降低出现“无法评估此操作”拦截的概率",
+          "hash": "ae44cc6030223633aa29d804e9f73e915a5fcb4353acb6674da85613248c49fb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.160-improvements-9",
+          "en": "Improved background-session teardown (`claude rm`/`stop`, idle reap) to send SIGTERM to running shell subprocesses before SIGKILL, so cleanup handlers run",
+          "zh": "改进后台 session 的清理（`claude rm`/`stop`、空闲回收），在 SIGKILL 前向正在运行的 shell 子进程发送 SIGTERM，以便清理处理程序得以执行",
+          "hash": "9c55b6ab7053357961005a508de3555f0ff2e6f0c0d94d23b431a42a58f0e59d",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "18 bug fixes",
+      "heading_zh": "18 项修复",
+      "items": [
+        {
+          "id": "2.1.160-fixes-10",
+          "en": "Fixed copy-on-select not writing to the Windows clipboard on WSL — now uses PowerShell interop instead of OSC 52, which terminals like MobaXterm don't support",
+          "zh": "修复在 WSL 上选中即复制未写入 Windows 剪贴板的问题——现在改用 PowerShell 互操作，而非 MobaXterm 等终端不支持的 OSC 52",
+          "hash": "e9f92566be8b2320502c71ef45d0c41029f61080c18e49fb0997a8c5a13190a9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.160-fixes-11",
+          "en": "Fixed restoring a completed session from `claude agents` dropping chat history and re-running the original prompt",
+          "zh": "修复从 `claude agents` 恢复已完成的 session 时丢失聊天历史并重新运行原始 prompt 的问题",
+          "hash": "ce780154c6882984206c46e30ddcb9eac9fc8d3e08df942beea25239bdd46742",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.160-fixes-12",
+          "en": "Fixed background sessions re-attached after overnight retire losing their conversation and re-running the original prompt",
+          "zh": "修复后台 session 在隔夜回收后重新附加时丢失对话并重新运行原始 prompt 的问题",
+          "hash": "aefe350361bbe7b9d19ceddba490685eb7b2b7f0a135995531a29c3ab832f83a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.160-fixes-13",
+          "en": "Fixed `claude --bg` occasionally failing with \"socket missing\" when the background daemon was cold-starting on a loaded machine",
+          "zh": "修复在负载较高的机器上后台守护进程冷启动时，`claude --bg` 偶尔因“socket missing”失败的问题",
+          "hash": "dfc2d18ddd4e8ca94ab1f8f054b737451e7bde202a1135fbdba1aab2b8bd2ab5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.160-fixes-14",
+          "en": "Fixed an issue on Windows where the directory a background session was started in could not be deleted after `claude rm` until the background daemon exited",
+          "zh": "修复 Windows 上后台 session 启动所在目录在 `claude rm` 后、后台守护进程退出前无法删除的问题",
+          "hash": "b888fc2ce802d54f90123c53e390252a56f29f5d2fa6ffc081843bf431ca7b88",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.160-fixes-15",
+          "en": "Fixed background agents that resumed work being shown under Completed in the agents list",
+          "zh": "修复恢复工作的后台 agent 在 agents 列表中显示在 Completed 下的问题",
+          "hash": "58e53e0c92342514fa4e429170c1adbc6d7f70d0b98fb91c0f10971fc01d1f51",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.160-fixes-16",
+          "en": "Fixed `claude agents` freezing for several seconds when returning to the session list due to the auto-updater re-checking on every exit",
+          "zh": "修复因自动更新器在每次退出时重新检查，导致返回 session 列表时 `claude agents` 卡顿数秒的问题",
+          "hash": "7893dfe251021777afdcfe67c39481933bcdb34c8503d4a24e3bcebc94dfd4c2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.160-fixes-17",
+          "en": "Fixed Esc, arrow keys, and typing becoming unresponsive on Windows when attached to a background session or in the agent view while the host is under heavy CPU load",
+          "zh": "修复 Windows 上在附加到后台 session 或在 agent 视图中、且主机 CPU 负载很高时，Esc、方向键和输入无响应的问题",
+          "hash": "9dcbc5dbd9021cb18dfd77aed48537a9bd443eebc9cf1da798fdfd3e29d4489f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.160-fixes-18",
+          "en": "Fixed background agents emitting terminal sync-output markers to terminals that don't support them (Apple Terminal, tmux), causing render artifacts when entering a running agent",
+          "zh": "修复后台 agent 向不支持终端同步输出标记的终端（Apple Terminal、tmux）发送该标记，导致进入运行中的 agent 时出现渲染异常的问题",
+          "hash": "ee231eb6941850351d83c1bbdb1061f2caf0548e1f911f62d508c105bf85e406",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.160-fixes-19",
+          "en": "Fixed mouse wheel scrolling prompt history instead of the transcript right after opening a session from the agents list",
+          "zh": "修复从 agents 列表打开 session 后立即滚动鼠标滚轮时，滚动的是 prompt 历史而非对话记录的问题",
+          "hash": "467f91c5381ed76cdc40af83869a7d89aae49eb4e6f7aef496cbac5f9665c993",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.160-fixes-20",
+          "en": "Fixed CJK IME composition appearing at the bottom-left of the screen instead of at the input caret in the `claude agents` view",
+          "zh": "修复在 `claude agents` 视图中 CJK 输入法组合文本显示在屏幕左下角而非输入光标处的问题",
+          "hash": "5e225b524811ee390a3c48a1bcce823fdf5d1c4106fd0818c809d6d0366af642",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.160-fixes-21",
+          "en": "Fixed valid `file:///C:/...` links being rewritten to a broken path on Windows terminals with hyperlink support",
+          "zh": "修复了在支持超链接的 Windows 终端中，有效的 `file:///C:/...` 链接被改写为错误路径的问题",
+          "hash": "1cde5f60e450159de980aa148f81f2c27f79396bb3ceaadf2f4cf4a3e901f371",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.160-fixes-22",
+          "en": "Fixed voice mode failing to connect when the project directory or branch name contains non-ASCII or special characters",
+          "zh": "修复了项目目录或分支名包含非 ASCII 或特殊字符时语音模式无法连接的问题",
+          "hash": "4b61b0e6b95813f63ec1bddbf62f46af224ddf5013c54e2490fadf274ffd208b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.160-fixes-23",
+          "en": "Fixed the auto mode unavailability message on third-party providers (Bedrock/Vertex/Foundry) to point to the `CLAUDE_CODE_ENABLE_AUTO_MODE` opt-in instead of incorrectly blaming the model",
+          "zh": "修复了第三方提供商（Bedrock/Vertex/Foundry）上自动模式不可用的提示信息，改为指向 `CLAUDE_CODE_ENABLE_AUTO_MODE` 选择启用，而不再错误归咎于模型",
+          "hash": "eff3f28c5d083d8b35205c5b9cc29e84efff5ce06fb5dabc3039403c87656a78",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.160-fixes-24",
+          "en": "Fixed `/effort ultracode` incorrectly blaming the dynamic workflows setting when the model cannot run xhigh; ultracode is no longer offered on models that do not support it",
+          "zh": "修复了模型无法运行 xhigh 时 `/effort ultracode` 错误归咎于动态工作流设置的问题；不再向不支持 ultracode 的模型提供该选项",
+          "hash": "4ae5da8e7e1f964feaee42a1562cd462ef7390752bdf636f8c13989a1b0266a5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.160-fixes-25",
+          "en": "Fixed model-not-found errors suggesting `--model` when running via the SDK or other hosts where the CLI flag doesn't apply",
+          "zh": "修复了通过 SDK 或其他不适用 CLI 标志的主机运行时，模型未找到错误仍建议使用 `--model` 的问题",
+          "hash": "d5bf262c29a2d9e9e5e9fc093961b141be20ea60b1d2ba3889e4ac67bb99b083",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.160-fixes-26",
+          "en": "Fixed Claude's past replies disappearing from scrollback when resuming a brief mode session with brief mode turned off",
+          "zh": "修复了在关闭 brief 模式的情况下恢复 brief 模式 session 时，Claude 此前的回复从回滚缓冲区中消失的问题",
+          "hash": "4c556a96900c9557c94e1d76071a9fb7eb756544c096fa8b7a1ddc46b65d8cc2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.160-fixes-27",
+          "en": "Fixed vim mode `p` pasting on the line below instead of at the cursor when the register was yanked with `v$`",
+          "zh": "修复了 vim 模式下用 `v$` 复制到寄存器后，`p` 粘贴到下一行而非光标处的问题",
+          "hash": "b2ff8114edc4d4e76f48b50c33bca202b8824faa46e6ec856ec5502d9874fb62",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "加强敏感文件写入提示，修复后台会话丢失历史，并移除两个旧配置。",
+    "highlights": [
+      {
+        "title": "敏感文件写入前提示",
+        "category": "安全",
+        "detail": "写入 shell 启动文件或 git 配置目录前会先提示，避免被植入命令导致意外执行。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.160-added-1"
+        ]
+      },
+      {
+        "title": "构建配置写入也需确认",
+        "category": "安全",
+        "detail": "acceptEdits 模式下写入可授予代码执行权限的构建工具配置文件前也会提示。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.160-changed-2"
+        ]
+      },
+      {
+        "title": "grep 后可免 Read 直接编辑",
+        "category": "改进",
+        "detail": "单文件 grep/egrep/fgrep 已满足编辑前读取检查，减少一次多余的工具调用。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.160-changed-3"
+        ]
+      },
+      {
+        "title": "移除旧环境变量与触发词",
+        "category": "破坏性变更",
+        "detail": "CLAUDE_CODE_OPUS_4_6_FAST_MODE_OVERRIDE 失效；动态工作流触发词由 workflow 改为 ultracode。",
+        "action": "删除对旧环境变量的依赖，并把触发词改为 ultracode。",
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_OPUS_4_6_FAST_MODE_OVERRIDE",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.160-changed-4",
+          "2.1.160-changed-6"
+        ]
+      },
+      {
+        "title": "修复后台会话丢失历史",
+        "category": "修复",
+        "detail": "恢复已完成或隔夜回收的后台会话时不再丢失对话、重跑原始 prompt。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude agents",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.160-fixes-11",
+          "2.1.160-fixes-12"
+        ]
+      },
+      {
+        "title": "WSL 选中即复制修复",
+        "category": "修复",
+        "detail": "WSL 下选中即复制改用 PowerShell 互操作写入 Windows 剪贴板，不再依赖 OSC 52。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.160-fixes-10"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

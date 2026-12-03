@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "date": "2026-06-06",
+  "versions": [
+    "2.1.168",
+    "2.1.167",
+    "2.1.166"
+  ],
+  "tldr": "2026-06-06 发布 2.1.166、2.1.167、2.1.168 三个版本：2.1.166 新增多级回退模型与拒绝规则 glob，并加固跨 session 消息权限；2.1.167 与 2.1.168 仅含缺陷修复与可靠性改进，无破坏性变更。",
+  "highlights": [
+    {
+      "title": "新增多级回退模型",
+      "category": "新功能",
+      "detail": "可配置最多三个回退模型，主模型过载或不可用时按序尝试；--fallback-model 也适用于交互式 session。",
+      "action": null,
+      "example": null,
+      "version": "2.1.166",
+      "item_ids": [
+        "2.1.166-added-1"
+      ]
+    },
+    {
+      "title": "拒绝规则支持 glob",
+      "category": "新功能",
+      "detail": "拒绝规则的工具名位置可用 glob（如 \"*\" 拒绝所有工具）；允许规则会拒绝非 MCP 的 glob，未知工具名启动时告警。",
+      "action": null,
+      "example": null,
+      "version": "2.1.166",
+      "item_ids": [
+        "2.1.166-added-2"
+      ]
+    },
+    {
+      "title": "加固跨 session 消息权限",
+      "category": "安全",
+      "detail": "经 SendMessage 从其他 session 转发的消息不再具有用户权限，接收方拒绝转发的权限请求，自动模式也会阻止。",
+      "action": null,
+      "example": null,
+      "version": "2.1.166",
+      "item_ids": [
+        "2.1.166-changed-3"
+      ]
+    },
+    {
+      "title": "可关闭默认 thinking",
+      "category": "改进",
+      "detail": "MAX_THINKING_TOKENS=0、--thinking disabled 及按模型开关现可关闭 Claude API 默认 thinking 模型的思考，第三方提供商不变。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "MAX_THINKING_TOKENS=0",
+        "caption": "配置示例"
+      },
+      "version": "2.1.166",
+      "item_ids": [
+        "2.1.166-changed-4"
+      ]
+    },
+    {
+      "title": "修复终端与 session 问题",
+      "category": "修复",
+      "detail": "修复 JetBrains 终端闪烁、Kitty 协议下 Shift+非 ASCII 丢字、远程 session 卡死及后台 agent 重开崩溃等问题；同时修复发送无法处理的图片时反复报错并额外消耗 token 的问题。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude agents",
+        "caption": "命令示例"
+      },
+      "version": "2.1.166",
+      "item_ids": [
+        "2.1.166-fixes-8",
+        "2.1.166-fixes-9",
+        "2.1.166-fixes-10",
+        "2.1.166-fixes-11",
+        "2.1.166-fixes-17"
+      ]
+    },
+    {
+      "title": "后续版本仅修复缺陷",
+      "category": "修复",
+      "detail": "2.1.167 与 2.1.168 仅包含缺陷修复与可靠性改进，未引入新功能或行为变更，用户无需采取任何操作。",
+      "action": null,
+      "example": null,
+      "version": "2.1.168",
+      "item_ids": [
+        "2.1.167-other-1",
+        "2.1.168-other-1"
+      ]
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "3299a83d023867903cb62d70f7eeb5983cef042ef88e1e19efe129b5478b06ce"
+}

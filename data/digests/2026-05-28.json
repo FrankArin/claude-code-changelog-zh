@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "date": "2026-05-28",
+  "versions": [
+    "2.1.154",
+    "2.1.153"
+  ],
+  "tldr": "Opus 4.8 成为默认模型，新增动态工作流和后台 shell 会话；同时修复网关凭据泄露等安全问题，并有两项破坏性变更需要用户处理。",
+  "highlights": [
+    {
+      "title": "弃用 Opus 4.6 快速模式变量",
+      "category": "破坏性变更",
+      "detail": "CLAUDE_CODE_OPUS_4_6_FAST_MODE_OVERRIDE 将于 06/01 移除，需改用模型切换加 /fast on。",
+      "action": "改用 /model claude-opus-4-6[1m] 后执行 /fast on",
+      "example": {
+        "lang": "bash",
+        "code": "/model claude-opus-4-6[1m]",
+        "caption": "切换到 Opus 4.6 后再开启快速模式"
+      },
+      "version": "2.1.154",
+      "item_ids": [
+        "2.1.154-changed-19"
+      ]
+    },
+    {
+      "title": "/model 默认保存选择",
+      "category": "破坏性变更",
+      "detail": "/model 现在把选择保存为新 session 默认值；选择器中按 s 仅切换当前 session。自定义键位绑定需重命名。",
+      "action": "在 keybindings.json 中将 modelPicker:setAsDefault 重命名为 modelPicker:thisSessionOnly",
+      "example": {
+        "lang": "bash",
+        "code": "/model",
+        "caption": "命令示例"
+      },
+      "version": "2.1.153",
+      "item_ids": [
+        "2.1.153-changed-11",
+        "2.1.153-changed-12"
+      ]
+    },
+    {
+      "title": "网关凭据泄露修复",
+      "category": "安全",
+      "detail": "修复自定义 API 网关可能收到用户 Anthropic OAuth 凭据而非网关自身 token 的回归，避免凭据被错误发送。",
+      "action": null,
+      "example": null,
+      "version": "2.1.153",
+      "item_ids": [
+        "2.1.153-fixes-14"
+      ]
+    },
+    {
+      "title": "危险路径拦截修复",
+      "category": "安全",
+      "detail": "修复 HOME 以斜杠结尾时 rm -rf $HOME 未被识别为危险路径的问题，避免误删主目录。",
+      "action": null,
+      "example": null,
+      "version": "2.1.154",
+      "item_ids": [
+        "2.1.154-fixes-23"
+      ]
+    },
+    {
+      "title": "MCP 服务器不再自动批准",
+      "category": "改进",
+      "detail": "claude mcp list/get 将未批准的 .mcp.json 服务器显示为待批准，不再在管道输出时自动连接。",
+      "action": "检查依赖自动连接的脚本，必要时显式批准服务器",
+      "example": {
+        "lang": "bash",
+        "code": "claude mcp list",
+        "caption": "命令示例"
+      },
+      "version": "2.1.154",
+      "item_ids": [
+        "2.1.154-changed-17"
+      ]
+    },
+    {
+      "title": "动态工作流与 Opus 4.8 默认启用",
+      "category": "新功能",
+      "detail": "Claude 可在后台编排数十到数百个 agent 协同处理大型复杂任务，用 /workflows 查看运行记录；默认使用 Opus 4.8 high effort，最困难任务可用 /effort xhigh。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/workflows",
+        "caption": "命令示例"
+      },
+      "version": "2.1.154",
+      "item_ids": [
+        "2.1.154-added-1",
+        "2.1.154-changed-3",
+        "2.1.154-changed-4",
+        "2.1.154-added-2"
+      ]
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "433dbbead0197f4563b1fab960b47d0c00b4f82f9b2df8deab421818ab6c218d"
+}

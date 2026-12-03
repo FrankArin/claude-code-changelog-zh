@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "version": "2.1.145",
+  "date": "2026-05-19",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "9e2286781d316e04859ec65ee567306dc919f87013bd1de034f7dd3241320b31",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:41:41+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.145-added-1",
+          "en": "Added `claude agents --json` to list live Claude sessions as JSON for scripting (tmux-resurrect, status bars, session pickers)",
+          "zh": "新增 `claude agents --json`，可将活跃的 Claude session 以 JSON 形式列出，便于编写脚本（tmux-resurrect、状态栏、session 选择器）",
+          "hash": "80f8215dbd60c4e1eb39b39b0541831a89609976a0c11e332ce9233bed4d48c0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.145-added-2",
+          "en": "Added `agent_id` and `parent_agent_id` attributes to `claude_code.tool` OTEL spans, and fixed trace parenting so background subagent spans nest under the dispatching Agent tool span",
+          "zh": "为 `claude_code.tool` 的 OTEL span 新增 `agent_id` 和 `parent_agent_id` 属性，并修复 trace 的父子关系，使后台 subagent 的 span 正确嵌套在发起调用的 Agent 工具 span 之下",
+          "hash": "3fb62e248239dab2a25979aed279f89fd80fc241249a48aca603982453f5540c",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.145-changed-3",
+          "en": "Status line JSON input now includes GitHub repo and PR information when detected",
+          "zh": "状态栏的 JSON 输入在检测到 GitHub 仓库和 PR 信息时，现在会包含这些信息",
+          "hash": "83f183f56d52585fb8c7e4c4a60cb95017dc6202539cbbb25c898d43f24e8bf6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.145-changed-4",
+          "en": "`/plugin` Discover and Browse screens now show a plugin's commands, agents, skills, hooks, and MCP/LSP servers before installation",
+          "zh": "`/plugin` 的 Discover 和 Browse 界面现在会在安装前显示 plugin 的命令、agents、skills、hooks 以及 MCP/LSP 服务器",
+          "hash": "b0012b12312893bc34229425c233ecf903fd3212d7622247b50ca9558cdeb3c5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.145-changed-5",
+          "en": "`claude agents` terminal tab title now shows the awaiting-input count so an alt-tabbed window tells you when an agent needs attention",
+          "zh": "`claude agents` 的终端标签页标题现在会显示等待输入的计数，这样切换到其他窗口时也能知道有 agent 需要处理",
+          "hash": "80d868954b24d1bd126b1e6e24498e722c49694eb0d2185491b422a13f32d537",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.145-changed-6",
+          "en": "Slash command and @-mention suggestion list now supports mouse hover and click in fullscreen mode",
+          "zh": "斜杠命令和 @-mention 建议列表在全屏模式下现在支持鼠标悬停和点击",
+          "hash": "08ede13dca7df155e77ffb5e01b30afb76d9e844cabc6cc5ee348c7fae0d9137",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.145-changed-7",
+          "en": "Stop and SubagentStop hook input now includes `background_tasks` and `session_crons` fields",
+          "zh": "Stop 和 SubagentStop hook 的输入现在包含 `background_tasks` 和 `session_crons` 字段",
+          "hash": "1b62bbda05b2633fca912128ee93f9855e2d037f2021d3221d7a6861e4a7b3fe",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.145-improvements-8",
+          "en": "Improved the Read tool to return a truncated first page with a \"PARTIAL view\" notice instead of a hard error when a whole-file read exceeds the token limit",
+          "zh": "改进 Read 工具：当整文件读取超出 token 限制时，改为返回截断后的第一页并附上“PARTIAL view”提示，而不是直接报错",
+          "hash": "35b8857eaa7fed3d3404bcbd9931cac3c534295c9b6c48c265966a4c8a400c2e",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "12 bug fixes",
+      "heading_zh": "12 项修复",
+      "items": [
+        {
+          "id": "2.1.145-fixes-9",
+          "en": "Fixed a permission-prompt bypass where bare variable assignments to non-allowlisted environment variables in Bash commands were auto-approved",
+          "zh": "修复权限提示绕过问题：在 Bash 命令中为不在允许列表中的环境变量做裸变量赋值时，此前会被自动批准",
+          "hash": "662ef98971f5345155dce8bb5aeb7d2f87e6c90189d64778da446d3a1bdc12ee",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.145-fixes-10",
+          "en": "Fixed MCP prompt slash commands showing raw server validation errors when a required argument is omitted — the error now names the missing argument and shows expected usage",
+          "zh": "修复 MCP prompt 斜杠命令在缺少必填参数时显示服务器原始校验错误的问题——现在错误信息会指出缺失的参数并显示预期用法",
+          "hash": "e607369f64d6621421b8cfdcc5951b7929924dc71ba468a7fc3e8d103ffcfe35",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.145-fixes-11",
+          "en": "Fixed the spinner and elapsed-time display freezing until a keypress after the terminal was resized or refocused",
+          "zh": "修复终端调整大小或重新聚焦后，加载动画和已用时间显示会冻结到按键才恢复的问题",
+          "hash": "5132d55e95eba3a480c461c9ea493c85934f27f7e474757f891b5cc113bdfb42",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.145-fixes-12",
+          "en": "Fixed the cross-project resume hint failing in default Windows PowerShell 5.1 — Windows now uses `;` as the command separator",
+          "zh": "修复跨项目恢复提示在默认的 Windows PowerShell 5.1 中失效的问题——Windows 现在使用 `;` 作为命令分隔符",
+          "hash": "7ce01294c8563b176864f02923b6684c9baf8528fb70e73220f237915a9bd178",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.145-fixes-13",
+          "en": "Fixed voice push-to-talk not working in the agent view's reply pane",
+          "zh": "修复语音按键说话在 agent 视图的回复面板中无法使用的问题",
+          "hash": "0568324a2a18c8c43c930d3af1294990cbe16b1ee138f66c225dfc15442b87b6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.145-fixes-14",
+          "en": "Fixed task lists rendering in random order when several tasks are created at once",
+          "zh": "修复同时创建多个任务时，任务列表以随机顺序渲染的问题",
+          "hash": "5189a94ab96737335d999a9863874766865ead0d899755e8141a91a2945d53a3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.145-fixes-15",
+          "en": "Fixed stale \"Failed to install Anthropic marketplace\" banner showing when the marketplace is already installed",
+          "zh": "修复在 marketplace 已安装的情况下仍显示过时的“Failed to install Anthropic marketplace”横幅的问题",
+          "hash": "2ec58cdb7a27b9f834e01664177c3e804fbc4ff59e328debe318e61a85483cc2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.145-fixes-16",
+          "en": "Fixed the PR badge in the footer not updating immediately after `gh pr create` and other PR-state-changing commands run in-session",
+          "zh": "修复在 session 内运行 `gh pr create` 等会改变 PR 状态的命令后，页脚的 PR 徽章不会立即更新的问题",
+          "hash": "78d7c45d5bc8013ee80118691d0a167840c61078585141c856d0766481a99ec5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.145-fixes-17",
+          "en": "Fixed Agent Teams teammates with non-ASCII names failing every API call due to invalid header encoding",
+          "zh": "修复 Agent Teams 中名称含非 ASCII 字符的队友因请求头编码无效而导致每次 API 调用都失败的问题",
+          "hash": "6113e101d1de12cd37d3f84e1130663c508e01de718f124dfa183e84a491c5b2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.145-fixes-18",
+          "en": "Fixed `/review` using a deprecated `projectCards` GraphQL query that errored on repos with Classic Projects",
+          "zh": "修复 `/review` 使用已弃用的 `projectCards` GraphQL 查询、在启用 Classic Projects 的仓库上报错的问题",
+          "hash": "b9640d00e07d2ddd49ec46ff2b819d90e507cdb6cec6ae393f7f8b4fc1df39da",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.145-fixes-19",
+          "en": "Fixed `claude plugin validate` not flagging `skills:` entries that point at a file instead of a directory — the error now suggests the parent directory",
+          "zh": "修复 `claude plugin validate` 不会标记指向文件而非目录的 `skills:` 条目的问题——现在错误信息会建议使用父目录",
+          "hash": "8273ee614dbfedaf9f24a01b751d83ca1939fb898cd51ef65c2003ea868c2bc4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.145-fixes-20",
+          "en": "Fixed an infinite loop where a skill using `context: fork` could repeatedly re-invoke itself instead of running",
+          "zh": "修复使用 `context: fork` 的 skill 可能反复重新调用自身而无法运行、导致无限循环的问题",
+          "hash": "3b5290f4b1d2964fe9d52131591297c0291a1b11ef01e296eba23ab755da5d69",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 claude agents --json 与 OTEL agent 属性，修复权限绕过及多项稳定性问题。",
+    "highlights": [
+      {
+        "title": "新增 agents JSON 输出",
+        "category": "新功能",
+        "detail": "claude agents --json 可将活跃 session 以 JSON 列出，便于脚本、状态栏或 session 选择器集成。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude agents --json",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.145-added-1"
+        ]
+      },
+      {
+        "title": "OTEL 追踪支持 subagent",
+        "category": "改进",
+        "detail": "tool span 新增 agent_id 与 parent_agent_id，并修正父子关系，后台 subagent 的 span 正确嵌套。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.145-added-2"
+        ]
+      },
+      {
+        "title": "插件安装前预览内容",
+        "category": "改进",
+        "detail": "/plugin 的 Discover 与 Browse 界面在安装前展示命令、agents、skills、hooks 及 MCP/LSP 服务器。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/plugin",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.145-changed-4"
+        ]
+      },
+      {
+        "title": "修复权限提示绕过",
+        "category": "安全",
+        "detail": "Bash 中为不在允许列表的环境变量做裸变量赋值时此前会被自动批准，现已修正。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.145-fixes-9"
+        ]
+      },
+      {
+        "title": "Read 工具截断返回",
+        "category": "改进",
+        "detail": "整文件读取超出 token 限制时返回截断的第一页并附 PARTIAL view 提示，而非直接报错。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.145-improvements-8"
+        ]
+      },
+      {
+        "title": "修复 skill 无限循环",
+        "category": "修复",
+        "detail": "使用 context: fork 的 skill 可能反复调用自身导致无限循环，现已修复。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.145-fixes-20"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

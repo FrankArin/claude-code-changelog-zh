@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "date": "2026-05-29",
+  "versions": [
+    "2.1.157",
+    "2.1.156"
+  ],
+  "tldr": "2026-05-29 发布 2.1.157 与 2.1.156：新增 plugin 脚手架与自动补全、skills 目录 plugin 自动加载、agent/worktree 增强及长对话性能优化，并修复 Opus 4.8 思考块报错与多项 agent、终端、WSL 问题。",
+  "highlights": [
+    {
+      "title": "修复 Opus 4.8 思考块报错",
+      "category": "修复",
+      "detail": "使用 Opus 4.8 时 thinking 块会被意外修改，导致 API 请求报错；升级后该问题不再出现，无需额外配置。",
+      "action": null,
+      "example": null,
+      "version": "2.1.156",
+      "item_ids": [
+        "2.1.156-other-1"
+      ]
+    },
+    {
+      "title": "新增 plugin 脚手架命令",
+      "category": "新功能",
+      "detail": "可用 claude plugin init 在 .claude/skills 中快速创建新 plugin 骨架，并支持 /plugin 参数自动补全。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude plugin init <name>",
+        "caption": "创建新 plugin 脚手架"
+      },
+      "version": "2.1.157",
+      "item_ids": [
+        "2.1.157-added-1",
+        "2.1.157-added-2"
+      ]
+    },
+    {
+      "title": "skills 目录 plugin 自动加载",
+      "category": "改进",
+      "detail": ".claude/skills 中的 plugin 现在无需 marketplace 即可自动加载，简化本地开发流程。",
+      "action": null,
+      "example": null,
+      "version": "2.1.157",
+      "item_ids": [
+        "2.1.157-changed-4"
+      ]
+    },
+    {
+      "title": "agent 配置与 worktree 增强",
+      "category": "改进",
+      "detail": "settings.json 的 agent 字段会应用到派发 session，可用 --agent 覆盖；EnterWorktree 支持中途切换 worktree。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude agents",
+        "caption": "命令示例"
+      },
+      "version": "2.1.157",
+      "item_ids": [
+        "2.1.157-changed-5",
+        "2.1.157-changed-6"
+      ]
+    },
+    {
+      "title": "长对话性能优化",
+      "category": "改进",
+      "detail": "消除冗余的消息渲染重算，长对话和恢复对话的响应更流畅。",
+      "action": null,
+      "example": null,
+      "version": "2.1.157",
+      "item_ids": [
+        "2.1.157-improvements-15"
+      ]
+    },
+    {
+      "title": "修复图片、沙箱、agent 与终端问题",
+      "category": "修复",
+      "detail": "损坏图片不再导致请求崩溃而转为占位符；修复桌面/IDE/SDK 下自动模式误弹沙箱网络权限提示，以及 agents 中已完成 session 不退出、Esc 无法取消、tmux 剪贴板失效、WSL 图片粘贴及 IDE 停止按钮失效等问题。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude agents",
+        "caption": "命令示例"
+      },
+      "version": "2.1.157",
+      "item_ids": [
+        "2.1.157-fixes-16",
+        "2.1.157-fixes-17",
+        "2.1.157-fixes-18",
+        "2.1.157-fixes-22",
+        "2.1.157-fixes-31",
+        "2.1.157-fixes-32"
+      ]
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "01411877a558a49dde7d0f2e9481c13fe152413b60253204e363ee8fba279b36"
+}

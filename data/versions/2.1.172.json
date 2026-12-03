@@ -1,0 +1,334 @@
+{
+  "schema_version": 1,
+  "version": "2.1.172",
+  "date": "2026-06-10",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "dc0630356fedf582fe3ea32e8255930d125baeadc344f63d66f719db2c774e0a",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:38:41+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.172-added-1",
+          "en": "Added a search bar when browsing a marketplace's plugins in `/plugin`",
+          "zh": "在 `/plugin` 中浏览 marketplace 的 plugin 时新增搜索栏",
+          "hash": "caf33386c147f622c6ca7a9baf75e3acc30ec33146523323dae2814e9b96d82f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.172-added-2",
+          "en": "Added `model` attribute to the `claude_code.lines_of_code.count` OTEL metric",
+          "zh": "为 `claude_code.lines_of_code.count` OTEL 指标新增 `model` 属性",
+          "hash": "3f24e3bf8944796698814512b4c8adfb7d8178ead10b66ce055a9c95309b236b",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.172-changed-3",
+          "en": "Sub-agents can now spawn their own sub-agents (up to 5 levels deep)",
+          "zh": "subagent 现在可以再生成自己的 subagent（最多 5 层）",
+          "hash": "cc4e1262303217aa6466516cf4203c9f16663a8eacec6b4b06b348d6badeb0f5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.172-changed-4",
+          "en": "Amazon Bedrock now reads the AWS region from `~/.aws` config files when `AWS_REGION` isn't set, matching AWS SDK precedence; `/status` shows where the region came from",
+          "zh": "未设置 `AWS_REGION` 时，Amazon Bedrock 现在从 `~/.aws` 配置文件读取 AWS 区域，与 AWS SDK 的优先级一致；`/status` 会显示区域的来源",
+          "hash": "e58f3863996072e6ff41548e9fae8e5d38b592be1ca2659643721ea15cf9dc0c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.172-changed-5",
+          "en": "Disable mouse tracking on Windows consoles that don't fully support it",
+          "zh": "在不完全支持鼠标跟踪的 Windows 控制台上禁用鼠标跟踪",
+          "hash": "061d7241c8678c40a61fa8df3def5eba3c3a1bea718a20499303fdd3e24fe4ec",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.172-changed-6",
+          "en": "Reduced idle CPU usage: `/goal` status chip no longer re-renders the terminal at 5 Hz while idle, and fewer UI re-renders while subagents run in parallel",
+          "zh": "降低空闲时的 CPU 占用：`/goal` 状态标签在空闲时不再以 5 Hz 重绘终端，subagent 并行运行时 UI 重绘也更少",
+          "hash": "a9c5974fcc5521bdc7c152e359a2338d3959a955d7a34bc012eed846e88c0b03",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.172-changed-7",
+          "en": "`/code-review` now keeps the `ultra` option visible when you're not signed in to claude.ai, with an explanation that the cloud review requires a claude.ai account",
+          "zh": "未登录 claude.ai 时，`/code-review` 现在仍显示 `ultra` 选项，并说明云端审查需要 claude.ai 账号",
+          "hash": "7369a0ee68be3d398240df50fb00e1062064edc8a4b14ced3edc26529ee5361e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.172-changed-8",
+          "en": "Shortened the Remote Control footer indicator to \"/rc active\" and hid it on narrow terminals",
+          "zh": "将 Remote Control 底部指示器缩短为 \"/rc active\"，并在窄终端中隐藏",
+          "hash": "8bb06dcb6c64e82acde74aec419cf51b83aaa5aabbdf98fc1eed6c0c2a9f703a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.172-changed-9",
+          "en": "Stopped promoting `/loop` in remote sessions, where pending loops don't keep the container alive",
+          "zh": "不再在远程 session 中推广 `/loop`，因为待处理的 loop 无法让容器保持存活",
+          "hash": "77be7b6f5380060f4d09851837a5bba42b1513815ba1170de5e8b8e3426dc12f",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.172-improvements-10",
+          "en": "Improved performance in long conversations by removing redundant message normalization and avoiding full message-history transforms when streaming tool-use state is unchanged",
+          "zh": "改进长对话中的性能：移除冗余的消息规范化，并在流式工具使用状态未变化时避免对整个消息历史做转换",
+          "hash": "6970401be7ebcb1c53fc8e4eb41ef09def487bb22817475f967057b631000b29",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.172-improvements-11",
+          "en": "Improved Claude in Chrome tool loading: browser tools now load in a single batched call instead of one per tool",
+          "zh": "改进 Claude in Chrome 工具加载：浏览器工具现在通过一次批量调用加载，而非每个工具单独调用",
+          "hash": "5adef0a17e46da963ea086a539006c756caae64d12865c47712cdfccd6861702",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.172-improvements-12",
+          "en": "Improved the non-interactive Usage Policy refusal message to suggest starting a new session or changing your model",
+          "zh": "改进非交互式 Usage Policy 拒绝消息，提示用户新建 session 或更换模型",
+          "hash": "e981f133d6d2f7e9300bdfcaeb5327d3988c84570621cc3e3c850e0afad50a05",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "18 bug fixes",
+      "heading_zh": "18 项修复",
+      "items": [
+        {
+          "id": "2.1.172-fixes-13",
+          "en": "Fixed sessions using 1M context without usage credits getting permanently stuck — the session now automatically compacts back under the standard context limit",
+          "zh": "修复使用 1M 上下文但无用量额度的 session 会永久卡住的问题——现在 session 会自动压缩回标准上下文限制以内",
+          "hash": "b56b1811fea871266f898e68d664fe08d4f9ed9ead8e3926757e85c957bc35ec",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.172-fixes-14",
+          "en": "Fixed a repeating \"an image in the conversation could not be processed and was removed\" error when the conversation contained multiple images",
+          "zh": "修复对话中包含多张图片时反复出现 \"an image in the conversation could not be processed and was removed\" 错误的问题",
+          "hash": "50b14bbc470cc25769fc94e67dd57b25f0f270eb71fe1ca216dcba84e600f354",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.172-fixes-15",
+          "en": "Fixed the agents view keeping a session under Working with a busy spinner for up to 30 seconds after the worker replied",
+          "zh": "修复 agents 视图中 worker 回复后 session 仍以忙碌转圈状态停留在 Working 长达 30 秒的问题",
+          "hash": "e7c363ef7eaab6fcd4ec7569b08ef402b876a695ef279ce9424efeacaa2904d7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.172-fixes-16",
+          "en": "Fixed background agents potentially reading another directory's project settings (`.mcp.json` approvals, trust) when dispatched onto a pre-warmed worker",
+          "zh": "修复后台 agent 被派发到预热的 worker 时可能读取其他目录的项目设置（`.mcp.json` 批准、信任）的问题",
+          "hash": "a7670fda46f759a88d368b0f78e84b64224fbaaf5d8078cd3034f636731fe517",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.172-fixes-17",
+          "en": "Fixed background-session attach failing with EAUTH for sessions started on an older version after the daemon auto-updated",
+          "zh": "修复 daemon 自动更新后，在旧版本上启动的 session 附加后台 session 时因 EAUTH 失败的问题",
+          "hash": "a9ec265ba677f5bae883f763eafc62bd0117cc48d1e93dda47e1de5b834d8da2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.172-fixes-18",
+          "en": "Fixed a background sub-agent staying stuck as \"active\" in the agent panel after a nested agent it spawned was stopped",
+          "zh": "修复后台 subagent 在其生成的嵌套 agent 被停止后，仍在 agent 面板中卡在 \"active\" 状态的问题",
+          "hash": "ba03b2b012c44e20431e864805fc0f03bc83eba3cdfcad891d747a8fc7b5d43c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.172-fixes-19",
+          "en": "Fixed `/model` suggestions in the `claude agents` dispatch input rendering with a misleading slash prefix and showing models disabled for your org",
+          "zh": "修复 `claude agents` 派发输入中的 `/model` 建议带有误导性的斜杠前缀，以及显示组织已禁用的模型的问题",
+          "hash": "bdffe941bbf94bf975b28b1ddcebce725607d4cc22760a61670225fa8f9fec67",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.172-fixes-20",
+          "en": "Fixed `availableModels` restrictions not being applied to subagent model overrides, the agent dispatch model picker, and the advisor model",
+          "zh": "修复 `availableModels` 限制未应用于 subagent 模型覆盖、agent 派发模型选择器和 advisor 模型的问题",
+          "hash": "bbc5c4f2d22ee08b173d6ef3d476e1d2a04d0348d45144399753155cbe45e2aa",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.172-fixes-21",
+          "en": "Fixed `availableModels` allowlists hiding the `/model` picker's Opus and Sonnet 1M rows when entries use version-specific IDs like `claude-opus-4-8`",
+          "zh": "修复了当条目使用 `claude-opus-4-8` 这类特定版本 ID 时，`availableModels` 允许列表会隐藏 `/model` 选择器中 Opus 和 Sonnet 1M 行的问题",
+          "hash": "5e59a480054f28fd7589ad86f26e4e57266aa51a9a6ec1ae0b2b3e7a2a6354c4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.172-fixes-22",
+          "en": "Fixed the `/model` picker on Bedrock offering models the provider doesn't serve — selecting one silently switched the session model and lit the selection marker on multiple rows",
+          "zh": "修复了 Bedrock 上的 `/model` 选择器会提供该提供商不支持的模型的问题——选择其中一个会静默切换 session 模型，并让多行同时亮起选中标记",
+          "hash": "fe17de429a99e37445c13c8be9892e8fd75caaaaf3262b4e2bf74ebba15a9bf3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.172-fixes-23",
+          "en": "Fixed model IDs getting a doubled 1M-context suffix (e.g. `[1M][1m]`) when `ANTHROPIC_DEFAULT_OPUS_MODEL` already includes one",
+          "zh": "修复了当 `ANTHROPIC_DEFAULT_OPUS_MODEL` 已包含 1M 上下文后缀时，模型 ID 会被重复追加该后缀（如 `[1M][1m]`）的问题",
+          "hash": "955463ce788e6b30c995c734e820b367be5723bca51815f9aa34dfec89642d91",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.172-fixes-24",
+          "en": "Fixed `opusplan` model setting not shipping with 1M context in plan mode for entitled users; the `opusplan[1m]` workaround now also correctly switches to Opus in plan mode",
+          "zh": "修复了有权限的用户在 plan 模式下使用 `opusplan` 模型设置时未附带 1M 上下文的问题；`opusplan[1m]` 变通方案现在也能在 plan 模式下正确切换到 Opus",
+          "hash": "0e007c544b160a0952563cb7457a503c250d4f11d7780860912898d680c5fcd4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.172-fixes-25",
+          "en": "Fixed `WebFetch(domain:*.example.com)` wildcard domain rules never matching subdomains in allow, deny, and ask position, and file permission rules with mid-pattern wildcards (e.g. `Read(secrets-*/config.json)`) being rejected at startup",
+          "zh": "修复了 `WebFetch(domain:*.example.com)` 通配符域名规则在 allow、deny 和 ask 位置下始终无法匹配子域的问题，以及模式中间带通配符的文件权限规则（如 `Read(secrets-*/config.json)`）在启动时被拒绝的问题",
+          "hash": "5609189abb1c890bd33081dbad55efc40a146b460edeb100a288eaa79f020cb3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.172-fixes-26",
+          "en": "Fixed up-arrow prompt history showing the main agent's prompts while a subagent's chat tab is open",
+          "zh": "修复了在打开 subagent 聊天标签页时，上箭头 prompt 历史显示主 agent 的 prompt 的问题",
+          "hash": "c2c6dcd7889a88c1f8aa450752c6605ef89da82fec60b7f65ce3774307e624fb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.172-fixes-27",
+          "en": "Fixed memory recall not finding mounted team memory stores (`CLAUDE_MEMORY_STORES`) in remote sessions",
+          "zh": "修复了记忆召回在远程 session 中找不到已挂载的团队记忆存储（`CLAUDE_MEMORY_STORES`）的问题",
+          "hash": "ac8239d7d9e617407a7386d370063433c2b49c2945927a242e86eae5ddb2f937",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.172-fixes-28",
+          "en": "Fixed workflow validation rejecting scripts whose prompt strings or comments merely mention `Date.now()`/`Math.random()`",
+          "zh": "修复了 workflow 校验会拒绝那些仅在 prompt 字符串或注释中提及 `Date.now()`/`Math.random()` 的脚本的问题",
+          "hash": "9bd579a57c8717feb0285c2bf13376117122bbcbbf7e14e1255c553cf3accb44",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.172-fixes-29",
+          "en": "Fixed the `/plugin` marketplace list losing its cursor after backing out of a long plugin list, and Esc from the plugin browser returning to the wrong tab",
+          "zh": "修复了 `/plugin` marketplace 列表在从较长的 plugin 列表返回后丢失光标位置的问题，以及从 plugin 浏览器按 Esc 返回错误标签页的问题",
+          "hash": "06f1e6f5260a3ff9ce35e19eb215bae1fafb57cb8028e1781d775ba588ccc5ce",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.172-fixes-30",
+          "en": "\\[VSCode] Fixed PowerShell tool calls rendering as raw JSON instead of a proper command display and permission dialog, and stripped ANSI escape codes from displayed shell output",
+          "zh": "\\[VSCode] 修复了 PowerShell 工具调用被渲染为原始 JSON 而非正确的命令显示和权限对话框的问题，并移除了显示的 shell 输出中的 ANSI 转义码",
+          "hash": "22a2b1cd1f5c42ad084c9fd185e9e676706ad1590dfc998fab1c03ba739757d9",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增插件搜索与嵌套 subagent，修复 1M 上下文卡死、图片错误及多项权限与模型选择问题。",
+    "highlights": [
+      {
+        "title": "插件市场支持搜索",
+        "category": "新功能",
+        "detail": "在 /plugin 中浏览 marketplace 插件时可用搜索栏快速筛选，长列表查找更高效。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/plugin",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.172-added-1"
+        ]
+      },
+      {
+        "title": "subagent 可嵌套生成",
+        "category": "改进",
+        "detail": "subagent 现在能再生成自己的 subagent，最多 5 层，便于拆分更复杂的多级任务。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.172-changed-3"
+        ]
+      },
+      {
+        "title": "Bedrock 区域自动读取",
+        "category": "改进",
+        "detail": "未设置 AWS_REGION 时从 ~/.aws 配置文件读取区域，与 AWS SDK 优先级一致，/status 会显示区域来源。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/status",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.172-changed-4"
+        ]
+      },
+      {
+        "title": "修复 1M 上下文卡死",
+        "category": "修复",
+        "detail": "使用 1M 上下文但无用量额度的 session 不再永久卡住，会自动压缩回标准上下文限制以内。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.172-fixes-13"
+        ]
+      },
+      {
+        "title": "修复多图处理错误",
+        "category": "修复",
+        "detail": "对话包含多张图片时不再反复出现图片无法处理并被移除的错误。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.172-fixes-14"
+        ]
+      },
+      {
+        "title": "修复权限与模型选择",
+        "category": "修复",
+        "detail": "修复通配符域名与文件权限规则匹配失败、availableModels 限制未覆盖 subagent 与 advisor 模型、Bedrock 模型选择器提供不支持模型等问题。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/model",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.172-fixes-25",
+          "2.1.172-fixes-20",
+          "2.1.172-fixes-22"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

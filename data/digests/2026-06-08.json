@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "date": "2026-06-08",
+  "versions": [
+    "2.1.169"
+  ],
+  "tldr": "新增 --safe-mode 与 /cd 命令，修复多项问题并降低 CPU 占用",
+  "highlights": [
+    {
+      "title": "新增安全模式排查",
+      "category": "新功能",
+      "detail": "可用 --safe-mode 或 CLAUDE_CODE_SAFE_MODE 启动，禁用 CLAUDE.md、plugins、skills、hooks、MCP servers，便于定位自定义配置引发的问题。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_SAFE_MODE",
+        "caption": "相关环境变量"
+      },
+      "item_ids": [
+        "2.1.169-added-1"
+      ],
+      "version": "2.1.169"
+    },
+    {
+      "title": "新增 /cd 切换目录",
+      "category": "新功能",
+      "detail": "可在会话中把 session 移到新的工作目录，且不会破坏 prompt 缓存。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/cd",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.169-added-2"
+      ],
+      "version": "2.1.169"
+    },
+    {
+      "title": "可隐藏内置 skills",
+      "category": "新功能",
+      "detail": "新增 disableBundledSkills 设置和 CLAUDE_CODE_DISABLE_BUNDLED_SKILLS 环境变量，对模型隐藏内置 skills、workflows 和斜杠命令。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS",
+        "caption": "相关环境变量"
+      },
+      "item_ids": [
+        "2.1.169-added-3"
+      ],
+      "version": "2.1.169"
+    },
+    {
+      "title": "MCP 策略执行修复",
+      "category": "安全",
+      "detail": "修复企业管理 MCP 策略在重连、IDE 配置、首个 session 及远程设置加载前未被执行的问题；同时修复不受信任项目设置可设置 OTEL 证书路径的问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.169-fixes-18",
+        "2.1.169-fixes-30"
+      ],
+      "version": "2.1.169"
+    },
+    {
+      "title": "Vertex/Foundry 空闲超时",
+      "category": "改进",
+      "detail": "恢复默认 5 分钟空闲超时，停滞的流会中止而非无限挂起；如需旧行为可设置 API_FORCE_IDLE_TIMEOUT=0。",
+      "action": "若依赖无限等待，请设置 API_FORCE_IDLE_TIMEOUT=0",
+      "example": {
+        "lang": "bash",
+        "code": "API_FORCE_IDLE_TIMEOUT=0",
+        "caption": "退出空闲超时"
+      },
+      "item_ids": [
+        "2.1.169-changed-7"
+      ],
+      "version": "2.1.169"
+    },
+    {
+      "title": "性能与交互修复",
+      "category": "修复",
+      "detail": "降低流式输出和加载动画的 CPU 占用；修复长输入换行后方向键跳转、macOS 每轮约 30-50ms 卡顿及 Windows claude -p 变慢等回归。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude -p",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.169-changed-6",
+        "2.1.169-fixes-17",
+        "2.1.169-fixes-19",
+        "2.1.169-fixes-20"
+      ],
+      "version": "2.1.169"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "32e534119793d453710e4c1f579bec644d6b094c1c799e4d8876c46b0b29901d"
+}

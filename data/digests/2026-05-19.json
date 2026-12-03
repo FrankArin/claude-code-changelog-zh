@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "date": "2026-05-19",
+  "versions": [
+    "2.1.145"
+  ],
+  "tldr": "新增 claude agents --json 与 OTEL agent 属性，修复权限绕过及多项稳定性问题。",
+  "highlights": [
+    {
+      "title": "新增 agents JSON 输出",
+      "category": "新功能",
+      "detail": "claude agents --json 可将活跃 session 以 JSON 列出，便于脚本、状态栏或 session 选择器集成。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude agents --json",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.145-added-1"
+      ],
+      "version": "2.1.145"
+    },
+    {
+      "title": "OTEL 追踪支持 subagent",
+      "category": "改进",
+      "detail": "tool span 新增 agent_id 与 parent_agent_id，并修正父子关系，后台 subagent 的 span 正确嵌套。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.145-added-2"
+      ],
+      "version": "2.1.145"
+    },
+    {
+      "title": "插件安装前预览内容",
+      "category": "改进",
+      "detail": "/plugin 的 Discover 与 Browse 界面在安装前展示命令、agents、skills、hooks 及 MCP/LSP 服务器。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/plugin",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.145-changed-4"
+      ],
+      "version": "2.1.145"
+    },
+    {
+      "title": "修复权限提示绕过",
+      "category": "安全",
+      "detail": "Bash 中为不在允许列表的环境变量做裸变量赋值时此前会被自动批准，现已修正。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.145-fixes-9"
+      ],
+      "version": "2.1.145"
+    },
+    {
+      "title": "Read 工具截断返回",
+      "category": "改进",
+      "detail": "整文件读取超出 token 限制时返回截断的第一页并附 PARTIAL view 提示，而非直接报错。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.145-improvements-8"
+      ],
+      "version": "2.1.145"
+    },
+    {
+      "title": "修复 skill 无限循环",
+      "category": "修复",
+      "detail": "使用 context: fork 的 skill 可能反复调用自身导致无限循环，现已修复。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.145-fixes-20"
+      ],
+      "version": "2.1.145"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "4dc52d444086dc167b7f434d0bcd70e33bb2c90133caa668f700df0d486e0d8b"
+}

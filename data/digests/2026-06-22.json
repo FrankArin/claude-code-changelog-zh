@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "date": "2026-06-22",
+  "versions": [
+    "2.1.186"
+  ],
+  "tldr": "新增 MCP CLI 登录、后台 subagent 权限提示与多项修复，并调整 bash 命令响应和重试上限。",
+  "highlights": [
+    {
+      "title": "MCP 服务器 CLI 登录",
+      "category": "新功能",
+      "detail": "新增 claude mcp login/logout，可在 CLI 中认证 MCP 服务器，无需进入交互式 /mcp 菜单；支持 --no-browser 以便通过 SSH 完成认证。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude mcp login <name>",
+        "caption": "在 CLI 中登录 MCP 服务器"
+      },
+      "item_ids": [
+        "2.1.186-added-1"
+      ],
+      "version": "2.1.186"
+    },
+    {
+      "title": "bash 命令触发自动响应",
+      "category": "改进",
+      "detail": "! bash 命令的输出现在会触发 Claude 自动响应；如需保留原先仅提供上下文的行为，需在 settings.json 中关闭该选项。",
+      "action": "如需保留旧行为，在 settings.json 中设置 \"respondToBashCommands\": false",
+      "example": null,
+      "item_ids": [
+        "2.1.186-changed-6"
+      ],
+      "version": "2.1.186"
+    },
+    {
+      "title": "重试上限改为 15",
+      "category": "改进",
+      "detail": "CLAUDE_CODE_MAX_RETRIES 上限调整为 15；无人值守 session 应改用 CLAUDE_CODE_RETRY_WATCHDOG 控制重试。",
+      "action": "无人值守场景请改用 CLAUDE_CODE_RETRY_WATCHDOG",
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_MAX_RETRIES",
+        "caption": "相关环境变量"
+      },
+      "item_ids": [
+        "2.1.186-changed-7"
+      ],
+      "version": "2.1.186"
+    },
+    {
+      "title": "后台 subagent 权限提示",
+      "category": "改进",
+      "detail": "后台 subagent 不再自动拒绝权限请求，而是在主 session 中弹出提示并标明请求来源；按 Esc 仅拒绝该工具。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.186-changed-8"
+      ],
+      "version": "2.1.186"
+    },
+    {
+      "title": "睡眠唤醒后流式请求修复",
+      "category": "修复",
+      "detail": "修复机器从睡眠唤醒后流式请求因“Content block not found”或 JSON 解析错误而失败的问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.186-fixes-14"
+      ],
+      "version": "2.1.186"
+    },
+    {
+      "title": "subagent 规则与中断修复",
+      "category": "修复",
+      "detail": "修复 Agent(type) 拒绝规则和 Agent(x,y) 允许类型限制在生成具名 subagent 时未被执行，以及后台 agent 运行时 Esc/Ctrl+C 无响应的问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.186-fixes-20",
+        "2.1.186-fixes-21"
+      ],
+      "version": "2.1.186"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "0094786ff222088f3b8d32e7433a31696f717135f70ccb9d98bf29f15ae54222"
+}

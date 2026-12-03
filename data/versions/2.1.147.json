@@ -1,0 +1,351 @@
+{
+  "schema_version": 1,
+  "version": "2.1.147",
+  "date": "2026-05-21",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "d9c8a2d516aa82f83ce7c18dabedb3e2e9fc2d8a5c13f5fca3cb463c61bd20f9",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:41:32+00:00"
+  },
+  "groups": [
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.147-changed-1",
+          "en": "Pinned background sessions (`Ctrl+T` in `claude agents`) now stay alive when idle, are restarted in place to apply Claude Code updates, and are shed under memory pressure only after non-pinned sessions",
+          "zh": "固定的后台 session（在 `claude agents` 中按 `Ctrl+T`）现在空闲时保持存活，会原地重启以应用 Claude Code 更新，并且只有在非固定 session 之后才会在内存压力下被释放",
+          "hash": "706c1a7761079de3d8ae86e326fbdf3f07fa4c2b4e499bf0137248dbbcfc6829",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.147-changed-2",
+          "en": "Renamed `/simplify` to `/code-review`. It now reports correctness bugs at a chosen effort level (e.g., `/code-review high`); pass `--comment` to post findings as inline GitHub PR comments. The old cleanup-and-fix behavior has been removed",
+          "zh": "将 `/simplify` 重命名为 `/code-review`。它现在会按选定的 effort 级别报告正确性 bug（例如 `/code-review high`）；传入 `--comment` 可将发现的问题作为内联 GitHub PR 评论发布。原有的清理并修复行为已移除",
+          "hash": "6b5e57710a91eb8a19c83d75dbb36237cbe1d91a6e53d3ec98485f671d41e42d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.147-changed-3",
+          "en": "Prompt history no longer records consecutive duplicate entries — recalling a prompt with arrow-up and submitting it again won't add another copy",
+          "zh": "prompt 历史不再记录连续的重复条目——用上箭头调出 prompt 并再次提交不会新增一份副本",
+          "hash": "016cc5888ec54cd063aa31fcb65fc973222606d0644242d8590184cf043f8504",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.147-improvements-4",
+          "en": "Improved auto-updater: retries transient network failures, reports specific error categories and OS error codes on failure, and shows the current version when an update fails",
+          "zh": "改进自动更新器：重试瞬时网络故障，失败时报告具体错误类别和操作系统错误码，并在更新失败时显示当前版本",
+          "hash": "4b7bddc60e14c93f0989a98fd71094abc8ca011f754d5bb024aba43f84742112",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.147-improvements-5",
+          "en": "Improved diff rendering performance for large file edits",
+          "zh": "改进大文件编辑的 diff 渲染性能",
+          "hash": "2a0cc97f6d0ad6b4a041b9942f7fe2c01f1e514b4d87044a7d776a4c02f64335",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "28 bug fixes",
+      "heading_zh": "28 项修复",
+      "items": [
+        {
+          "id": "2.1.147-fixes-6",
+          "en": "Fixed enterprise login restrictions (`forceLoginOrgUUID` and `forceLoginMethod` managed-settings) not being enforced against third-party-provider and API-key sessions",
+          "zh": "修复企业登录限制（`forceLoginOrgUUID` 和 `forceLoginMethod` 托管设置）未对第三方提供商和 API key session 生效的问题",
+          "hash": "a9a0e0d3db2030e3644d36a8a7c9df4b8c81011fda2e141c3d03c4613d4698d7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.147-fixes-7",
+          "en": "Fixed `&` in `!` command output displaying as `&amp;`, which broke copy-pasting URLs from commands like `gcloud auth login` on headless machines",
+          "zh": "修复 `!` 命令输出中的 `&` 显示为 `&amp;` 的问题，该问题导致在无头机器上无法从 `gcloud auth login` 等命令复制粘贴 URL",
+          "hash": "6ce6654fc6b0cef1de6c28c3518bc1e765ba2c115ec1a3d11c638570d2bd4e64",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.147-fixes-8",
+          "en": "Fixed unknown slash commands silently doing nothing in headless/SDK mode — they now show an error message",
+          "zh": "修复未知斜杠命令在无头/SDK 模式下静默无操作的问题——现在会显示错误消息",
+          "hash": "851ef8c963fef0c56d6aa0a20bdc54810a6ae575394c1632902e5a8b7abea1e6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.147-fixes-9",
+          "en": "Fixed `/help` rendering a broken tab header and showing only one command per page on small terminals when not in fullscreen mode",
+          "zh": "修复 `/help` 渲染出损坏的标签页标题，以及非全屏模式下在小终端中每页只显示一个命令的问题",
+          "hash": "6354c30dc4bcf7e11f4cc7f9bc57a36f213c886ca569ad1aaa0a55ff6a4a993f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.147-fixes-10",
+          "en": "Fixed shell snapshot dropping user functions whose names start with a single underscore, which broke aliases referencing them",
+          "zh": "修复 shell 快照丢弃名称以单个下划线开头的用户函数的问题，该问题导致引用这些函数的别名失效",
+          "hash": "0a1b0f9727da7594839993a91385a9a60522aef716748e1d1f8feae7447a7793",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.147-fixes-11",
+          "en": "Fixed plugin agents that declare multiple `Agent(...)` types in `tools:` frontmatter dropping all but the last entry",
+          "zh": "修复在 `tools:` frontmatter 中声明多个 `Agent(...)` 类型的 plugin agent 只保留最后一项、其余被丢弃的问题",
+          "hash": "b700911bb35534d0a94a6747cbd7b523699e2fd9129e452b6837c3e82c1ff350",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.147-fixes-12",
+          "en": "Fixed hook `if` conditions like `PowerShell(git push*)` never matching — only `PowerShell(*)` worked",
+          "zh": "修复 hook 的 `if` 条件（如 `PowerShell(git push*)`）始终无法匹配的问题——此前只有 `PowerShell(*)` 可用",
+          "hash": "8f2b3752106d34ebe8d782fceb44c23b881d972203a99e65d0ff6b52d2d7d6b6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.147-fixes-13",
+          "en": "Fixed PowerShell tool dropping output for commands that rely on the default formatter",
+          "zh": "修复 PowerShell 工具丢弃依赖默认格式化器的命令输出的问题",
+          "hash": "51e021abc89bf45443c626db5f292b74f9966c9d40f3fb352f6b267ea27d6d0e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.147-fixes-14",
+          "en": "Fixed: on Windows, \"Yes, and don't ask again\" for a PowerShell script invocation now writes a rule that actually matches on subsequent runs",
+          "zh": "修复：在 Windows 上，对 PowerShell 脚本调用选择“是，且不再询问”后，现在会写入一条在后续运行中真正匹配的规则",
+          "hash": "ad51559a7d42e91b4b57927e4d133b4deae1ba3b86f86acf8bc957d046129cba",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.147-fixes-15",
+          "en": "Fixed PowerShell tool failing on Windows with exit code 1 when `pwsh` is installed via winget or the Microsoft Store",
+          "zh": "修复通过 winget 或 Microsoft Store 安装 `pwsh` 时，PowerShell 工具在 Windows 上以退出码 1 失败的问题",
+          "hash": "33c6a47c424e7f1ac7b7cb1b9bf4e2a307a813c51a5fbdaba59a70151d7335fa",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.147-fixes-16",
+          "en": "Fixed `/effort` opening with the slider on the wrong level — it now starts at your current effort",
+          "zh": "修复 `/effort` 打开时滑块位于错误级别的问题——现在会从当前 effort 级别开始",
+          "hash": "d38e5d04c2afc00758ec07f1161a3136be20e81ae186f8dc1f1ca9bb66658016",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.147-fixes-17",
+          "en": "Fixed paginating MCP servers dropping resources, templates, and prompts past page 1",
+          "zh": "修复分页获取 MCP server 时丢弃第 1 页之后的 resources、templates 和 prompts 的问题",
+          "hash": "df130514cb21260615fad61d11be437e78d096fc805d008cdcff307409a9a10e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.147-fixes-18",
+          "en": "Fixed full-screen strobing in attached background sessions on Windows Terminal while Claude is streaming",
+          "zh": "修复在 Windows Terminal 中，Claude 流式输出时已连接的后台 session 出现全屏闪烁的问题",
+          "hash": "d94878e32ad41e9da4875d1c83252423771d39b4ebf04d825053ab704ddcc14e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.147-fixes-19",
+          "en": "Fixed: on Windows, removing a background-job worktree no longer follows NTFS junctions into the main repo",
+          "zh": "修复：在 Windows 上，删除后台任务 worktree 时不再沿 NTFS junction 进入主仓库",
+          "hash": "d8e3ec34db986d24f6941ff954c942add23524902c47facc274526a095378da2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.147-fixes-20",
+          "en": "Fixed `/background` refusing sessions whose only typed input was a skill or custom slash command",
+          "zh": "修复 `/background` 拒绝那些唯一键入输入是 skill 或自定义斜杠命令的 session 的问题",
+          "hash": "f1400271763f943ed45d73b05011e50b221b6fe2e0e06096787acbc95320129c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.147-fixes-21",
+          "en": "Fixed auto mode suppressing `AskUserQuestion` when the user or a skill explicitly relies on it; the auto-mode classifier now sees the user's answers as intent signal",
+          "zh": "修复了当用户或 skill 明确依赖 `AskUserQuestion` 时，自动模式会抑制该功能的问题；自动模式分类器现在会将用户的回答视为意图信号",
+          "hash": "010ea716641066a077e465e040e31ba5ecb94a9e0491436cace1499df680cc1f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.147-fixes-22",
+          "en": "Fixed `/theme` \"New custom theme\" and color editor dialogs not responding to Esc",
+          "zh": "修复了 `/theme` 的“新建自定义主题”和颜色编辑器对话框不响应 Esc 的问题",
+          "hash": "8fd2cd73103a42ea7a2c335f64c15fdd13f7cbea83a0690533060fb9e36f32de",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.147-fixes-23",
+          "en": "Fixed an uncaught exception at the end of streaming sessions when running via the Agent SDK",
+          "zh": "修复了通过 Agent SDK 运行时，流式 session 结束时出现未捕获异常的问题",
+          "hash": "261965ead3be500a02cf1a152ec078add5f01035cf46133a0999352bfb8a1ffd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.147-fixes-24",
+          "en": "Fixed a rare hang when waiting for scroll to settle on Windows",
+          "zh": "修复了 Windows 上等待滚动稳定时偶发卡死的问题",
+          "hash": "aafb9eb4377d9db3af3de43c6cddc698512097351cfea551e8c068df2c701a90",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.147-fixes-25",
+          "en": "Fixed stale and doubled rows in the agent view list on Windows when background session results contain wide (CJK) characters",
+          "zh": "修复了 Windows 上后台 session 结果包含宽字符（CJK）时，agent 视图列表中行内容陈旧和重复的问题",
+          "hash": "2a14cb24adc0b4f60514caa3577d003fb0c701c7b4c75777955bfd1bf8679230",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.147-fixes-26",
+          "en": "Fixed pasted text being delivered to agents as an unreadable `[Pasted text #N]` placeholder instead of the actual content",
+          "zh": "修复了粘贴的文本以不可读的 `[Pasted text #N]` 占位符而非实际内容传给 agent 的问题",
+          "hash": "454405c6efcaa7807edbfcaa8f1959ff1fcb6d4d0e54bb33f1addd943a27176b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.147-fixes-27",
+          "en": "Fixed plugin component counts in `claude plugin details` and `/plugin` being doubled when a plugin's manifest listed paths overlapping its default directories",
+          "zh": "修复了当 plugin 的 manifest 列出的路径与其默认目录重叠时，`claude plugin details` 和 `/plugin` 中 plugin 组件数量翻倍的问题",
+          "hash": "2c0f43b9dc4eca8d80d32dcf37fe53e595f7dbb104c8938e6e0e45867e5b0f4a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.147-fixes-28",
+          "en": "Fixed backgrounded sessions re-prompting for tool permissions you already granted with \"don't ask again\"",
+          "zh": "修复了转入后台的 session 对已通过“不再询问”授予的工具权限再次弹出权限提示的问题",
+          "hash": "21185dc036d876754d95985ddac1e92fc5ab8d5fa566b3c2133717660321d650",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.147-fixes-29",
+          "en": "Fixed GNOME Terminal right-click and middle-click paste not inserting text",
+          "zh": "修复了 GNOME 终端中右键和中键粘贴无法插入文本的问题",
+          "hash": "7c706e59d62bf1e6a6670dee4b7e052a0f66c5c02e1e37e2183f1fe958abac22",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.147-fixes-30",
+          "en": "Fixed `CLAUDE_CODE_SUBAGENT_MODEL` not applying to teammate processes spawned by agent teams",
+          "zh": "修复了 `CLAUDE_CODE_SUBAGENT_MODEL` 未应用于 agent teams 所派生的队友进程的问题",
+          "hash": "3e322b491a2f4a40973d349c263eb1b1e6d810a590f39dad46785f6a62f223ce",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.147-fixes-31",
+          "en": "Fixed slash commands followed by a tab or newline being treated as an unknown command",
+          "zh": "修复了斜杠命令后跟制表符或换行符时被当作未知命令的问题",
+          "hash": "33007c2155d7e55fb7f7d474e94040c729df62560a531634cf3f6ba3417274da",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.147-fixes-32",
+          "en": "Fixed several spacing and layout glitches in the `/plugin`, `/status`, `/mobile`, `/sandbox`, and `/permissions` menus",
+          "zh": "修复了 `/plugin`、`/status`、`/mobile`、`/sandbox` 和 `/permissions` 菜单中的若干间距和布局问题",
+          "hash": "1c1ad7c41559986ae3470223534c4c937a173b64cf0f55d8729fc3505291f993",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.147-fixes-33",
+          "en": "Fixed stripped images prompting the model to repeatedly re-read media that was no longer present",
+          "zh": "修复了图片被剥离后，模型被提示反复重新读取已不存在的媒体内容的问题",
+          "hash": "72c9c110dcc5c6365f08586de7649d55b1078f9aa1da05e0a49cea6950fd4bf6",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "将 /simplify 重命名为 /code-review，并修复大量 Windows、PowerShell 与后台会话问题。",
+    "highlights": [
+      {
+        "title": "/simplify 改为 /code-review",
+        "category": "破坏性变更",
+        "detail": "原清理并修复行为被移除，改为按 effort 级别报告正确性 bug，可用 --comment 发布内联 PR 评论。依赖旧行为的用户需调整用法。",
+        "action": "改用 /code-review，如需 PR 评论加 --comment",
+        "example": {
+          "lang": "bash",
+          "code": "/code-review high",
+          "caption": "按 high effort 级别审查"
+        },
+        "item_ids": [
+          "2.1.147-changed-2"
+        ]
+      },
+      {
+        "title": "固定后台会话更稳定",
+        "category": "改进",
+        "detail": "Ctrl+T 固定的后台会话空闲时保持存活，更新后原地重启，内存压力下最后才被释放。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude agents",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.147-changed-1"
+        ]
+      },
+      {
+        "title": "企业登录限制覆盖更全",
+        "category": "安全",
+        "detail": "forceLoginOrgUUID 与 forceLoginMethod 托管设置现在对第三方提供商和 API key 会话同样生效，堵住绕过路径。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.147-fixes-6"
+        ]
+      },
+      {
+        "title": "PowerShell 与 Windows 多项修复",
+        "category": "修复",
+        "detail": "修复 winget/Store 安装 pwsh 时退出码 1、hook if 条件无法匹配、输出被丢弃、后台会话闪烁与卡死等问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.147-fixes-12",
+          "2.1.147-fixes-15",
+          "2.1.147-fixes-18",
+          "2.1.147-fixes-24"
+        ]
+      },
+      {
+        "title": "粘贴与命令输入修复",
+        "category": "修复",
+        "detail": "粘贴文本不再以占位符传给 agent；斜杠命令后跟制表符或换行符不再被判为未知命令；未知命令在无头模式会报错。",
+        "action": null,
+        "example": {
+          "lang": "json",
+          "code": "[Pasted text #N]",
+          "caption": "配置示例"
+        },
+        "item_ids": [
+          "2.1.147-fixes-26",
+          "2.1.147-fixes-31",
+          "2.1.147-fixes-8"
+        ]
+      },
+      {
+        "title": "自动更新器更可靠",
+        "category": "改进",
+        "detail": "重试瞬时网络故障，失败时报告错误类别与系统错误码，并显示当前版本，便于排查。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.147-improvements-4"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

@@ -1,0 +1,359 @@
+{
+  "schema_version": 1,
+  "version": "2.1.157",
+  "date": "2026-05-29",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "c30f998da815d195840ff7a8ed0ef3350cf108cbe97934574d4d18f75b39b98a",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:40:16+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.157-added-1",
+          "en": "Added `claude plugin init <name>` to scaffold a new plugin in `.claude/skills`",
+          "zh": "新增 `claude plugin init <name>`，用于在 `.claude/skills` 中搭建新 plugin 的脚手架",
+          "hash": "2a908d265aeda1128b353e5b3c708d3916583da58803a421435cf2b7c4b90121",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.157-added-2",
+          "en": "Added autocomplete for `/plugin` arguments: subcommands, installed plugin names, and plugins from known marketplaces",
+          "zh": "为 `/plugin` 参数新增自动补全：子命令、已安装的 plugin 名称，以及来自已知 marketplace 的 plugin",
+          "hash": "fbeca18e1ddf626e9ed5bcd5dc9ea6985eec108ebdf76258d67f1de023e4be94",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.157-added-3",
+          "en": "Added a \"Workflow keyword trigger\" setting in /config to stop the word \"workflow\" in a prompt from triggering a dynamic workflow",
+          "zh": "在 /config 中新增“Workflow keyword trigger”设置，用于阻止 prompt 中的“workflow”一词触发动态工作流",
+          "hash": "f0e65c693bb5a7ef79950418164a2150da97289007c35711e3208a867a33a635",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.157-changed-4",
+          "en": "Plugins in `.claude/skills` directories are now automatically loaded, no marketplace required",
+          "zh": "`.claude/skills` 目录中的 plugin 现在会自动加载，无需 marketplace",
+          "hash": "74c23806f8695660921790d12688bf3e8760b3931b757b6463661ed450231e42",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.157-changed-5",
+          "en": "`claude agents`: the `agent` field in `settings.json` is now honored for dispatched sessions, with `--agent <name>` to override it",
+          "zh": "`claude agents`：`settings.json` 中的 `agent` 字段现在会应用于派发的 session，可用 `--agent <name>` 覆盖",
+          "hash": "38c5d2b5be68a7f6080d7e30823c34b12cea60e1a6482e34e73b0f1b975082af",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.157-changed-6",
+          "en": "`EnterWorktree` can now switch between Claude-managed worktrees mid-session",
+          "zh": "`EnterWorktree` 现在可以在 session 中途切换 Claude 管理的 worktree",
+          "hash": "13606f8ad3fe184b65a3214f829035bbff3fe7a66c582baf228831e322a8eb08",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.157-changed-7",
+          "en": "`tool_decision` telemetry events now include `tool_parameters` (bash commands, MCP/skill names) when `OTEL_LOG_TOOL_DETAILS=1`",
+          "zh": "当 `OTEL_LOG_TOOL_DETAILS=1` 时，`tool_decision` 遥测事件现在会包含 `tool_parameters`（bash 命令、MCP/skill 名称）",
+          "hash": "78f756e4ed5a0060d4c314729adff8f0a258ace41f43438a9a256dea68d653f3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.157-changed-8",
+          "en": "Worktrees managed by Claude are now left unlocked when the agent finishes, so `git worktree remove`/`prune` can clean them up",
+          "zh": "Claude 管理的 worktree 在 agent 结束后不再加锁，以便 `git worktree remove`/`prune` 可以清理它们",
+          "hash": "2dcfffac2555e3b99406c111af55c8c5e419def841f7ae97ae3aabe6dbed4cf7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.157-changed-9",
+          "en": "`/terminal-setup` now disables GPU acceleration in VS Code/Cursor/Windsurf integrated terminals to prevent garbled-text rendering",
+          "zh": "`/terminal-setup` 现在会在 VS Code/Cursor/Windsurf 集成终端中禁用 GPU 加速，以防止文字渲染乱码",
+          "hash": "1585461cb7ce0b2bb71e697e45ad0cdcab763b86386954d0c7a4d31de8395c58",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.157-changed-10",
+          "en": "The Feature of the Week credit-claim status now appears as a notification in the status area instead of a line above the prompt",
+          "zh": "Feature of the Week 的额度领取状态现在以通知形式显示在状态区域，而不再显示在 prompt 上方的一行",
+          "hash": "c3eb123a788e0f8bc2a02116c72dc3acf827f5b14cd13468eb14aea88686350a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.157-changed-11",
+          "en": "`claude agents`: slash-command autocomplete in the dispatch input now matches substrings",
+          "zh": "`claude agents`：派发输入框中的斜杠命令自动补全现在支持子串匹配",
+          "hash": "73b9514a2e9e5a533437ab4b19388ae3c0c11ea734a669bc18d86ed16641ac33",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.157-changed-12",
+          "en": "Removed the \"bash commands will be sandboxed\" startup banner — sandbox status still shows in `/status` and when a command is blocked",
+          "zh": "移除了“bash commands will be sandboxed”启动横幅——沙箱状态仍会在 `/status` 中以及命令被阻止时显示",
+          "hash": "d605399b883708cbfb3a068516b2b66da65e76c790d4a4d1a112d8525fa22189",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.157-changed-13",
+          "en": "Removed the \"/ide for …\" startup hint toast",
+          "zh": "移除了“/ide for …”启动提示浮层",
+          "hash": "9bc561836d5388c50696c3a73450b6880ebec0c9795832dbb6b5191cdf4cc35d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.157-changed-14",
+          "en": "Pressing backspace right after a workflow trigger keyword now dismisses the workflow request (same as alt+w) instead of deleting a character",
+          "zh": "在工作流触发关键词后立即按退格键，现在会取消工作流请求（与 alt+w 相同），而不再删除字符",
+          "hash": "9dedceab34c785159580e25a8236f7b7027fe6383726479770747ccbcb044015",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.157-improvements-15",
+          "en": "Improved performance of long and resumed conversations by eliminating redundant message-rendering recomputations",
+          "zh": "通过消除冗余的消息渲染重算，改进了长对话和恢复对话的性能",
+          "hash": "912b8f033c9dfc27999c6c104c9fc313d0ec33db710f51b4608c94e0033a6cd8",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "18 bug fixes",
+      "heading_zh": "18 项修复",
+      "items": [
+        {
+          "id": "2.1.157-fixes-16",
+          "en": "Fixed unprocessable images (zero-byte, corrupt) attached via paste, MCP, or dialog crashing the request instead of becoming a text placeholder",
+          "zh": "修复了通过粘贴、MCP 或对话框附加的无法处理的图片（零字节、损坏）会导致请求崩溃、而不是转为文本占位符的问题",
+          "hash": "4450cf1088d0cd6c1d4e2239b8b3a679f2c266b0692d44abd7f646d6e11cd083",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.157-fixes-17",
+          "en": "Fixed sandbox network permission prompts appearing in auto and bypass-permissions mode when using the desktop app, IDE extensions, or SDK",
+          "zh": "修复了在使用桌面应用、IDE 扩展或 SDK 时，自动模式和绕过权限模式下出现沙箱网络权限提示的问题",
+          "hash": "591b94c62450483e94a41474ca1193ed73d15a14ff328c6ce8ca1b115d854ff5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.157-fixes-18",
+          "en": "Fixed `claude agents` completed sessions not retiring when an idle subagent was still parked or had leaked a backgrounded shell",
+          "zh": "修复了 `claude agents` 中已完成的 session 在仍有空闲 subagent 驻留或泄漏了后台 shell 时不会退出的问题",
+          "hash": "4fc0762095f940047a3862b59dc12c499e977001fe805361806d37a6f6f2d37a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.157-fixes-19",
+          "en": "Fixed `claude agents` pressing Esc not cancelling a slow \"opening…\", leaving the list unresponsive",
+          "zh": "修复了 `claude agents` 中按 Esc 无法取消缓慢的“opening…”，导致列表无响应的问题",
+          "hash": "c5bd14b9856f9d30c7887b5cfca7531f8bec2b2d0686a57aab8df10e932606f5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.157-fixes-20",
+          "en": "Fixed background agent worktrees under `.claude/worktrees/` being orphaned after the 30-day job retention sweep",
+          "zh": "修复了 `.claude/worktrees/` 下的后台 agent worktree 在 30 天任务保留清理后被孤立的问题",
+          "hash": "43edeb6ab615e662a32ca72e4f2e64e8476b1ff363613f52416717ac1b5f709a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.157-fixes-21",
+          "en": "Fixed background sessions re-attached after a sleep/wake not telling the model the correct date",
+          "zh": "修复休眠/唤醒后重新连接的 background session 未向模型告知正确日期的问题",
+          "hash": "03261f468053b252fbf5969b3f0f74791802550df614d4069934c1444ca244f1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.157-fixes-22",
+          "en": "Fixed copy-on-select in `claude agents` not reaching the system clipboard inside tmux with `set-clipboard on` (regression in 2.1.153)",
+          "zh": "修复在 tmux 中启用 `set-clipboard on` 时，`claude agents` 的选中即复制无法写入系统剪贴板的问题（2.1.153 引入的回归）",
+          "hash": "2ebb77f4c7a79fc6f1482c9fc71a9d0de27a82c213f37e7113f94dc72fe31df6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.157-fixes-23",
+          "en": "Fixed `--resume` not reporting background subagents that were running when the previous Claude Code process exited",
+          "zh": "修复 `--resume` 未报告上一个 Claude Code 进程退出时仍在运行的 background subagent 的问题",
+          "hash": "642763eb15002557615d7f6213e090c337f00a763ab1b48724d4f3bb8532d40f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.157-fixes-24",
+          "en": "Fixed the `--resume` session picker leaving its contents on the terminal after exiting in fullscreen mode",
+          "zh": "修复全屏模式下退出时 `--resume` session 选择器将内容残留在 terminal 上的问题",
+          "hash": "f9fb80c762bde9373e0f7caf5ea0a96fea34b0966960954f6f1e7b1853bbf844",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.157-fixes-25",
+          "en": "Fixed `--worktree` and `--worktree --tmux` returning to the canonical repo root instead of the current linked worktree",
+          "zh": "修复 `--worktree` 和 `--worktree --tmux` 返回规范仓库根目录而非当前链接 worktree 的问题",
+          "hash": "b36609c0c76e79ea19f24f0da6be72eb19e681105311070b8c59a84f0be0b1c4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.157-fixes-26",
+          "en": "Fixed the `/model` picker showing an incorrect \"Newer version available\" hint when the selected model is already the newest in its family; the pinned-model row now shows the model's description instead of its raw ID",
+          "zh": "修复当所选模型已是其系列中最新版本时，`/model` 选择器仍显示错误的“Newer version available”提示的问题；固定模型行现在显示模型描述而非原始 ID",
+          "hash": "7540afe1058b7dfb3a5333ba2787c2f95935a9f4e78dca197229ceaeab66ab45",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.157-fixes-27",
+          "en": "Fixed literal markdown markers (backticks, asterisks) appearing in the in-progress message text in fullscreen mode",
+          "zh": "修复全屏模式下进行中消息文本中出现字面 Markdown 标记（反引号、星号）的问题",
+          "hash": "14a0381ba1a6ceaf1533bcdad2c2c1a73ed163d70044beeb639c9bfe2559332d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.157-fixes-28",
+          "en": "Fixed the terminal freezing after approving the managed-settings security dialog at startup",
+          "zh": "修复启动时批准 managed-settings 安全对话框后 terminal 卡死的问题",
+          "hash": "6c02e2898b1d4d4e75dccb814b81506a92fb041111583a20aa6f4d5666494ff7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.157-fixes-29",
+          "en": "Fixed a rare duplicate line appearing in scrollback after the terminal UI redraws",
+          "zh": "修复 terminal UI 重绘后回滚缓冲区中偶现重复行的问题",
+          "hash": "c69c37be1e0f38a4621646592a3561973c68358cf6a31c9e5f4c6e749348949d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.157-fixes-30",
+          "en": "Fixed right-click paste duplicating the clipboard in the VS Code, Cursor, and Windsurf integrated terminals",
+          "zh": "修复在 VS Code、Cursor 和 Windsurf 集成 terminal 中右键粘贴导致剪贴板内容重复的问题",
+          "hash": "24503531e78a470d918bf1fbd99ac585253e441475926888821e35f4721b14c9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.157-fixes-31",
+          "en": "WSL: fixed image paste (`alt+v` keybinding), screenshot paste on Windows 11, and added support for dragging images from Windows Explorer",
+          "zh": "WSL：修复图片粘贴（`alt+v` 快捷键）、Windows 11 上的截图粘贴，并新增支持从 Windows 资源管理器拖拽图片",
+          "hash": "0fd8c634185f946213a475e941f1f47e07bab725c43638cae1c7be66ae8ae2ce",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.157-fixes-32",
+          "en": "\\[IDE] Fixed clicking Stop while a background subagent is running not actually stopping it",
+          "zh": "\\[IDE] 修复 background subagent 运行期间点击 Stop 实际未将其停止的问题",
+          "hash": "6fec18c90ae809038d982fc7786218196dd0d277024ea97df3b2dda992397a7c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.157-fixes-33",
+          "en": "\\[VSCode] Fixed the fast mode indicator not appearing on Opus 4.8",
+          "zh": "\\[VSCode] 修复 Opus 4.8 上未显示快速模式指示器的问题",
+          "hash": "8d4c18bc9cd14fdc0e93c2ddd91ff4fa2afe85acf6aa7b40b002b1508e61853b",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 plugin 脚手架与自动补全，优化性能，并修复大量 agent、终端与 WSL 问题。",
+    "highlights": [
+      {
+        "title": "新增 plugin 脚手架命令",
+        "category": "新功能",
+        "detail": "可用 claude plugin init 在 .claude/skills 中快速创建新 plugin 骨架，并支持 /plugin 参数自动补全。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude plugin init <name>",
+          "caption": "创建新 plugin 脚手架"
+        },
+        "item_ids": [
+          "2.1.157-added-1",
+          "2.1.157-added-2"
+        ]
+      },
+      {
+        "title": "skills 目录 plugin 自动加载",
+        "category": "改进",
+        "detail": ".claude/skills 中的 plugin 现在无需 marketplace 即可自动加载，简化本地开发流程。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.157-changed-4"
+        ]
+      },
+      {
+        "title": "agent 配置与 worktree 增强",
+        "category": "改进",
+        "detail": "settings.json 的 agent 字段会应用到派发 session，可用 --agent 覆盖；EnterWorktree 支持中途切换 worktree。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude agents",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.157-changed-5",
+          "2.1.157-changed-6"
+        ]
+      },
+      {
+        "title": "长对话性能优化",
+        "category": "改进",
+        "detail": "消除冗余的消息渲染重算，长对话和恢复对话的响应更流畅。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.157-improvements-15"
+        ]
+      },
+      {
+        "title": "修复图片与沙箱问题",
+        "category": "修复",
+        "detail": "损坏图片不再导致请求崩溃而转为占位符；修复桌面/IDE/SDK 下自动模式误弹沙箱网络权限提示。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.157-fixes-16",
+          "2.1.157-fixes-17"
+        ]
+      },
+      {
+        "title": "修复 agent 与终端问题",
+        "category": "修复",
+        "detail": "修复 agents 中已完成 session 不退出、Esc 无法取消、tmux 剪贴板失效、WSL 图片粘贴及 IDE 停止按钮失效等多项问题。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude agents",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.157-fixes-18",
+          "2.1.157-fixes-22",
+          "2.1.157-fixes-31",
+          "2.1.157-fixes-32"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

@@ -1,0 +1,376 @@
+{
+  "schema_version": 1,
+  "version": "2.1.153",
+  "date": "2026-05-28",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "c55b79dc8b8ac958a6d3636f136d0d62b85ebef116379001b6c3dcd5a361761f",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:40:51+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.153-added-1",
+          "en": "Added `skipLfs` option to `github`/`git` plugin marketplace sources to skip Git LFS downloads during clone and update",
+          "zh": "为 `github`/`git` plugin marketplace 源新增 `skipLfs` 选项，在克隆和更新时跳过 Git LFS 下载",
+          "hash": "6856ca890f21791d25dcc4e3d9bc0326f6214a95bf9620d1ba00c148366fed7a",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.153-changed-2",
+          "en": "Claude Code now shows a one-time notice when your npm global install can't auto-update; `/doctor` lists the fixes",
+          "zh": "当 npm 全局安装无法自动更新时，Claude Code 现在会显示一次性提示；`/doctor` 会列出修复方法",
+          "hash": "a8a95ba01365f9c252d92f85b45ad8ecd64f31eaa6ccda996e8be9b04f3aa204",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.153-changed-3",
+          "en": "Status line commands now receive `COLUMNS` and `LINES` environment variables so scripts can size output to the terminal width",
+          "zh": "状态栏命令现在会收到 `COLUMNS` 和 `LINES` 环境变量，脚本可按终端宽度调整输出尺寸",
+          "hash": "6186273b6858bf82dddf9d37e7751067cec35b564e03cecb1b0fb8b10c20c47d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.153-changed-4",
+          "en": "`claude agents`: autocomplete in the dispatch input now suggests native slash commands and bundled skills, not just project skills",
+          "zh": "`claude agents`：调度输入框的自动补全现在会提示原生斜杠命令和内置 skill，不再只提示项目 skill",
+          "hash": "ac057fe887672bc58c4a5c81a20f9c78b1ff8f05cf2c838820202df65a78b9e3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.153-changed-5",
+          "en": "`claude agents`: PR column now shows `PR #N` for a single PR or `N PRs` for multiple",
+          "zh": "`claude agents`：PR 列现在对单个 PR 显示 `PR #N`，对多个 PR 显示 `N PRs`",
+          "hash": "4072611de1ad3797604f56c1802d14dac1a0aa12bbfa272b52816343e1b8f835",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.153-changed-6",
+          "en": "`claude doctor` now shows the result of your last update attempt",
+          "zh": "`claude doctor` 现在会显示上次更新尝试的结果",
+          "hash": "e8d1a253905593f253ba9733ff9a5612f8fd9a5428a8df743678a0d2d1d8c997",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.153-changed-7",
+          "en": "Combined the separate \"needs authentication\" startup notifications for MCP servers and connectors into a single message",
+          "zh": "将 MCP server 和 connector 各自独立的“需要认证”启动通知合并为一条消息",
+          "hash": "e423a0d413af13fa106408386cb6384305c930b0eb73e79759a5251581e95a9c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.153-changed-8",
+          "en": "macOS: background agents now appear as \"Claude Code\" in Privacy & Security and keep their permission grants across upgrades",
+          "zh": "macOS：后台 agent 现在会在“隐私与安全性”中显示为“Claude Code”，并在升级后保留其权限授权",
+          "hash": "fe81a8795653c1dbb362d5a3895c0c1d6f390e6953ffa83199870d78f425d830",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.153-changed-9",
+          "en": "`--strict-mcp-config` no longer strips inline `mcpServers` from explicitly-passed agent definitions (`--agents` / SDK `agents`), and blocked subagent MCP servers now surface a visible warning",
+          "zh": "`--strict-mcp-config` 不再从显式传入的 agent 定义（`--agents` / SDK `agents`）中移除内联的 `mcpServers`，被阻止的 subagent MCP server 现在会显示可见警告",
+          "hash": "95ecb389d9a631886e946e9d6b25df0c422cba2756fb526507345bf37c34537d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.153-changed-10",
+          "en": "`/bg` while Claude is responding now continues the response in the background session instead of dropping it",
+          "zh": "Claude 正在回复时执行 `/bg`，现在会在后台 session 中继续该回复，而不是将其丢弃",
+          "hash": "af157ea727114428af57db6427ca83eed48468d63f6db0cf4b483e7bebe32746",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.153-changed-11",
+          "en": "`/model` now saves your selection as the default for new sessions (matching the IDE). Press `s` in the picker to switch models for the current session only.",
+          "zh": "`/model` 现在会将你的选择保存为新 session 的默认值（与 IDE 一致）。在选择器中按 `s` 可仅切换当前 session 的模型。",
+          "hash": "4ebd69172dbe342d0b5b8522e0813066d0fc6be328f9039449ee95732bba42d0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.153-changed-12",
+          "en": "If you customized the `modelPicker:setAsDefault` keybinding, rename it to `modelPicker:thisSessionOnly` in keybindings.json (the `d` action was replaced by `s`)",
+          "zh": "如果你自定义了 `modelPicker:setAsDefault` 键位绑定，请在 keybindings.json 中将其重命名为 `modelPicker:thisSessionOnly`（`d` 操作已被 `s` 取代）",
+          "hash": "6cd3c51f645c13863d3a7bb3f3d78ba94fe8bf8b7ea8f80542265dc59128705c",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "24 bug fixes",
+      "heading_zh": "24 项修复",
+      "items": [
+        {
+          "id": "2.1.153-fixes-13",
+          "en": "Fixed stateful MCP servers without the optional GET SSE stream reconnect-looping on `tools/list` (regression in v2.1.147)",
+          "zh": "修复了不带可选 GET SSE 流的有状态 MCP server 在 `tools/list` 上反复重连的问题（v2.1.147 引入的回归）",
+          "hash": "19981d34e94629488ee83ff5080a3aaf40a82eb5025a85615186643f3943e270",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.153-fixes-14",
+          "en": "Fixed a regression where a custom API gateway could receive the user's Anthropic OAuth credential instead of the gateway's own token",
+          "zh": "修复了一个回归：自定义 API 网关可能收到用户的 Anthropic OAuth 凭据，而不是网关自身的 token",
+          "hash": "521936f5c8ceae923e7377f59fbc1820bae4a585e9d47b1a44d5aaad407ae1d3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.153-fixes-15",
+          "en": "Fixed subagent (Agent tool) frontmatter MCP servers ignoring `--strict-mcp-config`, `--bare`, remote mode, enterprise managed MCP config, and managed-settings MCP server allow/deny policies",
+          "zh": "修复了 subagent（Agent 工具）frontmatter 中的 MCP server 忽略 `--strict-mcp-config`、`--bare`、远程模式、企业托管 MCP 配置以及托管设置中 MCP server 允许/拒绝策略的问题",
+          "hash": "5aa927980cd9bafedf276c2c0827ad7cf3fbe9aca5025a40bdb0a36374547ee8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.153-fixes-16",
+          "en": "Fixed the Windows PowerShell installer reporting \"Installation complete!\" when installation actually failed",
+          "zh": "修复了 Windows PowerShell 安装程序在实际安装失败时仍报告“Installation complete!”的问题",
+          "hash": "f6ebb97f0bb7f35c46ea97ad46477e3f3e47f976622baa38772cfdf8234cbd01",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.153-fixes-17",
+          "en": "Fixed `claude update` installing the latest version instead of the configured release channel's version for npm installations",
+          "zh": "修复了 npm 安装方式下 `claude update` 安装最新版本而非所配置发布频道版本的问题",
+          "hash": "7f792ad58a000598a3fa32437bbe79e93dc090aef6471c4190719b9b3dd325f4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.153-fixes-18",
+          "en": "Fixed excessive memory usage (multiple GB) when resuming a session by transcript file path on machines with many stored sessions",
+          "zh": "修复了在存储大量 session 的机器上通过 transcript 文件路径恢复 session 时内存占用过高（数 GB）的问题",
+          "hash": "cc8d6bb1960fb463e52a96ffc689b0dc8197a711ffd757161c4da109c09f43a7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.153-fixes-19",
+          "en": "Fixed `claude agents` and `claude --bg` running on a stale daemon started before binary-takeover support, even after upgrading",
+          "zh": "修复了 `claude agents` 和 `claude --bg` 即使在升级后仍运行在二进制接管支持之前启动的陈旧守护进程上的问题",
+          "hash": "2a712f0e6fc5fcc1603effccdbc201f55479a327249e0a993c1d78b41d27b6ae",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.153-fixes-20",
+          "en": "Fixed a hang where the CLI could fail to exit when stdin was closed without EOF in stream-json mode, leaving a stale session marker behind",
+          "zh": "修复了 stream-json 模式下 stdin 在未收到 EOF 时被关闭导致 CLI 无法退出并残留陈旧 session 标记的挂起问题",
+          "hash": "cf729220660333147380f48dbdb9a8435e816357234e3a68dc9239c4dd5dc054",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.153-fixes-21",
+          "en": "Fixed malformed `file://` links in Claude's responses not being clickable in the terminal",
+          "zh": "修复 Claude 回复中格式错误的 `file://` 链接在终端中无法点击的问题",
+          "hash": "31aba5d54e4c4524dadede615f5e5833337207818eac3ea5c1a3ed9e1f66d32c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.153-fixes-22",
+          "en": "Fixed `claude --help` rendering unwrapped output on terminals narrower than 92 columns",
+          "zh": "修复 `claude --help` 在宽度小于 92 列的终端中输出不换行的问题",
+          "hash": "e70b0c4daa738e38eda5b82eb25740fbf939e3acd24ff869514ece47bd603c29",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.153-fixes-23",
+          "en": "Fixed MCP tool progress notifications not rendering in the collapsed tool view",
+          "zh": "修复 MCP 工具进度通知在折叠的工具视图中不显示的问题",
+          "hash": "5dda222d0bad4a8fadaeacbee2d91de1b10140159cca2d23b35a9a9a639d4177",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.153-fixes-24",
+          "en": "Fixed `Agent` tool with `subagent_type: 'claude'` running in an undocumented temporary worktree, which could silently discard outputs written to gitignored paths",
+          "zh": "修复 `Agent` 工具在 `subagent_type: 'claude'` 时运行于未文档化的临时 worktree 的问题，该问题可能静默丢弃写入 gitignore 路径的输出",
+          "hash": "e78cf5b1dc759fd03372cd9956738533f79cf55a6833598db7afd78bf6ea2575",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.153-fixes-25",
+          "en": "Fixed `/btw` keyboard shortcuts becoming unresponsive in background sessions while a task is running",
+          "zh": "修复后台 session 在任务运行期间 `/btw` 键盘快捷键无响应的问题",
+          "hash": "49b145509b5b928852ee5938afc8df56581ef9b8ac716ab98e99ae65d0952a27",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.153-fixes-26",
+          "en": "Fixed background sessions writing temp files to `$CLAUDE_JOB_DIR` triggering a \"sensitive file\" permission prompt",
+          "zh": "修复后台 session 将临时文件写入 `$CLAUDE_JOB_DIR` 时触发“敏感文件”权限提示的问题",
+          "hash": "ef6668df5db68b5c2c67c9c7b1d6707f769301464e423420f30d5365b5790eb8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.153-fixes-27",
+          "en": "Fixed recovering a background agent whose working directory was deleted showing a truncated stack trace instead of a clear error message",
+          "zh": "修复恢复工作目录已被删除的后台 agent 时显示截断的堆栈跟踪而非清晰错误信息的问题",
+          "hash": "d3f0968248d772c386cb9c08a88e04539654cc7170d405df7e7c92d8b329e32d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.153-fixes-28",
+          "en": "Fixed `EnterWorktree` not being available immediately in background sessions (previously required `ToolSearch` first)",
+          "zh": "修复 `EnterWorktree` 在后台 session 中无法立即使用的问题（此前需先调用 `ToolSearch`）",
+          "hash": "c6b7320a8549ff27e063b79ffbe2b043d1c00226175853e1062092267a2c7fe9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.153-fixes-29",
+          "en": "Fixed `cmd+k` in iTerm2/Terminal.app not repainting attached background sessions",
+          "zh": "修复在 iTerm2/Terminal.app 中按 `cmd+k` 无法重绘已附加的后台 session 的问题",
+          "hash": "3c1513d13a3965b33f3f4f30ecbd75813bfca6746d0cab907e8649c21157876a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.153-fixes-30",
+          "en": "Fixed the IME candidate window appearing at the bottom of the screen instead of next to the input caret in attached background sessions on Windows",
+          "zh": "修复 Windows 上已附加的后台 session 中，输入法候选窗口出现在屏幕底部而非输入光标旁的问题",
+          "hash": "8c8a8f4d674b562ebfbed0746331d02cdcde11f16ea28dd8f97bbebae0e540b3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.153-fixes-31",
+          "en": "Fixed background-color bleed when attaching to a background agent from 256-color-only terminals after the agent had rendered file diffs",
+          "zh": "修复在仅支持 256 色的终端中，从已渲染文件差异的后台 agent 附加时背景色渗出的问题",
+          "hash": "4b7cba8f3792c789d82b4076bbbc063abc02aafb47640d1f49cfe503378366d1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.153-fixes-32",
+          "en": "Fixed `/copy` and copy-on-select silently failing to update the system clipboard when attached to a background session inside tmux",
+          "zh": "修复在 tmux 内附加到后台 session 时，`/copy` 和选中即复制静默无法更新系统剪贴板的问题",
+          "hash": "64b5657e5a2ab6ae146654494c88eb8e947ee9d10d1ea2f349c4a05290ef8aaf",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.153-fixes-33",
+          "en": "Fixed opening `claude agents` with Remote Control enabled leaving zombie session entries on the Code tab after exiting",
+          "zh": "修复启用远程控制时打开 `claude agents`，退出后 Code 标签页残留僵尸 session 条目的问题",
+          "hash": "855d83f37e8b2443a3afab1eb4bfaabb65020b70f699b50ef1b3e361c63a8925",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.153-fixes-34",
+          "en": "Fixed `/rename` in background sessions not updating the session banner immediately",
+          "zh": "修复后台 session 中 `/rename` 无法立即更新 session 横幅的问题",
+          "hash": "4707f89d06be4d42ad9ede677fa47427978b3326d24b65331f901f09616baff9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.153-fixes-35",
+          "en": "Fixed Windows update rollback: if a Windows update fails, Claude Code now restores the original executable by copy and tells you how to recover",
+          "zh": "修复 Windows 更新回滚：Windows 更新失败时，Claude Code 现在会通过复制恢复原始可执行文件，并告知恢复方法",
+          "hash": "e9322ad0c043bd0c6582a9278eacb7931e76d0db39b747014cd246db6e5d1cbb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.153-fixes-36",
+          "en": "\\[VSCode] Fixed Claude Code processes not shutting down cleanly when VS Code closed on Windows, causing false \"unclean exit\" reports and orphaned MCP servers",
+          "zh": "\\[VSCode] 修复 Windows 上 VS Code 关闭时 Claude Code 进程未正常退出，导致误报“非正常退出”和 MCP 服务器残留的问题",
+          "hash": "cf6f7294f9794d592601b8caf492d8fade9d8abf805c40103e8bbb3b68bf7a07",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "修复网关凭据泄露与 MCP 重连回归，/model 默认保存选择，需改键位绑定。",
+    "highlights": [
+      {
+        "title": "网关凭据泄露修复",
+        "category": "安全",
+        "detail": "修复自定义 API 网关可能收到用户 Anthropic OAuth 凭据而非网关自身 token 的回归，避免凭据被错误发送。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.153-fixes-14"
+        ]
+      },
+      {
+        "title": "/model 默认保存选择",
+        "category": "破坏性变更",
+        "detail": "/model 现在把选择保存为新 session 默认值；选择器中按 s 仅切换当前 session。自定义键位绑定需重命名。",
+        "action": "在 keybindings.json 中将 modelPicker:setAsDefault 重命名为 modelPicker:thisSessionOnly",
+        "example": {
+          "lang": "bash",
+          "code": "/model",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.153-changed-11",
+          "2.1.153-changed-12"
+        ]
+      },
+      {
+        "title": "MCP 重连与策略修复",
+        "category": "修复",
+        "detail": "修复无 GET SSE 流的有状态 MCP server 反复重连的回归，并让 subagent frontmatter 中的 MCP server 遵守严格配置与托管策略。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.153-fixes-13",
+          "2.1.153-fixes-15"
+        ]
+      },
+      {
+        "title": "更新与安装修复",
+        "category": "修复",
+        "detail": "npm 安装下 claude update 现按配置的发布频道安装；Windows 安装失败不再误报成功，更新失败可恢复原可执行文件。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude update",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.153-fixes-17",
+          "2.1.153-fixes-16",
+          "2.1.153-fixes-35"
+        ]
+      },
+      {
+        "title": "后台 session 多项修复",
+        "category": "修复",
+        "detail": "修复陈旧守护进程、stream-json 挂起、/btw 无响应、剪贴板失效、EnterWorktree 延迟可用及恢复时内存占用过高等问题。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude agents",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.153-fixes-19",
+          "2.1.153-fixes-20",
+          "2.1.153-fixes-25",
+          "2.1.153-fixes-32",
+          "2.1.153-fixes-28",
+          "2.1.153-fixes-18"
+        ]
+      },
+      {
+        "title": "插件源 skipLfs 选项",
+        "category": "新功能",
+        "detail": "github/git 插件市场源新增 skipLfs，克隆和更新时跳过 Git LFS 下载，加快大仓库拉取。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.153-added-1"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

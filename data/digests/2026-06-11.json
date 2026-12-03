@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "date": "2026-06-11",
+  "versions": [
+    "2.1.173"
+  ],
+  "tldr": "修复 Fable 5 模型名后缀规范化及 Windows 沙箱误报警告两个问题。",
+  "highlights": [
+    {
+      "title": "修复 Fable 5 模型名后缀",
+      "category": "修复",
+      "detail": "带 [1m] 后缀的 Fable 5 模型名此前未被规范化；因 Fable 5 默认含 1M 上下文，现会自动去除该后缀，避免模型识别异常。",
+      "action": null,
+      "example": {
+        "lang": "json",
+        "code": "[1m]",
+        "caption": "配置示例"
+      },
+      "item_ids": [
+        "2.1.173-other-1"
+      ],
+      "version": "2.1.173"
+    },
+    {
+      "title": "修复 Windows 沙箱误报",
+      "category": "修复",
+      "detail": "在设置中启用沙箱后，Windows 启动时不再误报“sandbox dependencies missing”警告，减少误导性提示。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.173-other-2"
+      ],
+      "version": "2.1.173"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "37d96ebeac028ac8c86ca7be5817d8297a9be4d673503f8110decdaba361f91c"
+}
