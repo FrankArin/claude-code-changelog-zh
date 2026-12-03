@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "version": "2.1.223",
+  "date": "2026-08-06",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "5131492052fc9c077cb6449611e2200809991332cf44b4c84612facc1f5b1362",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:12:15+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.223-added-1",
+          "en": "Added owner wildcard entries (`\"owner/*\"`) to the `strictKnownMarketplaces` and `blockedMarketplaces` managed settings for allowing or blocking all marketplace repos under a GitHub org",
+          "zh": "在 `strictKnownMarketplaces` 和 `blockedMarketplaces` 托管设置中新增所有者通配符条目（`\"owner/*\"`），用于允许或阻止 GitHub 组织下的所有 marketplace 仓库",
+          "hash": "018e44130ceb968cd8c5f9016bea5f5c1379cc6a7fb9f3411ee6789bf7851a41",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.223-added-2",
+          "en": "Added a warning when workflow agents, forked skills, slash commands, or resumed background agents' requested subagent model is restricted and the parent model runs instead",
+          "zh": "当工作流 agent、派生 skill、斜杠命令或恢复的后台 agent 请求的 subagent 模型受限、实际改为运行父模型时，新增警告提示",
+          "hash": "f67b51e8927fdd22fe3e031a6dccb4e58d53929f494a5e8a6ea56e14804c11de",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.223-added-3",
+          "en": "Added a `/teleport` hint in cloud sessions showing how to continue locally with `claude --teleport <session id>`",
+          "zh": "在云 session 中新增 `/teleport` 提示，说明如何用 `claude --teleport <session id>` 在本地继续",
+          "hash": "4d0ca1065238ba5fe843535c5a97661196a1da65778958fd233fae84914985e4",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.223-changed-4",
+          "en": "Changed `CLAUDE_CODE_DISABLE_1M_CONTEXT` to hold every Claude model with a native 1M window to 200K via auto-compaction, not just a fixed list; a startup warning now appears when auto-compaction isn't holding the session to 200K",
+          "zh": "变更 `CLAUDE_CODE_DISABLE_1M_CONTEXT`：不再只作用于固定列表，而是通过自动上下文压缩将所有原生支持 1M 窗口的 Claude 模型限制到 200K；当自动上下文压缩未能将 session 限制在 200K 时，启动时会显示警告",
+          "hash": "84e82c739a587f4383fbb59b6ca85c8a4fe380579eef701d3ca5b4af01ae882d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.223-changed-5",
+          "en": "Changed auto-compact to keep sessions on unrecognized model IDs within the assumed context window instead of letting them grow past it; set `CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1` to restore the previous behavior",
+          "zh": "变更自动上下文压缩：对于无法识别的模型 ID，session 将保持在假定的上下文窗口内，而不再让其超出该窗口；设置 `CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1` 可恢复之前的行为",
+          "hash": "9167113a625f4f6235d8b62f07b2f51eaeedd29e9a8227a80ce2b10a75e15f74",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.223-changed-6",
+          "en": "Changed `/review` to be an alias of `/code-review`, which reviews the current diff or a PR (`/code-review <level> <pr#>`); use `/code-review ultra` for a deep cloud review",
+          "zh": "变更 `/review` 为 `/code-review` 的别名，后者审查当前 diff 或某个 PR（`/code-review <level> <pr#>`）；使用 `/code-review ultra` 进行深度云端审查",
+          "hash": "ee3603be9e5627477ef0957c749efde7cec187ccb99e0936df2702fe7ce34a4d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.223-changed-7",
+          "en": "Changed `/code-review` with no effort level to reuse the level you typed last; type a level like `/code-review high` to change it",
+          "zh": "变更 `/code-review`：不带力度级别时将复用你上次输入的级别；输入 `/code-review high` 之类的级别可更改",
+          "hash": "87116fa18513a83c06ab1c006398d1c773852f79e053a20bc05ee00ac3df2628",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "12 bug fixes",
+      "heading_zh": "12 项修复",
+      "items": [
+        {
+          "id": "2.1.223-fixes-8",
+          "en": "Fixed a Bash permission bypass where a crafted command could hide parts of itself from permission checks",
+          "zh": "修复 Bash 权限绕过问题：精心构造的命令可能对权限检查隐藏自身的一部分",
+          "hash": "3efee62ffdae568a686dc402123bfa5afe7b2a0dc7db06d2f66eaece55fe8749",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.223-fixes-9",
+          "en": "Fixed permission prompts so commands padded with tabs or invisible Unicode can no longer hide part of the command from the approval dialog",
+          "zh": "修复权限提示：用制表符或不可见 Unicode 填充的命令不再能在审批对话框中隐藏命令的一部分",
+          "hash": "e4790fde08edad4bbb6f20d8def32904db8a0d4de170907293f6f2bd5cac6950",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.223-fixes-10",
+          "en": "Fixed workflow scripts being able to use dynamic `import()` to run code outside the workflow sandbox",
+          "zh": "修复工作流脚本可利用动态 `import()` 在工作流沙箱之外执行代码的问题",
+          "hash": "7069aea63452a92d41a0374cf6ec23dbb4c6ab86bda439bbe8b6170845ee290f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.223-fixes-11",
+          "en": "Fixed a permission gap where an agent definition's `bypassPermissions` mode ignored the org bypass-permissions disable policy",
+          "zh": "修复权限缺口：agent 定义中的 `bypassPermissions` 模式会忽略组织的绕过权限禁用策略",
+          "hash": "44bfba96f5b941c4ccb9c7dd03486185e36557b27318ba8e46fe6badd1ded622",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.223-fixes-12",
+          "en": "Fixed resuming a session after a mid-session `/cd` coming back empty",
+          "zh": "修复在 session 中途执行 `/cd` 后恢复 session 时返回空内容的问题",
+          "hash": "e7c1dfc9e8f6c67daf36b36f434a9c3df5ea490abc07106cd9857c7c59e704bf",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.223-fixes-13",
+          "en": "Fixed gateway model discovery hiding Claude models registered under provider-prefixed IDs such as `vertex_ai/claude-*` or `bedrock/anthropic.claude-*`",
+          "zh": "修复网关模型发现会隐藏以提供商前缀 ID 注册的 Claude 模型（如 `vertex_ai/claude-*` 或 `bedrock/anthropic.claude-*`）的问题",
+          "hash": "bcc296f62da1fcbbbd7d53c696490ba692ecf2588122160bc082346902594ddd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.223-fixes-14",
+          "en": "Fixed `modelOverrides` keys that aren't Anthropic model IDs being treated as the session's canonical model ID; unknown keys are now ignored as documented",
+          "zh": "修复非 Anthropic 模型 ID 的 `modelOverrides` 键被当作 session 规范模型 ID 的问题；现在按文档说明忽略未知键",
+          "hash": "ffcbc3a1095b000c445a21ff58ae1d8b912489ade749e535d278d9ae5d9933ab",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.223-fixes-15",
+          "en": "Fixed managed settings: server-delivered settings no longer disable the env block of a machine-local `managed-settings.json` or MDM profile; admin env now merges per key",
+          "zh": "修复托管设置：服务器下发的设置不再禁用本机 `managed-settings.json` 或 MDM 配置文件的 env 块；管理员 env 现在按 key 合并",
+          "hash": "7254ee5b5162790d4cf057067df97261e7ff33488b7af7ab189276d74725660b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.223-fixes-16",
+          "en": "Fixed sandboxed commands failing to start on Linux when `sandbox.filesystem.denyWrite` covers the working directory",
+          "zh": "修复在 Linux 上当 `sandbox.filesystem.denyWrite` 覆盖工作目录时沙箱命令无法启动的问题",
+          "hash": "656e7122b6a740421904ab3a7e6d4b89199d01c56972fe8e49ba55dd7203e33f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.223-fixes-17",
+          "en": "Fixed forked background agents getting stuck \"already resuming\" for the rest of the session when rebuilding the fork's parent prompt failed during resume",
+          "zh": "修复恢复期间重建派生 agent 的父 prompt 失败时，派生的后台 agent 在本次 session 剩余时间内卡在“already resuming”状态的问题",
+          "hash": "ff1365ea00894ea334e791a8d64416b2ceb1f8d9a530f3fd3086fef3eea853b8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.223-fixes-18",
+          "en": "Fixed a resumed session failing every turn, or leaving the interactive app on an unresponsive error screen, when its history held a malformed diagnostics attachment",
+          "zh": "修复恢复的 session 历史中包含格式错误的诊断附件时，每一轮都失败，或使交互式应用停留在无响应的错误界面的问题",
+          "hash": "c7efce58d9ccee08821a4626433abd30c5480f49d2ba56d1baf600dfa7f27fec",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.223-fixes-19",
+          "en": "Fixed a rare hang when parsing unusual `git push` output",
+          "zh": "修复解析异常 `git push` 输出时偶发卡死的问题",
+          "hash": "a17f345f3d7c459576ad1609eb540efdfb40de36ecad96df5dcbcb65386564d4",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "修复多项权限绕过与沙箱逃逸安全问题，并调整 /code-review 与上下文限制。",
+    "highlights": [
+      {
+        "title": "修复 Bash 权限绕过",
+        "category": "安全",
+        "detail": "精心构造的命令可对权限检查隐藏部分内容，审批对话框也可能被制表符或不可见 Unicode 掩盖，现已修复。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.223-fixes-8",
+          "2.1.223-fixes-9"
+        ]
+      },
+      {
+        "title": "修复沙箱与权限策略缺口",
+        "category": "安全",
+        "detail": "工作流脚本曾可用动态 import() 逃出沙箱；agent 定义中的 bypassPermissions 曾忽略组织的禁用策略，均已修复。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.223-fixes-10",
+          "2.1.223-fixes-11"
+        ]
+      },
+      {
+        "title": "/review 改为 /code-review",
+        "category": "改进",
+        "detail": "/review 现为 /code-review 的别名，可审查当前 diff 或指定 PR；不带级别时复用上次级别，ultra 触发云端深度审查。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/review",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.223-changed-6",
+          "2.1.223-changed-7"
+        ]
+      },
+      {
+        "title": "1M 上下文限制方式变更",
+        "category": "改进",
+        "detail": "CLAUDE_CODE_DISABLE_1M_CONTEXT 现通过自动压缩把所有原生 1M 模型限制到 200K，未压住时启动会警告。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_DISABLE_1M_CONTEXT",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.223-changed-4"
+        ]
+      },
+      {
+        "title": "未知模型窗口强制限制",
+        "category": "改进",
+        "detail": "无法识别的模型 ID 不再超出假定上下文窗口；如需旧行为可设 CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1。",
+        "action": "若依赖未知模型超出假定窗口的旧行为，请设置 CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1",
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1",
+          "caption": "恢复未知模型窗口的旧行为"
+        },
+        "item_ids": [
+          "2.1.223-changed-5"
+        ]
+      },
+      {
+        "title": "marketplace 所有者通配符",
+        "category": "新功能",
+        "detail": "strictKnownMarketplaces 与 blockedMarketplaces 支持 \"owner/*\" 条目，可一次性允许或阻止某 GitHub 组织下全部 marketplace 仓库。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.223-added-1"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

@@ -1,0 +1,348 @@
+{
+  "schema_version": 1,
+  "version": "2.1.236",
+  "date": "2026-08-19",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "2d5d2239db3470230bb48cf41568780e45f5d76aaef4fe803890e0dfbe7d4896",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:10:10+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.236-added-1",
+          "en": "Added `ANTHROPIC_DEFAULT_MODEL` environment variable: sets the model new sessions start on, while a `/model` pick still overrides it and persists across restarts (unlike `ANTHROPIC_MODEL`)",
+          "zh": "新增 `ANTHROPIC_DEFAULT_MODEL` 环境变量：用于设置新 session 启动时使用的模型；通过 `/model` 选择仍会覆盖它，且该选择在重启后保留（与 `ANTHROPIC_MODEL` 不同）",
+          "hash": "af0d0730d713b018deecd9b1632ad1f95fe1eab228072be4fe1d1c3d0b61ce18",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.236-added-2",
+          "en": "Added `notify_when_idle` to cross-session `SendMessage`: ask another Claude Code session on this machine to send one notice when it next goes idle — opt-in, one-shot, no polling (macOS and Linux)",
+          "zh": "为跨 session 的 `SendMessage` 新增 `notify_when_idle`：请求本机上的另一个 Claude Code session 在下次空闲时发送一条通知——需主动启用、仅发送一次、无需轮询（macOS 和 Linux）",
+          "hash": "986f9423eb9d203750beede4ac430e755f9adae5271c4d1423ed2b623c6af75c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.236-added-3",
+          "en": "\\[VSCode] Added screen reader support for the transcript: live announcements for replies, permission requests, errors, and status changes, plus per-turn heading navigation",
+          "zh": "\\[VSCode] 为对话记录新增屏幕阅读器支持：实时播报回复、权限请求、错误和状态变更，并支持按轮次进行标题导航",
+          "hash": "fd88904b60f266cb9692499a5cb8018068a17541ab96584a183a1d05f493623a",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.236-changed-4",
+          "en": "Sandbox: on macOS, wildcard read-deny rules (e.g. `**/.env`) now take precedence inside allowed read regions, cover matched directories' contents, and can't be bypassed by renaming the denied file",
+          "zh": "沙箱：在 macOS 上，通配符读取拒绝规则（例如 `**/.env`）现在在允许读取的区域内优先生效，覆盖匹配目录的内容，且无法通过重命名被拒绝的文件来绕过",
+          "hash": "c42eea95121e76dc460218e7f1355f3c07383f4f2c6fcdfe7fbbb8fc4a2d51f9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.236-changed-5",
+          "en": "Changed the `/model` picker to highlight only the newest model's name, so the highlight marks the new release rather than an arbitrary subset of the list",
+          "zh": "将 `/model` 选择器改为仅高亮最新模型的名称，使高亮标记新发布的模型，而不是列表中任意一部分",
+          "hash": "5a04c0cedc2b26cc755de4e3c912ed40e3aec9123ac3fc35d5b21839b6249678",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.236-changed-6",
+          "en": "`/goal`: an idle session whose goal is parked behind long-running background work now checks in automatically after 30 minutes (then 1h, 2h) instead of waiting for you to return",
+          "zh": "`/goal`：当空闲 session 的目标因长时间运行的后台任务而搁置时，现在会在 30 分钟后自动检查（之后为 1 小时、2 小时），而不是等待你回来",
+          "hash": "4b6e02cc83ce3a394d0ed061e4d8f917cfaa9e9ac2cbd08da0524313611404b9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.236-changed-7",
+          "en": "`/usage` now shows the usage-credits spend row for Team and Enterprise members, and shows a capped row at 0% before anything is spent",
+          "zh": "`/usage` 现在为 Team 和 Enterprise 成员显示用量额度支出行，并在尚未支出任何额度时显示 0% 的上限行",
+          "hash": "2f9c99ffb02b3dc822def0c7df6f35f7bf285b931a4a04eded8195133f93440b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.236-changed-8",
+          "en": "SIGTERM in print/SDK mode no longer records an interrupted turn or synthetic tool denials before exiting; running commands are still terminated and the process still exits with code 143",
+          "zh": "在 print/SDK 模式下，SIGTERM 不再在退出前记录被中断的轮次或合成的工具拒绝；正在运行的命令仍会被终止，进程仍以代码 143 退出",
+          "hash": "93ceab15ce6c44333d8c170538e9cd9977cbfd3a1b8dfae24ab1f249c0f0ebc8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.236-changed-9",
+          "en": "Pressing Enter on a slash-command typo or a command unavailable in this session now reports it instead of running the closest fuzzy match; prefixes and aliases still run",
+          "zh": "在拼错的斜杠命令或当前 session 中不可用的命令上按 Enter 时，现在会报告该情况，而不是运行最接近的模糊匹配；前缀和别名仍会运行",
+          "hash": "9b1d794d97adabe37947a51bdf5533b18109e43ca1c051f84921f5831ac33b8d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.236-changed-10",
+          "en": "Remote Control now marks a session offline within seconds when the CLI exits or its terminal closes",
+          "zh": "远程控制现在会在 CLI 退出或其终端关闭后的数秒内将 session 标记为离线",
+          "hash": "b5f1589b3a077bcd534cbe0c5be65b88875dd4086326bf7e0fa2f1b72e2c3bda",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.236-changed-11",
+          "en": "`SendMessage` now refuses further messages to a session up front once a rapid burst would exceed what that session's inbox accepts, instead of reporting them sent while they were dropped",
+          "zh": "当快速连续发送的消息将超过某个 session 收件箱可接受的数量时，`SendMessage` 现在会预先拒绝向该 session 发送更多消息，而不是在消息被丢弃时仍报告为已发送",
+          "hash": "e434057e7879b080b29ac131e02dd1544b6a035db299db3793f10169c089c5ad",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.236-changed-12",
+          "en": "Aligned the session title chip on the prompt border with the footer's right edge",
+          "zh": "将 prompt 边框上的 session 标题标签与页脚右边缘对齐",
+          "hash": "5e0e5116148cb89af1c821af4384c08176d7dab543e6db550d3c889ff33aea6a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.236-changed-13",
+          "en": "Right-aligned footer items (goal indicator, session state, background agent status) and truncated notices now share a consistent right margin with the rest of the prompt area",
+          "zh": "右对齐的页脚项（目标指示器、session 状态、后台 agent 状态）和被截断的通知现在与 prompt 区域的其余部分共享一致的右边距",
+          "hash": "431db4b4281f68b39935b8ba9fa038f48ba4d8ab8cca757d1cc8e88c9ce0aeaf",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.236-improvements-14",
+          "en": "Improved startup performance: the session counter is now written in the background",
+          "zh": "改进启动性能：session 计数器现在在后台写入",
+          "hash": "def5a6d600bf2dd74734968464d52a6dbd5547f0383dbc6d67b736cb96efafad",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.236-improvements-15",
+          "en": "Improved auto mode: `Monitor` allow rules are now set aside while auto mode is active, so Monitor commands are reviewed the same way Bash commands are",
+          "zh": "改进自动模式：自动模式启用时，`Monitor` 允许规则现在会被搁置，因此 Monitor 命令会像 Bash 命令一样接受审查",
+          "hash": "a421e2d83cb1cfc7145ee126f6913e08eaba2290bd31daafa4f83292d1eff163",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.236-improvements-16",
+          "en": "Improved auto mode on Bedrock, Vertex AI, and Foundry, and when telemetry is disabled: the classifier now uses the same defaults as on the Claude API, including severity-scored classification",
+          "zh": "改进在 Bedrock、Vertex AI 和 Foundry 上以及禁用遥测时的自动模式：分类器现在使用与 Claude API 上相同的默认值，包括按严重程度评分的分类",
+          "hash": "5d71eaff59fdd22b7c9f6f5b57ada7c7af3f7274a6b1aa04aab498261ab7aaee",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.236-improvements-17",
+          "en": "Improved auto mode: the git status check can no longer be fooled by a repo's `status.showUntrackedFiles=no` setting into reporting a clean tree",
+          "zh": "改进自动模式：git 状态检查不再会被仓库的 `status.showUntrackedFiles=no` 设置欺骗而报告工作区干净",
+          "hash": "7ec382b8ba132342b099517b3b7346552a04990f630ecbc87233921a6ea686db",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "16 bug fixes",
+      "heading_zh": "16 项修复",
+      "items": [
+        {
+          "id": "2.1.236-fixes-18",
+          "en": "Fixed clipboard copy, background housekeeping, background sessions, and local MCP logs breaking after the directory a session had switched into was removed (since 2.1.229)",
+          "zh": "修复在 session 已切换到的目录被删除后，剪贴板复制、后台维护、后台 session 和本地 MCP 日志失效的问题（自 2.1.229 起）",
+          "hash": "394535db8b96c7b5c34dac26282537c9d38951bcddfb12f585614d96ac679331",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.236-fixes-19",
+          "en": "Fixed the fullscreen renderer failing permanently after a single failed start: it now falls back to the classic renderer instead of exiting on every subsequent launch",
+          "zh": "修复全屏渲染器在单次启动失败后永久失效的问题：现在会回退到经典渲染器，而不是在之后每次启动时退出",
+          "hash": "222bfd7d4a0141477cc5a51c011a17544294a6195e65226245f6d2c059f1dc06",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.236-fixes-20",
+          "en": "Fixed the `/model` picker rendering taller than the terminal: it now shows only as many models as fit the window, with the rest reachable by scrolling",
+          "zh": "修复 `/model` 选择器渲染高度超过终端的问题：现在只显示适合窗口的模型数量，其余模型可通过滚动访问",
+          "hash": "e04a3620a4ef5f0c4da70d082a14d790a9aded9b1cc37ea65d5b760e16d9836e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.236-fixes-21",
+          "en": "Fixed `SendMessage` calls being rejected when a malformed closing tag left the message text inside the summary field",
+          "zh": "修复了格式错误的闭合标签将消息文本留在 summary 字段内时，`SendMessage` 调用被拒绝的问题",
+          "hash": "22e6bd0ffaa9b0dd0faf67fb024d6b3f7ef717280527f140567c3bf4c4a847c0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.236-fixes-22",
+          "en": "Fixed unhandled promise rejections when a subprocess fails to start, for example `powershell.exe` on WSL with Windows interop disabled (regression in 2.1.234)",
+          "zh": "修复了子进程启动失败时出现的未处理 promise 拒绝，例如在禁用 Windows 互操作的 WSL 上启动 `powershell.exe`（2.1.234 引入的回归）",
+          "hash": "41d89905b5be57a246e171aac7f111bccdc27f3a48cb2853f112772d1bb3d26e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.236-fixes-23",
+          "en": "Fixed fullscreen mode sometimes not showing a newly sent message until the next update after the terminal was resized",
+          "zh": "修复了全屏模式下调整终端大小后，新发送的消息有时要等到下一次更新才显示的问题",
+          "hash": "48f558ad58f114864144104c0dc7f670200ec5503d53d64fa5700a5413b2782d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.236-fixes-24",
+          "en": "Fixed a blank band that could remain above the prompt after clearing a multi-line prompt, and panes not repainting after resizing the terminal away and back, in fullscreen mode",
+          "zh": "修复了全屏模式下清除多行 prompt 后 prompt 上方可能残留空白带，以及终端调整大小后再调回时窗格不重绘的问题",
+          "hash": "b854f415c23724a51547ac2993fec2fa371f320472388b09d776fcf0a4da2369",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.236-fixes-25",
+          "en": "Fixed the managed-settings approval prompt sometimes not appearing at startup while still capturing the first keypress as approval",
+          "zh": "修复了托管设置的批准提示有时在启动时不显示，却仍将首次按键捕获为批准的问题",
+          "hash": "85b265802396ba8bfa1f8df2640cd40ec62bb66ca87dd32a7b7b7bd40c641910",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.236-fixes-26",
+          "en": "Fixed terminal tab titles jumping in tmux (iTerm tmux integration): the title is now written only when its text changes instead of animating every 960ms",
+          "zh": "修复了 tmux（iTerm tmux 集成）中终端标签页标题跳动的问题：现在仅在标题文本变化时写入标题，而不再每 960ms 动画一次",
+          "hash": "f638e731f13cf037b5da5227f0ca0976bb3b763969a8c69440e4f1ae06a0c927",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.236-fixes-27",
+          "en": "Fixed an unclear error when the cloud environments list came back empty or malformed",
+          "zh": "修复了云环境列表返回为空或格式错误时错误信息不清晰的问题",
+          "hash": "d00276c27b852b561af65c6d52124f0b809434c15180d4a77f5004d72c3c56ef",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.236-fixes-28",
+          "en": "Fixed the Fable 5 first-time usage-credits prompt auto-selecting the fallback model after 60 seconds with no answer when using Remote Control",
+          "zh": "修复了使用远程控制时，Fable 5 首次使用额度提示在 60 秒无应答后自动选择回退模型的问题",
+          "hash": "c843df03fa000d5c5abc635aef5a204ec975d7534fe0f26e0288179eb42b7be5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.236-fixes-29",
+          "en": "Fixed spinner tips never appearing, with a repeated background error, when the cached guest-pass reward in `~/.claude.json` was malformed",
+          "zh": "修复了 `~/.claude.json` 中缓存的访客通行证奖励格式错误时，加载提示始终不显示并反复出现后台错误的问题",
+          "hash": "a1f71ccc474460f4c11fe64da32903e85284d9600863559dc96bb066bb3d131a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.236-fixes-30",
+          "en": "Fixed skills hot-reload in SDK/VS Code sessions raising an error on every skills change after the session's working directory was deleted (2.1.229+)",
+          "zh": "修复了 SDK/VS Code session 中 skills 热重载在 session 工作目录被删除后，每次 skills 变更都报错的问题（2.1.229+）",
+          "hash": "3e47971e839ee993cc26f939aa89f9f6d92f4d8b75aede84fa06f603d846d65e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.236-fixes-31",
+          "en": "Fixed self-hosted runner sessions released on idle, retire, or startup timeout occasionally resuming on another runner before the post-session hook had finished",
+          "zh": "修复了自托管运行器 session 在空闲、退役或启动超时释放后，偶尔在 session 后置 hook 完成前于另一运行器上恢复的问题",
+          "hash": "8ad0c1bd6c04d1882e9b64921f420b9487c2a9144b1224b39ea7b91a861b7a8d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.236-fixes-32",
+          "en": "Fixed the Clawd mascot's eyes and feet rendering unevenly in iTerm2 at some font sizes",
+          "zh": "修复了 Clawd 吉祥物的眼睛和脚在某些字号下于 iTerm2 中渲染不均的问题",
+          "hash": "017baf0126114cc2f3d0b43ddaeb187386787485df2ba46d42c77f1408957145",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.236-fixes-33",
+          "en": "Fixed occasional runaway session recaps: recap text (automatic and `/recap`) is now capped at 400 characters, cut at a word boundary",
+          "zh": "修复了 session 回顾偶尔失控的问题：回顾文本（自动生成和 `/recap`）现限制为 400 个字符，并在词边界处截断",
+          "hash": "026c8eb81bab7eef9cddb747289d8d5834cde713ff9b559688cda5fd6739b7e4",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 ANTHROPIC_DEFAULT_MODEL 与跨 session 空闲通知，强化沙箱与自动模式，修复多项渲染和 session 问题。",
+    "highlights": [
+      {
+        "title": "新增默认模型环境变量",
+        "category": "新功能",
+        "detail": "可用 ANTHROPIC_DEFAULT_MODEL 指定新 session 启动模型；/model 选择仍会覆盖且重启后保留。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "ANTHROPIC_DEFAULT_MODEL",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.236-added-1"
+        ]
+      },
+      {
+        "title": "跨 session 空闲通知",
+        "category": "新功能",
+        "detail": "SendMessage 新增 notify_when_idle，可让本机另一 session 空闲时发一次通知，无需轮询，支持 macOS 和 Linux。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.236-added-2"
+        ]
+      },
+      {
+        "title": "沙箱通配符拒绝优先",
+        "category": "安全",
+        "detail": "macOS 上 **/.env 等通配符读取拒绝规则在允许区域内优先生效，且无法通过重命名被拒文件绕过。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.236-changed-4"
+        ]
+      },
+      {
+        "title": "拼错命令不再模糊执行",
+        "category": "改进",
+        "detail": "对拼错或当前不可用的斜杠命令按 Enter 会提示错误，而非运行最接近的模糊匹配；前缀和别名仍可用。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.236-changed-9"
+        ]
+      },
+      {
+        "title": "自动模式审查更严格",
+        "category": "改进",
+        "detail": "自动模式下 Monitor 允许规则被搁置，Monitor 命令像 Bash 一样受审查；git 状态检查也不再被仓库设置误导。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.236-improvements-15",
+          "2.1.236-improvements-17"
+        ]
+      },
+      {
+        "title": "修复全屏渲染与目录删除问题",
+        "category": "修复",
+        "detail": "修复全屏渲染器启动失败后永久失效、调整终端大小后消息延迟显示，以及工作目录被删导致复制和后台功能失效。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.236-fixes-18",
+          "2.1.236-fixes-19",
+          "2.1.236-fixes-23"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

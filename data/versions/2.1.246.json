@@ -1,0 +1,552 @@
+{
+  "schema_version": 1,
+  "version": "2.1.246",
+  "date": "2026-08-25",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "e0ab048c562eb435c808905489a55f0e9af591746ca7a91ae876fb9882778916",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:08:33+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.246-added-1",
+          "en": "Added a startup warning for Bash allow rules with a wildcard before the subcommand (e.g. `Bash(git * main)`), since they also match options inserted before the subcommand",
+          "zh": "新增启动警告：当 Bash 允许规则在子命令前使用通配符（例如 `Bash(git * main)`）时给出提示，因为这类规则也会匹配插入在子命令之前的选项",
+          "hash": "bdf8e9e48b6331be163795e14d1bc8d7039c31301c98fccc1da2c0d7d05e5d36",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-added-2",
+          "en": "Added an Auto mode tab to `/permissions` for viewing and editing auto mode classifier rules",
+          "zh": "在 `/permissions` 中新增自动模式标签页，用于查看和编辑自动模式分类器规则",
+          "hash": "79cb17a778e7fcc88fbc97f84629e3762cb940555eca9af1b92617855ef67e27",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-added-3",
+          "en": "Added the turn's completion time to the end-of-turn duration line, e.g. `✻ Sautéed for 23s · done 6:05 PM`",
+          "zh": "在回合结束的耗时行中新增该回合的完成时间，例如 `✻ Sautéed for 23s · done 6:05 PM`",
+          "hash": "c26b916daea7398cf38f5fc0412356d3155e9a7a006fcc655c6c0633ba62b4b3",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.246-changed-4",
+          "en": "Changed `/code-review` so Claude can also start it on its own on Bedrock, Vertex AI, and Foundry, through the Claude apps gateway, and when telemetry or non-essential traffic is disabled",
+          "zh": "变更 `/code-review`：在 Bedrock、Vertex AI 和 Foundry 上、通过 Claude 应用网关，以及禁用遥测或非必要流量时，Claude 也可以自行启动它",
+          "hash": "36b81608c9915ed73b8eb1ddafb8bcd165c886170eba43aaee010e66f8c34441",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-changed-5",
+          "en": "`/goal`: Changed idle sessions to start at most three check-ins on long-running background work per goal; your next message allows three more",
+          "zh": "`/goal`：变更空闲 session 的行为，对每个 goal 的长时运行后台工作最多发起三次检查；你的下一条消息允许再发起三次",
+          "hash": "dcf52be8d7552507b88f32763de1efd50c7f1cfa9091e951782cb574e83bd4bd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-changed-6",
+          "en": "Changed `claude install` and `claude update` to defer a pending managed-settings consent prompt to the next interactive session instead of prompting mid-command",
+          "zh": "变更 `claude install` 和 `claude update`：将待处理的管理设置同意提示推迟到下一次交互式 session，而不是在命令执行中途提示",
+          "hash": "0b19920328c2aa3cffb220f2620c197b39e973a5b6393cbbbe561922da2981fb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-changed-7",
+          "en": "Changed OpenTelemetry plugin events for plugins synced from claude.ai: `plugin_id_hash` now reflects the plugin's real marketplace, and `enabled_via` is `admin-install` for admin-installed plugins",
+          "zh": "变更从 claude.ai 同步的 plugin 的 OpenTelemetry plugin 事件：`plugin_id_hash` 现在反映 plugin 的真实 marketplace，管理员安装的 plugin 的 `enabled_via` 为 `admin-install`",
+          "hash": "e43e09f2f8c86cf75a6875be844a1b5ebe59a098c0aa2aac578dd45456bfd1d6",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "5 improvements",
+      "heading_zh": "5 项改进",
+      "items": [
+        {
+          "id": "2.1.246-improvements-8",
+          "en": "Improved `/cd`: the new directory's project settings, hooks, `.mcp.json` servers (behind the usual approval prompt), skills, and agents now take effect right after the move instead of on `--resume`",
+          "zh": "改进 `/cd`：新目录的项目设置、hooks、`.mcp.json` 服务器（需经过常规批准提示）、skills 和 agents 现在会在切换后立即生效，而不是等到 `--resume` 时",
+          "hash": "bde1cf9786c86bd10d2efe7fa9f8a384b22e7d64c8ca7caac1043445670cd246",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-improvements-9",
+          "en": "Improved Bash tool latency on bash shells by replaying snapshot functions without a base64 subshell per function",
+          "zh": "改进 bash shell 上 Bash 工具的延迟：重放快照函数时不再为每个函数启动 base64 子 shell",
+          "hash": "cb5999e1db298be7ede62ed64c1edf41a9cace0631074afcec016948518c1abb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-improvements-10",
+          "en": "Improved subagent results: a subagent that stops at its `maxTurns` limit now returns its output marked as partial, with a hint to continue it via `SendMessage`, instead of appearing finished",
+          "zh": "改进 subagent 结果：达到 `maxTurns` 限制而停止的 subagent 现在会返回标记为部分完成的输出，并附带通过 `SendMessage` 继续的提示，而不再显示为已完成",
+          "hash": "47790bb03670f8b79107e7896828123d566f1418d51ed35259a182c1570e0cdf",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-improvements-11",
+          "en": "Improved non-interactive sessions (`-p`, SDK, cloud sessions) to automatically continue a response cut off mid-stream by a server error, connection loss, or stall instead of ending with an error",
+          "zh": "改进非交互式 session（`-p`、SDK、云 session）：因服务器错误、连接中断或停滞而在流中途被截断的响应现在会自动继续，而不是以错误结束",
+          "hash": "189f3dafae4b73f9db237ff85a256a0e50c86c21ffcf6423545d4d4083d33162",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-improvements-12",
+          "en": "Improved attribution of usage telemetry to your organization for workload identity federation sessions, events sent while `apiKeyHelper` runs at startup, and after a login token expired while idle",
+          "zh": "改进用量遥测对组织的归属：覆盖工作负载身份联合 session、启动时 `apiKeyHelper` 运行期间发送的事件，以及空闲时登录 token 过期后的情况",
+          "hash": "ddf805916175bcbca2fe26a72cd0f6338a7b2613f94de8560d7d52cecce1e5b8",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "49 bug fixes",
+      "heading_zh": "49 项修复",
+      "items": [
+        {
+          "id": "2.1.246-fixes-13",
+          "en": "Fixed fullscreen mode showing a blank transcript after resizing the terminal and jumping to the bottom until the next keypress",
+          "zh": "修复全屏模式下调整终端大小后显示空白对话记录，以及跳到底部后直到下一次按键才恢复的问题",
+          "hash": "28446d49801e4aa48c90f25093cad5ae22c041ce3167e225f457ed4b0acc6349",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-14",
+          "en": "Fixed a severe transcript slowdown when a diff contained a very long single line (e.g. a base64 string); such lines now render truncated with a marker",
+          "zh": "修复当 diff 包含极长的单行（例如 base64 字符串）时对话记录严重变慢的问题；此类行现在会截断显示并带有标记",
+          "hash": "a3db1f9c1b5669afa102f32d87940956129aa030a67cfec115a541a48ad6e7b4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-15",
+          "en": "Fixed erratic fullscreen scrolling when positioned at an earlier message, including jump-to-bottom getting stuck mid-transcript",
+          "zh": "修复定位到较早消息时全屏滚动异常的问题，包括跳到底部后卡在对话记录中间",
+          "hash": "013ee4d3307d176a3c0a33b78a200e788bc65507ff739380428516ef4cf440a1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-16",
+          "en": "Fixed background sessions failing to open after 45 seconds when Claude Code's starting directory had been deleted, the machine had slept, or the host is slow to start processes",
+          "zh": "修复当 Claude Code 的启动目录已被删除、机器休眠过或主机启动进程缓慢时，后台 session 在 45 秒后无法打开的问题",
+          "hash": "18e0050c3ec9936537d460387da6e50cd905d4130aa67164bdc6aa3773240488",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-17",
+          "en": "Fixed background sessions failing to open with \"Couldn't start the background service … EACCES\" when another Claude Code process was re-installing the npm package at that moment",
+          "zh": "修复当另一个 Claude Code 进程当时正在重新安装 npm 包时，后台 session 无法打开并报错“Couldn't start the background service … EACCES”的问题",
+          "hash": "f07e3f0f49a9fabc06d66f301becc7e94ad7191e93f75c0a44daf4d10303e0b4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-18",
+          "en": "Fixed markdown rendering being disabled for a whole message when its first 500 characters contained no markdown, and for `+`/`N)` lists and setext headings",
+          "zh": "修复当消息的前 500 个字符不含 markdown 时整条消息的 markdown 渲染被禁用的问题，以及 `+`/`N)` 列表和 setext 标题的渲染问题",
+          "hash": "ff32691ad835375aabe3544d83dbd4adfd98f0af53220d5bd5e1ff89b689c8b9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-19",
+          "en": "Fixed MCP tool calls interrupted by an incoming message in headless/remote sessions being reported to the model as \"completed with no output\" instead of an explicit interrupted error",
+          "zh": "修复在无头/远程 session 中，被传入消息中断的 MCP 工具调用被报告给模型为“completed with no output”而不是明确的 interrupted 错误的问题",
+          "hash": "4dfbae761164a84de1205e01015c747e3d0186d8d3dab7acb6dcf7f5925a864b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-20",
+          "en": "Fixed MCP tool arguments being sent as JSON strings when the parameter's schema is empty (`{}`), instead of their real type",
+          "zh": "修复当参数的 schema 为空（`{}`）时，MCP 工具参数被作为 JSON 字符串发送而不是按其真实类型发送的问题",
+          "hash": "7ff1f55e1c39815e02bb18950ab1a8ca338fbc83948414eac0c47ed4d6604e7d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-21",
+          "en": "Fixed a command interrupted mid-run showing as \"Ran 1 shell command\" with no sign it was cut",
+          "zh": "修复了运行中途被中断的命令显示为“Ran 1 shell command”、看不出已被截断的问题",
+          "hash": "e430d79ae618af9e05bb9d46c682d392fd1ed0415bdb21a25c376d5b777e09e3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-22",
+          "en": "Fixed pressing ← or running `/background` during a dynamic workflow restarting its finished subagents; it now asks first and says how many subagents would restart",
+          "zh": "修复了在动态工作流重启期间按 ← 或运行 `/background` 会重启其已完成的 subagents 的问题；现在会先询问，并说明将重启多少个 subagents",
+          "hash": "15038ee9f6c6adb569262a815f3cd9764964fceee638968ff2426493ff01dd89",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-23",
+          "en": "Fixed opening a just-started session in `claude agents` while its worker was still booting (common on Windows) stopping it with \"was stopped while the respawn was in flight\"",
+          "zh": "修复了在 `claude agents` 中打开刚启动的 session 时，若其 worker 仍在启动（Windows 上常见）会以“was stopped while the respawn was in flight”将其停止的问题",
+          "hash": "9e5cb6d95cfffdec8e7c769767fbc062923cf209b49db4f650c14cc6f3a77623",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-24",
+          "en": "Fixed `claude agents` listing a backgrounded named session twice; backgrounding the same conversation again now numbers the new row (e.g. `my-session (2)`)",
+          "zh": "修复了 `claude agents` 将同一个转入后台的命名 session 列出两次的问题；再次将同一对话转入后台时，新行现在会编号（例如 `my-session (2)`）",
+          "hash": "f1a38e9b5267347928d62da0eda5aacd6c9dd59f29d5d92bc650537669433dce",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-25",
+          "en": "Fixed the background retention sweep removing git worktrees under `.claude/worktrees/` that you created yourself when an old background-session record pointed at them",
+          "zh": "修复了后台保留清理在旧的后台 session 记录指向 `.claude/worktrees/` 下你自己创建的 git worktrees 时将其删除的问题",
+          "hash": "1e6bb7e0be300242959103e8f0380055a082e3110be267ee4d8274644b645fed",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-26",
+          "en": "Fixed auto mode tool calls being denied as \"temporarily unavailable\" on very large sessions by scaling the safety-check deadline with prompt size",
+          "zh": "修复了在非常大的 session 中自动模式的工具调用被以“temporarily unavailable”为由拒绝的问题，方法是将安全检查的截止时间按 prompt 大小缩放",
+          "hash": "1fc2922cc7d8753c546a8c110c32fdec776c7bdc2b0c73328082b6f7c778702c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-27",
+          "en": "Fixed the plugin cache creating duplicate SHA-named directories for the same plugin",
+          "zh": "修复了 plugin 缓存为同一 plugin 创建重复的 SHA 命名目录的问题",
+          "hash": "0116b010e471510e06b0e7debe60b0aef2890dbbe6caba3a2f664423a8dc0319",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-28",
+          "en": "Fixed plugin skills whose frontmatter `name` already includes the `<plugin>:` prefix showing it doubled in the slash menu (e.g. `/plugin:plugin:skill`)",
+          "zh": "修复了 frontmatter 中 `name` 已包含 `<plugin>:` 前缀的 plugin skills 在斜杠菜单中显示为双重前缀的问题（例如 `/plugin:plugin:skill`）",
+          "hash": "de56c8c5291db8031c086fdc7a4a87b5c0225de638466e7eb18f1aa202703069",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-29",
+          "en": "Fixed `claude plugin update` failing for an installed plugin given its bare name (only the fully-qualified name worked)",
+          "zh": "修复了 `claude plugin update` 对已安装的 plugin 使用其裸名称时失败的问题（此前只有完全限定名称可用）",
+          "hash": "debe0a1fb1ac2a44415a113c660cd6e817075876ff88233aec3fd2201c38cdbf",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-30",
+          "en": "Fixed plugin installation failing when `plugin.json` was saved with a UTF-8 byte-order mark (BOM)",
+          "zh": "修复了 `plugin.json` 以带 UTF-8 字节顺序标记（BOM）的方式保存时 plugin 安装失败的问题",
+          "hash": "0ac27ce47772eaa143697af4e9933fd55686cbdb8c9094381e184449909e1d48",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-31",
+          "en": "Fixed `/reload-plugins` reporting 0 skills for plugins that define skills under `skills/*/SKILL.md`",
+          "zh": "修复了 `/reload-plugins` 对在 `skills/*/SKILL.md` 下定义 skills 的 plugins 报告 0 个 skills 的问题",
+          "hash": "9746c2100803c83aa40f2b476ba4c8e76fcd310fe9dd3a5522b6544b692f426c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-32",
+          "en": "Fixed hook error messages showing a literal `${CLAUDE_PLUGIN_ROOT}` instead of the resolved plugin path",
+          "zh": "修复了 hook 错误消息显示字面量 `${CLAUDE_PLUGIN_ROOT}` 而非解析后的 plugin 路径的问题",
+          "hash": "fca81a27597b00e16f8ae8da0d8f894a33a51bd4d734af5c808aceba7a019732",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-33",
+          "en": "Fixed `/rename` replacing the theme's prompt border color (including a custom theme's `promptBorder`) with the default cyan; the border now keeps your theme's color unless you pick one with `/color`",
+          "zh": "修复了 `/rename` 将主题的 prompt 边框颜色（包括自定义主题的 `promptBorder`）替换为默认青色的问题；除非你用 `/color` 选择颜色，否则边框现在会保留主题的颜色",
+          "hash": "4daae7486fefe314d59a40b589a93b2bfd2db6baf8cfcb3c76d1f77c5126bec1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-34",
+          "en": "Fixed custom theme diff colors (`diffAdded`/`diffRemoved` and their dimmed variants) being ignored in diffs and the `/theme` preview",
+          "zh": "修复了自定义主题的 diff 颜色（`diffAdded`/`diffRemoved` 及其变暗版本）在 diff 和 `/theme` 预览中被忽略的问题",
+          "hash": "07bd5d27bac05152b888e64c1ac4b2c47f9d1f56962c86d0b3ac9d222a5516f8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-35",
+          "en": "Fixed a `keybindings.json` binding with an unknown action name silently deadening that key; it is now skipped so the default binding keeps working, and a warning is logged under `--debug`",
+          "zh": "修复了 `keybindings.json` 中动作名未知的绑定会静默使该按键失效的问题；现在会跳过该绑定，使默认绑定继续生效，并在 `--debug` 下记录警告",
+          "hash": "af2adece9d4fb9550ff3ad4c8d1b5f297db10d142f4b91e71d33a27a279f6a33",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-36",
+          "en": "Fixed `/stats` activity heatmap showing each day's activity one cell off (Sunday's count under Monday) in timezones east of UTC",
+          "zh": "修复了 `/stats` 活动热力图在 UTC 以东时区中每天的活动偏移一格的问题（周日的计数显示在周一）",
+          "hash": "2318fce22e89035314ad9276b4bdd4338f2bd30196b65c11d504d47bd7cf3c11",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-37",
+          "en": "Fixed `/fork` from an already-forked or backgrounded session starting the new session with an empty conversation",
+          "zh": "修复了从已 fork 或已转入后台的 session 执行 `/fork` 时新 session 以空对话启动的问题",
+          "hash": "f80f39b6ce80c1b72b2f62f22c6644a033616e593ef04becb2661cee67bcdc4b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-38",
+          "en": "Fixed prompts beginning with `/--` (e.g. Lean doc comments) being rejected as an unknown slash command instead of being sent to Claude",
+          "zh": "修复了以 `/--` 开头的 prompt（例如 Lean 文档注释）被当作未知斜杠命令拒绝、而非发送给 Claude 的问题",
+          "hash": "8b3043676f677f34b6d013deea42197f0d72b55bf7f1179d0e26c5b848c42f0a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-39",
+          "en": "Fixed the `@` file picker staying open after the typed text stopped matching a real path",
+          "zh": "修复了输入文本不再匹配真实路径后 `@` 文件选择器仍保持打开的问题",
+          "hash": "97a32d29b8af3c1c50f952daeb6022da2efe8aae5d320788b4c77e01599cb94e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-40",
+          "en": "Fixed the status line's cost and duration resetting to zero after navigating to the agents view and back",
+          "zh": "修复了导航到 agents 视图再返回后状态栏的费用和时长重置为零的问题",
+          "hash": "ba730c6f5ac8d2a963f75c427b9046872c811114f438820c7319cedf10b3ad1d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-41",
+          "en": "Fixed fullscreen mode moving keyboard focus onto the control under the pointer when you clicked the terminal window only to bring it back into focus",
+          "zh": "修复全屏模式下，仅点击终端窗口使其重新获得焦点时，键盘焦点会移到指针下方的控件上的问题",
+          "hash": "c859e9eba782d780bec2fc0d51fee920577a01208675993171ed01712dce69d2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-42",
+          "en": "Fixed path completion failing when the completion token or working directory contained a null byte",
+          "zh": "修复补全 token 或工作目录包含空字节时路径补全失败的问题",
+          "hash": "9302010977dc897499d161caca807eb73f00ba0bd9e5dc1dc2c2588d796e5ae3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-43",
+          "en": "Windows/macOS: Fixed headless sessions not cleaning up stale entries in `~/.claude/sessions` left by sessions that exited uncleanly",
+          "zh": "Windows/macOS：修复无头 session 未清理 `~/.claude/sessions` 中由非正常退出的 session 遗留的过期条目的问题",
+          "hash": "799ad8af27dff0f32fc626aa4548d8b3e7286db13544e15bc429727603107402",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-44",
+          "en": "Fixed the UI stopping with a render error on the first tool call when a third-party Anthropic-compatible endpoint (`ANTHROPIC_BASE_URL`) streams a `tool_use` block without an `id`",
+          "zh": "修复当第三方 Anthropic 兼容端点（`ANTHROPIC_BASE_URL`）流式返回不带 `id` 的 `tool_use` 块时，UI 在首次工具调用时因渲染错误而停止的问题",
+          "hash": "c66a0816a6b827bb67bccf01774b461658ce27f16335aa05dae27948a5012e59",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-45",
+          "en": "Fixed the Write tool reporting \"Out of memory\" or freezing for a long time after overwriting a very large existing file, even though the file had been written",
+          "zh": "修复 Write 工具在覆盖写入一个非常大的现有文件后报告“Out of memory”或长时间卡住的问题，尽管文件已经写入",
+          "hash": "5c985177fb8f08319111c69a07c7ee8b8a0979f33d45a41958aeb1eb1653452e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-46",
+          "en": "Fixed `claude plugin install <name>` exiting silently (or hanging in a terminal) instead of reporting an error when `~/.claude/plugins/known_marketplaces.json` is empty or corrupted",
+          "zh": "修复当 `~/.claude/plugins/known_marketplaces.json` 为空或损坏时，`claude plugin install <name>` 静默退出（或在终端中挂起）而不报错的问题",
+          "hash": "5396377facea0d7008d23c25988d0204560a7334dc77a240729f4b0bccd90384",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-47",
+          "en": "Fixed resumed sessions failing every turn with a 400 when the saved history contains tool blocks the Anthropic API does not accept (typically written by a third-party API proxy)",
+          "zh": "修复当保存的历史记录包含 Anthropic API 不接受的工具块（通常由第三方 API 代理写入）时，恢复的 session 每一轮都因 400 失败的问题",
+          "hash": "aaa7b0a7ec82c464d460455990d8efd0d68e36d2c37532533c038e691a8fc0b1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-48",
+          "en": "Fixed `curl -fsSL https://claude.ai/install.sh | bash` failing with \"Raw mode is not supported\" for some Team/Enterprise users with server-managed settings",
+          "zh": "修复部分使用服务器托管设置的 Team/Enterprise 用户执行 `curl -fsSL https://claude.ai/install.sh | bash` 时因“Raw mode is not supported”而失败的问题",
+          "hash": "e959bdaa305b054cf5184557196dd35dda1ae35330f827da3adce1f0ccab7954",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-49",
+          "en": "Fixed sessions that ended in plan mode resuming outside plan mode in the VS Code extension, and in `claude -p --continue`/`--resume` with a permission prompt tool, when no permission mode was set",
+          "zh": "修复在未设置权限模式时，以 plan 模式结束的 session 在 VS Code 扩展中以及在使用权限提示工具的 `claude -p --continue`/`--resume` 中于 plan 模式之外恢复的问题",
+          "hash": "e9f19a49dc986c56737bc0a6c450a00dd6a4b6f51ad240f99ecffd73895e4895",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-50",
+          "en": "Fixed the `Notification` hook not firing while the sandbox \"Network request outside of sandbox\" permission prompt is waiting",
+          "zh": "修复沙箱“Network request outside of sandbox”权限提示等待期间 `Notification` hook 不触发的问题",
+          "hash": "2356e1bba74cf1dbd9c2ef9ae74edb1eec03f62ef555feba079eb206872299ee",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-51",
+          "en": "Fixed Bash permission checks to always require approval for malformed commands with a dangling `&&` or `||` operator",
+          "zh": "修复 Bash 权限检查对带有悬空 `&&` 或 `||` 运算符的畸形命令始终要求批准的问题",
+          "hash": "864f70c77478fca615692092158e1fa2f691fe5c963f051695013de07a5e55b5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-52",
+          "en": "Fixed `--strict-mcp-config` sessions prompting to approve `.mcp.json` servers they would never load, which left background sessions waiting at startup",
+          "zh": "修复 `--strict-mcp-config` session 提示批准其永远不会加载的 `.mcp.json` 服务器，导致后台 session 在启动时等待的问题",
+          "hash": "465df1e8e3f05260a8b19f2eac795849f8cc02b2876d29b51826ebd4c54c0c90",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-53",
+          "en": "Fixed telemetry and metrics requests to Anthropic carrying the API key configured for a third-party gateway (`ANTHROPIC_BASE_URL`); a credential is now only sent to its own host",
+          "zh": "修复发往 Anthropic 的遥测和指标请求携带为第三方网关（`ANTHROPIC_BASE_URL`）配置的 API key 的问题；现在凭据只会发送到其所属主机",
+          "hash": "15ed34fbcf1a26877ee2f15a83805169c10fe3981940a26cce6f0fbee2ecfafa",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-54",
+          "en": "Fixed a visible API error on the first prompt after idle when `apiKeyHelper` returns short-lived JWTs: an expired cached token is now refreshed before sending, and 401/403 auth errors retry quietly",
+          "zh": "修复当 `apiKeyHelper` 返回短期 JWT 时，空闲后首次 prompt 出现可见 API 错误的问题：现在会在发送前刷新过期的缓存 token，并对 401/403 认证错误静默重试",
+          "hash": "174fc89662cf7e85e0619e8b0cde63ac9bc11a77d40879dcd2e28e11d2a454d9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-55",
+          "en": "Fixed memory growing with session length in the fullscreen and Ctrl+O transcript views: each rendered message row no longer retains a full copy of the transcript-wide tool lookups",
+          "zh": "修复全屏和 Ctrl+O 对话记录视图中内存随 session 长度增长的问题：每个渲染的消息行不再保留整个对话记录范围工具查找结果的完整副本",
+          "hash": "b3d0b9a8b80e657d29e9c000cec68a16488586cdddaef8848aa0b681d5df7707",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-56",
+          "en": "Fixed `/ultrareview` runs and cloud sessions launched at the same time from one repository (e.g. from several worktrees) sometimes starting with another launch's uncommitted changes",
+          "zh": "修复从同一仓库（例如从多个 worktree）同时启动的 `/ultrareview` 运行和云 session 有时会带着另一次启动的未提交变更开始的问题",
+          "hash": "a29f60c3ebaecec11be3bff921dab85acbbaef10e155bbcf38d01ab47a008e2f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-57",
+          "en": "Fixed the task progress count (e.g. `3/5`) shown for background cloud sessions such as `/autofix-pr` occasionally missing a task",
+          "zh": "修复后台云 session（如 `/autofix-pr`）显示的任务进度计数（例如 `3/5`）偶尔漏掉一个任务的问题",
+          "hash": "0bcc44b3720f6f4bbbc53ea092029c15b4efa8fb6a54894377cd418ccad40834",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-58",
+          "en": "Fixed Remote Control sessions keeping their placeholder name in claude.ai and the Claude app until the second prompt; the auto-generated title now appears after the first prompt",
+          "zh": "修复 Remote Control session 在 claude.ai 和 Claude 应用中直到第二次 prompt 前一直保留占位名称的问题；自动生成的标题现在会在第一次 prompt 后出现",
+          "hash": "bde3f72a78f7516e9ac7d704b952d6400a09f16156ae5d2c4063727cae36b4b7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-59",
+          "en": "Fixed MCP tools marked `requiresUserInteraction` still offering \"Yes, and don't ask again\" in their permission prompt; the option wrote an allow rule the tool then ignored",
+          "zh": "修复标记为 `requiresUserInteraction` 的 MCP 工具在其权限提示中仍提供“Yes, and don't ask again”的问题；该选项会写入一条允许规则，而工具随后会忽略它",
+          "hash": "485e9d568496055520121ac948e6738ce103572548ec0c676c352ec2ec0ed9ce",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-60",
+          "en": "Fixed the self-hosted runner ending its live sessions or exiting when a work-poll response is malformed (e.g. an intercepting proxy's HTML page); it now retries the poll",
+          "zh": "修复自托管运行器在工作轮询响应格式错误（例如拦截代理返回的 HTML 页面）时结束其活动 session 或退出的问题；现在会重试轮询",
+          "hash": "52fe760104ad301e07cfdd330f06007c1d467022044c069fd7779d0b6879b637",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.246-fixes-61",
+          "en": "Fixed the command sandbox's filesystem configuration not respecting `--setting-sources`",
+          "zh": "修复命令沙箱的文件系统配置未遵循 `--setting-sources` 的问题",
+          "hash": "c57863f8440fcceef8497d12de146de263250e944d4472166d15c3a482bf4b5c",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增自动模式权限标签页与启动警告，改进 /cd 与后台会话稳定性，修复大量渲染、插件与认证问题。",
+    "highlights": [
+      {
+        "title": "自动模式权限标签页",
+        "category": "新功能",
+        "detail": "/permissions 新增自动模式标签页，可直接查看和编辑自动模式分类器规则，无需手动改配置。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/permissions",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.246-added-2"
+        ]
+      },
+      {
+        "title": "Bash 通配符规则警告",
+        "category": "新功能",
+        "detail": "启动时若 Bash 允许规则在子命令前使用通配符（如 Bash(git * main)），会提示该规则也会匹配插入在子命令前的选项，避免权限范围被意外放大。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.246-added-1"
+        ]
+      },
+      {
+        "title": "/cd 切换后立即生效",
+        "category": "改进",
+        "detail": "切换目录后，新目录的项目设置、hooks、.mcp.json 服务器（仍需批准）、skills 和 agents 立即生效，不再等到 --resume。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/cd",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.246-improvements-8"
+        ]
+      },
+      {
+        "title": "非交互会话自动续传",
+        "category": "改进",
+        "detail": "-p、SDK 和云 session 中因服务器错误、连接中断或停滞而截断的响应会自动继续，不再直接以错误结束。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.246-improvements-11"
+        ]
+      },
+      {
+        "title": "凭据不再发往第三方网关",
+        "category": "安全",
+        "detail": "发往 Anthropic 的遥测和指标请求此前会携带为 ANTHROPIC_BASE_URL 配置的 API key；现在凭据只发送到其所属主机。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "ANTHROPIC_BASE_URL",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.246-fixes-53"
+        ]
+      },
+      {
+        "title": "全屏渲染与内存修复",
+        "category": "修复",
+        "detail": "修复终端缩放后对话记录空白、超长单行 diff 导致严重卡顿、定位旧消息时滚动异常，以及对话记录视图内存随会话增长的问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.246-fixes-13",
+          "2.1.246-fixes-14",
+          "2.1.246-fixes-15",
+          "2.1.246-fixes-55"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

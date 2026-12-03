@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-21",
+  "versions": [
+    "2.1.239"
+  ],
+  "tldr": "新增全屏渲染器与 /claude-api upgrade，修复 Bedrock 流式传输重复计费及大量会话与界面问题。",
+  "highlights": [
+    {
+      "title": "全屏渲染器扩展至更多环境",
+      "category": "新功能",
+      "detail": "Bedrock、Vertex、Foundry 等此前被排除的环境现在也提供一次性全屏渲染器，这些环境中的新安装默认以全屏启动。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.239-added-1"
+      ],
+      "version": "2.1.239"
+    },
+    {
+      "title": "新增 /claude-api upgrade",
+      "category": "新功能",
+      "detail": "可将 Python 项目从 anthropic 0.x 迁移到 1.x，并更新了该 skill 的 Python 1.x 参考文档。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/claude-api upgrade",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.239-added-2"
+      ],
+      "version": "2.1.239"
+    },
+    {
+      "title": "修复 Bedrock 流式传输重复计费",
+      "category": "修复",
+      "detail": "在剥离响应 Content-Type 头的代理后，Bedrock 流式传输会失效，导致每轮以非流式方式重跑，使计费 API 调用量悄然翻倍。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.239-fixes-22"
+      ],
+      "version": "2.1.239"
+    },
+    {
+      "title": "成本估算计入美国推理溢价",
+      "category": "改进",
+      "detail": "/cost、状态栏与 --max-budget-usd 现在包含数据驻留工作区的 1.1× 仅美国推理溢价，预算判断更准确。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/cost",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.239-changed-3"
+      ],
+      "version": "2.1.239"
+    },
+    {
+      "title": "Windows 支持跨 session 消息",
+      "category": "改进",
+      "detail": "Windows 上的 session 现在可通过 SendMessage 互相发消息，并用 ListAgents 找到彼此，与 macOS、Linux 一致。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.239-changed-19"
+      ],
+      "version": "2.1.239"
+    },
+    {
+      "title": "修复 Esc 竞态导致重复执行",
+      "category": "修复",
+      "detail": "有 prompt 排队时按 Esc 可能让下一轮提前结束，使 session 在 Claude 仍在工作时显示空闲，并让后续重提交重复执行操作。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.239-fixes-26"
+      ],
+      "version": "2.1.239"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "b9ea3dec498f0b5e457a40d076533ea15e26d9b837212000debd9c78a61f6eae"
+}

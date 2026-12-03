@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-13",
+  "versions": [
+    "2.1.232",
+    "2.1.231"
+  ],
+  "tldr": "2.1.232 带来 GitLab 支持与密钥脱敏、subagent 分叉默认开启和跨 session @ 提及，但 sandbox.ripgrep 不再受项目设置控制（需迁移配置），并修复多处权限绕过与远程控制问题；2.1.231 修复 MCP OAuth 登录重定向 URI 不匹配。",
+  "highlights": [
+    {
+      "title": "sandbox.ripgrep 不再受项目设置控制",
+      "category": "破坏性变更",
+      "detail": "该设置现在仅从用户、托管和 --settings 设置生效，项目设置无法再覆盖沙箱 ripgrep 二进制；依赖项目级覆盖的配置需迁移。",
+      "action": "将 sandbox.ripgrep 配置从项目设置移至用户或托管设置。",
+      "example": null,
+      "version": "2.1.232",
+      "item_ids": [
+        "2.1.232-changed-27"
+      ]
+    },
+    {
+      "title": "修复多处权限绕过",
+      "category": "安全",
+      "detail": "修复 PowerShell 变量覆盖 $PSDefaultParameterValues、Windows Git Bash 跟随 Cygwin 符号链接、嵌套 git 仓库继承父目录信任等绕过问题。",
+      "action": null,
+      "example": null,
+      "version": "2.1.232",
+      "item_ids": [
+        "2.1.232-fixes-31",
+        "2.1.232-fixes-32",
+        "2.1.232-fixes-33"
+      ]
+    },
+    {
+      "title": "GitLab 支持与密钥脱敏",
+      "category": "新功能",
+      "detail": "plugin marketplace 可直接克隆 gitlab.com 裸仓库 URL；新增 glrt-、gloas- 等 GitLab token 脱敏，glab 配置获得与 gh 相同的沙箱保护。",
+      "action": null,
+      "example": null,
+      "version": "2.1.232",
+      "item_ids": [
+        "2.1.232-added-2",
+        "2.1.232-added-3"
+      ]
+    },
+    {
+      "title": "subagent 分叉默认开启",
+      "category": "改进",
+      "detail": "subagent_type 为 fork 的 subagent 继承完整对话与 prompt 缓存，交互式 session 中非队友 agent 默认后台启动。",
+      "action": null,
+      "example": null,
+      "version": "2.1.232",
+      "item_ids": [
+        "2.1.232-changed-4"
+      ]
+    },
+    {
+      "title": "跨 session 消息与 @ 提及",
+      "category": "新功能",
+      "detail": "prompt 中输入 @ 可按名称提及另一个 Claude session，SendMessage 直接投递；同名 session 会自动生成 name-word-word 变体。",
+      "action": null,
+      "example": null,
+      "version": "2.1.232",
+      "item_ids": [
+        "2.1.232-changed-5",
+        "2.1.232-changed-6",
+        "2.1.232-changed-7"
+      ]
+    },
+    {
+      "title": "修复 MCP OAuth 登录失败",
+      "category": "修复",
+      "detail": "使用预注册 OAuth 客户端的服务器（如 Slack）此前因重定向 URI 不匹配无法完成 MCP OAuth 登录，现已修复。",
+      "action": null,
+      "example": null,
+      "version": "2.1.231",
+      "item_ids": [
+        "2.1.231-other-1"
+      ]
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "23ca242cab715e5ee777090ba8ef967af7df118496492f9aca7d92ae35f776c5"
+}

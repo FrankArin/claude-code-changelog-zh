@@ -1,0 +1,465 @@
+{
+  "schema_version": 1,
+  "version": "2.1.232",
+  "date": "2026-08-13",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "3fb269fb80dff73314ed3ba23ad889d25c831fdf43aa09a39de792400b628fed",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:11:12+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.232-added-1",
+          "en": "Added `/config` rows for \"Dialog expiry\" and \"Messages from your other sessions\" (cross-session inbound accept/hold/refuse)",
+          "zh": "新增 `/config` 中的“对话框过期”和“来自其他 session 的消息”两行（跨 session 入站接受/暂存/拒绝）",
+          "hash": "a330a2eec02f7653f425e707696d5009953abce9e253a61192cf213325a959c1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-added-2",
+          "en": "Added secret redaction for GitLab token families (`glrt-`, `gloas-`, `glptt-`, `glagent-`, `glimt-`, `glsoat-`, `glcbt-`, `glft-`, `glffct-`) and full redaction of routable `glpat-`/`gldt-` tokens; the `glab` CLI config store gets the same sandbox and credential-path protection as `gh`",
+          "zh": "新增对 GitLab token 系列的密钥脱敏（`glrt-`、`gloas-`、`glptt-`、`glagent-`、`glimt-`、`glsoat-`、`glcbt-`、`glft-`、`glffct-`），并对可路由的 `glpat-`/`gldt-` token 完全脱敏；`glab` CLI 配置存储获得与 `gh` 相同的沙箱和凭据路径保护",
+          "hash": "987008759e0f74c37fbe330ffabb83eb1004229b6f6d157f7578a93494dd50c3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-added-3",
+          "en": "Added GitLab support to plugin marketplaces: bare `gitlab.com` repo URLs (including nested subgroups) now clone like `github.com` URLs, and clone auth-failure hints name your actual git host",
+          "zh": "plugin marketplace 新增 GitLab 支持：裸 `gitlab.com` 仓库 URL（包括嵌套子组）现在像 `github.com` URL 一样克隆，克隆认证失败提示会指出你实际的 git 主机",
+          "hash": "b8ccf511a73f2279903e53010c821e20057792d7745c71664214452210fcd13c",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.232-changed-4",
+          "en": "Subagent forking is now on by default: a `subagent_type: \"fork\"` subagent inherits the full conversation and prompt cache, and non-teammate agent spawns in interactive sessions now run in the background by default",
+          "zh": "subagent 分叉现在默认开启：`subagent_type: \"fork\"` 的 subagent 会继承完整对话和 prompt 缓存，交互式 session 中非队友 agent 的启动现在默认在后台运行",
+          "hash": "c15bab5cade61d63f5fc1209a8b64aeb4847d204b557be829cea27338b5727db",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-changed-5",
+          "en": "Type `@` in the prompt to mention another Claude session by name; Claude then uses `SendMessage` to reach that session directly",
+          "zh": "在 prompt 中输入 `@` 可按名称提及另一个 Claude session；随后 Claude 使用 `SendMessage` 直接联系该 session",
+          "hash": "5850131350c9575d38f5874aca7d9db145c264a9d2174e633429db1d4f07c928",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-changed-6",
+          "en": "`SendMessage` now delivers to a bare name that exactly matches one live session, instead of asking to confirm with a ref first",
+          "zh": "`SendMessage` 现在会直接投递到与某个活跃 session 完全匹配的裸名称，而不再要求先用 ref 确认",
+          "hash": "b10e83cc4105da744ac68ee5b6b77bbc2908b0be39ce8893c908755a53246e04",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-changed-7",
+          "en": "Interactive sessions on one machine now keep unique names: starting or renaming a session to a name another live session already uses gives it a `name-word-word` variant and tells you",
+          "zh": "同一台机器上的交互式 session 现在保持名称唯一：启动或重命名 session 时，若名称已被另一个活跃 session 使用，会为其生成 `name-word-word` 变体并告知你",
+          "hash": "6e40f2e8b6c96f7829761965b3e015f11cf3c39e704a9d60a8945e01d88894f4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-changed-8",
+          "en": "Settings: `additionalMarketplaces` and `allowedMarketplaces` are now accepted as friendlier aliases for `extraKnownMarketplaces` and `strictKnownMarketplaces`",
+          "zh": "设置：`additionalMarketplaces` 和 `allowedMarketplaces` 现在作为 `extraKnownMarketplaces` 和 `strictKnownMarketplaces` 的更友好别名被接受",
+          "hash": "a59b09dbb4764fb59bacde8be96eea868d8fad4627c243618d1fa1268a5c1e7b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-changed-9",
+          "en": "Enterprise policy: a url-typed `blockedMarketplaces` entry for a bare repo URL keeps blocking that URL when the CLI classifies it as a git clone",
+          "zh": "企业策略：针对裸仓库 URL 的 url 类型 `blockedMarketplaces` 条目，在 CLI 将其归类为 git 克隆时仍会阻止该 URL",
+          "hash": "620ca757ea065d24ad1b8e9b4fa01dd44c2a60a4f0714fbcc6f59d4ab7328ca0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-changed-10",
+          "en": "Gateway: the `desktop:` overlay now accepts every released Desktop setting (was 11 hand-listed keys), validated at boot against Desktop's own schema; unknown or invalid keys fail boot",
+          "zh": "网关：`desktop:` 覆盖层现在接受所有已发布的 Desktop 设置（此前为 11 个手工列出的键），启动时按 Desktop 自身的 schema 校验；未知或无效的键会导致启动失败",
+          "hash": "66131e02f27cd70391cbc2d3742d6ea3c8f8adbe064d3fb27b87747439a7cff3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-changed-11",
+          "en": "Gateway: empty `managed.policies[].match.groups`/`admin.admin_groups` entries and malformed `email_domain` values (empty, or containing `@`, whitespace, or commas) now fail at boot instead of silently matching no one or granting admin access",
+          "zh": "网关：空的 `managed.policies[].match.groups`/`admin.admin_groups` 条目以及格式错误的 `email_domain` 值（为空，或包含 `@`、空白、逗号）现在会在启动时失败，而不再静默匹配不到任何人或授予管理员访问权限",
+          "hash": "9dfc2548714cb7792546c287ca447e19986a667c44f634532cc50b18dc44e545",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-changed-12",
+          "en": "Fable 5 is offered as an advisor in `/advisor` again for organizations with Fable access, with usage-credits consent set up through `/model fable`",
+          "zh": "对于有 Fable 访问权限的组织，`/advisor` 再次提供 Fable 5 作为顾问，并通过 `/model fable` 设置用量额度同意",
+          "hash": "9312d901eb32b0f9feb098919b14895fd51d60cbdd6b29b5063dc07a94eba04a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-changed-13",
+          "en": "Remote Control: resuming a conversation whose session was deleted from claude.ai or the app now starts a replacement instead of failing with a message about your login (regressed in v2.1.227)",
+          "zh": "远程控制：恢复一个 session 已从 claude.ai 或应用删除的对话时，现在会启动替代 session，而不再因登录相关消息而失败（v2.1.227 中的回归）",
+          "hash": "69f51cd310c218796435c7d3375d97ed0dd61d2ba8e9d364f2667bb7a2e5dc20",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-changed-14",
+          "en": "`/feedback` and `/bug` now open immediately when invoked while Claude is responding, instead of waiting for the turn to finish",
+          "zh": "`/feedback` 和 `/bug` 现在在 Claude 响应期间调用时会立即打开，而不再等待该轮结束",
+          "hash": "8d3bc0a2f776358a4d357f987a39333c94d8a995f37a5663b7d7b13565ba802e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-changed-15",
+          "en": "`/plugin install plugin@marketplace` now refreshes the marketplace first, so newly published plugins install without a manual marketplace update",
+          "zh": "`/plugin install plugin@marketplace` 现在会先刷新 marketplace，因此新发布的 plugin 无需手动更新 marketplace 即可安装",
+          "hash": "f537312749ea3fc8a9cc3bb35e50bd6b41857b9df5636fb86a9e2bb6ec969186",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-changed-16",
+          "en": "`/code-review` at high, xhigh, and max effort now runs in a background agent like the other levels",
+          "zh": "`/code-review` 在 high、xhigh 和 max 强度下现在与其他级别一样在后台 agent 中运行",
+          "hash": "643c5477798fd1988eadb404c1d2a48c2c33ef70fc6727c8990669cba001b554",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-changed-17",
+          "en": "Pasted and clipboard images are read without blocking the event loop",
+          "zh": "粘贴和剪贴板图片的读取不再阻塞事件循环",
+          "hash": "be2abd3ee6e700570f23ce017f4758dd2f11185bff8d3c02ff16f264bb001919",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-changed-18",
+          "en": "Remote Control now keeps reconnecting for about 30 minutes after a network blip and no longer drops after a few blips spread across an hour",
+          "zh": "远程控制现在在网络短暂中断后持续重连约 30 分钟，且不再因一小时内分散的几次短暂中断而断开",
+          "hash": "970714333a02bb8fb82aba827870fa835ee8f898e21f2da42f2a88b15a96847c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-changed-19",
+          "en": "Remote Control: resuming a conversation no longer silently takes Remote Control away from another Claude Code on the same machine that still has it; run `/remote-control` there to move it",
+          "zh": "远程控制：恢复对话时不再静默地从同一台机器上仍持有远程控制的另一个 Claude Code 手中夺走远程控制；请在那里运行 `/remote-control` 来转移",
+          "hash": "dd1824f077bbb36ea91914d93c95ca130543199a6da5d03f6098e4997d2bff28",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-changed-20",
+          "en": "Updated agent panel: completed subagents hide immediately with a `/tasks` footer hint, and the \"↓ N more\" overflow indicator moved left for visibility",
+          "zh": "更新 agent 面板：已完成的 subagent 会立即隐藏，并在 `/tasks` 页脚给出提示；“↓ N more”溢出指示器移至左侧以便可见",
+          "hash": "77628fd0672965ef7b2739ebcddbd4e69056f7157ce8362cda384867ff92fef0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-changed-21",
+          "en": "Remote Control: the terminal now says whether a session was taken over by another device, ended from another app, or deleted, and stops suggesting a reconnect that would undo it",
+          "zh": "远程控制：终端现在会说明 session 是被其他设备接管、从其他应用结束还是被删除，并且不再提示会撤销该操作的重连",
+          "hash": "7a03cfa21f93a319695b1cbb87cf3513b732c647259c50ec0e3d33a5aa37c91d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-changed-22",
+          "en": "Bash input redirections (`< file`) are now permission-checked like their argument spellings on all platforms",
+          "zh": "Bash 输入重定向（`< file`）现在在所有平台上都会像其参数写法一样进行权限检查",
+          "hash": "24f086095a7ad0bf8b26813c6282471681168a93201ee342c6e2b692a6035654",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-changed-23",
+          "en": "Shortened the message shown when resuming a completed background agent",
+          "zh": "缩短了恢复已完成的 background agent 时显示的消息",
+          "hash": "dea3c0561236543cc0f9522dcc29b4fd566f13b0ca2b6369e7a2eae00483b418",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-changed-24",
+          "en": "Cowork sessions no longer inline external @-imports from user-scope memory files",
+          "zh": "Cowork session 不再内联用户级 memory 文件中的外部 @ 导入",
+          "hash": "f4cff92538113ffbd0631c8f93d64f17d50a08fb98efcd1d2ff88a18c27502fc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-changed-25",
+          "en": "Hardened the auto-generated cross-session messaging socket directory on shared `/tmp`: a pre-planted symlink or another user's directory is now refused instead of used",
+          "zh": "加固了共享 `/tmp` 上自动生成的跨 session 消息 socket 目录：预先放置的符号链接或其他用户的目录现在会被拒绝，而不是被使用",
+          "hash": "4297d753061625eb10c40d09d81e19b1433d9a7777952a47f9710b9f9d5f3fd8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-changed-26",
+          "en": "Hardened the Linux filesystem sandbox against a protected-path bypass",
+          "zh": "加固了 Linux 文件系统沙箱，防止受保护路径被绕过",
+          "hash": "205a8267255541e41d799ab368e0ec2a466e1dd3ebfd9a9710f91c794bc5bc9c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-changed-27",
+          "en": "Changed `sandbox.ripgrep` to be honored only from user, managed, and `--settings` settings; project settings can no longer override the sandbox's ripgrep binary",
+          "zh": "变更 `sandbox.ripgrep`，现在仅从用户、托管和 `--settings` 设置中生效；项目设置不能再覆盖沙箱的 ripgrep 二进制文件",
+          "hash": "54555c0a3345d12e7e70570ca6d697605806cbba5029eebe9fc50caea8af8ed3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-changed-28",
+          "en": "Removed the startup tip suggesting you create custom subagents, and the matching nudge in the `/powerup` tour",
+          "zh": "移除了建议创建自定义 subagent 的启动提示，以及 `/powerup` 导览中对应的提醒",
+          "hash": "3befbed86ebf0183b22690721b7c36103c217c6c19bf955fd33d91fe9cfe7a19",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.232-improvements-29",
+          "en": "Improved fullscreen streaming: long sessions stay responsive because the whole conversation is no longer re-normalized on every update",
+          "zh": "改进全屏流式输出：长 session 保持响应，因为不再在每次更新时重新规范化整个对话",
+          "hash": "2d187a7ee40593c0f6113372898a26d3d91dcad335a2ac1bfaf4cb8d002495ad",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-improvements-30",
+          "en": "Improved the managed settings approval dialog: shows endpoint URLs, uses clearer wording for telemetry-only changes, skips routine OpenTelemetry options, and requires approval for server-managed sandbox binary overrides (`sandbox.bwrapPath`, `sandbox.socatPath`, `sandbox.ripgrep`)",
+          "zh": "改进托管设置审批对话框：显示端点 URL，对仅遥测变更使用更清晰的措辞，跳过常规 OpenTelemetry 选项，并要求对服务器托管的沙箱二进制覆盖（`sandbox.bwrapPath`、`sandbox.socatPath`、`sandbox.ripgrep`）进行审批",
+          "hash": "1624b07718e37c5b04c564f3ced39e36c1d82f179a154bf0f13254fc7ab91842",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "19 bug fixes",
+      "heading_zh": "19 项修复",
+      "items": [
+        {
+          "id": "2.1.232-fixes-31",
+          "en": "Fixed a PowerShell permission bypass where variable-writing parameters could silently overwrite `$PSDefaultParameterValues` and redirect later commands' file access",
+          "zh": "修复了一个 PowerShell 权限绕过问题：写入变量的参数可能静默覆盖 `$PSDefaultParameterValues`，并重定向后续命令的文件访问",
+          "hash": "020f0b82c4d624bdf64ea9f7d6a187cd20e0eb8bfb4bd8080211d7ae43da6148",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-fixes-32",
+          "en": "Fixed a Windows permission bypass where Git Bash followed Cygwin-style symlinks that path validation saw as regular files; writes through them now require permission approval",
+          "zh": "修复了一个 Windows 权限绕过问题：Git Bash 会跟随 Cygwin 风格的符号链接，而路径校验将其视为普通文件；现在通过这些链接写入需要权限审批",
+          "hash": "53ab0d699dbd8a4f7cf202d54b2b8d021cc11672f1706ba819ccc51fb66caf91",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-fixes-33",
+          "en": "Fixed nested git repositories inheriting trust from a parent directory; each repository now requires its own trust confirmation",
+          "zh": "修复了嵌套 git 仓库从父目录继承信任的问题；现在每个仓库都需要自己的信任确认",
+          "hash": "eb7c479daa6120cc1c58373639eb68c5c8f20ab6bb4a6a6e243770e79b720660",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-fixes-34",
+          "en": "Fixed MCP connections hanging for the full 30-second connect timeout when a server fails to answer or sends a malformed reply to the protocol-version probe",
+          "zh": "修复了当服务器未响应或对协议版本探测返回格式错误的回复时，MCP 连接会一直挂起直到 30 秒连接超时的问题",
+          "hash": "61d9edcc7dbef61640da78ed022e63f294f6a94ac3d2f7ee1b0f6cc58b065cae",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-fixes-35",
+          "en": "Fixed Remote Control sessions hosted by a bridge inside a cloud session inheriting that session's transcript or credentials",
+          "zh": "修复了由云 session 内 bridge 托管的远程控制 session 继承该 session 的对话记录或凭据的问题",
+          "hash": "8978bd3f2eaa5f2d1febbda638ebeec9dc58c13c36c1794ce9411d0b4d9d263a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-fixes-36",
+          "en": "Fixed Remote Control sessions started from Claude Desktop or an IDE appearing as a new claude.ai session each time the local session was resumed; they now reattach to the existing one",
+          "zh": "修复了从 Claude Desktop 或 IDE 启动的远程控制 session 在每次恢复本地 session 时都显示为新的 claude.ai session 的问题；现在它们会重新附加到现有 session",
+          "hash": "e87621e2685c8a46e13d814173e29f47dd87b47380dce30194c93da98703a3e9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-fixes-37",
+          "en": "Fixed Remote Control sessions appearing unreachable to newly attached clients while idle",
+          "zh": "修复了远程控制 session 在空闲时对新附加的客户端显示为不可达的问题",
+          "hash": "e2bd582f4204bbd1c83844b2710586703d0ff8b6988b6ca789fbbdaa29e7a1f4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-fixes-38",
+          "en": "Fixed Remote Control bridge sessions not restoring conversation history when the session worker restarts",
+          "zh": "修复了远程控制 bridge session 在 session worker 重启时未恢复对话历史的问题",
+          "hash": "82d19d7499cd15d81d18475e3f9996feeaf2b972b857051e11e9d0c6a4606abe",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-fixes-39",
+          "en": "Fixed Cloud gateway `/login` exiting silently or leaving an unresponsive terminal after \"Press Enter to continue\" when managed settings failed to load; the reason is now shown",
+          "zh": "修复了托管设置加载失败时，Cloud gateway `/login` 在“Press Enter to continue”后静默退出或留下无响应终端的问题；现在会显示原因",
+          "hash": "a21eb728a9988201c93fdb2f2f7e2d5ce7f77ddd4402e8a14d5deafcdc3b906f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-fixes-40",
+          "en": "Fixed voice mode on native builds getting stuck on \"listening…\" when the voice service rejected the connection; the rejection is now shown immediately",
+          "zh": "修复了原生构建上的语音模式在语音服务拒绝连接时卡在“listening…”的问题；现在会立即显示拒绝原因",
+          "hash": "74d6105020864899e1e09126f87b06793aa17e330c9b2efd942f1e3f491bedb6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-fixes-41",
+          "en": "Fixed mTLS client certificate rotation requiring a restart; Claude Code now reloads the rotated cert and key automatically on connection errors",
+          "zh": "修复了 mTLS 客户端证书轮换需要重启的问题；Claude Code 现在会在连接出错时自动重新加载轮换后的证书和密钥",
+          "hash": "f9d572d0697dead699635a36ef322996a96afd25bcba066d1b5c1acc4f25596d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-fixes-42",
+          "en": "Fixed malformed AWS or Vertex region values being used to build request URLs; they now fall back to the default region",
+          "zh": "修复了使用格式错误的 AWS 或 Vertex 区域值构建请求 URL 的问题；现在会回退到默认区域",
+          "hash": "474fcf5ac0efee33b716fef93cc993b9cd7b8b6ed227ea931aaf80503329a613",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-fixes-43",
+          "en": "Fixed stream idle timeout errors failing the request instead of recovering on Bedrock, Vertex, and gateway deployments",
+          "zh": "修复了流空闲超时错误导致请求失败的问题；在 Bedrock、Vertex 和网关部署上，现在会恢复而非失败",
+          "hash": "70da73c041dbd071ab3543615059c77f046e43217ab175993219b19a310277d1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-fixes-44",
+          "en": "Fixed content-sized overlays containing truncated text rendering one column too wide, and start-truncated text collapsing to an ellipsis",
+          "zh": "修复了包含截断文本的内容自适应浮层渲染时多出一列宽度的问题，以及起始截断文本塌缩为省略号的问题",
+          "hash": "c90124ef3725fd2f50f7bda3ce9c307436ecf68f4616e00c665416a5c87a5cda",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-fixes-45",
+          "en": "Fixed a stray garbled character where a long shell-command or agent-description preview was cut off mid-emoji",
+          "zh": "修复了较长的 shell 命令或 agent 描述预览在 emoji 中间被截断时出现多余乱码字符的问题",
+          "hash": "a23e34ee8b0c1cfac3cb1eb7ba60814fcbd0a67b6626f2f3a4dff3cd3b4cc781",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-fixes-46",
+          "en": "Fixed a startup race that could silently unregister a plugin marketplace due to concurrent writes to `known_marketplaces.json`",
+          "zh": "修复了因并发写入 `known_marketplaces.json` 导致启动时静默注销 plugin marketplace 的竞态问题",
+          "hash": "416191ab9eda5533aa0ceb99156e9203338668586529d12e79f04adcc0919403",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-fixes-47",
+          "en": "Fixed `/update` and `/tui` refusing to restart while work that survives the relaunch was running",
+          "zh": "修复了 `/update` 和 `/tui` 在仍有可在重启后继续运行的工作时拒绝重启的问题",
+          "hash": "1ef091147fa2468f37498017107aa88c2d0ec62453dccc3e04b25b7226d502bd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-fixes-48",
+          "en": "Fixed usage-limit guidance suggesting unavailable slash commands in SDK and remote sessions",
+          "zh": "修复了用量限制提示在 SDK 和远程 session 中建议使用不可用斜杠命令的问题",
+          "hash": "96becc4f19647a4a2974ca43cceeeb5538cba3574ceea404957806a88dc90da9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.232-fixes-49",
+          "en": "Fixed the consent message for interactive `--advisor fable` launches, which told you to run `/model fable` in an interactive session that had just exited",
+          "zh": "修复了交互式 `--advisor fable` 启动时的同意提示，该提示会要求你在刚刚退出的交互式 session 中运行 `/model fable`",
+          "hash": "fcb5d2a7c4fad19aaf8b0fdba7dcc19a174103f626b2713a4171698e467ee32c",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 GitLab 支持与密钥脱敏，subagent 分叉默认开启，修复多项权限绕过与远程控制问题。",
+    "highlights": [
+      {
+        "title": "GitLab 支持与密钥脱敏",
+        "category": "新功能",
+        "detail": "plugin marketplace 可直接克隆 gitlab.com 裸仓库 URL；新增 glrt-、gloas- 等 GitLab token 脱敏，glab 配置获得与 gh 相同的沙箱保护。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.232-added-2",
+          "2.1.232-added-3"
+        ]
+      },
+      {
+        "title": "subagent 分叉默认开启",
+        "category": "改进",
+        "detail": "subagent_type 为 fork 的 subagent 继承完整对话与 prompt 缓存，交互式 session 中非队友 agent 默认后台启动。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.232-changed-4"
+        ]
+      },
+      {
+        "title": "跨 session 消息与 @ 提及",
+        "category": "新功能",
+        "detail": "prompt 中输入 @ 可按名称提及另一个 Claude session，SendMessage 直接投递；同名 session 会自动生成 name-word-word 变体。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.232-changed-5",
+          "2.1.232-changed-6",
+          "2.1.232-changed-7"
+        ]
+      },
+      {
+        "title": "sandbox.ripgrep 不再受项目设置控制",
+        "category": "破坏性变更",
+        "detail": "该设置现在仅从用户、托管和 --settings 设置生效，项目设置无法再覆盖沙箱 ripgrep 二进制；依赖项目级覆盖的配置需迁移。",
+        "action": "将 sandbox.ripgrep 配置从项目设置移至用户或托管设置。",
+        "example": null,
+        "item_ids": [
+          "2.1.232-changed-27"
+        ]
+      },
+      {
+        "title": "修复多处权限绕过",
+        "category": "安全",
+        "detail": "修复 PowerShell 变量覆盖 $PSDefaultParameterValues、Windows Git Bash 跟随 Cygwin 符号链接、嵌套 git 仓库继承父目录信任等绕过问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.232-fixes-31",
+          "2.1.232-fixes-32",
+          "2.1.232-fixes-33"
+        ]
+      },
+      {
+        "title": "远程控制多项修复",
+        "category": "修复",
+        "detail": "恢复已删除对话时启动替代 session，网络中断后持续重连约 30 分钟，不再静默夺取其他实例的远程控制，并修复空闲时不可达等问题。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/remote-control",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.232-changed-13",
+          "2.1.232-changed-18",
+          "2.1.232-changed-19",
+          "2.1.232-fixes-37"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

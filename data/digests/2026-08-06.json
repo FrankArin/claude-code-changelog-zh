@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-06",
+  "versions": [
+    "2.1.223"
+  ],
+  "tldr": "修复多项权限绕过与沙箱逃逸安全问题，并调整 /code-review 与上下文限制。",
+  "highlights": [
+    {
+      "title": "修复 Bash 权限绕过",
+      "category": "安全",
+      "detail": "精心构造的命令可对权限检查隐藏部分内容，审批对话框也可能被制表符或不可见 Unicode 掩盖，现已修复。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.223-fixes-8",
+        "2.1.223-fixes-9"
+      ],
+      "version": "2.1.223"
+    },
+    {
+      "title": "修复沙箱与权限策略缺口",
+      "category": "安全",
+      "detail": "工作流脚本曾可用动态 import() 逃出沙箱；agent 定义中的 bypassPermissions 曾忽略组织的禁用策略，均已修复。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.223-fixes-10",
+        "2.1.223-fixes-11"
+      ],
+      "version": "2.1.223"
+    },
+    {
+      "title": "/review 改为 /code-review",
+      "category": "改进",
+      "detail": "/review 现为 /code-review 的别名，可审查当前 diff 或指定 PR；不带级别时复用上次级别，ultra 触发云端深度审查。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/review",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.223-changed-6",
+        "2.1.223-changed-7"
+      ],
+      "version": "2.1.223"
+    },
+    {
+      "title": "1M 上下文限制方式变更",
+      "category": "改进",
+      "detail": "CLAUDE_CODE_DISABLE_1M_CONTEXT 现通过自动压缩把所有原生 1M 模型限制到 200K，未压住时启动会警告。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_DISABLE_1M_CONTEXT",
+        "caption": "相关环境变量"
+      },
+      "item_ids": [
+        "2.1.223-changed-4"
+      ],
+      "version": "2.1.223"
+    },
+    {
+      "title": "未知模型窗口强制限制",
+      "category": "改进",
+      "detail": "无法识别的模型 ID 不再超出假定上下文窗口；如需旧行为可设 CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1。",
+      "action": "若依赖未知模型超出假定窗口的旧行为，请设置 CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1",
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT=1",
+        "caption": "恢复未知模型窗口的旧行为"
+      },
+      "item_ids": [
+        "2.1.223-changed-5"
+      ],
+      "version": "2.1.223"
+    },
+    {
+      "title": "marketplace 所有者通配符",
+      "category": "新功能",
+      "detail": "strictKnownMarketplaces 与 blockedMarketplaces 支持 \"owner/*\" 条目，可一次性允许或阻止某 GitHub 组织下全部 marketplace 仓库。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.223-added-1"
+      ],
+      "version": "2.1.223"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "2cb500d19ca601a394ee2fc7b4590eac0ea1b1bb1962b953d670c4761eb834fe"
+}

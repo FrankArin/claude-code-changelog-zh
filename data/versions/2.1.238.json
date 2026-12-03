@@ -1,0 +1,396 @@
+{
+  "schema_version": 1,
+  "version": "2.1.238",
+  "date": "2026-08-20",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "3aa9d02ba87f74589dacc58f33545cc9bb7d09ce12c81b07b5e5396099f4534f",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:09:51+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.238-added-1",
+          "en": "Added a `keybindingFlavor` setting: set it to `\"readline\"` to make Ctrl+W in the prompt delete back to the previous whitespace, as in Bash; the default (`\"classic\"`) is unchanged",
+          "zh": "新增 `keybindingFlavor` 设置：将其设为 `\"readline\"` 后，prompt 中的 Ctrl+W 会像 Bash 中一样删除到上一个空白字符；默认值（`\"classic\"`）保持不变",
+          "hash": "8982959923febad212f9630499df347daa5d528a2f096feb36f5e5d11e187d20",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.238-added-2",
+          "en": "Added `claude self-hosted-runner --defer-shutdown-max-min <minutes>`: on SIGTERM, keep serving attached sessions, park what is left after that many minutes, then exit",
+          "zh": "新增 `claude self-hosted-runner --defer-shutdown-max-min <minutes>`：收到 SIGTERM 后继续为已连接的 session 提供服务，在指定分钟数后停放剩余部分，然后退出",
+          "hash": "a1b19f2f5fb02ba3a582f91badccb3fbef71dfb596bfc35c79a16cc064ca71fa",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.238-added-3",
+          "en": "Added `claude self-hosted-runner --proxy-authorization-command` / `--proxy-authorization-file` for egress proxies that require a freshly issued `Proxy-Authorization` header on every connection",
+          "zh": "新增 `claude self-hosted-runner --proxy-authorization-command` / `--proxy-authorization-file`，用于要求每个连接都携带新签发 `Proxy-Authorization` 头的出口代理",
+          "hash": "8c3a8f509e97473b847c7f945b37539f410aeedf9a0f5ead55a306dd1da4ec5d",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.238-changed-4",
+          "en": "Plugin marketplaces: `headersHelper` on a url marketplace or a catalog entry runs a command that mints HTTP headers (e.g. a short-lived token) for catalog and same-origin archive fetches",
+          "zh": "plugin marketplace：url marketplace 或目录条目上的 `headersHelper` 会运行一条命令，为目录及同源归档的获取生成 HTTP 头（例如短期 token）",
+          "hash": "e0dc8ad5badadae4c594d1fb66487262c8270404759041d43e948792f1aa2f74",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.238-changed-5",
+          "en": "A catalog entry's `headersHelper` runs only when you install or update that plugin, after its command is shown; `claude plugin install/update` ask `[y/N]` (or pass `-y`)",
+          "zh": "目录条目的 `headersHelper` 仅在你安装或更新该 plugin 时运行，且在其命令展示之后；`claude plugin install/update` 会询问 `[y/N]`（或传入 `-y`）",
+          "hash": "6f09f257f1568d7ddc92b22deaaf8bb4ce58ba2415bdb46f29d45c2cda9147fe",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.238-changed-6",
+          "en": "Cross-session messaging: sending to a session on this machine that refuses inbound messages (e.g. `crossSessionInbound: \"refuse\"`) now reports \"refused\" to the sender instead of a silent success",
+          "zh": "跨 session 消息：向本机上拒绝接收入站消息的 session 发送消息（例如 `crossSessionInbound: \"refuse\"`）时，现在会向发送方报告“refused”，而不是静默成功",
+          "hash": "b6db48bd1a1d06505695bf8cf870fddf33c5b40738f70841ec6237e5deb5fd6b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.238-changed-7",
+          "en": "Cross-session messaging: a session whose inbox drops your messages (rate limit or full queue) now tells your session, instead of the messages vanishing silently",
+          "zh": "跨 session 消息：收件箱丢弃你的消息的 session（因速率限制或队列已满）现在会通知你的 session，而不是让消息静默消失",
+          "hash": "df979e9f77482d1803a497cbe496873347e794d8b02aa3ae3a0ec029a01636c7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.238-changed-8",
+          "en": "Updated the bundled `claude-api` skill for the Managed Agents Aug 19 release: web search/fetch domain settings and memory stores on self-hosted sandboxes",
+          "zh": "更新了内置的 `claude-api` skill，以适配 Managed Agents 8 月 19 日发布：自托管沙箱上的网页搜索/抓取域名设置和记忆存储",
+          "hash": "909fc73a8ec46f800d57d561224f2593ce513c378202574e9796f8f3bc43982e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.238-changed-9",
+          "en": "Changed Ctrl+L and Cmd+K in fullscreen to always just repaint — the double-press `/clear` shortcut was removed, and 1-row nvim terminals no longer trigger automatic `/clear` loops",
+          "zh": "变更全屏模式下 Ctrl+L 和 Cmd+K 的行为，现在始终只重绘——双击触发 `/clear` 的快捷方式已移除，1 行的 nvim 终端也不再触发自动 `/clear` 循环",
+          "hash": "252b54ceeebe1e6881e806db093f4526db389a63e62e3902f7daee541301437a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.238-changed-10",
+          "en": "Changed `claude mcp list` and `claude mcp get` to show disabled servers as `⊘ Disabled` instead of connecting to them for a health check",
+          "zh": "变更 `claude mcp list` 和 `claude mcp get`，将已禁用的服务器显示为 `⊘ Disabled`，而不再连接它们做健康检查",
+          "hash": "4d14b032e055d76eb06666226dd829befd11ff68dc018c272e5674617497ec0a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.238-changed-11",
+          "en": "MCP `headersHelper` in a project `.mcp.json`, and inline MCP servers in project or `--add-dir` agent files, now require that folder's trust dialog to have been accepted (also under `claude -p`)",
+          "zh": "项目 `.mcp.json` 中的 MCP `headersHelper`，以及项目或 `--add-dir` agent 文件中的内联 MCP 服务器，现在要求该文件夹的信任对话框已被接受（在 `claude -p` 下同样如此）",
+          "hash": "74d85a7351fd73e945a514bcf5f1e6c6f135f81aa53dc432a21847928bb9b9de",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.238-changed-12",
+          "en": "MCP `headersHelper` from a project `.mcp.json`, plugin, or agent file runs without inherited credential env vars; user, managed and claude.ai-scope helpers now run from the Claude config dir",
+          "zh": "来自项目 `.mcp.json`、plugin 或 agent 文件的 MCP `headersHelper` 运行时不再继承凭据环境变量；用户、托管和 claude.ai 作用域的 helper 现在从 Claude 配置目录运行",
+          "hash": "73febb41da78f1c3d4070d1eb63929dede32521fdede5282acabf8a29ce6ebed",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.238-improvements-13",
+          "en": "Improved startup: bare `claude` starts sooner on macOS",
+          "zh": "改进启动：在 macOS 上直接运行 `claude` 启动更快",
+          "hash": "917c8f020bd5bc3b8f839cc386f73217f2a83476bfc7926445ce5a6ef9ce97fa",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.238-improvements-14",
+          "en": "Improved Bash tool permission checking for zsh-specific syntax in shell conditionals",
+          "zh": "改进 Bash 工具对 shell 条件语句中 zsh 特有语法的权限检查",
+          "hash": "e6d47ea9c76718e1811f37b40867f02ca444eead8f05d27afd8e745c11ec740f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.238-improvements-15",
+          "en": "Improved Remote Control connection resilience: brief HTTP 403 refusals from a network edge, VPN, or proxy are now tolerated for up to 3 minutes, with the refusing party named when a block persists",
+          "zh": "改进 Remote Control 连接韧性：来自网络边缘、VPN 或代理的短暂 HTTP 403 拒绝现在最多可容忍 3 分钟；若封锁持续，会指明拒绝方",
+          "hash": "e53b336d3efd7bb79b5624bea19fa8e3fe1a6b0256f40f31d68377f43191af76",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.238-improvements-16",
+          "en": "Improved startup responsiveness: the automatic update check now runs about 10 seconds after launch instead of competing with startup for CPU",
+          "zh": "改进启动响应速度：自动更新检查现在在启动约 10 秒后运行，不再与启动争抢 CPU",
+          "hash": "7b54ebfbc159b2c0afcacdd5e1712033af330b27863fb9a0d78b548e119eff86",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "23 bug fixes",
+      "heading_zh": "23 项修复",
+      "items": [
+        {
+          "id": "2.1.238-fixes-17",
+          "en": "Fixed unbounded memory growth in long interactive sessions: subagent tool results are now released once they leave the recent display window",
+          "zh": "修复长时间交互式 session 中内存无界增长的问题：subagent 工具结果一旦离开近期显示窗口即被释放",
+          "hash": "d6c1b0a473b32cd4bfbf1d34660c961e7a552b20b5bb29b0ac928e9d1101335b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.238-fixes-18",
+          "en": "Fixed custom, project, and plugin output styles drifting back to the default voice mid-session",
+          "zh": "修复自定义、项目和 plugin 输出样式在 session 中途回退到默认语气的问题",
+          "hash": "0f3746e6a1a4bc5623cf6407d9563546672df58caa8e4514394bad44623bdb98",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.238-fixes-19",
+          "en": "Fixed `CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION=true` not keeping prompt suggestions on when your account is near, but not over, its usage limit",
+          "zh": "修复 `CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION=true` 在账户接近但未超过用量限制时无法保持 prompt 建议开启的问题",
+          "hash": "87adb0b67ee6c486a3752c8fedb6da140dcb8ec438e84500624b8ea7d6df6e1f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.238-fixes-20",
+          "en": "Fixed worktree-isolation Bash refusals telling you to remove a redirect when the command had none",
+          "zh": "修复 worktree 隔离下 Bash 拒绝执行时，在命令本无重定向的情况下却提示移除重定向的问题",
+          "hash": "6f28fd320a13aeb33316e84be8bd532780e992665af56087fd2e0404ff21a687",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.238-fixes-21",
+          "en": "Fixed self-hosted runners occasionally being removed by the server after a single slow or lost poll request, handing their healthy session to another runner",
+          "zh": "修复自托管运行器偶尔因单次轮询请求缓慢或丢失而被服务器移除，并将其健康的 session 交给另一个运行器的问题",
+          "hash": "b84cc13c0a2ff58b58136b1f05515b2cb9823764663511812aca427f154b0109",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.238-fixes-22",
+          "en": "Fixed MCP elicitation dialogs showing nothing for URLs longer than 4,096 characters, and permission prompts dropping the \"don't ask again\" option when the project path didn't fit the terminal width",
+          "zh": "修复 MCP 引导对话框对超过 4,096 个字符的 URL 不显示任何内容，以及项目路径超出终端宽度时权限提示丢失“不再询问”选项的问题",
+          "hash": "06ede1e657edd93fc328551f56561ceb10b173f04ae6c65caf0a1868a4eaa9c1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.238-fixes-23",
+          "en": "Fixed leftover `/tmp/claude-*-cwd` files when a Bash command is killed, times out, or is interrupted",
+          "zh": "修复 Bash 命令被终止、超时或中断时残留 `/tmp/claude-*-cwd` 文件的问题",
+          "hash": "85cb749548d4b7cec63a164c3bf8da45d3d29680d27b17a4612e4fab9d76df00",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.238-fixes-24",
+          "en": "Fixed held Backspace being ignored on terminals that send Ctrl+H for Backspace when keystrokes arrive in large bursts (slow SSH/mosh links)",
+          "zh": "修复在按键大批量到达时（缓慢的 SSH/mosh 连接），对以 Ctrl+H 表示退格键的终端上长按退格键被忽略的问题",
+          "hash": "9a2bb82511418510419c6847e4c768e874421e720f5f1e2cc2577c19b2fc1a7c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.238-fixes-25",
+          "en": "Fixed text-wrapping in permission prompt diffs: lines containing wide multi-code-point characters (such as emoji) or tabs are no longer clipped",
+          "zh": "修复权限提示 diff 中的文本换行：包含宽多码点字符（如 emoji）或制表符的行不再被截断",
+          "hash": "23fad2366c4754abdf0be234adab08b1f20eb6c2b41d71494cd16248274cb2e9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.238-fixes-26",
+          "en": "Fixed killing a suspended (Ctrl+Z) session sometimes leaving the terminal in bracketed-paste mode with the cursor hidden",
+          "zh": "修复终止已挂起（Ctrl+Z）的 session 时，终端有时停留在括号粘贴模式且光标隐藏的问题",
+          "hash": "732ac19124cdc2182e09a81aa935b47d6924511708420680b3a9ee51fa6c7ef0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.238-fixes-27",
+          "en": "Fixed stdio MCP servers receiving a `server/discover` request before `initialize`, forcing lazy servers to start their backend on every session open",
+          "zh": "修复 stdio MCP 服务器在 `initialize` 之前收到 `server/discover` 请求，导致惰性服务器在每次打开 session 时都启动后端的问题",
+          "hash": "6ca27364f5db60a4469476f8d35fd8fb2f6db26b404fba709410631bd001dafa",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.238-fixes-28",
+          "en": "Fixed a proxy's refusal of a connection being reported as a generic network error instead of naming the proxy",
+          "zh": "修复代理拒绝连接时被报告为通用网络错误、而未指明代理的问题",
+          "hash": "da3d2141d12e8b23ccc3bbf49fedcd3b0e80388de211cb52ea7f7d9355b38caa",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.238-fixes-29",
+          "en": "Fixed the `/model` and `/effort` cache-miss warning appearing when the prompt cache had already expired",
+          "zh": "修复在 prompt 缓存已过期时仍出现 `/model` 和 `/effort` 缓存未命中警告的问题",
+          "hash": "eaf76824652e257cfaaee81bdf83310730f275d818accccfc3a4ebb751622901",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.238-fixes-30",
+          "en": "Fixed per-task Stop from the Remote Control tasks panel doing nothing on CLI-hosted sessions",
+          "zh": "修复在 CLI 托管的 session 中，从远程控制任务面板按任务执行 Stop 无效果的问题",
+          "hash": "9644df6fbbc519768f441e5a395a02475c4da9002c9a0f0e1d9dfda4a3234bdb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.238-fixes-31",
+          "en": "Fixed remote sessions exiting when a client delivered a user message without a valid role",
+          "zh": "修复客户端投递的用户消息缺少有效 role 时远程 session 退出的问题",
+          "hash": "fdc22eb395d80a95c6e76aea817c4f9f00d684c7260d0780e61a55c15c70f68e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.238-fixes-32",
+          "en": "Fixed Remote Control sessions started by `claude remote-control` inheriting session-scoped environment variables from the launching shell",
+          "zh": "修复由 `claude remote-control` 启动的远程控制 session 继承启动 shell 中 session 级环境变量的问题",
+          "hash": "2fcf231f755fa70327287435ed784cd5f14af7973203726c900c44653241edb7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.238-fixes-33",
+          "en": "Fixed a Remote Control session whose process crashed staying unavailable until `claude remote-control` was restarted; it can now be reused when you next message it",
+          "zh": "修复进程崩溃的远程控制 session 在重启 `claude remote-control` 之前一直不可用的问题；现在下次向其发送消息时即可复用",
+          "hash": "15291f8f8ad3276799a02e94d7919d39d870a71406e97bf2a24b92880d65db98",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.238-fixes-34",
+          "en": "Fixed Remote Control messages sent from the web or Desktop while Claude is mid-turn disappearing from the transcript after the turn finishes",
+          "zh": "修复 Claude 处理中时从网页版或 Claude Desktop 发送的远程控制消息在回合结束后从对话记录中消失的问题",
+          "hash": "1c35d92d8747f45c367ded53202ba17dff9e12cee3ccee342b25767c8921b58b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.238-fixes-35",
+          "en": "Fixed Remote Control model picks made on a phone or web not updating the model shown in the terminal",
+          "zh": "修复在手机或网页版上选择的远程控制模型未更新终端中显示的模型的问题",
+          "hash": "650c5bac726772908082282ef9181b775ef977fd4b4bc9858466bce6a8f592ca",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.238-fixes-36",
+          "en": "Fixed Remote Control disconnecting with \"login expired\" when a brief network hiccup delays renewing your sign-in; it now retries and stays connected",
+          "zh": "修复短暂网络波动延迟续期登录时远程控制以“login expired”断开连接的问题；现在会重试并保持连接",
+          "hash": "3414893ad3de278fda9eee3a92e4a14f38fef18fd5a665421358a5a34325e28c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.238-fixes-37",
+          "en": "Fixed Remote Control reporting a failed reconnect on sign-out; signing out now ends the session with a clear message",
+          "zh": "修复退出登录时远程控制报告重连失败的问题；现在退出登录会以明确提示结束 session",
+          "hash": "3dba3004c4f6425579858a3ea27238883c84df2d2f77d7132d9af2e948e29382",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.238-fixes-38",
+          "en": "Fixed `ListAgents`/`SendMessage` reporting \"Remote Control is not connected\" in sessions run by `claude remote-control` (server mode) or Desktop/IDE hosts; they now list and reach Remote Control peers",
+          "zh": "修复在由 `claude remote-control`（服务器模式）或 Claude Desktop/IDE 宿主运行的 session 中，`ListAgents`/`SendMessage` 报告“Remote Control is not connected”的问题；现在它们可以列出并访问远程控制对端",
+          "hash": "e938a35b32562108bfc9d6ca0961c6ccf851f26f7b30fc2180b997c2a3f6698f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.238-fixes-39",
+          "en": "Fixed `ListAgents` and `SendMessage` exposing the idle worker that the agent view pre-warms for your next background session; it now appears only once a task claims it",
+          "zh": "修复 `ListAgents` 和 `SendMessage` 暴露 agent 视图为你的下一个后台 session 预热的空闲 worker 的问题；现在只有任务认领后才会出现",
+          "hash": "13f1ff7b8809212e23a237a24bfb156b538c6e6f596cf33618a094115c4cfc5b",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 keybindingFlavor 与自托管运行器选项，修复内存增长、远程控制及 MCP 多项问题。",
+    "highlights": [
+      {
+        "title": "新增 keybindingFlavor 设置",
+        "category": "新功能",
+        "detail": "设为 \"readline\" 后，prompt 中 Ctrl+W 按 Bash 习惯删除到上一个空白字符；默认 \"classic\" 行为不变。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.238-added-1"
+        ]
+      },
+      {
+        "title": "自托管运行器新增选项",
+        "category": "新功能",
+        "detail": "支持 SIGTERM 后延迟停放并退出，以及为出口代理按连接签发 Proxy-Authorization 头。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude self-hosted-runner --defer-shutdown-max-min <minutes>",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.238-added-2",
+          "2.1.238-added-3"
+        ]
+      },
+      {
+        "title": "MCP headersHelper 需信任",
+        "category": "破坏性变更",
+        "detail": "项目 .mcp.json 及 agent 文件中的 MCP headersHelper 和内联服务器，现在必须先接受该文件夹的信任对话框，claude -p 下同样如此。",
+        "action": "在项目目录中接受信任对话框后再使用这些 MCP 配置。",
+        "example": {
+          "lang": "bash",
+          "code": "claude -p",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.238-changed-11"
+        ]
+      },
+      {
+        "title": "headersHelper 不再继承凭据",
+        "category": "破坏性变更",
+        "detail": "来自项目 .mcp.json、plugin 或 agent 文件的 headersHelper 运行时不再继承凭据环境变量；用户、托管和 claude.ai 作用域的 helper 改从 Claude 配置目录运行。",
+        "action": "若 helper 依赖凭据环境变量，请改为显式读取或调整其运行方式。",
+        "example": null,
+        "item_ids": [
+          "2.1.238-changed-12"
+        ]
+      },
+      {
+        "title": "Ctrl+L/Cmd+K 仅重绘",
+        "category": "改进",
+        "detail": "全屏模式下始终只重绘，移除双击触发 /clear 的快捷方式，避免 1 行 nvim 终端触发自动 /clear 循环。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/clear",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.238-changed-9"
+        ]
+      },
+      {
+        "title": "修复内存无界增长",
+        "category": "修复",
+        "detail": "长时间交互式 session 中，subagent 工具结果离开近期显示窗口后即被释放，避免内存持续上涨。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.238-fixes-17"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

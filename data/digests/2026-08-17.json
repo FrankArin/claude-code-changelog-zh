@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-17",
+  "versions": [
+    "2.1.234"
+  ],
+  "tldr": "新增 GitLab MR 徽标与选择清除键位，加固 Windows 路径安全，修复大量会话与权限问题。",
+  "highlights": [
+    {
+      "title": "加固 Windows 路径安全",
+      "category": "安全",
+      "detail": "远程文件读取、会话恢复、CLAUDE.md 引入、工作流脚本和文件上传现在拒绝 Windows NT 命名空间路径，堵住 NTLM 凭据泄露途径。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.234-changed-6"
+      ],
+      "version": "2.1.234"
+    },
+    {
+      "title": "新增 GitLab MR 徽标",
+      "category": "新功能",
+      "detail": "远程仓库为 GitLab 且已认证 glab CLI 时，页脚和状态栏显示 MR !N 及草稿、待处理、通过状态。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.234-added-3"
+      ],
+      "version": "2.1.234"
+    },
+    {
+      "title": "用量限制后自动续跑",
+      "category": "改进",
+      "detail": "claude.ai 用量限制重置后会自动继续会话，可在 /config 中关闭“Continue automatically at usage limit”。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/config",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.234-changed-4"
+      ],
+      "version": "2.1.234"
+    },
+    {
+      "title": "移除队友模型设置",
+      "category": "破坏性变更",
+      "detail": "/config 中的“Default teammate model”已移除；agent-team 队友改用队长模型，除非启动时指定模型。",
+      "action": "如需为队友指定模型，请在启动时通过模型参数设置。",
+      "example": {
+        "lang": "bash",
+        "code": "/config",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.234-changed-20"
+      ],
+      "version": "2.1.234"
+    },
+    {
+      "title": "修复重启丢失权限配置",
+      "category": "修复",
+      "detail": "接受全屏渲染器提示后重启会话不再丢失权限模式、工具允许/拒绝规则、模型或 effort 标志；/tui 也不再丢弃 --allowed-tools 规则。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/tui",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.234-fixes-42",
+        "2.1.234-fixes-43"
+      ],
+      "version": "2.1.234"
+    },
+    {
+      "title": "降低 claude-api skill 开销",
+      "category": "改进",
+      "detail": "通过按需加载参考文档，内置 claude-api skill 的上下文开销从约 200k+ tokens 降至约 25k。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.234-changed-12"
+      ],
+      "version": "2.1.234"
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "e43b228f70099ce30c9d1a87c599f931157ad8d20ae8f812ebd3f72105a72dbd"
+}

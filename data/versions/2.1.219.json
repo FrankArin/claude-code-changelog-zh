@@ -1,0 +1,291 @@
+{
+  "schema_version": 1,
+  "version": "2.1.219",
+  "date": "2026-07-24",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "33d41da230ee11a9a5f78add0803a6907a181fe331da747bd7ac911b4e06b238",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:12:55+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.219-added-1",
+          "en": "Added Claude Opus 5 (`claude-opus-5`), now the default Opus model — 1M context, fast mode at $10/$50 per Mtok",
+          "zh": "新增 Claude Opus 5（`claude-opus-5`），现为默认 Opus 模型——1M 上下文，快速模式价格为每百万 token $10/$50",
+          "hash": "bb304bb43037c63224fd301691b105c824f9ab3c06186921e324847e6350092c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.219-added-2",
+          "en": "Added `sandbox.network.strictAllowlist` setting to deny non-allowlisted hosts for sandboxed commands without prompting",
+          "zh": "新增 `sandbox.network.strictAllowlist` 设置，对沙箱命令直接拒绝不在允许列表中的主机，不再弹出提示",
+          "hash": "3110d4631f1b9a6b208517c36521eb3b71909655e2227bd57de7ce53f2264afe",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.219-added-3",
+          "en": "Added `DirectoryAdded` hook that fires after `/add-dir` or the SDK `register_repo_root` control request registers a new working directory mid-session",
+          "zh": "新增 `DirectoryAdded` hook，在 `/add-dir` 或 SDK 的 `register_repo_root` 控制请求于 session 中途注册新工作目录后触发",
+          "hash": "da0ea8d51565b8bbb4c2b8b455bf496426f7a28d61599178b07c82b7711605d3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.219-added-4",
+          "en": "Added `mcp_server_errors` to the headless stream-json init event, listing `--mcp-config` entries skipped by config validation; terminal runs print a startup warning",
+          "zh": "在无头 stream-json 初始化事件中新增 `mcp_server_errors`，列出因配置校验被跳过的 `--mcp-config` 条目；终端运行时会在启动时打印警告",
+          "hash": "8ebf42b7ff17c043d7e6fc66486ab6d10be7d983bc23217b99efefde80a24489",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.219-added-5",
+          "en": "Added the `workflowSizeGuideline` settings key so the advisory Dynamic workflow size guideline can be set from any settings file; the `/config` row is hidden while one does",
+          "zh": "新增 `workflowSizeGuideline` 设置键，可从任意设置文件设置建议性的 Dynamic workflow 规模指引；设置后 `/config` 中对应行会隐藏",
+          "hash": "ef211b35e373f51b0b898fde87548f2c80082cd120bb89327ddf8c465dc0cf46",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.219-added-6",
+          "en": "Added nested subagent forwarding in stream-json: subagents spawned at depth-2+ now appear when `--forward-subagent-text` is set, keyed by their spawning Agent `tool_use` id",
+          "zh": "在 stream-json 中新增嵌套 subagent 转发：设置 `--forward-subagent-text` 后，深度 2 及以上生成的 subagent 也会出现，并以生成它们的 Agent `tool_use` id 作为键",
+          "hash": "42e316fc906fe233df7c1c3aa21f9024bfd0ef4d8591be3665a81f99cfa689bc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.219-added-7",
+          "en": "Added HTTP status and error text to `claude mcp list` and `/mcp` when a server fails to connect, and a warning for MCP config values with hidden leading or trailing whitespace",
+          "zh": "当服务器连接失败时，`claude mcp list` 和 `/mcp` 现在会显示 HTTP 状态码和错误文本；对 MCP 配置值中隐藏的前导或尾随空白给出警告",
+          "hash": "e3936b6aa5e5743ede8d4da8eb394e996201ada31bbf065c73b8c8d0aff49b1b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.219-added-8",
+          "en": "Added the current default workflow size to the running-workflow status line, with a pointer to `/config` for changing it",
+          "zh": "在运行中 workflow 的状态栏中新增当前默认 workflow 规模，并提示可在 `/config` 中修改",
+          "hash": "605c3d7ec9b62d63fa9385720aeadd449c471ff000925c75ff8efaeb3d34b368",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.219-changed-9",
+          "en": "Changed dynamic workflows to default to a medium size guideline (aim for fewer than 15 agents); pick another size or unrestricted with Dynamic workflow size in `/config`",
+          "zh": "Dynamic workflow 默认改为中等规模指引（目标为少于 15 个 agent）；可在 `/config` 的 Dynamic workflow size 中选择其他规模或不限制",
+          "hash": "37ad331918a60cd19658cc6639a87831dcc1078f890c5ce6e62038808462bcb0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.219-changed-10",
+          "en": "Changed managed MCP allowlist/denylist `${VAR}` entries to resolve from the startup environment and managed-settings env instead of settings-file env",
+          "zh": "受管 MCP 允许列表/拒绝列表中的 `${VAR}` 条目改为从启动环境和受管设置环境解析，不再从设置文件环境解析",
+          "hash": "cd768841b3edaa5f76e8cd87514bcacf59ca2014159a2bd20dfa42e280119ff3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.219-changed-11",
+          "en": "Changed the `/model` picker to highlight only the newest model's name, so the highlight marks the new release rather than an arbitrary subset of the list",
+          "zh": "将 `/model` 选择器改为仅高亮最新模型的名称，使高亮标记新发布的模型，而不是列表中任意一部分",
+          "hash": "5a04c0cedc2b26cc755de4e3c912ed40e3aec9123ac3fc35d5b21839b6249678",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.219-changed-12",
+          "en": "Removed Opus 4.7 from fast mode; `/fast` now applies to Opus 5 and Opus 4.8",
+          "zh": "从快速模式中移除 Opus 4.7；`/fast` 现在适用于 Opus 5 和 Opus 4.8",
+          "hash": "99acbc22a9a031e037761b8338d1748713280c77bb5badd7baa9a5dd3a9f034c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.219-changed-13",
+          "en": "Updated the claude-api skill to default to Claude Opus 5, with a migration path from Opus 4.8",
+          "zh": "更新 claude-api skill，默认使用 Claude Opus 5，并提供从 Opus 4.8 迁移的路径",
+          "hash": "6777b647cb2704e614170830b1f58779da941b8ee44d894fa19bcd98a179f35b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.219-changed-14",
+          "en": "Subagents can now spawn nested subagents up to depth 3 by default (was 1); set CLAUDE\\_CODE\\_MAX\\_SUBAGENT\\_SPAWN\\_DEPTH=1 to disable nesting",
+          "zh": "subagent 现在默认可生成嵌套 subagent，最大深度为 3（原为 1）；设置 CLAUDE\\_CODE\\_MAX\\_SUBAGENT\\_SPAWN\\_DEPTH=1 可禁用嵌套",
+          "hash": "48e114b4c029d551ae67dc3fa6f0b37a691b8e77d78306c804810c8825a3f3bc",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.219-improvements-15",
+          "en": "Improved the \"Remote Control is only available via api.anthropic.com\" error to name the specific setting that caused it",
+          "zh": "改进“Remote Control is only available via api.anthropic.com”错误，指明导致该错误的具体设置",
+          "hash": "f212ebd759ac5e8ed28b2b65bb395200b1eaa742b94abae0d22928cf63b4f9ef",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.219-improvements-16",
+          "en": "Improved `claude --teleport` to show which repo your current checkout points at when it doesn't match the session's repo",
+          "zh": "改进 `claude --teleport`：当前检出目录指向的仓库与 session 的仓库不一致时，显示当前指向的仓库",
+          "hash": "6bc3038946710a52046fb58d376a04d5ec68cc3e3e418dcea94a2abd17739f0a",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "8 bug fixes",
+      "heading_zh": "8 项修复",
+      "items": [
+        {
+          "id": "2.1.219-fixes-17",
+          "en": "Fixed `claude -p` text output dropping the answer already produced when a turn dies on a mid-stream API error",
+          "zh": "修复 `claude -p` 文本输出在轮次因流中途 API 错误中断时丢弃已生成答案的问题",
+          "hash": "da1ce28196e53887e39a02504537455a854bf0c2e5aa57e5083bbed88335edaf",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.219-fixes-18",
+          "en": "Fixed the Fable model row showing \"Requires usage credits\" for plans that include it, when a stale cache had baked the label in",
+          "zh": "修复包含 Fable 的套餐因陈旧缓存固化标签而在 Fable 模型行显示“Requires usage credits”的问题",
+          "hash": "099f0cb8381261d5b5300182623cacf6593db341f8b56ca2ef90d3b60f86fd62",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.219-fixes-19",
+          "en": "Fixed the `/model` picker showing the merged Opus row as plain \"Opus\" instead of \"Opus (1M context)\"",
+          "zh": "修复 `/model` 选择器将合并后的 Opus 行显示为纯“Opus”而非“Opus (1M context)”的问题",
+          "hash": "c6ddef4d9bac2c304744f5199d4a89626733898b82874a97fb5f149b537631b5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.219-fixes-20",
+          "en": "Fixed copy-on-select inside GNU screen printing base64 into the terminal instead of copying the selection",
+          "zh": "修复 GNU screen 中选中即复制功能将 base64 打印到终端而非复制所选内容的问题",
+          "hash": "2328b9995fe94cdd73af92b1f20d86f44ecd9ff002f6c090389283d453d531d1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.219-fixes-21",
+          "en": "Fixed Remote Control clients keeping a stale fast-mode status after a model switch, reconnect, or failed org check",
+          "zh": "修复 Remote Control 客户端在切换模型、重连或组织检查失败后仍保留过时快速模式状态的问题",
+          "hash": "b7a82e32f8509bf09c701254ec3503bb736beef78c6e17b64ff9bfac04f62ca3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.219-fixes-22",
+          "en": "Fixed `CLAUDE_CODE_GIT_BASH_PATH` on Windows exiting or being used as bash when the path isn't a bash/sh binary; it's now ignored with a warning",
+          "zh": "修复 Windows 上 `CLAUDE_CODE_GIT_BASH_PATH` 在路径不是 bash/sh 二进制文件时导致退出或被当作 bash 使用的问题；现在会忽略该路径并给出警告",
+          "hash": "386c76c91575083e9dc12c0bd515bac62639dc45893617d5acb8936719827e85",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.219-fixes-23",
+          "en": "Fixed Vim mode: pressing ← on an empty prompt now returns to the agent view from NORMAL mode, not just INSERT",
+          "zh": "修复 Vim 模式：在空 prompt 上按 ← 现在可从 NORMAL 模式返回 agent 视图，而不仅限于 INSERT 模式",
+          "hash": "693ddf3b936545a55240b21588624d42a8ddb8dc83ec7fe589023debfdef6765",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.219-fixes-24",
+          "en": "Fixed screen-reader mode rewriting the entire input line on every keystroke instead of echoing only the typed character",
+          "zh": "修复屏幕阅读器模式在每次按键时重写整行输入、而非仅回显所输入字符的问题",
+          "hash": "720160424b83df2ca3959256e4fc7e10de0138086f4e1c6aa7bd32406f5c2f58",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "Claude Opus 5 成为默认 Opus 模型，subagent 嵌套深度默认提升至 3，并新增沙箱严格允许列表等设置。",
+    "highlights": [
+      {
+        "title": "Claude Opus 5 成为默认",
+        "category": "新功能",
+        "detail": "新增 claude-opus-5，支持 1M 上下文，快速模式价格为每百万 token $10/$50，claude-api skill 也已默认使用它。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.219-added-1",
+          "2.1.219-changed-13"
+        ]
+      },
+      {
+        "title": "subagent 嵌套深度默认改为 3",
+        "category": "破坏性变更",
+        "detail": "subagent 默认可生成嵌套 subagent，最大深度由 1 提升到 3，可能增加调用量与耗时；如需旧行为需显式设置环境变量。",
+        "action": "若希望保持原有单层行为，请设置 CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=1",
+        "example": null,
+        "item_ids": [
+          "2.1.219-changed-14"
+        ]
+      },
+      {
+        "title": "沙箱严格允许列表",
+        "category": "新功能",
+        "detail": "新增 sandbox.network.strictAllowlist，对沙箱命令直接拒绝不在允许列表中的主机，不再弹出提示。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.219-added-2"
+        ]
+      },
+      {
+        "title": "Dynamic workflow 默认中等规模",
+        "category": "改进",
+        "detail": "默认规模指引改为目标少于 15 个 agent，可在 /config 的 Dynamic workflow size 中选择其他规模或不限制。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/config",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.219-changed-9",
+          "2.1.219-added-8"
+        ]
+      },
+      {
+        "title": "受管 MCP 变量解析变更",
+        "category": "破坏性变更",
+        "detail": "受管 MCP 允许列表/拒绝列表中的 ${VAR} 改为从启动环境和受管设置环境解析，不再读取设置文件环境，依赖设置文件变量的配置会失效。",
+        "action": "请将相关变量改为在启动环境或受管设置环境中提供",
+        "example": null,
+        "item_ids": [
+          "2.1.219-changed-10"
+        ]
+      },
+      {
+        "title": "修复与诊断改进",
+        "category": "修复",
+        "detail": "修复 claude -p 在流中途 API 错误时丢弃已生成答案、GNU screen 选中即复制异常、Windows 上 CLAUDE_CODE_GIT_BASH_PATH 误用等问题；MCP 连接失败现显示 HTTP 状态码。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude -p",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.219-fixes-17",
+          "2.1.219-fixes-20",
+          "2.1.219-fixes-22",
+          "2.1.219-added-7"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

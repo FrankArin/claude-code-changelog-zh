@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-14",
+  "versions": [
+    "2.1.233"
+  ],
+  "tldr": "新增 GitLab MR 支持与内存限制等选项，待办工具在部分新模型上默认关闭，并修复多项问题。",
+  "highlights": [
+    {
+      "title": "待办工具在新模型上默认关闭",
+      "category": "破坏性变更",
+      "detail": "TaskCreate/Get/Update/List 与 TodoWrite 在 Opus 4.8、Sonnet 5 等新模型上不再可用，依赖这些工具的工作流会受影响。",
+      "action": "如需继续使用待办工具，请设置环境变量 CLAUDE_CODE_ENABLE_TODO_TOOLS=1。",
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_ENABLE_TODO_TOOLS=1",
+        "caption": "恢复待办工具"
+      },
+      "item_ids": [
+        "2.1.233-changed-6"
+      ],
+      "version": "2.1.233"
+    },
+    {
+      "title": "修复 Windows 路径校验绕过",
+      "category": "安全",
+      "detail": "使用 NT \\??\\ 设备前缀书写的 Windows 路径此前可绕过 UNC 校验，存在 NTLM 凭据泄露风险，现已封堵。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.233-fixes-19"
+      ],
+      "version": "2.1.233"
+    },
+    {
+      "title": "支持 GitLab 合并请求",
+      "category": "新功能",
+      "detail": "--worktree 标志与 claude agents 视图现可识别 GitLab MR URL，并在视图中以 !N 形式显示。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude agents",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.233-added-1"
+      ],
+      "version": "2.1.233"
+    },
+    {
+      "title": "Bash 工具内存限制",
+      "category": "新功能",
+      "detail": "Linux 上可通过环境变量为 Bash 工具命令启用 memory cgroup 限制，避免失控构建拖垮整个 session。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_TOOL_MEMORY_LIMIT",
+        "caption": "设置 Bash 工具内存上限"
+      },
+      "item_ids": [
+        "2.1.233-added-3"
+      ],
+      "version": "2.1.233"
+    },
+    {
+      "title": "修复空闲 session 占满 CPU",
+      "category": "修复",
+      "detail": "Linux 启用沙箱时，空闲 session 有时会占满一个 CPU 核心，现已修复。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.233-fixes-16"
+      ],
+      "version": "2.1.233"
+    },
+    {
+      "title": "修复内置 skill 别名失效",
+      "category": "修复",
+      "detail": "当用户或项目 skill 覆盖内置 skill 时，/checkup、/review 等别名在 -p 模式或加载 plugins/MCP 时误报 Unknown command，现已修复。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/checkup",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.233-fixes-17"
+      ],
+      "version": "2.1.233"
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "b0bcf6cfe0efc4de832bffa5a256b74c6fa12bfdb08acc07c3c8a1154757eb23"
+}

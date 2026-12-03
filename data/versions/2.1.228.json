@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "version": "2.1.228",
+  "date": "2026-08-11",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "8f2c09bb4ba3095defdaa150632622db5fe4a5418a123430474cb543a91dd62f",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:11:38+00:00"
+  },
+  "groups": [
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.228-changed-1",
+          "en": "Hardened skills synced from claude.ai: they no longer shadow local commands or MCP prompts, their descriptions are sanitized and labeled, and on your machine their bodies don't run `!` commands or expand `@` files",
+          "zh": "加固从 claude.ai 同步的 skill：不再遮蔽本地命令或 MCP prompt，描述经过清理并加上标记，且在本机上其正文不会执行 `!` 命令或展开 `@` 文件",
+          "hash": "bfa7634964e4032ca298f11273167bfe9e0d48b6b216cf9b0f9c46aec98b3feb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.228-changed-2",
+          "en": "Updated terminal title busy-spinner glyphs to reduce tab-bar jitter on some terminals",
+          "zh": "更新终端标题的忙碌旋转指示字符，减少部分终端上标签栏的抖动",
+          "hash": "471f6d9255f3286aff27cbfdb3be6ef773768e64aebbc6dd5e57cddf40b1d982",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.228-changed-3",
+          "en": "Changed the Write tool so newer models can overwrite an existing file they haven't read this session, matching the Edit tool's rules; older models still require the read first",
+          "zh": "调整 Write 工具，使较新的模型可以覆盖本次 session 中尚未读取过的现有文件，与 Edit 工具的规则一致；较旧的模型仍要求先读取",
+          "hash": "fe0d7328eba2c239ffeef833357045525a26f4b4ba3c2f8c1e480a71cede7cb7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.228-changed-4",
+          "en": "Removed the outdated note about auto mode sessions costing slightly more from the first-use notice for Pro, Max, and Team plans",
+          "zh": "从 Pro、Max 和 Team 套餐的首次使用提示中移除关于自动模式 session 费用略高的过时说明",
+          "hash": "0f7a76d26907282559ad163520383bfe66d5057551c42949dc0b6c0dcf9ca99c",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.228-improvements-5",
+          "en": "Improved cross-session messages: the sender and body now display inline instead of a collapsed line, and messages to Remote Control sessions on other machines show your Remote Control session name as the sender",
+          "zh": "改进跨 session 消息：发送者和正文现在直接内联显示，不再折叠为一行；发往其他机器上远程控制 session 的消息会以你的远程控制 session 名称作为发送者显示",
+          "hash": "0998a4793c20eaf12ec58f374b3b8265c75ab912bf62aecd60be111c185535bc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.228-improvements-6",
+          "en": "Improved Vertex AI credential handling: expired or missing Google Cloud credentials now fail within seconds instead of retrying for minutes",
+          "zh": "改进 Vertex AI 凭据处理：过期或缺失的 Google Cloud 凭据现在会在数秒内失败，不再重试数分钟",
+          "hash": "3fca3baec2b5f6e7a12c15aa0ffef150d6c6b6fb1161e15c2049f5491c095ded",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.228-improvements-7",
+          "en": "Improved compaction progress: the retry countdown and stall hint now appear during compaction instead of only a progress bar",
+          "zh": "改进上下文压缩进度：压缩期间现在会显示重试倒计时和停滞提示，而不再只有进度条",
+          "hash": "819f05dc4f79b05367531c38853893165d13fb7453e74de954409798d86562d0",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "11 bug fixes",
+      "heading_zh": "11 项修复",
+      "items": [
+        {
+          "id": "2.1.228-fixes-8",
+          "en": "Fixed interactive sessions that could stop redrawing entirely, while the process kept running, after a rare internal layout error",
+          "zh": "修复交互式 session 在罕见的内部布局错误后可能完全停止重绘、而进程仍在运行的问题",
+          "hash": "b77a38ba4f2dfb7194cf56e7d3275b77cfec2a98af18da719108f17d24cde277",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.228-fixes-9",
+          "en": "Fixed `git` / Git Bash not being found on Windows when Claude Code is launched from a parent folder of the git installation",
+          "zh": "修复在 Windows 上从 git 安装目录的上级文件夹启动 Claude Code 时找不到 `git` / Git Bash 的问题",
+          "hash": "313607501ee458749f7fbb01944e1c61635dc765cacf1ff24143e8d7fb3b4413",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.228-fixes-10",
+          "en": "Fixed `/tui` reverting the session to an earlier model when `/model` had been changed since the last response",
+          "zh": "修复自上次响应以来已通过 `/model` 更改模型时，`/tui` 会将 session 回退到更早模型的问题",
+          "hash": "05f49bcf9eeb546b238c1231ef880774f0239fe84a0a52adb271b7f9657bd1b0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.228-fixes-11",
+          "en": "Fixed cross-session messaging sometimes starting without an inbox in the first session after install or upgrade",
+          "zh": "修复安装或升级后的首个 session 中跨 session 消息有时在没有收件箱的情况下启动的问题",
+          "hash": "29ff87cb7c3b72e793c99464ede8c62dc1e62a35442363109a90c6d8053c9bb5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.228-fixes-12",
+          "en": "Fixed Remote Control `/resume` while connected leaking the resumed conversation's title or history into the connected session",
+          "zh": "修复连接状态下远程控制 `/resume` 会将恢复的对话标题或历史泄漏到已连接的 session 中的问题",
+          "hash": "900c09b594c6d95acc821cc2ee4fcdb215b620a187b9636712e95ab2e8c31636",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.228-fixes-13",
+          "en": "Fixed `claude self-hosted-runner` sessions failing on every fresh runner when the `checkout` hook fails for a repository the session doesn't push to; that repository is now skipped with a warning",
+          "zh": "修复当 `checkout` hook 对 session 不会推送的仓库失败时，`claude self-hosted-runner` session 在每个新运行器上都失败的问题；现在会跳过该仓库并给出警告",
+          "hash": "70e6dc81733b85a212c5607f1ccce8572e7c41e010b1edbe9f4fad9287b5ad93",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.228-fixes-14",
+          "en": "Fixed self-hosted runners ending sessions in the gap between a background task finishing and the follow-up turn starting",
+          "zh": "修复自托管运行器在后台任务结束与后续回合开始之间的间隙中结束 session 的问题",
+          "hash": "ede04c81720c0c42bf70ee2a73341a43c8240ec66339c2204e1a50522d437176",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.228-fixes-15",
+          "en": "Fixed session cleanup deleting contents inside a project's memory folder",
+          "zh": "修复 session 清理会删除项目 memory 文件夹内内容的问题",
+          "hash": "adb6f8bd6abc8cb09258edef4b7117a45b388d7c8f18ea74a2f2c86c8285eecd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.228-fixes-16",
+          "en": "Fixed background plugin-cache cleanup deleting a plugin's cache when its only version is a symlinked development checkout",
+          "zh": "修复当 plugin 的唯一版本是指向开发检出的符号链接时，后台 plugin 缓存清理会删除该 plugin 缓存的问题",
+          "hash": "7d680c2d4e63a086744745a1c71f2393c0623a93ec5d528da908c38fbe710e0b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.228-fixes-17",
+          "en": "Fixed a settings-merge issue where a marketplace entry redefined in a higher-precedence settings tier could inherit another tier's custom headers; marketplace entries now merge as whole entries",
+          "zh": "修复设置合并问题：在更高优先级的设置层级中重新定义的 marketplace 条目可能继承其他层级的自定义 headers；marketplace 条目现在按整体条目合并",
+          "hash": "8aea0991e3094503c704f0dc68226bd47538fe0fb1fd4bc2507489630dbd5caa",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.228-fixes-18",
+          "en": "Fixed the deferred-tools reminder occasionally being sent to the model twice after a skill invocation",
+          "zh": "修复 skill 调用后延迟工具提醒偶尔被发送给模型两次的问题",
+          "hash": "66a52dbced3d5521ae98b20a257262c7329c04e53826d9e0db4efeb249df8943",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "加固 claude.ai skill 同步，改进跨 session 消息与 Vertex 凭据处理，并修复多项稳定性问题。",
+    "highlights": [
+      {
+        "title": "加固 claude.ai skill 同步",
+        "category": "安全",
+        "detail": "同步的 skill 不再遮蔽本地命令或 MCP prompt，描述经清理并加标记，正文不会在本机执行 `!` 命令或展开 `@` 文件。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.228-changed-1"
+        ]
+      },
+      {
+        "title": "Write 工具放宽覆盖规则",
+        "category": "改进",
+        "detail": "较新模型可覆盖本 session 中未读取过的现有文件，与 Edit 规则一致；较旧模型仍需先读取。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.228-changed-3"
+        ]
+      },
+      {
+        "title": "跨 session 消息更清晰",
+        "category": "改进",
+        "detail": "发送者与正文直接内联显示，不再折叠为一行；远程控制 session 的消息以远程 session 名称作为发送者。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.228-improvements-5"
+        ]
+      },
+      {
+        "title": "Vertex 凭据快速失败",
+        "category": "改进",
+        "detail": "过期或缺失的 Google Cloud 凭据现在数秒内报错，不再重试数分钟，节省等待时间。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.228-improvements-6"
+        ]
+      },
+      {
+        "title": "修复重绘停止与模型回退",
+        "category": "修复",
+        "detail": "修复交互式 session 布局错误后停止重绘，以及 `/tui` 在已用 `/model` 切换后回退到旧模型的问题。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/tui",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.228-fixes-8",
+          "2.1.228-fixes-10"
+        ]
+      },
+      {
+        "title": "修复清理误删与设置合并",
+        "category": "修复",
+        "detail": "session 清理不再删除项目 memory 文件夹内容；marketplace 条目改为整体合并，避免继承其他层级的自定义 headers。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.228-fixes-15",
+          "2.1.228-fixes-17"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

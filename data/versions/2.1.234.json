@@ -1,0 +1,480 @@
+{
+  "schema_version": 1,
+  "version": "2.1.234",
+  "date": "2026-08-17",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "4a8961aee28b228794f83f66e08df2843b3fe80a55d93a6fa8101773c8f6d6d2",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:10:42+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.234-added-1",
+          "en": "Added the optional `CLAUDE_CODE_PROJECT_DIR_NAME` environment variable: hosts that give each session its own config directory can choose a short name for the per-project transcript directory",
+          "zh": "新增可选环境变量 `CLAUDE_CODE_PROJECT_DIR_NAME`：为每个 session 分配独立配置目录的宿主可为按项目划分的对话记录目录指定一个短名称",
+          "hash": "16108929c23e14f5f09670ea7f7585a2faa8c462addba31c2e39b89c55fa58aa",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-added-2",
+          "en": "Added the `selection:clear` keybinding action, so a key can be bound to clear an in-app text selection; also works in the agents view",
+          "zh": "新增 `selection:clear` 键位绑定操作，可将某个按键绑定为清除应用内文本选择；在 agents 视图中同样有效",
+          "hash": "e44c4f66c15a3614a97bfdd94612ff5e4119d09bdbe5388be4824c89e99d9c32",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-added-3",
+          "en": "Added a GitLab merge request badge to the footer and statusline: repos with a GitLab remote and an authenticated glab CLI show MR !N with draft/pending/green states",
+          "zh": "在页脚和状态栏新增 GitLab 合并请求徽标：远程仓库为 GitLab 且已认证 glab CLI 的仓库会显示 MR !N 及草稿/待处理/通过状态",
+          "hash": "bee054c27160ac8d331666e711d6d775d97abc5e8cc654984473164bb05e1bc4",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.234-changed-4",
+          "en": "Claude Code now continues your session automatically when a claude.ai usage limit resets; turn it off in `/config` (\"Continue automatically at usage limit\")",
+          "zh": "当 claude.ai 用量限制重置后，Claude Code 现在会自动继续你的 session；可在 `/config` 中关闭（“Continue automatically at usage limit”）",
+          "hash": "1daf9d4533b0d6e0c753b3e357fcd9b730014a62f9bb5fadebfa4fe7866d278e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-changed-5",
+          "en": "Claude is now told to use your account email only to identify you, and not to send it to unrelated services unless you ask",
+          "zh": "现在会告知 Claude 仅将你的账户邮箱用于识别你的身份，除非你主动要求，否则不要将其发送给无关服务",
+          "hash": "551e9320850a28b96dfb32a95039ec14d48562001cc45dee0833aa381443f6dd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-changed-6",
+          "en": "Security: remote file reads, session restore, CLAUDE.md includes, workflow scripts and file uploads now reject Windows NT-namespace (`\\??\\`) paths, hardening the remaining pre-approval file accesses against the NTLM credential-leak vector",
+          "zh": "安全：远程文件读取、session 恢复、CLAUDE.md 引入、工作流脚本和文件上传现在会拒绝 Windows NT 命名空间（`\\??\\`）路径，加固其余审批前的文件访问，防范 NTLM 凭据泄露途径",
+          "hash": "faae557fb78d5ae169d6411d2d9ec93381e3bc3e312fd8dd29f3120f6bce4681",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-changed-7",
+          "en": "Remote Control: signing this computer in to a different claude.ai account or organization now stops the running session within seconds and says why, instead of a misleading HTTP 404 hours later",
+          "zh": "远程控制：将本机登录到其他 claude.ai 账户或组织时，现在会在数秒内停止正在运行的 session 并说明原因，而不是数小时后才给出误导性的 HTTP 404",
+          "hash": "b2fbff7b409efd9f67c31233f296fa42b21b41e2e537d90201c10169b84f67d6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-changed-8",
+          "en": "Remote Control sessions started from Claude Code Desktop or VS Code now keep phones and claude.ai/code updated on the session's permission mode (and claude.ai/code on the model) as they change",
+          "zh": "从 Claude Code Desktop 或 VS Code 启动的远程控制 session 现在会在权限模式变化时同步更新手机端和 claude.ai/code（模型变化时同步更新 claude.ai/code）",
+          "hash": "dbdc927446b4a293f42f200fb3f917c3a96e13716ed9bb2dd4bb8b8f79cfce1c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-changed-9",
+          "en": "Remote Control: effort picks made on a phone or on claude.ai/code now apply to terminal- and Desktop/VS Code-hosted sessions, and the session publishes its effort level to connected clients",
+          "zh": "远程控制：在手机端或 claude.ai/code 上选择的 effort 现在会应用到由终端及 Desktop/VS Code 托管的 session，且 session 会向已连接的客户端发布其 effort 级别",
+          "hash": "29e34d7cbea21030b5d8fae7928fcc4a68438111a0b794a9de604076622120e0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-changed-10",
+          "en": "`SendMessage` and `ListAgents` now say when your account's session list was too long to check completely, instead of treating unseen sessions as absent",
+          "zh": "`SendMessage` 和 `ListAgents` 现在会在你账户的 session 列表过长而无法完整检查时给出提示，而不是把未看到的 session 当作不存在",
+          "hash": "7d076a4b4fea915145502328492a04478b0dbf2a2316b669310a96a41207d698",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-changed-11",
+          "en": "Expired Anthropic profile credential now points you at `/login` when a claude.ai login would take precedence",
+          "zh": "当 claude.ai 登录会优先时，已过期的 Anthropic 配置文件凭据现在会提示你使用 `/login`",
+          "hash": "aaa7adbf7385994d3d4e74e99acbc5038b730aa8801ac1405f33797c4ce62240",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-changed-12",
+          "en": "Reduced the context cost of loading the built-in `claude-api` skill from \\~200k+ tokens to \\~25k by loading reference docs on demand",
+          "zh": "通过按需加载参考文档，将加载内置 `claude-api` skill 的上下文开销从约 200k+ tokens 降至约 25k",
+          "hash": "b18fb127c765af07eef9fe05b508b5dfa7fe25d206e67ed206b5ecdcc5d58d53",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-changed-13",
+          "en": "`/permissions` can now be opened while Claude is working — rule changes apply to the rest of the current turn",
+          "zh": "现在可在 Claude 工作期间打开 `/permissions`——规则变更会应用于当前轮次的剩余部分",
+          "hash": "fbbc527a492a707fafa40850e6ce144dbcad0276b482f31e542f0a697b606cfd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-changed-14",
+          "en": "`/add-dir <path>` can now be used while Claude is working; `/add-dir`, `/autocompact`, `/theme`, `/help`, `/config` and `/advisor` dialogs open mid-turn in the fullscreen TUI",
+          "zh": "现在可在 Claude 工作期间使用 `/add-dir <path>`；在全屏 TUI 中，`/add-dir`、`/autocompact`、`/theme`、`/help`、`/config` 和 `/advisor` 对话框可在轮次进行中打开",
+          "hash": "5b106a2dababddb0f196d9e2e6c0a49bc796f7feedf8141f07589edd3547508f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-changed-15",
+          "en": "`/goal` now clears itself with a notice when a turn dies on an unrecoverable error (e.g. revoked auth, an exhausted credit balance, or a context overflow) instead of staying armed",
+          "zh": "当某一轮次因不可恢复的错误（例如认证被撤销、额度余额耗尽或上下文溢出）终止时，`/goal` 现在会自行清除并给出提示，而不是继续保持激活",
+          "hash": "6d485efe60860cbf0b6675bc1e96cde379c0c71205cf18b96ec46f0793c45aa5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-changed-16",
+          "en": "`/goal`: when background tasks keep a goal waiting for 30+ minutes, Claude now checks in on them instead of waiting indefinitely (set `CLAUDE_CODE_GOAL_CHECKIN_MINUTES=0` to opt out)",
+          "zh": "`/goal`：当后台任务使目标等待 30 分钟以上时，Claude 现在会检查这些任务，而不是无限期等待（设置 `CLAUDE_CODE_GOAL_CHECKIN_MINUTES=0` 可关闭此行为）",
+          "hash": "0bc328d80d69913c2005c9b68d1554704d865b5575d076096f5c9a764d876bd5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-changed-17",
+          "en": "`claude setup-token` now rejects unexpected extra arguments instead of silently ignoring them",
+          "zh": "`claude setup-token` 现在会拒绝意外的多余参数，而不是静默忽略",
+          "hash": "0780c22815a61f09709d5bc006365115551bcfa034c70b3b807fd712aa8880f2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-changed-18",
+          "en": "Changed Esc in fullscreen mode to no longer clear a mouse text selection: it interrupts or dismisses as usual and the selection stays highlighted",
+          "zh": "变更全屏模式下 Esc 的行为：不再清除鼠标文本选择——它照常中断或关闭，且选择内容保持高亮",
+          "hash": "35186fdceaf13ce0b1e21c355b8b02f1b8289f7096432f9e492d4f0319aad92a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-changed-19",
+          "en": "Removed the redundant \"Allowed by auto mode classifier\" line that auto mode showed under every Agent tool call",
+          "zh": "移除了自动模式在每次 Agent 工具调用下显示的冗余“Allowed by auto mode classifier”一行",
+          "hash": "889392de0c209e22fbc7e31e58e6e35f38fd1a53a8468c1ee0d0d5d2f23e4cb3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-changed-20",
+          "en": "Removed the \"Default teammate model\" setting from `/config`; agent-team teammates now use the leader's model unless the spawn names one",
+          "zh": "从 `/config` 中移除了“Default teammate model”设置；除非启动时指定了模型，agent-team 的队友现在使用队长的模型",
+          "hash": "9d9b70b33276b200b4916521ce95cfa0cf1f4d5445da91c1f6eedc7da28fdc87",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-changed-21",
+          "en": "Dimmed the elapsed-time counter on the running tool header so it no longer competes with the bold counts",
+          "zh": "调暗运行中工具标题上的耗时计数器，使其不再与加粗的计数争夺注意力",
+          "hash": "7417ed6855e6b4612635b63da9235c33072d3dc27b2d481807f42b1779862fa9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-changed-22",
+          "en": "Background task notifications delivered between turns are now sent to the model inside `<system-reminder>` tags, matching mid-turn delivery",
+          "zh": "轮次之间投递的后台任务通知现在会以 `<system-reminder>` 标签包裹后发送给模型，与轮次中途投递的方式保持一致",
+          "hash": "7ef2d80e500a5f5f14518a8611aa03d9541b0bfcadc2a50a014863a000c50106",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-changed-23",
+          "en": "Mantle: skip the admin-pin availability probe at startup when a main-loop model is already picked",
+          "zh": "Mantle：当主循环模型已选定后，启动时跳过 admin-pin 可用性探测",
+          "hash": "aca669908ad199e8066b81d4eb2150ded9a1244c64993623542fcd26a0de8d11",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-changed-24",
+          "en": "Windows: startup no longer stalls on repeated rename retries when `~/.claude.json` is read-only",
+          "zh": "Windows：当 `~/.claude.json` 为只读时，启动不再因反复重试重命名而卡住",
+          "hash": "cf44224bef7035007ebe2dab6e2511749c7041af507b15755fd2d9b32433d9e2",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.234-improvements-25",
+          "en": "Improved the transcript: your own prompts now render markdown (highlighted code blocks, inline code, lists) the same way replies do",
+          "zh": "改进对话记录：你自己的 prompt 现在会像回复一样渲染 markdown（高亮代码块、行内代码、列表）",
+          "hash": "59c6d6025a510ccbd7c04b0a8b8ac3ad81b203bbeb947426e693cc70724410c5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-improvements-26",
+          "en": "Improved the \"API returned an empty or malformed response\" error to say what came back (content type, body kind, size, request ID) and why the original streaming request failed",
+          "zh": "改进“API returned an empty or malformed response”错误，现在会说明返回了什么（内容类型、正文类型、大小、请求 ID）以及原始流式请求失败的原因",
+          "hash": "75ab1dd2183ba35f6761af3e943c9b7473f1b12fbee8ed3d2fef1c83067b32c0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-improvements-27",
+          "en": "Improved auto-generated session titles to read as short, specific names (e.g. \"Login button bug\") rather than sentences restating your request (e.g. \"Fix the login button on mobile\")",
+          "zh": "改进自动生成的 session 标题，使其读起来是简短、具体的名称（例如“Login button bug”），而不是复述请求的句子（例如“Fix the login button on mobile”）",
+          "hash": "75dc8bd82e4e55339d484b7eb9fae2ebd5804e09721a1a71cb2a7e86a12483a3",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "24 bug fixes",
+      "heading_zh": "24 项修复",
+      "items": [
+        {
+          "id": "2.1.234-fixes-28",
+          "en": "Fixed auto mode in very long sessions repeatedly re-checking and denying sandboxed commands' network access after the conversation had been compacted",
+          "zh": "修复在超长 session 中，对话经过上下文压缩后，自动模式反复重新检查并拒绝沙箱命令网络访问的问题",
+          "hash": "16ab272cd91551486ec6b24214d3c8b718c68000a56515105b085e638481c20a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-fixes-29",
+          "en": "Fixed session-scoped permission answers (including denies) being dropped when answering background subagent tool permission prompts",
+          "zh": "修复在回答后台 subagent 工具权限提示时，session 级权限答复（包括拒绝）被丢弃的问题",
+          "hash": "98f5b27e8e3fe0897d403f36b3bc2279587d053b308b67d8fabaf8c033619a1d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-fixes-30",
+          "en": "Fixed a crash when an API response on the non-streaming fallback path (typically via third-party gateways) contained a thinking block missing its thinking field or a text block missing its text field",
+          "zh": "修复当非流式回退路径（通常经由第三方网关）上的 API 响应包含缺少 thinking 字段的 thinking 块或缺少 text 字段的 text 块时发生的崩溃",
+          "hash": "63abdcb495bf94353114cc60f3d5eeac56fc85996bc1b3ad85c87050f56331f0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-fixes-31",
+          "en": "Fixed markdown rendering becoming extremely slow for some messages containing unusual Unicode sequences",
+          "zh": "修复某些包含异常 Unicode 序列的消息导致 markdown 渲染变得极慢的问题",
+          "hash": "e4ecc6595b7e3bff0aeaf1858b81da083ad1c697cf7d94b192403ae332745d82",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-fixes-32",
+          "en": "Fixed `SendMessage` rejecting a recipient copied from `ListAgents` when the session name is at the 200-character cap or emoji-heavy",
+          "zh": "修复当 session 名称达到 200 字符上限或包含大量 emoji 时，`SendMessage` 拒绝从 `ListAgents` 复制的收件人的问题",
+          "hash": "8ac67beeb7a7adb7374597b0a18ba0003f6cb1a94f9edd3c60d253bf45d1ad35",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-fixes-33",
+          "en": "Fixed repository detection mis-reading the host of git remotes with unusual userinfo, producing links and repo-specific behavior for the wrong host",
+          "zh": "修复仓库检测在 git remote 的 userinfo 异常时误读主机，导致生成指向错误主机的链接和仓库特定行为的问题",
+          "hash": "fb8ee71c90950ae9b431889dc98710019309e8183596409877da0ded3f5bba61",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-fixes-34",
+          "en": "Fixed MCP diagnostics printing resolved secrets: scope-conflict warnings now show the configured `${VAR}` form, and connection-failure details show only the server origin",
+          "zh": "修复 MCP 诊断输出已解析的密钥：作用域冲突警告现在显示配置的 `${VAR}` 形式，连接失败详情仅显示服务器来源",
+          "hash": "682bd526677bbbf61c5600fdc6ac2f57193336364168e2977fa080c3d30de88b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-fixes-35",
+          "en": "Fixed `strictKnownMarketplaces` allowlists accepting SCP-style git marketplace sources whose host differs from the one git would actually connect to",
+          "zh": "修复 `strictKnownMarketplaces` 允许列表接受 SCP 风格的 git marketplace 源、而其主机与 git 实际连接的主机不一致的问题",
+          "hash": "03bf78d358a067e870b085621c708b8827c3c56be5c117b483f05f7a43eabddc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-fixes-36",
+          "en": "Fixed modal text such as the `/login` OAuth URL losing characters when copied in fullscreen",
+          "zh": "修复在全屏模式下复制 `/login` OAuth URL 等模态框文本时丢失字符的问题",
+          "hash": "5fe5067157ab104b8926dff2bc1b332fe8267e25343b2bc7cf05bd4627357542",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-fixes-37",
+          "en": "Fixed a `---` horizontal rule in rendered markdown running into the line after it",
+          "zh": "修复渲染后的 markdown 中 `---` 水平分隔线与下一行粘连的问题",
+          "hash": "66f87e7c63b697efe025c70eb50192de2205be1c0a6b76463c99dffaaa313bc8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-fixes-38",
+          "en": "Fixed consecutive shell commands splitting into multiple \"Ran 1 shell command\" rows when todo/task updates were interleaved between them",
+          "zh": "修复当 todo/任务更新穿插其间时，连续 shell 命令被拆分成多行“Ran 1 shell command”的问题",
+          "hash": "ed87f0584634a81145149c74e5741097c5c3342385faf5d6092ddb3cc8ef6152",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-fixes-39",
+          "en": "Fixed dialogs like `/permissions` opened while a `!` shell command was running being dismissed when the command finished",
+          "zh": "修复在 `!` shell 命令运行期间打开的 `/permissions` 等对话框在命令结束时被关闭的问题",
+          "hash": "d695cf541786db5f5e2b4510539492bf69761be7e3457cfc6d8beef59c355d79",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-fixes-40",
+          "en": "Fixed a queued `!` shell command being sent to the model as plain text after pressing up-arrow to edit the queued input",
+          "zh": "修复按下上箭头编辑排队输入后，排队的 `!` shell 命令被作为纯文本发送给模型的问题",
+          "hash": "c2a732e71c8fdea8fc73b71ad07f994f6da91ef329e481e513f6c34ef6208358",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-fixes-41",
+          "en": "Fixed queued messages reappearing in the prompt history while still queued, Esc while selecting a queued message no longer interrupts the turn, and `!` mode no longer sticks after a mid-turn submit",
+          "zh": "修复了排队中的消息在仍处于排队状态时重新出现在 prompt 历史中的问题；在选择排队消息时按 Esc 不再中断当前轮次；`!` 模式在轮次中途提交后不再保持",
+          "hash": "60d65657871b389f2d6ea0a5e94533115e2ad138e0f3ea10f32f8a4c8bad9238",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-fixes-42",
+          "en": "Fixed accepting the \"Try the new fullscreen renderer?\" prompt restarting the session without its permission mode (e.g. `--dangerously-skip-permissions`), tool allow/deny rules, model or effort flags",
+          "zh": "修复了接受“Try the new fullscreen renderer?”提示后重启 session 时丢失权限模式（例如 `--dangerously-skip-permissions`）、工具允许/拒绝规则、模型或 effort 标志的问题",
+          "hash": "b8dee48d6d97fcc85b589dd624437a422fb92c938322e9f0d9175c383610476c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-fixes-43",
+          "en": "Fixed `/tui` dropping launch `--allowed-tools`/`--disallowed-tools` rules when it restarts; it now declines to switch, with the reason, when the session has restrictions a restart can't carry over",
+          "zh": "修复了 `/tui` 在重启时丢弃启动参数 `--allowed-tools`/`--disallowed-tools` 规则的问题；现在当 session 存在重启无法延续的限制时，它会拒绝切换并说明原因",
+          "hash": "6d371c3a137f71df1422b08811eb7760039979db07fefc10b14f645b475fd7f6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-fixes-44",
+          "en": "Fixed trust prompts omitting the repository-wide scope warning when the directory was first seen before the repository existed there",
+          "zh": "修复了当目录在仓库存在之前就已被首次识别时，信任提示遗漏仓库级范围警告的问题",
+          "hash": "13d59b95e2c4cff499adc6b0b8b23b7dc50152952197245672844b84c70e19b2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-fixes-45",
+          "en": "Fixed a case where an IDE diff tab closing during a permission re-prompt could answer the new prompt with the previous input",
+          "zh": "修复了在权限重新提示期间关闭 IDE diff 标签页时，可能用上一次输入回答新提示的问题",
+          "hash": "c4e03955a3f538f5b9c73a3d9dcd2507a2d11ae79fff5528d8bc18074f92f190",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-fixes-46",
+          "en": "Fixed: files sent to the user during Remote Control sessions hosted by Claude Code Desktop or VS Code now upload, so they open on phone and web instead of showing an empty card",
+          "zh": "修复：在由 Claude Code Desktop 或 VS Code 托管的远程控制 session 中发送给用户的文件现在会正常上传，从而可在手机和网页上打开，而不再显示空白卡片",
+          "hash": "98690b3339cc4891bca3ec15e91b8ea79d8eaa99a0174c06935a50e17044a225",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-fixes-47",
+          "en": "Fixed: after `/login` while `CLAUDE_CODE_OAUTH_TOKEN` is set, the stale-token reminder no longer leaks into Claude's automatically resumed turn — it now appears only to you",
+          "zh": "修复：在设置了 `CLAUDE_CODE_OAUTH_TOKEN` 的情况下执行 `/login` 后，过期 token 提醒不再混入 Claude 自动恢复的轮次中——现在只对你显示",
+          "hash": "f758e557228598b488b9f32a36af05fd9e6f4925a263e3b07132ffc6d87df821",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-fixes-48",
+          "en": "Fixed: permission previews now relay only to channel servers admitted by the inbound trust gate, and a server's explicit permission-capability opt-out is honored",
+          "zh": "修复：权限预览现在仅转发给通过入站信任门控准入的频道服务器，并且服务器显式选择退出权限能力时会被尊重",
+          "hash": "58ba6bf4189bf63cf7388a020f4536396ec116e75d8ccdf5bda60eae6d91f13e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-fixes-49",
+          "en": "Fixed: credential masking on relayed permission previews can no longer hide commands, paths, or destinations from the approver; oversized private-key blocks now redact under full-strength redaction",
+          "zh": "修复：转发权限预览上的凭据掩码不再能向审批者隐藏命令、路径或目标；超大的私钥块现在会在全强度脱敏下进行脱敏",
+          "hash": "75dcdde4ecf21664e0c8c273eb723238c3b9fcf164c394d71c339b7fb0a82ff2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-fixes-50",
+          "en": "Fixed: provider API tokens that mask on permission previews now mask even when directly followed by shell delimiters",
+          "zh": "修复：在权限预览上会掩码的提供商 API token，即使紧邻 shell 分隔符也会被掩码",
+          "hash": "cfddc1b0d4f15d698475941bd6e766d14b38eebc54ecd44e890c1662c5b06e77",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.234-fixes-51",
+          "en": "Fixed Claude Desktop inter-session messages being silently dropped by the recipient session when cross-session messaging read as disabled, which left the sender's query \"thinking\" for many minutes",
+          "zh": "修复了 Claude Desktop 跨 session 消息在跨 session 消息被判定为禁用时被接收方 session 静默丢弃的问题，该问题会导致发送方的查询“思考”数分钟",
+          "hash": "62b15868a02ffc20e75c5baf6e68652c016f9e136a06e21ced0a8382a26f7ea8",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 GitLab MR 徽标与选择清除键位，加固 Windows 路径安全，修复大量会话与权限问题。",
+    "highlights": [
+      {
+        "title": "加固 Windows 路径安全",
+        "category": "安全",
+        "detail": "远程文件读取、会话恢复、CLAUDE.md 引入、工作流脚本和文件上传现在拒绝 Windows NT 命名空间路径，堵住 NTLM 凭据泄露途径。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.234-changed-6"
+        ]
+      },
+      {
+        "title": "新增 GitLab MR 徽标",
+        "category": "新功能",
+        "detail": "远程仓库为 GitLab 且已认证 glab CLI 时，页脚和状态栏显示 MR !N 及草稿、待处理、通过状态。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.234-added-3"
+        ]
+      },
+      {
+        "title": "用量限制后自动续跑",
+        "category": "改进",
+        "detail": "claude.ai 用量限制重置后会自动继续会话，可在 /config 中关闭“Continue automatically at usage limit”。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/config",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.234-changed-4"
+        ]
+      },
+      {
+        "title": "移除队友模型设置",
+        "category": "破坏性变更",
+        "detail": "/config 中的“Default teammate model”已移除；agent-team 队友改用队长模型，除非启动时指定模型。",
+        "action": "如需为队友指定模型，请在启动时通过模型参数设置。",
+        "example": {
+          "lang": "bash",
+          "code": "/config",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.234-changed-20"
+        ]
+      },
+      {
+        "title": "修复重启丢失权限配置",
+        "category": "修复",
+        "detail": "接受全屏渲染器提示后重启会话不再丢失权限模式、工具允许/拒绝规则、模型或 effort 标志；/tui 也不再丢弃 --allowed-tools 规则。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/tui",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.234-fixes-42",
+          "2.1.234-fixes-43"
+        ]
+      },
+      {
+        "title": "降低 claude-api skill 开销",
+        "category": "改进",
+        "detail": "通过按需加载参考文档，内置 claude-api skill 的上下文开销从约 200k+ tokens 降至约 25k。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.234-changed-12"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-24",
+  "versions": [
+    "2.1.219"
+  ],
+  "tldr": "Claude Opus 5 成为默认 Opus 模型，subagent 嵌套深度默认提升至 3，并新增沙箱严格允许列表等设置。",
+  "highlights": [
+    {
+      "title": "Claude Opus 5 成为默认",
+      "category": "新功能",
+      "detail": "新增 claude-opus-5，支持 1M 上下文，快速模式价格为每百万 token $10/$50，claude-api skill 也已默认使用它。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.219-added-1",
+        "2.1.219-changed-13"
+      ],
+      "version": "2.1.219"
+    },
+    {
+      "title": "subagent 嵌套深度默认改为 3",
+      "category": "破坏性变更",
+      "detail": "subagent 默认可生成嵌套 subagent，最大深度由 1 提升到 3，可能增加调用量与耗时；如需旧行为需显式设置环境变量。",
+      "action": "若希望保持原有单层行为，请设置 CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=1",
+      "example": null,
+      "item_ids": [
+        "2.1.219-changed-14"
+      ],
+      "version": "2.1.219"
+    },
+    {
+      "title": "沙箱严格允许列表",
+      "category": "新功能",
+      "detail": "新增 sandbox.network.strictAllowlist，对沙箱命令直接拒绝不在允许列表中的主机，不再弹出提示。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.219-added-2"
+      ],
+      "version": "2.1.219"
+    },
+    {
+      "title": "Dynamic workflow 默认中等规模",
+      "category": "改进",
+      "detail": "默认规模指引改为目标少于 15 个 agent，可在 /config 的 Dynamic workflow size 中选择其他规模或不限制。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/config",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.219-changed-9",
+        "2.1.219-added-8"
+      ],
+      "version": "2.1.219"
+    },
+    {
+      "title": "受管 MCP 变量解析变更",
+      "category": "破坏性变更",
+      "detail": "受管 MCP 允许列表/拒绝列表中的 ${VAR} 改为从启动环境和受管设置环境解析，不再读取设置文件环境，依赖设置文件变量的配置会失效。",
+      "action": "请将相关变量改为在启动环境或受管设置环境中提供",
+      "example": null,
+      "item_ids": [
+        "2.1.219-changed-10"
+      ],
+      "version": "2.1.219"
+    },
+    {
+      "title": "修复与诊断改进",
+      "category": "修复",
+      "detail": "修复 claude -p 在流中途 API 错误时丢弃已生成答案、GNU screen 选中即复制异常、Windows 上 CLAUDE_CODE_GIT_BASH_PATH 误用等问题；MCP 连接失败现显示 HTTP 状态码。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude -p",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.219-fixes-17",
+        "2.1.219-fixes-20",
+        "2.1.219-fixes-22",
+        "2.1.219-added-7"
+      ],
+      "version": "2.1.219"
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "0c2a605808bf6b462b879fd8fdbbfabfa2b176cb483f1c84bf67048e929dee69"
+}

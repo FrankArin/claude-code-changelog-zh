@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-20",
+  "versions": [
+    "2.1.238",
+    "2.1.237"
+  ],
+  "tldr": "2.1.238 引入两项 MCP 破坏性变更：项目级 headersHelper 需先接受文件夹信任，且不再继承凭据环境变量；同时新增 keybindingFlavor 与自托管运行器选项，并修复内存增长。2.1.237 修复自定义网关会话的 prompt 缓存，新增内置 Concise 输出样式。",
+  "highlights": [
+    {
+      "title": "MCP headersHelper 需先接受文件夹信任",
+      "category": "破坏性变更",
+      "detail": "项目 .mcp.json 及 agent 文件中的 MCP headersHelper 和内联服务器，现在必须先接受该文件夹的信任对话框，claude -p 下同样如此。",
+      "action": "在项目目录中接受信任对话框后再使用这些 MCP 配置。",
+      "example": {
+        "lang": "bash",
+        "code": "claude -p",
+        "caption": "命令示例"
+      },
+      "version": "2.1.238",
+      "item_ids": [
+        "2.1.238-changed-11"
+      ]
+    },
+    {
+      "title": "headersHelper 不再继承凭据环境变量",
+      "category": "破坏性变更",
+      "detail": "来自项目 .mcp.json、plugin 或 agent 文件的 headersHelper 运行时不再继承凭据环境变量；用户、托管和 claude.ai 作用域的 helper 改从 Claude 配置目录运行。",
+      "action": "若 helper 依赖凭据环境变量，请改为显式读取或调整其运行方式。",
+      "example": null,
+      "version": "2.1.238",
+      "item_ids": [
+        "2.1.238-changed-12"
+      ]
+    },
+    {
+      "title": "新增 keybindingFlavor 设置",
+      "category": "新功能",
+      "detail": "设为 \"readline\" 后，prompt 中 Ctrl+W 按 Bash 习惯删除到上一个空白字符；默认 \"classic\" 行为不变。",
+      "action": null,
+      "example": null,
+      "version": "2.1.238",
+      "item_ids": [
+        "2.1.238-added-1"
+      ]
+    },
+    {
+      "title": "自托管运行器新增选项",
+      "category": "新功能",
+      "detail": "支持 SIGTERM 后延迟停放并退出，以及为出口代理按连接签发 Proxy-Authorization 头。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude self-hosted-runner --defer-shutdown-max-min <minutes>",
+        "caption": "命令示例"
+      },
+      "version": "2.1.238",
+      "item_ids": [
+        "2.1.238-added-2",
+        "2.1.238-added-3"
+      ]
+    },
+    {
+      "title": "修复内存无界增长与网关会话缓存",
+      "category": "修复",
+      "detail": "长时间交互式 session 中，subagent 工具结果离开近期显示窗口后即被释放，避免内存持续上涨；使用 LLM 网关或自定义 base URL 的会话此前 prompt 缓存失效，现已修复。",
+      "action": null,
+      "example": null,
+      "version": "2.1.238",
+      "item_ids": [
+        "2.1.238-fixes-17",
+        "2.1.237-other-1"
+      ]
+    },
+    {
+      "title": "新增 Concise 输出样式",
+      "category": "新功能",
+      "detail": "内置样式让 Claude 先给结果、省略开场白与过程叙述，工作深度不变；可在 /config 的 Output style 中选择。",
+      "action": null,
+      "example": null,
+      "version": "2.1.237",
+      "item_ids": [
+        "2.1.237-other-2"
+      ]
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "d1fcf2c751376557d928dce6e1182d018f42b26ca14cb10d699d8d08390b0c6b"
+}

@@ -1,0 +1,396 @@
+{
+  "schema_version": 1,
+  "version": "2.1.221",
+  "date": "2026-08-04",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "4ea1d401361ec9926fdc5bb438e9d22eb0dbc820a24d1d97f39ed1eef6c8c446",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:12:43+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.221-added-1",
+          "en": "\\[VSCode] Added Focus view: a chat-menu toggle that hides tool activity behind an expandable per-turn summary with a live running-tool indicator, toggled with `Ctrl+Alt+F` or the \"Claude Code: Toggle Focus view\" command",
+          "zh": "\\[VSCode] 新增 Focus 视图：聊天菜单中的开关，将工具活动折叠到可展开的每轮摘要中，并带有实时运行工具指示器，可通过 `Ctrl+Alt+F` 或“Claude Code: Toggle Focus view”命令切换",
+          "hash": "00a561fa90047c18050663d9c13936e99f1431690187fb2354b5f3f129ad2b3a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.221-added-2",
+          "en": "Added `mode: \"mask\"` for sandbox credential files on Linux and WSL — sandboxed commands read a sentinel copy (the whole file, or just the spans captured by an `extract` regex) while the sandbox proxy substitutes the real value on egress; on macOS file masking falls back to `deny`",
+          "zh": "新增 Linux 和 WSL 上沙箱凭据文件的 `mode: \"mask\"`——沙箱命令读取哨兵副本（整个文件，或仅由 `extract` 正则捕获的片段），而沙箱代理在出站时替换为真实值；在 macOS 上文件掩码回退为 `deny`",
+          "hash": "e650cfbafc55a1935ba71430de1a6b72401102178a9ac13cc929a471ba451c23",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.221-added-3",
+          "en": "Added warnings to `claude plugin validate` when a marketplace or plugin name would be rejected by Claude Desktop's managed marketplace sync",
+          "zh": "新增 `claude plugin validate` 警告：当 marketplace 或 plugin 名称会被 Claude Desktop 的托管 marketplace 同步拒绝时发出警告",
+          "hash": "1c5079d6eaf84a08acd398b17fa972e1ea938c3a1afbcf59402baacf0fa9fbd6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.221-added-4",
+          "en": "Added a `prompt-audit` subcommand to the `claude-api` skill for auditing prompts and tool descriptions for patterns written for older models",
+          "zh": "新增 `claude-api` skill 的 `prompt-audit` 子命令，用于审计为旧模型编写的 prompt 和工具描述模式",
+          "hash": "0efc201592a4a8cdafc1aeff2cbfb19de7a764e746419b0bbfc0a9e112b88df1",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.221-changed-5",
+          "en": "Reduced prompt-cache costs for auto-mode permission checks by reusing the cached conversation prefix across decisions",
+          "zh": "通过在各决策间复用缓存的对话前缀，降低自动模式权限检查的 prompt 缓存成本",
+          "hash": "0d907a611a3f53a04153c09b9ea2784c9608c917c4bddd24c46446b952e8051c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.221-changed-6",
+          "en": "Changed background sessions to commit and push to preserve work, open a draft PR only when the task calls for one, follow your CLAUDE.md git instructions, and always end by reporting where the work lives",
+          "zh": "变更后台 session：提交并推送以保留工作，仅在任务需要时打开草稿 PR，遵循你的 CLAUDE.md git 指令，并始终以报告工作所在位置结束",
+          "hash": "093c0d441da11f73251fe13635aa72a7b715cda5e5299a0b9e6eeecbcd832894",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.221-changed-7",
+          "en": "Changed `/plugin install` to refresh a stale marketplace catalog and retry before reporting a plugin not found",
+          "zh": "变更 `/plugin install`：在报告 plugin 未找到之前，刷新过期的 marketplace 目录并重试",
+          "hash": "dbc45a238dec621f7c4c12e3528149af6cf522d81578d994a2b80a421959551a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.221-changed-8",
+          "en": "Changed plugins installed from `/plugin` to activate immediately when safe, instead of always requiring `/reload-plugins`",
+          "zh": "变更从 `/plugin` 安装的 plugin：在安全时立即激活，而不是始终需要 `/reload-plugins`",
+          "hash": "c18c60db6e90fed2b58142c6d7247b685d1c2a0a97362b13bf7f2609ce3a625b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.221-changed-9",
+          "en": "Changed plugins to accept `\".\"` as a `skills` path, and the root-level `SKILL.md` validation error now suggests using the plugin root",
+          "zh": "变更 plugin：接受 `\".\"` 作为 `skills` 路径，根级 `SKILL.md` 验证错误现在建议使用 plugin 根目录",
+          "hash": "56d4970eecce92c486fedba33abe1627620ae901427f749283fd843ded159e9a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.221-changed-10",
+          "en": "Changed `/status` to show the session kind: `interactive`, or a background job that is `attached` or `unattended`",
+          "zh": "变更 `/status`：显示 session 类型：`interactive`，或 `attached` 或 `unattended` 的后台任务",
+          "hash": "c34c09a6b03d8de251eb8f0d347a4128de8392956211850156c4d99fa3633797",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.221-changed-11",
+          "en": "Changed emoji autocomplete to accept common alternate shortcodes like `:thumbsup:`, `:thumbsdown:`, and `:love:`",
+          "zh": "变更 emoji 自动补全：接受常见替代短代码，如 `:thumbsup:`、`:thumbsdown:` 和 `:love:`",
+          "hash": "54f3a3bcfa079b7b80a8af14f9c141fc5cc696aa5128c08b97b322c243e3746b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.221-changed-12",
+          "en": "Changed sessions forked with `/fork` to create a new worktree of their own instead of working in the original session's checkout",
+          "zh": "变更通过 `/fork` 派生的 session：创建自己的新 worktree，而不是在原 session 的检出中工作",
+          "hash": "841f3dc46bea642c4a719bbf8e1df7b8b1fffddd7bc7b4a7cce8773070e3fe30",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.221-changed-13",
+          "en": "Changed Claude in Chrome to close the browser tabs it opens once it no longer needs them",
+          "zh": "变更 Claude in Chrome：在不再需要时关闭它打开的浏览器标签页",
+          "hash": "71b949a10f43cb59acd855068e2f6060a9c96914bce4df6eb6ce47cd3d5a32e9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.221-changed-14",
+          "en": "Changed fast mode to report on the stream when usage credits run out mid-session, instead of failing silently",
+          "zh": "变更快速模式：当用量额度在 session 中途耗尽时在流中报告，而不是静默失败",
+          "hash": "0a1b457c245018cbff51ee66bff136306a3da9c1834e5e248449392db8b9dd06",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.221-changed-15",
+          "en": "Changed Monitor: a watch that exits without producing any output now says so instead of reporting \"stream ended\"",
+          "zh": "变更 Monitor：未产生任何输出就退出的监视现在会说明这一点，而不是报告“stream ended”",
+          "hash": "900bcdf93e504f1eca2fa06f186d5a42c0be78bc5b06194833f46253385716fe",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.221-changed-16",
+          "en": "Changed the Gateway `model` field validation: non-string values are rejected with a 400 instead of being forwarded",
+          "zh": "变更 Gateway `model` 字段验证：非字符串值以 400 拒绝，而不是转发",
+          "hash": "4841e010ab5a8c64e6ef83c4d800d730ebff5ef979f0ccdf691da3af4403c510",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.221-changed-17",
+          "en": "Removed the repeated \"Permission mode changed while the auto-mode classifier call was queued\" notice from approval prompts",
+          "zh": "从审批 prompt 中移除重复的“Permission mode changed while the auto-mode classifier call was queued”提示",
+          "hash": "95b2737f56886f8aa08b99c51fb88560abdb83beffda7eeba48bf476892d366a",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "5 improvements",
+      "heading_zh": "5 项改进",
+      "items": [
+        {
+          "id": "2.1.221-improvements-18",
+          "en": "Improved tool search on Google Vertex AI: re-enabled for Claude 4.5-generation and newer models",
+          "zh": "改进 Google Vertex AI 上的工具搜索：为 Claude 4.5 代及更新模型重新启用",
+          "hash": "c21e688fe61b27947c7289f2a8b629bd5b63871b97fe133de0d93f7342a9552f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.221-improvements-19",
+          "en": "Improved auto mode: permission checks for parallel tool calls are now cache-efficient, and switching modes while a check is pending reliably prompts instead of applying the stale result",
+          "zh": "改进自动模式：并行工具调用的权限检查现在缓存高效，且在检查待处理时切换模式会可靠地提示，而不是应用过期结果",
+          "hash": "1bf86ebd13f4168ec3128222376a7234115e9134afc3da859f5ba227b2da0ece",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.221-improvements-20",
+          "en": "Improved Stats panel to count cache tokens in its token totals, with a breakdown by input, output, cache read, and cache write",
+          "zh": "改进 Stats 面板：在 token 总数中计入缓存 token，并按输入、输出、缓存读取和缓存写入细分",
+          "hash": "19feb26469b8e6320d7518a596c54f59b6fce3ee6f5e6ee3deb77a62aab95133",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.221-improvements-21",
+          "en": "Improved `/ultrareview` error messages when a repo shares no history with its base: a checkout with no branches is now refused up front with advice to create one, and refusal hints no longer suggest `git fetch --unshallow` on clones that are already complete",
+          "zh": "改进 `/ultrareview` 在仓库与其基线无共同历史时的错误提示：没有分支的检出现在会直接拒绝，并建议先创建一个分支；拒绝提示不再对已完整的克隆建议 `git fetch --unshallow`",
+          "hash": "dbb3d0fd13e8f3f87e57484d99d2acddd48b70b58b1971570f3a358eef281014",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.221-improvements-22",
+          "en": "Improved Windows startup: process creation times are now read via a native kernel32 call instead of spawning PowerShell, so endpoint security tools that gate `powershell.exe` no longer prompt",
+          "zh": "改进 Windows 启动：进程创建时间现在通过原生 kernel32 调用读取，不再启动 PowerShell，因此会拦截 `powershell.exe` 的终端安全工具不再弹出提示",
+          "hash": "31f838eb63570bbd41197df66e9bededb34aafad65a5c8fe0544c2431baa619b",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "17 bug fixes",
+      "heading_zh": "17 项修复",
+      "items": [
+        {
+          "id": "2.1.221-fixes-23",
+          "en": "Fixed a Bash tool permission-check bypass where zsh could execute hidden commands in `[[ ]]` regex conditionals; affected commands now prompt for permission",
+          "zh": "修复 Bash 工具权限检查绕过问题：zsh 可能在 `[[ ]]` 正则条件中执行隐藏命令；受影响的命令现在会请求权限",
+          "hash": "32800345827d488aa8ee43e2df40305ddd3d4ed6544d3ce08dd8b655759ce0e6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.221-fixes-24",
+          "en": "Fixed PowerShell permission checks mishandling paths containing quote characters on Windows; such paths now prompt for approval",
+          "zh": "修复 PowerShell 权限检查在 Windows 上错误处理含引号字符的路径的问题；此类路径现在会请求批准",
+          "hash": "c5ee5696444447384e8e83e9ec863dd28a7cf7148be229fb7de778ec2fe549c5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.221-fixes-25",
+          "en": "Fixed the thinking toggle having no effect for the rest of a session that started with thinking off; disabling an MCP server mid-connect no longer silently reverts",
+          "zh": "修复以关闭 thinking 开始的 session 中，thinking 开关在剩余时间内不生效的问题；在连接过程中禁用 MCP server 不再静默回退",
+          "hash": "37566a6c57c2bfcf0e460adf0ee0ae705ed22f6f58e9eeaeead1c08827988c17",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.221-fixes-26",
+          "en": "Fixed MCP servers from `--mcp-config` not being connected before the first turn in print mode (`-p`), which made the model emit tool calls as literal text",
+          "zh": "修复 print 模式（`-p`）下 `--mcp-config` 中的 MCP server 未在首轮之前连接，导致模型将工具调用作为字面文本输出的问题",
+          "hash": "5829599d77dbc604e44fa20194e741cd7c3fac79c6098f9d69c1fd59160d7f67",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.221-fixes-27",
+          "en": "Fixed @-mentioned files being silently dropped when pressing Esc to retract a prompt and resubmitting it",
+          "zh": "修复按 Esc 撤回 prompt 并重新提交时，@ 提及的文件被静默丢弃的问题",
+          "hash": "87608c0ff9e1f869594c494a1288d94c1271d3227ec13af7010dd8f2545f85bf",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.221-fixes-28",
+          "en": "Fixed a crash when preparing API requests for SDK MCP tools named after built-in object properties such as `constructor`",
+          "zh": "修复为以 `constructor` 等内置对象属性命名的 SDK MCP 工具准备 API 请求时崩溃的问题",
+          "hash": "aab8c9fe0564cb7b44fa343186221e57c123b5c421316047460d3310067ea308",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.221-fixes-29",
+          "en": "Fixed WebSearch failing with a 400 error at effort `xhigh`/`max` when thinking is disabled",
+          "zh": "修复在 thinking 关闭时，effort 为 `xhigh`/`max` 下 WebSearch 因 400 错误失败的问题",
+          "hash": "89e2fc5d6cac9fa13072a649476e500a8550bdccc214145ddd607e17458b7aed",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.221-fixes-30",
+          "en": "Fixed sandboxed large uploads failing with TLS errors through the sandbox proxy",
+          "zh": "修复沙箱中通过沙箱代理进行的大型上传因 TLS 错误失败的问题",
+          "hash": "9fde6647909fed653c308888c91ac828c4f307eaba9aa4c6fea265c88e018663",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.221-fixes-31",
+          "en": "Fixed Team and Enterprise spend-limit message incorrectly blaming the org's monthly limit instead of your individual spend limit",
+          "zh": "修复 Team 和 Enterprise 支出限制消息错误归咎于组织月度限制、而非个人支出限制的问题",
+          "hash": "dd8d3d4dd214fbf66ac7ffaf75aabb47605c41671969ad7a7aa9fc10e61d3c9e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.221-fixes-32",
+          "en": "Fixed Bedrock authentication with AWS SSO named profiles failing in desktop-managed sessions on Windows machines that set a stray `HOME` environment variable",
+          "zh": "修复在设置了多余 `HOME` 环境变量的 Windows 机器上，桌面应用管理的 session 中使用 AWS SSO 命名配置文件的 Bedrock 认证失败的问题",
+          "hash": "ee4cbba343b611468097c17e4bd7090bce2081a250feeb5226345ec556c8a8ae",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.221-fixes-33",
+          "en": "Fixed `CLAUDE_CODE_RESUME_INTERRUPTED_TURN=0` not disabling interrupted-turn auto-resume; falsy values are now honored",
+          "zh": "修复 `CLAUDE_CODE_RESUME_INTERRUPTED_TURN=0` 无法禁用中断轮次自动恢复的问题；现在会遵循假值",
+          "hash": "4edd27ad3f60afe84c61a1c0fc6482d90e978ad8e06c88f459b3ac34b719546f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.221-fixes-34",
+          "en": "Fixed a rare wake-from-sleep race where two Claude Code processes could both refresh the same MCP connector or WIF OAuth token at once, forcing re-authentication",
+          "zh": "修复一种罕见的休眠唤醒竞态：两个 Claude Code 进程可能同时刷新同一个 MCP connector 或 WIF OAuth token，导致被迫重新认证",
+          "hash": "44d54a4cb8b86fc13f3546af5a2a4dafb6a374136c09731dd9f3c07e2424d5fb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.221-fixes-35",
+          "en": "Fixed renaming a session from Claude Code Desktop or claude.ai not updating the CLI's session name; session names from every rename surface are now sanitized",
+          "zh": "修复从 Claude Code Desktop 或 claude.ai 重命名 session 时未更新 CLI 的 session 名称的问题；现在所有重命名入口的 session 名称都会经过清理",
+          "hash": "28c6127841fb74739029bf77600789a6ac797215c90078faec6ef9dfc24828f0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.221-fixes-36",
+          "en": "Fixed plugin- and org-delivered skills named after terminal-only built-ins (e.g. `/help`, `/feedback`) being un-invocable in non-interactive sessions",
+          "zh": "修复以仅终端可用的内置命令（如 `/help`、`/feedback`）命名的 plugin 和 org 提供的 skill 在非交互式 session 中无法调用的问题",
+          "hash": "2c79607ab8676075f3914eb7b10d85034bcb6db6fbde8f2c9068231d585c80a9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.221-fixes-37",
+          "en": "Fixed the \"Plugins changed\" notification lingering after plugins were reloaded instead of clearing",
+          "zh": "修复 plugin 重新加载后“Plugins changed”通知残留而不清除的问题",
+          "hash": "a3907111c0ac4edf35f32b9bd9e6fe666f71bcff0c4c417dbf1961ddaf445a87",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.221-fixes-38",
+          "en": "Fixed Vim mode: the yank register now survives dialogs, history search, and the transcript view instead of being silently emptied",
+          "zh": "修复 Vim 模式：yank 寄存器现在能在对话框、历史搜索和对话记录视图中保留，不再被静默清空",
+          "hash": "4e6d91cd40401e3696ac3464ec40234631d426fbcbf750fffbceb0f7a473b0dc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.221-fixes-39",
+          "en": "Fixed Vim mode: undoing back to an empty prompt now arms the \"press ← again\" confirm before returning to the agent view",
+          "zh": "修复 Vim 模式：撤销回到空 prompt 时，现在会先启用“再按 ←”确认，再返回 agent 视图",
+          "hash": "927e56332039bf5dfd1d04ab058ae86892ccdeb7adc1f720dcb418db4ebd73c4",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 VSCode Focus 视图与沙箱凭据掩码，修复 Bash/PowerShell 权限绕过等多项问题。",
+    "highlights": [
+      {
+        "title": "修复 Bash 权限绕过",
+        "category": "安全",
+        "detail": "zsh 可能在 [[ ]] 正则条件中执行隐藏命令，绕过 Bash 工具权限检查；受影响的命令现在会请求权限。",
+        "action": null,
+        "example": {
+          "lang": "json",
+          "code": "[[ ]]",
+          "caption": "配置示例"
+        },
+        "item_ids": [
+          "2.1.221-fixes-23"
+        ]
+      },
+      {
+        "title": "修复 PowerShell 路径检查",
+        "category": "安全",
+        "detail": "Windows 上 PowerShell 权限检查对含引号字符的路径处理有误，此类路径现在会请求批准。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.221-fixes-24"
+        ]
+      },
+      {
+        "title": "VSCode Focus 视图",
+        "category": "新功能",
+        "detail": "聊天菜单新增开关，将工具活动折叠为可展开的每轮摘要，并显示实时运行工具指示器。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "Ctrl+Alt+F",
+          "caption": "切换 Focus 视图的快捷键"
+        },
+        "item_ids": [
+          "2.1.221-added-1"
+        ]
+      },
+      {
+        "title": "沙箱凭据掩码模式",
+        "category": "新功能",
+        "detail": "Linux 和 WSL 上沙箱凭据文件支持 mode: \"mask\"，沙箱命令读取哨兵副本，代理出站时替换为真实值；macOS 上回退为 deny。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.221-added-2"
+        ]
+      },
+      {
+        "title": "插件安装即时生效",
+        "category": "改进",
+        "detail": "从 /plugin 安装的插件在安全时立即激活，不再总是需要 /reload-plugins；/plugin install 也会刷新过期目录后重试。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/plugin",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.221-changed-8",
+          "2.1.221-changed-7"
+        ]
+      },
+      {
+        "title": "修复 print 模式 MCP 连接",
+        "category": "修复",
+        "detail": "-p 模式下 --mcp-config 中的 MCP server 未在首轮前连接，导致模型把工具调用当作文本输出，现已修复。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.221-fixes-26"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

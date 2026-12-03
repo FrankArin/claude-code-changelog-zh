@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-12",
+  "versions": [
+    "2.1.229"
+  ],
+  "tldr": "新增插件命令来源与 SSE 保活，修复流式输出重复、崩溃及网关兼容问题。",
+  "highlights": [
+    {
+      "title": "插件支持命令来源",
+      "category": "新功能",
+      "detail": "plugin marketplace 新增 `command` 来源，由本地命令输出插件目录，每个 session 重新解析并应用，无需重启。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.229-added-3"
+      ],
+      "version": "2.1.229"
+    },
+    {
+      "title": "网关流式保活",
+      "category": "新功能",
+      "detail": "长时间思考暂停期间向网关发送 SSE keepalive ping，避免 Vertex 和 Bedrock 上游因空闲超时断开。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.229-added-2"
+      ],
+      "version": "2.1.229"
+    },
+    {
+      "title": "危险 git 命令不再自动批准",
+      "category": "破坏性变更",
+      "detail": "`/commit-push-pr` 中带 `--force`、`--amend`、`--no-verify` 等危险标志的 git/gh 命令不再自动批准，需手动确认。",
+      "action": "若依赖自动批准，请调整工作流或手动确认这些命令",
+      "example": {
+        "lang": "bash",
+        "code": "/commit-push-pr",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.229-changed-8"
+      ],
+      "version": "2.1.229"
+    },
+    {
+      "title": "Windows 运行器需指定目录",
+      "category": "破坏性变更",
+      "detail": "自托管运行器在 Windows 上启动方式变更，必须显式指定 `--base-dir`，不再有默认检出目录。",
+      "action": "在 Windows 启动命令中显式添加 `--base-dir`",
+      "example": null,
+      "item_ids": [
+        "2.1.229-changed-9"
+      ],
+      "version": "2.1.229"
+    },
+    {
+      "title": "修复流式输出重复",
+      "category": "修复",
+      "detail": "修复长响应在流式输出时部分消失并在终端重复打印的问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.229-fixes-15"
+      ],
+      "version": "2.1.229"
+    },
+    {
+      "title": "修复多处崩溃",
+      "category": "修复",
+      "detail": "修复工具调用参数非字符串、极窄终端渲染、Windows 扩展长度路径等场景下的崩溃，含 `--resume` 启动崩溃。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude --continue",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.229-fixes-16",
+        "2.1.229-fixes-17",
+        "2.1.229-fixes-18"
+      ],
+      "version": "2.1.229"
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "0eca9658998a4bbfb57a174ff4773f4b7e45ddbbf5c341cadcc3f6beff380543"
+}

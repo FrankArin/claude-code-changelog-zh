@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-10",
+  "versions": [
+    "2.1.227"
+  ],
+  "tldr": "修复登录令牌过期时的订阅层级误判、GitHub 运行器 Bash 失败及 /tui 恢复旧对话等问题。",
+  "highlights": [
+    {
+      "title": "修复订阅层级误判",
+      "category": "修复",
+      "detail": "会话以过期登录令牌启动时，功能开关未按订阅层级评估，可能错误提示 Max 用户为 Fable 启用用量额度。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.227-other-1"
+      ],
+      "version": "2.1.227"
+    },
+    {
+      "title": "修复 GitHub 运行器 Bash 失败",
+      "category": "修复",
+      "detail": "在 GitHub 托管运行器上启用 allowed_non_write_users 时，claude-code-action 下所有 Bash 命令均失败，现已修复。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.227-other-2"
+      ],
+      "version": "2.1.227"
+    },
+    {
+      "title": "修复 /tui 恢复旧对话",
+      "category": "修复",
+      "detail": "/tui 不再恢复已被回退到首条消息之前的对话，避免显示已废弃的历史内容。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/tui",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.227-other-3"
+      ],
+      "version": "2.1.227"
+    },
+    {
+      "title": "斜杠命令菜单样式改进",
+      "category": "改进",
+      "detail": "蓝色仅标记选中行，匹配字符改为加粗而非变色，emoji 与带重音符号的名称保留原有字形。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.227-other-4"
+      ],
+      "version": "2.1.227"
+    },
+    {
+      "title": "减少事件循环卡顿",
+      "category": "改进",
+      "detail": "优化文件未找到建议和 at-mention 大小检查，降低事件循环阻塞，提升交互流畅度。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.227-other-5"
+      ],
+      "version": "2.1.227"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "c9d39fc8bac729341a12652e5b804e9046e12a87e995f233c1960577517a51bf"
+}

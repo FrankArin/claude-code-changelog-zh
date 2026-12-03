@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-07",
+  "versions": [
+    "2.1.224"
+  ],
+  "tldr": "新增自托管运行器与跨 session 消息，移除 subagent 上限，并修复多项沙箱与远程控制问题。",
+  "highlights": [
+    {
+      "title": "自托管运行器上线",
+      "category": "新功能",
+      "detail": "claude self-hosted-runner 可把自己的机器或容器作为网页版、移动端和桌面 session 的运行位置，面向 Team 与 Enterprise 套餐。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude self-hosted-runner",
+        "caption": "启动自托管运行器"
+      },
+      "item_ids": [
+        "2.1.224-added-1"
+      ],
+      "version": "2.1.224"
+    },
+    {
+      "title": "跨 session 消息互通",
+      "category": "新功能",
+      "detail": "macOS 和 Linux 上的 session 可通过 SendMessage 互相发消息，并用 ListAgents 发现彼此；绕过权限的 session 收到的消息需先批准。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.224-added-7",
+        "2.1.224-added-5"
+      ],
+      "version": "2.1.224"
+    },
+    {
+      "title": "archive 插件源",
+      "category": "新功能",
+      "detail": "可直接通过 HTTPS 从 zip 安装插件，无需 git 或 npm，并可选启用 SHA-256 固定校验。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.224-added-2"
+      ],
+      "version": "2.1.224"
+    },
+    {
+      "title": "移除 subagent 生成上限",
+      "category": "改进",
+      "detail": "不再限制每个 session 最多 200 个 subagent，长时间运行的 session 可继续生成新 agent，并发与深度限制仍生效。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.224-changed-8"
+      ],
+      "version": "2.1.224"
+    },
+    {
+      "title": "修复沙箱拒绝绕过",
+      "category": "安全",
+      "detail": "以尾部斜杠写入的沙箱文件系统拒绝条目（如 denyRead）此前在 Linux 和 macOS 上可被静默绕过，现已修复。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.224-fixes-19"
+      ],
+      "version": "2.1.224"
+    },
+    {
+      "title": "修复跨项目 session 串扰",
+      "category": "修复",
+      "detail": "超过 200 字符的项目路径可能解析到其他项目的 session 目录，导致列表、重命名、fork、删除和 /resume 跨项目，现已修复。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/resume",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.224-fixes-17"
+      ],
+      "version": "2.1.224"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "9063cd61d960ed85dfcf343c2dec4a8b1ac38c6bf6a5737236b8a7ff958ac912"
+}

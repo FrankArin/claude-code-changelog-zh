@@ -1,0 +1,260 @@
+{
+  "schema_version": 1,
+  "version": "2.1.222",
+  "date": "2026-08-04",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "1ead1b6ae48b011be0080ed7734db0620c128a523187a6ff83bf91a3b9aca0c0",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:12:27+00:00"
+  },
+  "groups": [
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.222-changed-1",
+          "en": "Changed Remote Control auto-start so repo-local settings (`.claude/settings.json` or `.claude/settings.local.json`) can no longer turn it on (they can still turn it off); enable it at user scope via `/config`",
+          "zh": "变更远程控制自动启动逻辑：仓库本地设置（`.claude/settings.json` 或 `.claude/settings.local.json`）不能再将其开启（仍可将其关闭）；需在用户作用域通过 `/config` 启用",
+          "hash": "daf92f12a6b753599351a47998d560a8987d0548ddfea903b894a9f632ab8e74",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.222-changed-2",
+          "en": "Removed ultraplan feature",
+          "zh": "移除 ultraplan 功能",
+          "hash": "7d7c7fbdb526f281defd0a992d4ec9d7b98701ac44c03c5f7023a4eb98b76b63",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.222-improvements-3",
+          "en": "Improved auto mode safety: messages sent to other agent sessions via `SendMessage` are now evaluated by the permission classifier before dispatch",
+          "zh": "改进自动模式安全性：通过 `SendMessage` 发送给其他 agent session 的消息现在会在派发前由权限分类器评估",
+          "hash": "45ad2514c3def2c18cca50fcae35e046f411bd084a1ebd7e10fb4a33f21a0b56",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.222-improvements-4",
+          "en": "Improved the refusal when Claude tries to invoke a skill with `disable-model-invocation`: Claude is now told to ask you to run the skill instead of replicating its workflow",
+          "zh": "改进 Claude 尝试调用带 `disable-model-invocation` 的 skill 时的拒绝行为：现在会告知 Claude 请你运行该 skill，而不是复刻其工作流",
+          "hash": "20ca5b210a420a67caa508d86c26073cdc9cfc02fac9e2a0ebae7f282ffe5b60",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.222-improvements-5",
+          "en": "Improved the `/diff` view, the Remote Control workspace diff, and file-edit diffs in Claude Code on the web sessions to use raw git blob content, ignoring workspace-configured diff drivers and textconv",
+          "zh": "改进 `/diff` 视图、远程控制工作区 diff 以及 Claude Code 网页版 session 中的文件编辑 diff，改用原始 git blob 内容，忽略工作区配置的 diff 驱动和 textconv",
+          "hash": "94144ce950a7c75ba5e2b7706401c10ac679c9b4767d4da9f580d84b9abce752",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "16 bug fixes",
+      "heading_zh": "16 项修复",
+      "items": [
+        {
+          "id": "2.1.222-fixes-6",
+          "en": "Fixed worktree-isolated sessions and their subagents being able to run destructive git commands against the main checkout; isolation now applies to file edits and Bash in every session type",
+          "zh": "修复 worktree 隔离的 session 及其 subagent 能对主检出执行破坏性 git 命令的问题；隔离现在适用于所有 session 类型中的文件编辑和 Bash",
+          "hash": "32e9e9ad5d2d06008efd060a47b6e356d0d56d7e7f4db64e71b3c3c88c114da0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.222-fixes-7",
+          "en": "Fixed PreToolUse auto-allow hooks bypassing tool restrictions in background agent tasks (summaries, compaction, renames)",
+          "zh": "修复 PreToolUse 自动允许 hook 在后台 agent 任务（摘要、上下文压缩、重命名）中绕过工具限制的问题",
+          "hash": "8beaf06a5bbe004e18c4a9968ed208d99d211e511b692a2bc15f1e93ebfd7721",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.222-fixes-8",
+          "en": "Fixed `/usage-credits` on Team and Enterprise showing \"you've already sent a usage credit request\" for members whose earlier request was dismissed, blocking them from sending a new one",
+          "zh": "修复 Team 和 Enterprise 上的 `/usage-credits` 对先前请求已被忽略的成员显示“你已发送过用量额度请求”，导致其无法发送新请求的问题",
+          "hash": "dc528590e4cf9f8b1f60e776b82a728a3289591ce475d12e61ae597ba41f8d68",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.222-fixes-9",
+          "en": "Fixed the startup connectivity check hanging and then failing behind an HTTPS proxy; it now uses the same proxy-aware transport as API requests and times out with a clear message",
+          "zh": "修复启动连通性检查在 HTTPS 代理后挂起继而失败的问题；现在使用与 API 请求相同的代理感知传输，并在超时时给出明确提示",
+          "hash": "dbe1c3fffe15ef321b1e0e5d388e91d835379bea43363f805ef77c4bd4ffcb14",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.222-fixes-10",
+          "en": "Fixed \"Connection closed mid-response\" errors being reported on responses that had actually completed",
+          "zh": "修复实际已完成的响应被报告为“Connection closed mid-response”错误的问题",
+          "hash": "3651b9916c86ba29533983e32b43c519a21e12f796fea5ad6220877325c357b9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.222-fixes-11",
+          "en": "Fixed `/usage` overattributing usage to MCP servers: a server's share now reflects only the requests that actually consumed its tool results, instead of every turn after any call to it",
+          "zh": "修复 `/usage` 将用量过度归因于 MCP server 的问题：server 的占比现在只反映实际消费其工具结果的请求，而不是任意调用之后的每一轮",
+          "hash": "344d8a04488eec223edf9e7656ac3e1cb2327b11339d0aea9c3fc341a03be385",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.222-fixes-12",
+          "en": "Fixed sessions not linking to pull requests created after the branch was pushed, including through the GitHub REST API",
+          "zh": "修复 session 未关联到分支推送后创建的 pull request 的问题，包括通过 GitHub REST API 创建的 pull request",
+          "hash": "f70b101996963feca5246789218116545874ff195b7b737d526c734b969dbc6f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.222-fixes-13",
+          "en": "Fixed org-restricted `model: opus`-style subagent and teammate family aliases dropping to the parent model instead of stepping down to the newest org-allowed model in the family",
+          "zh": "修复受组织限制的 `model: opus` 式 subagent 和 teammate 系列别名回退到父模型、而非降级到该系列中组织允许的最新模型的问题",
+          "hash": "27180d6966ba624f9db948bdf0b8a000cb9b0c99b9b10e82ef6d888b00eebedc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.222-fixes-14",
+          "en": "Fixed stream idle timeout firing on custom `ANTHROPIC_BASE_URL` gateways despite server keep-alive pings arriving on the wire",
+          "zh": "修复自定义 `ANTHROPIC_BASE_URL` 网关在线上已收到 server keep-alive ping 的情况下仍触发流空闲超时的问题",
+          "hash": "8f1e60d60944859d1e2573a09c3076425bc19c61008083457f082b169cbae730",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.222-fixes-15",
+          "en": "Fixed claude.ai connectors being falsely marked as needing authorization when the session token is invalid — they now show a `/login` hint instead",
+          "zh": "修复 session token 无效时 claude.ai connector 被误标为需要授权的问题——现在改为显示 `/login` 提示",
+          "hash": "afe5ea08a46193517208de1f95eb1765629e86d8109a3c169d32878b5d525d9f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.222-fixes-16",
+          "en": "Fixed tool errors not being displayed for tools no longer available locally, for example after an MCP server is removed",
+          "zh": "修复本地已不可用的工具（例如 MCP server 被移除后）不显示工具错误的问题",
+          "hash": "c0064a86c69f467319617ccec25c221bb54da84daa27b309d702af35c6f51271",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.222-fixes-17",
+          "en": "Fixed `SendMessage` rejecting a long summary — it now truncates instead, so sends no longer fail on a character limit",
+          "zh": "修复 `SendMessage` 拒绝过长摘要的问题——现在改为截断，发送不再因字符数限制而失败",
+          "hash": "92e78c2ac70d761022551a29155dfb7c919253b0aa753d2cf6689445b91b7a8c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.222-fixes-18",
+          "en": "Fixed the spinner's effort label in a subagent's transcript view showing the session's effort level instead of the subagent's own `effort:` setting",
+          "zh": "修复 subagent 对话记录视图中加载指示器的 effort 标签显示 session 的 effort 级别、而非 subagent 自身 `effort:` 设置的问题",
+          "hash": "ba8873209fc5ccd3ead89023b385ce4ccdea12efe3b1dc47f746cdb17f0865a4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.222-fixes-19",
+          "en": "Fixed rare crashes when a file watcher hit a filesystem error or during file-watcher teardown",
+          "zh": "修复文件监视器遇到文件系统错误时或文件监视器销毁期间偶发崩溃的问题",
+          "hash": "b8add04fa97726a36aac73909e069dc82fc9368229928d9d22fbffac102ce6df",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.222-fixes-20",
+          "en": "Fixed screen readers re-reading the whole input line on every backspace in `--ax-screen-reader` mode — end-of-line deletions now echo just the deleted characters",
+          "zh": "修复 `--ax-screen-reader` 模式下屏幕阅读器在每次退格时重读整行输入的问题——现在行尾删除只回显被删除的字符",
+          "hash": "12c9338cd7aca6afaf6f6903537994fcb32f6b8720738bb21c2db7b303e9b64a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.222-fixes-21",
+          "en": "Fixed host model-selection keys not taking precedence over a stale on-disk `managed-settings.json` when `CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST` is set",
+          "zh": "修复设置 `CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST` 时，宿主机模型选择键未优先于磁盘上过期的 `managed-settings.json` 的问题",
+          "hash": "abfae027462b150e38f248da7d856150846fbbf2eacb3e96a52d932253112036",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "远程控制需在用户作用域启用，移除 ultraplan，修复 worktree 隔离与多项稳定性问题。",
+    "highlights": [
+      {
+        "title": "远程控制启动逻辑变更",
+        "category": "破坏性变更",
+        "detail": "仓库本地设置不再能开启远程控制自动启动，仅可关闭；需在用户作用域通过 /config 启用。",
+        "action": "在用户作用域运行 /config 启用远程控制自动启动",
+        "example": {
+          "lang": "bash",
+          "code": "/config",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.222-changed-1"
+        ]
+      },
+      {
+        "title": "移除 ultraplan 功能",
+        "category": "破坏性变更",
+        "detail": "ultraplan 功能被移除，依赖该功能的用户需改用其他规划方式。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.222-changed-2"
+        ]
+      },
+      {
+        "title": "worktree 隔离修复",
+        "category": "修复",
+        "detail": "隔离 session 及其 subagent 不再能对主检出执行破坏性 git 命令，文件编辑与 Bash 均受隔离约束。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.222-fixes-6"
+        ]
+      },
+      {
+        "title": "自动模式消息安全评估",
+        "category": "安全",
+        "detail": "通过 SendMessage 发给其他 agent session 的消息在派发前会经权限分类器评估，降低越权风险。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.222-improvements-3"
+        ]
+      },
+      {
+        "title": "代理与连接稳定性修复",
+        "category": "修复",
+        "detail": "启动连通性检查改用代理感知传输，修复 HTTPS 代理后挂起；同时修复已完成响应被误报为连接中断。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.222-fixes-9",
+          "2.1.222-fixes-10"
+        ]
+      },
+      {
+        "title": "用量与 PR 关联修复",
+        "category": "修复",
+        "detail": "/usage 不再过度归因 MCP server 用量；session 现可正确关联分支推送后创建的 pull request。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/usage",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.222-fixes-11",
+          "2.1.222-fixes-12"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

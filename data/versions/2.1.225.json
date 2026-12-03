@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "version": "2.1.225",
+  "date": "2026-08-08",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "4cdb3528e5e6a9d88371d9dc5bb5861eec298e45f3393a0a81a3ff17c120f129",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:11:51+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.225-added-1",
+          "en": "Added gateway spend-limit support to Claude Code's usage warning; the limit-reached message now names the cap, its reset time, and the operator's message (requires the gateway on 2.1.225)",
+          "zh": "为 Claude Code 的用量警告新增网关支出限额支持；达到限额时的消息现在会说明上限、重置时间以及运营方的消息（需要 2.1.225 的网关）",
+          "hash": "560da53ea2d2a61d78ac4d5769b39cde3dc774894fb8378f50600a8b3e594569",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.225-added-2",
+          "en": "Added a workspace trust prompt to `claude agents` for untrusted directories, matching the behavior of `claude`",
+          "zh": "为 `claude agents` 新增针对不受信任目录的工作区信任提示，与 `claude` 的行为一致",
+          "hash": "94b2fec91bce03915b8f1ac08692308bfd0543526a2faf91b64adb93983d0ae7",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.225-changed-3",
+          "en": "SendMessage can now start a conversation with your Remote Control sessions on other machines by name (`ListAgents` shows them as `name [ref]`), instead of only replying after they message you first",
+          "zh": "SendMessage 现在可以按名称与其他机器上的 Remote Control session 发起对话（`ListAgents` 会将其显示为 `name [ref]`），而不再只能等对方先发消息后再回复",
+          "hash": "0c9bcf5f5a0b79c2006a088296a0104d1e89ff9ce0d5d23f54ec572fe31d331a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.225-changed-4",
+          "en": "SendMessage: a Remote Control recipient you already confirmed is never swapped for a same-named session on this machine when its own list couldn't be checked",
+          "zh": "SendMessage：当无法检查 Remote Control 接收方自己的列表时，已确认过的接收方不会再被本机上同名的 session 替换",
+          "hash": "6f40ed899056755463373af84d489e3d245d48fdec33a85a64326e0932b819d1",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.225-improvements-5",
+          "en": "Improved Remote Control: photos attached from the Claude app are now shown to Claude directly instead of being read from disk with a separate tool call",
+          "zh": "改进 Remote Control：从 Claude 应用附加的照片现在会直接展示给 Claude，而不再通过单独的工具调用从磁盘读取",
+          "hash": "95814e79f2dcc5648a78a68cb237202878b9a5c3094ad96485eba97e33a7d3a3",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "9 bug fixes",
+      "heading_zh": "9 项修复",
+      "items": [
+        {
+          "id": "2.1.225-fixes-6",
+          "en": "Fixed a transient 401 replacing a long-lived `CLAUDE_CODE_OAUTH_TOKEN` with a stored login's short-lived token, breaking headless sessions until restart",
+          "zh": "修复一个临时 401 会用已存储登录的短期 token 替换长期有效的 `CLAUDE_CODE_OAUTH_TOKEN`，导致无头 session 在重启前无法使用的问题",
+          "hash": "1be35a3d6e558c19a7d73ebd0d07280b42328812ec5d765e3a26ace154931d2b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.225-fixes-7",
+          "en": "Fixed MCP OAuth servers on macOS intermittently failing with a burst of 401 errors, as if never authenticated, after a keychain read timed out",
+          "zh": "修复 macOS 上的 MCP OAuth 服务器在钥匙串读取超时后间歇性出现大量 401 错误、如同从未认证的问题",
+          "hash": "ef078d4f3b54ac72f9fe53a34b8ba3186bcbab078f5d6639e94a36c01f331599",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.225-fixes-8",
+          "en": "Fixed auto mode counting a safety-filter refusal of its own permission check toward the consecutive-block limit; the action is still denied, but the model is now told to move on rather than retry",
+          "zh": "修复自动模式将其自身权限检查被安全过滤器拒绝计入连续阻止次数的问题；该操作仍会被拒绝，但现在会告知模型继续推进而不是重试",
+          "hash": "9d663f317b84192162d63e5253b1a9b967757bcbc9e0413d7f3f5a55e8626c61",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.225-fixes-9",
+          "en": "Fixed cross-session messages staying parked without a notice or expiry in headless sessions and during startup",
+          "zh": "修复跨 session 消息在无头 session 和启动期间一直滞留、既无提示也无过期的问题",
+          "hash": "d66f2e48a89823bdc6ed6c657352d5a4f135209a42b969a88a0be2196438b1cc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.225-fixes-10",
+          "en": "Fixed conversation history breaking on Remote Control session resume after very large conversations were compacted",
+          "zh": "修复超大会话经过上下文压缩后，恢复 Remote Control session 时对话历史损坏的问题",
+          "hash": "9ccb7b52caec4a8f1a7e1ac6d37f31b4f6cac8325578248bb69d5c913bb5fe1f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.225-fixes-11",
+          "en": "Fixed hovering over a session in another project in the agents list changing the directory the next agent starts in",
+          "zh": "修复在 agents 列表中悬停其他项目的 session 会改变下一个 agent 启动目录的问题",
+          "hash": "fe8c1c3f87ad69be739b5d79dd18099c28426bfb19558c726f3fe361c00ec69f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.225-fixes-12",
+          "en": "Fixed `claude self-hosted-runner` registering and then failing every session when `--base-dir` cannot be created or written; it now exits at startup with a clear error",
+          "zh": "修复当 `--base-dir` 无法创建或写入时，`claude self-hosted-runner` 注册成功但每个 session 都失败的问题；现在会在启动时以明确的错误退出",
+          "hash": "c0ae7cf12c5c2ffd691d02afbb5ca75d0478838d5c7a31275590bb1f3f87f2f4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.225-fixes-13",
+          "en": "Fixed Claude Code on the web sessions being misreported as stuck, re-sending a growing event backlog on every reconnect",
+          "zh": "修复 Claude Code 网页版 session 被误报为卡住、并在每次重连时重发不断增长的事件积压的问题",
+          "hash": "0ab9d6a3ee590c1eef53917095917888acbee20b34f12f20fb86636dd5d0bad8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.225-fixes-14",
+          "en": "\\[VSCode] Fixed Focus view folding away the latest to-do list, a pending question's context, and settled answers; thinking-only folds show \"Thought for Ns\" and re-collapse when their turn completes",
+          "zh": "\\[VSCode] 修复 Focus 视图会折叠掉最新的待办列表、待回答问题上下文和已确定的回答；仅含思考的折叠会显示“Thought for Ns”，并在其轮次完成时重新折叠",
+          "hash": "37646b1f6d3a9a3d0f788bc2c286716a22e181ef61ad9afc5065439fc73d565f",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增网关支出限额与工作区信任提示，改进 Remote Control 与 SendMessage，并修复多项认证和会话问题。",
+    "highlights": [
+      {
+        "title": "网关支出限额支持",
+        "category": "新功能",
+        "detail": "用量警告现在支持网关支出限额，达到上限时会说明限额、重置时间及运营方消息。",
+        "action": "需使用 2.1.225 版本的网关才能生效。",
+        "example": null,
+        "item_ids": [
+          "2.1.225-added-1"
+        ]
+      },
+      {
+        "title": "agents 工作区信任提示",
+        "category": "新功能",
+        "detail": "claude agents 对不受信任目录新增工作区信任提示，行为与 claude 一致。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude agents",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.225-added-2"
+        ]
+      },
+      {
+        "title": "SendMessage 支持主动发起",
+        "category": "改进",
+        "detail": "可按名称与其他机器上的 Remote Control session 发起对话，ListAgents 显示为 name [ref]；已确认接收方不会被本机同名 session 替换。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.225-changed-3",
+          "2.1.225-changed-4"
+        ]
+      },
+      {
+        "title": "修复 OAuth token 被替换",
+        "category": "修复",
+        "detail": "临时 401 不再用短期 token 替换长期 CLAUDE_CODE_OAUTH_TOKEN，避免无头 session 重启前不可用。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_OAUTH_TOKEN",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.225-fixes-6"
+        ]
+      },
+      {
+        "title": "修复 macOS MCP OAuth 401",
+        "category": "修复",
+        "detail": "钥匙串读取超时后不再间歇性出现大量 401 错误。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.225-fixes-7"
+        ]
+      },
+      {
+        "title": "修复会话与 Remote Control",
+        "category": "修复",
+        "detail": "修复跨 session 消息滞留、压缩后恢复 Remote Control 历史损坏、网页版误报卡住及 VSCode Focus 视图折叠等问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.225-fixes-9",
+          "2.1.225-fixes-10",
+          "2.1.225-fixes-13",
+          "2.1.225-fixes-14"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

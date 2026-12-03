@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-18",
+  "versions": [
+    "2.1.235"
+  ],
+  "tldr": "新增 spellcheck 拼写检查设置，修复多处 UI 与缓存问题并优化云 session 资源占用。",
+  "highlights": [
+    {
+      "title": "新增 spellcheck 拼写检查",
+      "category": "新功能",
+      "detail": "可选设置，输入时用已安装的 aspell、hunspell 或 ispell 为 prompt 中的拼写错误加下划线。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.235-added-1"
+      ],
+      "version": "2.1.235"
+    },
+    {
+      "title": "云 session 资源占用优化",
+      "category": "改进",
+      "detail": "/ultrareview、/autofix-pr 等后台云 session 的事件流不再每次更新都重扫重渲染，降低内存与 CPU 占用。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/ultrareview",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.235-improvements-6"
+      ],
+      "version": "2.1.235"
+    },
+    {
+      "title": "权限对话框与授权范围一致",
+      "category": "改进",
+      "detail": "显示文本和“不再询问”选项现在与授权实际覆盖范围一致；内容无法完整显示时不提供“不再询问”。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.235-improvements-7"
+      ],
+      "version": "2.1.235"
+    },
+    {
+      "title": "修复 prompt 缓存失效",
+      "category": "修复",
+      "detail": "session 中途语言服务器断开或重连时，不再导致整个 prompt 缓存失效。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.235-fixes-10"
+      ],
+      "version": "2.1.235"
+    },
+    {
+      "title": "修复 Shift+Tab 误授权",
+      "category": "修复",
+      "detail": "在权限提示注释字段按 Shift+Tab 不再误批准编辑并授予 session 级编辑权限，而是关闭该字段。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.235-fixes-13"
+      ],
+      "version": "2.1.235"
+    },
+    {
+      "title": "Vim 模式保留状态",
+      "category": "修复",
+      "detail": "切换详细记录（ctrl+o）或关闭面板时，NORMAL 模式与光标位置现在会保留。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.235-changed-2"
+      ],
+      "version": "2.1.235"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "5587623ff8faf39b8053822773f4df959fea98b7cf66c51ed6f69b087cdf8afe"
+}

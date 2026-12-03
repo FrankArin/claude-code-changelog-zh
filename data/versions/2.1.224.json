@@ -1,0 +1,336 @@
+{
+  "schema_version": 1,
+  "version": "2.1.224",
+  "date": "2026-08-07",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "6d12ae4458dcce94f338c57f72a0c49f0790fa38cb01f9f5e4a2932672883d92",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:12:05+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.224-added-1",
+          "en": "Added self-hosted environments: `claude self-hosted-runner` turns your own machines or containers into a place Claude Code web, mobile, and desktop sessions can run, on Team and Enterprise plans",
+          "zh": "新增自托管环境：`claude self-hosted-runner` 可将你自己的机器或容器变为 Claude Code 网页版、移动端和桌面 session 的运行位置，适用于 Team 和 Enterprise 套餐",
+          "hash": "24edf267605fb81710ec7e3ce5a72b8a8f9834b3bfa6ea1f57c39a086b3c3f34",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.224-added-2",
+          "en": "Added `archive` plugin source: install plugins from a zip over HTTPS without git or npm, with optional SHA-256 pinning",
+          "zh": "新增 `archive` plugin 源：可通过 HTTPS 从 zip 安装 plugins，无需 git 或 npm，并可选启用 SHA-256 固定校验",
+          "hash": "e4c7005e19e57e9876afe8cf85bacb4b2fc4e84ec70cea3cebb9da5eeb31a968",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.224-added-3",
+          "en": "Added a cancel-and-confirm step when removing an unavailable paste changes a command's text",
+          "zh": "新增取消并确认步骤：当移除不可用的粘贴内容会改变命令文本时，先要求确认",
+          "hash": "3d0afec53fb70785895e1d7028d9b7792217e579e05dcb992e3d2fe0efa9372a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.224-added-4",
+          "en": "Added `ANTHROPIC_BEDROCK_REGION_PREFIX` env var for Bedrock to prefer a specific cross-region inference profile over the `AWS_REGION`-derived one",
+          "zh": "新增 `ANTHROPIC_BEDROCK_REGION_PREFIX` 环境变量，供 Bedrock 优先使用指定的跨区域推理配置文件，而非由 `AWS_REGION` 推导出的配置",
+          "hash": "b98b7fd249c51317c78976b8cd3ad62ee7693bb85fe38ef55b20223b5c740dc2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.224-added-5",
+          "en": "Added `crossSessionInbound` and `dialogExpiry` settings: cross-session messages sent to a session running with bypassed permissions are held for your approval, and messages to other sessions auto-deliver",
+          "zh": "新增 `crossSessionInbound` 和 `dialogExpiry` 设置：发送给以绕过权限方式运行的 session 的跨 session 消息会被暂存，等待你批准；发送给其他 session 的消息则自动投递",
+          "hash": "aa80d1a62bd3c469c91e5625c76c330823ce301428b0762c5a983bd33e3e6cd1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.224-added-6",
+          "en": "Added sandbox credential-masking options: `extract` and `onExtractNoMatch` for structured env values, `decode: \"jwt\"` with `maskClaims` for JWT-aware masking, and `awsPairs`/`sigv4` for AWS SigV4 re-signing; these need `network.tlsTerminate` and are honored only from user, managed, or `--settings` settings",
+          "zh": "新增沙箱凭据掩码选项：针对结构化环境变量值提供 `extract` 和 `onExtractNoMatch`，针对 JWT 感知掩码提供 `decode: \"jwt\"` 与 `maskClaims`，以及用于 AWS SigV4 重新签名的 `awsPairs`/`sigv4`；这些选项需要 `network.tlsTerminate`，且仅从用户、托管或 `--settings` 设置中生效",
+          "hash": "2ab589fef22cb1bbdb849404aed0a9164adb97343a197d2c5ffa707a7f4c5c16",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.224-added-7",
+          "en": "Added cross-session `SendMessage`: Claude Code sessions can now message each other, on any of your machines, with `ListAgents` to discover them (macOS and Linux)",
+          "zh": "新增跨 session `SendMessage`：Claude Code session 现在可以在你的任意机器上互相发送消息，并可通过 `ListAgents` 发现彼此（macOS 和 Linux）",
+          "hash": "81aaa275848dd5d84d13a68186f3abc05f53e88679e9b5b16df96de88fe776ba",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.224-changed-8",
+          "en": "Removed the 200-subagent-per-session spawn cap; long-running sessions no longer refuse new agents (concurrency and depth limits still apply)",
+          "zh": "移除每个 session 最多 200 个 subagent 的生成上限；长时间运行的 session 不再拒绝新 agent（并发和深度限制仍然适用）",
+          "hash": "576f309943e38a1db2f890b74ce0dc307d6612e2021a668ca4dc3c52835c7c78",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.224-changed-9",
+          "en": "Changed managed settings: the approval prompt no longer re-appears after re-login or org switching when the organization's settings are unchanged",
+          "zh": "变更托管设置：当组织设置未变化时，重新登录或切换组织后不再重新出现审批提示",
+          "hash": "b9d18961a49722b59b4a0c469affc1b1d3a7a44de4d5d9b77df0b1d735bb7837",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.224-changed-10",
+          "en": "Changed the feedback-survey transcript share: with your consent it now also uploads the last request's model settings — the system prompt (which includes your `CLAUDE.md` instructions), tool definitions, and model parameters. Secrets are redacted as before, and these fields are dropped first if the share is too large",
+          "zh": "变更反馈调查的对话记录分享：经你同意后，现在还会上传最后一次请求的模型设置——系统 prompt（其中包含你的 `CLAUDE.md` 指令）、工具定义和模型参数。密钥仍会像以前一样被脱敏，若分享内容过大，这些字段会最先被丢弃",
+          "hash": "1201d70c856940cce3511ba51ad45969223c5c316b741afab41f58e45e665cfb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.224-changed-11",
+          "en": "Changed the Bash tool description to always note that command output is displayed to the model, not reliably to the user",
+          "zh": "变更 Bash 工具描述，始终注明命令输出会展示给模型，而不一定能可靠地展示给用户",
+          "hash": "02eb73d5afc446440b83830d024a1fad4e3896c9acdf6481e26ad26ab53c3321",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.224-changed-12",
+          "en": "Changed recalled paste placeholder numbers to renumber when accepted into the input",
+          "zh": "变更召回粘贴占位符编号：接受进输入框时会重新编号",
+          "hash": "77d2595a7d0be9082353ced537d037ac14c7a8d52958874942ccca6703c9fb08",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.224-changed-13",
+          "en": "Changed Remote Control to archive the stale server session instead of leaving a dead one listed when a fresh session is minted after compaction or `/resume`",
+          "zh": "变更远程控制：在上下文压缩或 `/resume` 后创建新 session 时，归档过期的服务器 session，而不是留下一个已失效的 session 仍列在列表中",
+          "hash": "e9ffdef5a7d32951bd9c56d4a1eaf8a193cacc028bf90246fcd6b1bc439a201a",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.224-improvements-14",
+          "en": "Improved fullscreen mode to keep the full pre-compaction history in scrollback across repeated compactions, instead of only the most recent interval",
+          "zh": "改进全屏模式：在多次上下文压缩后，滚动缓冲区仍保留压缩前的完整历史，而不再只保留最近一段",
+          "hash": "8864249608cfe2d33ece7f5fabfbe7ae8c9213dca638fa3e41fd053fdb75043a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.224-improvements-15",
+          "en": "Improved Remote Control: attached web and mobile clients now see compaction progress and the post-compaction boundary instead of a silent pause; `/clear` resets now propagate to attached clients",
+          "zh": "改进远程控制：已连接的网页和移动端客户端现在能看到上下文压缩进度和压缩后的边界，而不是静默停顿；`/clear` 重置现在会同步到已连接的客户端",
+          "hash": "8a21c091b69b2aa61ceacdfdf907df26535e8c1eb49ed840d548a6262b53e798",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.224-improvements-16",
+          "en": "Improved Remote Control: connection failures now show a persistent failure indicator with details and a reconnect shortcut, instead of only an 8-second toast",
+          "zh": "改进远程控制：连接失败时现在会显示持续存在的失败指示器，包含详情和重连快捷键，而不再只显示 8 秒的提示条",
+          "hash": "c482e5c56b95a043d32bea9f9fead5036172a49a321da4a0b295489519c33ea1",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "15 bug fixes",
+      "heading_zh": "15 项修复",
+      "items": [
+        {
+          "id": "2.1.224-fixes-17",
+          "en": "Fixed long (>200 char) project paths resolving to another project's session directory under a shared sanitized prefix; session list, rename, fork, delete and `/resume` no longer cross projects",
+          "zh": "修复长（超过 200 字符）项目路径在共享的净化前缀下被解析到另一个项目的 session 目录的问题；session 列表、重命名、fork、删除和 `/resume` 不再跨项目",
+          "hash": "9f92309e8e0fc6dcbbde08ea7bf79ec050545505aa76957939de92757aaa3408",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.224-fixes-18",
+          "en": "Fixed `SendMessage` reporting \"Message sent\" when the write to a teammate's inbox had actually failed; failed deliveries are now reported as errors",
+          "zh": "修复 `SendMessage` 在写入队友收件箱实际失败时仍报告“Message sent”的问题；投递失败现在会报告为错误",
+          "hash": "6411f9f32732067f1155dd9bd0a4a5cb997278c18d19ed2d429eb17bfe50eee2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.224-fixes-19",
+          "en": "Fixed sandbox filesystem deny entries written with a trailing slash (e.g. `denyRead: \"~/.aws/\"`) being silently bypassable on Linux and macOS",
+          "zh": "修复以尾部斜杠写入的沙箱文件系统拒绝条目（例如 `denyRead: \"~/.aws/\"`）在 Linux 和 macOS 上可被静默绕过的问题",
+          "hash": "ba1c01addedcd06d34b86960802480b89ca12b79f56d4c3758b0c4bb33c159e6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.224-fixes-20",
+          "en": "Fixed sandbox violation details never appearing in Bash tool results; Claude now sees which file or network access was denied and why",
+          "zh": "修复沙箱违规详情从未出现在 Bash 工具结果中的问题；Claude 现在能看到哪个文件或网络访问被拒绝以及原因",
+          "hash": "5a8c9598acab70693a5912222a2ebb02b9eea6f95ed662ce41f43793ab1589f4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.224-fixes-21",
+          "en": "Fixed MCP tools that connect mid-turn being deferred for tool search without their names announced to the model",
+          "zh": "修复了在对话中途连接的 MCP 工具因工具搜索而被推迟、且其名称未告知模型的问题",
+          "hash": "809957bd8955cef653fd29aa57e01372e8151830ccc795f046ce944c6e0fa0eb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.224-fixes-22",
+          "en": "Fixed plugin install records being silently corrupted when the same plugin is installed in multiple projects",
+          "zh": "修复了同一 plugin 在多个项目中安装时，plugin 安装记录被静默损坏的问题",
+          "hash": "f81a259796feb4570d67862ad1ddaa2c9d0a962f5dbe36f62a4dd8846479c7e9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.224-fixes-23",
+          "en": "Fixed recalled or restored paste content occasionally attaching wrong data or silently losing text when the paste had aged out or placeholder numbers collided",
+          "zh": "修复了粘贴内容已过期或占位符编号冲突时，召回或恢复的粘贴内容偶尔附加错误数据或静默丢失文本的问题",
+          "hash": "c0726e2f5413ae7fe35f5149119d3338b462d7fa445fd54223bd47838ddd8137",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.224-fixes-24",
+          "en": "Fixed copy-on-select on Wayland sometimes not reaching the clipboard; the two selection writes no longer race",
+          "zh": "修复了 Wayland 上选中即复制有时无法写入剪贴板的问题；两次选区写入不再相互竞争",
+          "hash": "3db0fe99637d788bb5f9cd11a720ff06348fd280769edfb8df2f36d04762f1b1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.224-fixes-25",
+          "en": "Fixed the feedback survey's transcript share silently failing on long sessions; a failed share now shows an error instead of a success message",
+          "zh": "修复了反馈调查的对话记录分享在长 session 中静默失败的问题；分享失败时现在会显示错误，而不是成功提示",
+          "hash": "78ec5adc2bafa413a5aa3870df8a233940c62eb6078a010b31cdff9a70c9cb68",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.224-fixes-26",
+          "en": "Fixed Remote Control auto-start intermittently failing with \"Remote credentials fetch failed\" on a cold start with a stale login token",
+          "zh": "修复了冷启动时登录 token 已过期的情况下，远程控制自动启动间歇性失败并报“Remote credentials fetch failed”的问题",
+          "hash": "ab0b747a4fc66925854ada06eeadc9081d7e5aaf82c2e75956488e5574a24e28",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.224-fixes-27",
+          "en": "Fixed Remote Control and SDK clients showing a blank \"(no content)\" message after `/clear` and other output-less commands",
+          "zh": "修复了远程控制和 SDK 客户端在执行 `/clear` 等无输出命令后显示空白“(no content)”消息的问题",
+          "hash": "caf0a7347e6a7913a72358cc1b25f4850477dd1636a6938e05f15e8b4839fd63",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.224-fixes-28",
+          "en": "Fixed a Remote Control session recreated after its server session expired uploading prior local conversation history into the new session",
+          "zh": "修复了远程控制 session 在其服务端 session 过期后重建时，将之前的本地对话历史上传到新 session 的问题",
+          "hash": "bf4c3c8f214bc665af02c5aa5c9b8630c0f5cfbc3087be263fedf2d736c51869",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.224-fixes-29",
+          "en": "\\[VSCode] Fixed the extension showing Remote Control as connected after the connection failed",
+          "zh": "\\[VSCode] 修复了扩展在连接失败后仍将远程控制显示为已连接的问题",
+          "hash": "a6c779e60943aa7f78a3b365dd79d63662a940b672bfca533e453f4e7b6b9f7f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.224-fixes-30",
+          "en": "Fixed a session resume silently reconnecting Remote Control after the user turned it off (`--resume`, SDK hosts, and the VS Code extension)",
+          "zh": "修复了用户关闭远程控制后，session 恢复时仍静默重新连接远程控制的问题（`--resume`、SDK 宿主和 VS Code 扩展）",
+          "hash": "c5552d58455813216f650fd490fc0282746396e5ff122b7432ada36656fff4ad",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.224-fixes-31",
+          "en": "\\[VSCode] Fixed sessions not honoring `remoteControlAtStartup` when explicitly enabled",
+          "zh": "\\[VSCode] 修复了显式启用 `remoteControlAtStartup` 时 session 未遵循该设置的问题",
+          "hash": "b85243992a41180d0a59edf2502ecc91e7e5b70269af055ac7396825326ecf5a",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增自托管运行器与跨 session 消息，移除 subagent 上限，并修复多项沙箱与远程控制问题。",
+    "highlights": [
+      {
+        "title": "自托管运行器上线",
+        "category": "新功能",
+        "detail": "claude self-hosted-runner 可把自己的机器或容器作为网页版、移动端和桌面 session 的运行位置，面向 Team 与 Enterprise 套餐。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude self-hosted-runner",
+          "caption": "启动自托管运行器"
+        },
+        "item_ids": [
+          "2.1.224-added-1"
+        ]
+      },
+      {
+        "title": "跨 session 消息互通",
+        "category": "新功能",
+        "detail": "macOS 和 Linux 上的 session 可通过 SendMessage 互相发消息，并用 ListAgents 发现彼此；绕过权限的 session 收到的消息需先批准。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.224-added-7",
+          "2.1.224-added-5"
+        ]
+      },
+      {
+        "title": "archive 插件源",
+        "category": "新功能",
+        "detail": "可直接通过 HTTPS 从 zip 安装插件，无需 git 或 npm，并可选启用 SHA-256 固定校验。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.224-added-2"
+        ]
+      },
+      {
+        "title": "移除 subagent 生成上限",
+        "category": "改进",
+        "detail": "不再限制每个 session 最多 200 个 subagent，长时间运行的 session 可继续生成新 agent，并发与深度限制仍生效。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.224-changed-8"
+        ]
+      },
+      {
+        "title": "修复沙箱拒绝绕过",
+        "category": "安全",
+        "detail": "以尾部斜杠写入的沙箱文件系统拒绝条目（如 denyRead）此前在 Linux 和 macOS 上可被静默绕过，现已修复。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.224-fixes-19"
+        ]
+      },
+      {
+        "title": "修复跨项目 session 串扰",
+        "category": "修复",
+        "detail": "超过 200 字符的项目路径可能解析到其他项目的 session 目录，导致列表、重命名、fork、删除和 /resume 跨项目，现已修复。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/resume",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.224-fixes-17"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

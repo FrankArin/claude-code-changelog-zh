@@ -1,0 +1,531 @@
+{
+  "schema_version": 1,
+  "version": "2.1.239",
+  "date": "2026-08-21",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "9b19fd08841252baa96b31af81142eb82c55b3bf598560e0718ddcfb8e42bef8",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:09:33+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.239-added-1",
+          "en": "Added the one-time fullscreen renderer offer on Bedrock, Vertex, Foundry and other previously excluded setups; new installs there now start in fullscreen",
+          "zh": "新增在 Bedrock、Vertex、Foundry 及其他此前被排除的环境上提供一次性全屏渲染器；这些环境中的新安装现在默认以全屏启动",
+          "hash": "d0b0dda28a4145fea9d9663cbda19591bedba6354b1d08da0cbd95aa0522ba6e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-added-2",
+          "en": "Added `/claude-api upgrade` to migrate Python projects from `anthropic` 0.x to 1.x, and updated the skill's Python reference for 1.x (timeouts use `anthropic.Timeout`, not `httpx.Timeout`)",
+          "zh": "新增 `/claude-api upgrade`，用于将 Python 项目从 `anthropic` 0.x 迁移到 1.x，并更新了该 skill 的 Python 1.x 参考文档（超时使用 `anthropic.Timeout`，而非 `httpx.Timeout`）",
+          "hash": "073f7c0699c989afcdde1d57de8c264be94968ccfe3aa87835407cc85a844452",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.239-changed-3",
+          "en": "Cost estimates (`/cost`, status line, `--max-budget-usd`) now include the 1.1× US-only-inference premium for data-residency workspaces",
+          "zh": "成本估算（`/cost`、状态栏、`--max-budget-usd`）现在包含数据驻留工作区的 1.1× 仅美国推理溢价",
+          "hash": "9892e4d06e2fc21464fe30d2204775cbe6f241f0a27f03e091b39b183708620e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-changed-4",
+          "en": "Cloud sessions: plugins synced from claude.ai now show as `name@synced`, work with `claude plugin enable/disable <name>@synced`, and never override a same-named plugin you installed",
+          "zh": "云端 session：从 claude.ai 同步的 plugin 现在显示为 `name@synced`，可通过 `claude plugin enable/disable <name>@synced` 操作，且绝不会覆盖你安装的同名 plugin",
+          "hash": "5d4fbe5511592873311a99386554744ba6f1d44aa3c1ee9b7e09549696412561",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-changed-5",
+          "en": "Alpine/musl builds: native image paste, clipboard, and audio-capture add-ons now load (musl-built binaries instead of glibc ones refused by the runtime)",
+          "zh": "Alpine/musl 构建：原生图片粘贴、剪贴板和音频采集附加组件现在可以加载（改用 musl 构建的二进制文件，而非被运行时拒绝的 glibc 版本）",
+          "hash": "e10d3f1a87c6193b88fc8a0c23c383e8eba0f6e44d600aaa606cf4fe52f6e01c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-changed-6",
+          "en": "The usage-limit message shown when your monthly spend limit is already used up now also says when your session or weekly limit resets",
+          "zh": "当每月支出上限已用尽时显示的用量限制消息，现在还会说明 session 或每周限制的重置时间",
+          "hash": "d819a3062822e130756c825b892c712b5d407b0580081c3fc1b5a3248146b2a7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-changed-7",
+          "en": "Long file paths on tool-use rows now truncate in the middle to stay on one line",
+          "zh": "工具使用行中的长文件路径现在从中间截断，以保持单行显示",
+          "hash": "1e2d257dac9906d49c02fdf5ac01fb3425c54efeb65e860889c038fdcb09c48e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-changed-8",
+          "en": "Remote sessions keep sending keep-alives while a long `SessionStart` or `Setup` hook runs, so the container is not idle-reaped mid-hook",
+          "zh": "远程 session 在长时间运行 `SessionStart` 或 `Setup` hook 期间会持续发送保活信号，避免容器在 hook 执行中途因空闲被回收",
+          "hash": "f99abe353214eee029fb16ca394ecba7fea5fd608c5e892fb6319b3a69cc6e0a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-changed-9",
+          "en": "`/goal`: repeat check-ins on long-running background work now back off (30 min, then 1 h, then every 2 h) instead of repeating every 30 minutes",
+          "zh": "`/goal`：对长时间运行的后台任务重复检查现在会逐步退避（30 分钟、1 小时，之后每 2 小时），而非每 30 分钟重复一次",
+          "hash": "fa50b839f0849d333634697e0a0c331d85c715f875838716a9dc9705d52b7a2e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-changed-10",
+          "en": "`/goal`: resuming a session from the `claude --resume` picker now restores its active goal",
+          "zh": "`/goal`：从 `claude --resume` 选择器恢复 session 时，现在会恢复其活跃的目标",
+          "hash": "05947dc371b776751f94f89b2f223f5a31a2ca9ffc7f499dcca5bdd36ab0feb2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-changed-11",
+          "en": "`ListAgents` now tells a session its own name (the one peers use to message it), and `SendMessage` to your own name says so instead of \"no agent named …\"",
+          "zh": "`ListAgents` 现在会告知 session 自己的名称（即其他对等方用来给它发消息的名称），向自己名称发送 `SendMessage` 时会明确说明，而非返回“no agent named …”",
+          "hash": "ae90923ed1b0e3c4f2acb66b7ba5a7308d53da5065168324c958b19658277115",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-changed-12",
+          "en": "`ListAgents` and `/list-agents` now list your live teammates (previously only subagents and other sessions appeared, so a reachable teammate looked absent)",
+          "zh": "`ListAgents` 和 `/list-agents` 现在会列出你活跃的队友（此前只显示 subagent 和其他 session，导致可联系的队友看起来不存在）",
+          "hash": "d3fb7782de0919086d0c29fc9f37c6c3d7e6291eef9c636a6c4a94c4eab5d2be",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-changed-13",
+          "en": "`keybindingFlavor: \"readline\"` now also matches Bash for word keys: Alt+F and Ctrl/Option+→ stop at the end of the word, Alt+D deletes to it (Ctrl+Y pastes it back), and punctuation separates words",
+          "zh": "`keybindingFlavor: \"readline\"` 现在对单词键也与 Bash 一致：Alt+F 和 Ctrl/Option+→ 停在单词末尾，Alt+D 删除到该位置（Ctrl+Y 粘贴回来），标点符号分隔单词",
+          "hash": "f85f80e349c4473b67872afa214f56e3319a16eb9d736e53f5aaa8e07dc73bce",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-changed-14",
+          "en": "Persistent retry mode (`CLAUDE_CODE_RETRY_WATCHDOG`) now fails immediately on organization spend-limit and out-of-credits errors instead of waiting indefinitely for a reset",
+          "zh": "持久重试模式（`CLAUDE_CODE_RETRY_WATCHDOG`）现在遇到组织支出上限和额度耗尽错误时会立即失败，而非无限等待重置",
+          "hash": "b2592209c0aca5560389e220e21331d5ee0457956fde21f67c4d10104031e69e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-changed-15",
+          "en": "Claude in Chrome: `/clear` now closes the session's Chrome tab group, and empty groups are closed on `/resume` and when Claude Code exits",
+          "zh": "Claude in Chrome：`/clear` 现在会关闭该 session 的 Chrome 标签组，空标签组会在 `/resume` 时以及 Claude Code 退出时关闭",
+          "hash": "b33b77b7c5d96096ee8e7c9d5b153f6292018be5b917491f59d90c9023d3cbf4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-changed-16",
+          "en": "Remote sessions: images uploaded from mobile now include their saved file path, so Claude can copy them into files it creates",
+          "zh": "远程 session：从移动端上传的图片现在会包含其保存的文件路径，以便 Claude 将其复制到它创建的文件中",
+          "hash": "e3ad170b086e098a55960b5ac6bd2acaeeec09945d4b9f69c8676661ade530a5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-changed-17",
+          "en": "Claude Code on the web: requests from Bash and other tools to non-API anthropic.com hosts (e.g. www, docs) now go through the session's network proxy, so your environment's allowed domains apply",
+          "zh": "Claude Code 网页版：来自 Bash 及其他工具对非 API 的 anthropic.com 主机（如 www、docs）的请求现在会经过该 session 的网络代理，从而应用你环境允许的域名",
+          "hash": "a3af1a074e03d43096e0c0b95791c850bf04047c0f3529406d193d096ed84c85",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-changed-18",
+          "en": "Remote Control: clearer message and `claude doctor` wording when Remote Control isn't enabled for your account",
+          "zh": "远程控制：当你的账户未启用远程控制时，消息和 `claude doctor` 的措辞更清晰",
+          "hash": "88b66c2cf873af7b49a461cafb4bc17d6db2169b922b720c2c3d89eccb656c8e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-changed-19",
+          "en": "Windows: cross-session messaging is now available, so Claude Code sessions across your machines can message each other with `SendMessage` and find each other with `ListAgents`, as on macOS and Linux",
+          "zh": "Windows：跨 session 消息传递现已可用，因此你各台机器上的 Claude Code session 可以像在 macOS 和 Linux 上一样，通过 `SendMessage` 互相发消息，并通过 `ListAgents` 找到彼此",
+          "hash": "cd2f23b48205305ec81fb5d82b8079d6e37bde90a5f4c4178d06f43cc173b939",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-changed-20",
+          "en": "\\[VSCode] \"View usage\" in the usage-limit banner now sits inline with the warning text instead of floating mid-banner",
+          "zh": "\\[VSCode] 用量限制横幅中的“View usage”现在与警告文本同行显示，而非悬浮在横幅中间",
+          "hash": "61cb449c0eb359f52b897c2f60adcf0a3680bad72f519159c765df0eb55d458d",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.239-improvements-21",
+          "en": "Improved the reminder shown after compaction so a skill's original arguments are not re-run as a new request",
+          "zh": "改进上下文压缩后显示的提醒，避免 skill 的原始参数被当作新请求重新执行",
+          "hash": "5ab4f858b56131baa2cfc9599e4bafe857e6aab2d8d6fe0c2eb3896b38c7cb0b",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "38 bug fixes",
+      "heading_zh": "38 项修复",
+      "items": [
+        {
+          "id": "2.1.239-fixes-22",
+          "en": "Fixed Bedrock streaming behind proxies that strip the response Content-Type header, which silently doubled billed API calls by re-running every turn non-streaming",
+          "zh": "修复 Bedrock 流式传输在会剥离响应 Content-Type 头的代理后失效的问题；此前该问题会导致每一轮都以非流式方式重新执行，使计费的 API 调用量悄然翻倍",
+          "hash": "210bb94fc285cc18ebe4cb9de39b50584439a2e06c7bcb76991198dd2d1db9d3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-fixes-23",
+          "en": "Fixed Claude Code hanging at startup behind an HTTPS proxy when using Bedrock with an SSO profile and `awsAuthRefresh` — the credential pre-check now honors `HTTPS_PROXY`",
+          "zh": "修复在 HTTPS 代理后使用 Bedrock 并配合 SSO 配置和 `awsAuthRefresh` 时 Claude Code 启动卡住的问题——凭据预检查现在会遵循 `HTTPS_PROXY`",
+          "hash": "e456c206f022aacbd7b177a42b900f1d8e68957d4d9bbd460e2bdd1857d6359a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-fixes-24",
+          "en": "Fixed a raw crash dump when starting Claude Code from a directory that no longer exists; it now prints a clear message",
+          "zh": "修复从不存在的目录启动 Claude Code 时输出原始崩溃转储的问题；现在会打印清晰的提示信息",
+          "hash": "9785b9d9ad93f88bd73ea6b8b78b2e4a4d37b22bb06a6b277ba301cf39cc5a15",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-fixes-25",
+          "en": "Fixed Edit and Write calls pausing for about 5 seconds in JetBrains IDE terminals when the Claude Code plugin is connected",
+          "zh": "修复在 JetBrains IDE 终端中连接 Claude Code plugin 时 Edit 和 Write 调用暂停约 5 秒的问题",
+          "hash": "358a510eedf490366bd878fc16040c8c434deb140d92fac237b9c12b60c3aee6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-fixes-26",
+          "en": "Fixed a race where pressing Esc with a prompt queued could let the next turn finish early, leaving the session idle while Claude was still working and letting a later resubmit repeat actions",
+          "zh": "修复一个竞态问题：当有 prompt 排队时按 Esc，可能让下一轮提前结束，导致 Claude 仍在工作时 session 处于空闲状态，并使后续重新提交重复执行操作",
+          "hash": "ec6214fe363993cdf180e474fdf7972a0fda3aa416ce3e38d9389de723968133",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-fixes-27",
+          "en": "Fixed WebFetch retaining expired page content in memory for the whole session instead of the intended 15 minutes",
+          "zh": "修复 WebFetch 将过期页面内容在整个 session 期间保留在内存中、而非按预期保留 15 分钟的问题",
+          "hash": "4ef60e454df8d6785988fa52ad01ac2da914d90ec045ce6cd3ee62cfdb14b2aa",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-fixes-28",
+          "en": "Fixed cloud sessions (Claude Code on the web, desktop and mobile apps) resuming out of plan mode after an idle worker restart",
+          "zh": "修复云端 session（网页版、桌面应用和移动端应用中的 Claude Code）在空闲 worker 重启后退出 plan mode 的问题",
+          "hash": "17d067b41040e9cbdc6cd1ef0a37b5faaba0ab7bb69f5a8235b5aada69a46be2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-fixes-29",
+          "en": "Fixed MCP elicitation forms taller than the terminal being clipped in fullscreen mode: the form now fits the window, with hidden fields reachable by scrolling and Accept/Decline always visible",
+          "zh": "修复全屏模式下高度超过终端的 MCP elicitation 表单被裁剪的问题：表单现在会适配窗口，隐藏字段可通过滚动访问，Accept/Decline 始终可见",
+          "hash": "d5291c61d5c9a83aef2e0814c99fcd85b1ea9ab853162e565cba5bae294b832b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-fixes-30",
+          "en": "Fixed remote MCP servers staying failed after a transient 5xx on a mid-session reconnect in cloud sessions or via SDK `setMcpServers()`",
+          "zh": "修复在云端 session 中或通过 SDK `setMcpServers()` 在 session 中途重连时遇到瞬时 5xx 后，远程 MCP 服务器持续处于失败状态的问题",
+          "hash": "16785a25944dc42e51579d0ba487dda154ed9f060297084f62a43df095ec32f6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-fixes-31",
+          "en": "Fixed custom session titles disappearing from `/resume` after more than \\~64 KB of conversation was written following the rename",
+          "zh": "修复重命名后写入超过 \\~64 KB 对话内容时，自定义 session 标题从 `/resume` 中消失的问题",
+          "hash": "987d9736bc10336e3f22a866a9340cfaefc87cdba085bd236046a82d16b4bb9d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-fixes-32",
+          "en": "Fixed `claude -c`/resume picking up sessions from a different directory whose path differed only by characters like `_`, `-`, or `.`",
+          "zh": "修复 `claude -c`/resume 误选其他目录的 session 的问题，这些目录的路径仅因 `_`、`-` 或 `.` 等字符而不同",
+          "hash": "d472fce259e9a7d2b47a8f617be4a8d4ae4982f782ce99ceaba28252c9b8e772",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-fixes-33",
+          "en": "Fixed `/resume` and the agents view showing a session as recently changed (and reordering it) when only its file was touched or it was merely reopened",
+          "zh": "修复 `/resume` 和 agents 视图在仅文件被触碰或仅被重新打开时，将 session 显示为最近变更（并重新排序）的问题",
+          "hash": "5bc4262e720b3d044ace0f591bc41c852645f11f32a6083c9453e77f8c966f21",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-fixes-34",
+          "en": "Fixed `/resume` in all-projects mode telling you to `cd` into a deleted directory (e.g. a removed worktree); such sessions now resume in the current directory",
+          "zh": "修复全项目模式下 `/resume` 提示你 `cd` 到已删除目录（例如已移除的 worktree）的问题；此类 session 现在会在当前目录中恢复",
+          "hash": "809a0b243531e5238ace72caedd603ca158b808ed12bf845cc15e73d73007551",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-fixes-35",
+          "en": "Fixed the `dark-ansi` theme rendering expanded tool results in fullscreen mode with text the same color as the background",
+          "zh": "修复 `dark-ansi` 主题在全屏模式下渲染展开的工具结果时文字颜色与背景相同的问题",
+          "hash": "6a0e0d73f955bde45acb4adb28a6b78b196778574303031a9b3d9575e39b6751",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-fixes-36",
+          "en": "Fixed the fullscreen renderer prompt reappearing on every launch when it could never be answered; it now stops after being shown on three launches",
+          "zh": "修复全屏渲染器提示在无法回答的情况下每次启动都重新出现的问题；现在在三次启动中显示后即停止",
+          "hash": "92eaf675074931ede797a5b106e62d996c3e5fb3b9cbe2b9471161ec19ac6d01",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-fixes-37",
+          "en": "Fixed `.worktreeinclude` patterns starting with `**/` silently matching nothing when the target lived in a gitignored directory",
+          "zh": "修复当目标位于被 gitignore 的目录中时，以 `**/` 开头的 `.worktreeinclude` 模式静默匹配不到任何内容的问题",
+          "hash": "79f10ae98b8cd5e32da4199e6944bd31bcc71b40c22c3769876c651638e453a1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-fixes-38",
+          "en": "Fixed agents, skills, and commands whose `.md` file starts with a UTF-8 BOM being silently ignored",
+          "zh": "修复 `.md` 文件以 UTF-8 BOM 开头的 agents、skills 和命令被静默忽略的问题",
+          "hash": "502c74bd7d0d405186e770743267a35457d2799df7701ceae4f3eabb965eb404",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-fixes-39",
+          "en": "Fixed `/insights` echoing literal `<message>` tags in its response on some models",
+          "zh": "修复 `/insights` 在部分模型上于响应中回显字面 `<message>` 标签的问题",
+          "hash": "1d09edeb3a38b76fc00578e627a519d659bb3fbfae52c89cbf10096ba185e97c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-fixes-40",
+          "en": "Fixed marketplace `metadata.pluginRoot` having no effect: bare plugin source names now resolve under it as the docs describe",
+          "zh": "修复 marketplace 的 `metadata.pluginRoot` 不生效的问题：现在裸 plugin 源名称会按文档所述在该路径下解析",
+          "hash": "f76414e305ba5e6c9a2b76916873dc24f2de9554d73388cac754705940ce2001",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-fixes-41",
+          "en": "Fixed mouse movement in browser-based terminals inserting text like `\"35;150;7M\"` into the prompt when a mouse report arrived split across writes",
+          "zh": "修复了基于浏览器的终端中鼠标移动会插入文本的问题：当鼠标报告分多次写入到达时，类似 `\"35;150;7M\"` 的文本会被插入到 prompt 中",
+          "hash": "d3d224cf40ce967c12fe1e21fc05065e37a6cfaf4efe528604370ef876ea085d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-fixes-42",
+          "en": "Fixed custom theme overrides for the effort/ultracode status badge colors being ignored",
+          "zh": "修复了针对 effort/ultracode 状态徽章颜色的自定义主题覆盖被忽略的问题",
+          "hash": "04dde18f428d42ecc0fd8b8b136631b6ad452cf13b3a7c05a0f5e5b1c67ab52c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-fixes-43",
+          "en": "Fixed OpenTelemetry trace fragmentation: tool executions deferred by a `PreToolUse` hook now resume in the original turn's trace instead of starting a new trace",
+          "zh": "修复了 OpenTelemetry 追踪碎片化的问题：被 `PreToolUse` hook 延迟的工具执行现在会在原轮次的追踪中恢复，而不是开启新的追踪",
+          "hash": "2b9b2b8b9a4c3c643f2b6dab7955fa772d031569e1ea5aee66f67f70379dd3de",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-fixes-44",
+          "en": "Fixed vim mode in the agent view: Escape now switches to NORMAL mode and keeps your text instead of clearing the prompt",
+          "zh": "修复了 agent 视图中的 vim 模式：Escape 现在会切换到 NORMAL 模式并保留你的文本，而不是清空 prompt",
+          "hash": "38109f8633d245b31ac2264a7326083ee1a09fea6b6cd56d64d6ef403df0a55a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-fixes-45",
+          "en": "Fixed the `selection:copy` keybinding silently dropping a text selection that had been extended with Shift+Arrow keys",
+          "zh": "修复了 `selection:copy` 键绑定会静默丢弃已用 Shift+方向键扩展的文本选区的问题",
+          "hash": "46c188285e68e44e144f3707fb8eea245b07f3b35d0b7a829497662d3acc7578",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-fixes-46",
+          "en": "Fixed the `/voice` startup tip still appearing after voice dictation was enabled via the `voice.enabled` setting",
+          "zh": "修复了通过 `voice.enabled` 设置启用语音听写后，`/voice` 启动提示仍会出现的问题",
+          "hash": "ce5db789e6debd5a49caa8671322d30f9a9e08a643bffe49d473b201283b27e4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-fixes-47",
+          "en": "Fixed shell-mode (`!`) Tab completion dropping the `./` from a `./script` path, which left a command the shell couldn't run",
+          "zh": "修复了 shell 模式（`!`）下 Tab 补全会丢弃 `./script` 路径中的 `./`，导致 shell 无法运行该命令的问题",
+          "hash": "10f289320877ba10040f7bbdce0624ce8db80a70f76278fc040ff26cb21ffa07",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-fixes-48",
+          "en": "Fixed fullscreen mode answering a permission prompt or pressing a button when you clicked the terminal window only to bring it back into focus",
+          "zh": "修复了全屏模式下，仅为了将终端窗口重新聚焦而点击它时，会应答权限提示或按下按钮的问题",
+          "hash": "93cea203640f146234aefcf36135b3f1abce5120e41f38e15cfb856314d5d379",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-fixes-49",
+          "en": "Fixed slash-command panels (e.g. `/config`, `/model`) in fullscreen mode covering the latest messages; the conversation now stays pinned above the panel",
+          "zh": "修复了全屏模式下斜杠命令面板（如 `/config`、`/model`）遮挡最新消息的问题；对话现在会固定在面板上方",
+          "hash": "83cd12b57b78ffe6cc7777f07f09dfd6ab4223f6abedb78b1225784f04120b69",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-fixes-50",
+          "en": "Fixed the `/workflows` detail dialog overflowing the terminal and losing its header off-screen when opened while Claude is still responding",
+          "zh": "修复了在 Claude 仍在响应时打开 `/workflows` 详情对话框会溢出终端、标题栏移出屏幕的问题",
+          "hash": "95c38832dff668547bbfd81d498f0122e65f08bbf6438daad3cab33a47e68276",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-fixes-51",
+          "en": "Fixed the Linux sandbox making a nonexistent `.git/config.worktree` unreadable, which broke every sandboxed git command in repos with `extensions.worktreeConfig` set",
+          "zh": "修复了 Linux 沙箱使不存在的 `.git/config.worktree` 不可读，从而导致设置了 `extensions.worktreeConfig` 的仓库中所有沙箱内 git 命令失败的问题",
+          "hash": "2214750fdbbc4d514693b1a6bc7f2631e4d29ce92eb3c8810c6689c84dc87d03",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-fixes-52",
+          "en": "Fixed hooks failing with \"posix\\_spawn ENOENT\" after the session's working directory was deleted; they now run from the project root or home directory instead",
+          "zh": "修复了 session 工作目录被删除后 hooks 报 \"posix\\_spawn ENOENT\" 失败的问题；它们现在改为从项目根目录或主目录运行",
+          "hash": "92316487db69da0b0055372d037b61f3290440a9c8b47c3199e24238cc1bfe91",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-fixes-53",
+          "en": "Fixed `claudeMdExcludes` not excluding a symlinked `.claude/rules` file when the pattern names the rules directory or the symlink rather than its target",
+          "zh": "修复了当模式指定的是 rules 目录或符号链接本身而非其目标时，`claudeMdExcludes` 未能排除符号链接的 `.claude/rules` 文件的问题",
+          "hash": "7e372a3a0470f22def27b16f68eac018a48248a624c13b08eeb158acabde343d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-fixes-54",
+          "en": "Fixed runaway session-title syncing to Remote Control when two Claude Code processes shared one background job's state (2.1.232 regression); title updates are now deduplicated and rate-limited",
+          "zh": "修复了两个 Claude Code 进程共享同一后台任务状态时，session 标题向 Remote Control 同步失控的问题（2.1.232 回归）；标题更新现在会去重并限速",
+          "hash": "aa61736dce6f914b9266f5ce3d65524d2046861a159e1ded5ace4cd2fd4fcade",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-fixes-55",
+          "en": "Fixed sessions whose title starts with `/` being unaddressable by `SendMessage` and shown as \"(untitled)\" in `ListAgents`",
+          "zh": "修复了标题以 `/` 开头的 session 无法通过 `SendMessage` 寻址，并在 `ListAgents` 中显示为 \"(untitled)\" 的问题",
+          "hash": "5da9e917105a0eb8ae7b80368407eff10bcabff89b8bddfafdcc0a5777978c8b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-fixes-56",
+          "en": "Fixed Ctrl+W, Ctrl+U, Ctrl+K, Option+Backspace, Option+D and vim `df`/`dt` leaving a broken `[Pasted text #N]` placeholder when the cursor was inside it",
+          "zh": "修复了光标位于 `[Pasted text #N]` 占位符内部时，Ctrl+W、Ctrl+U、Ctrl+K、Option+Backspace、Option+D 和 vim `df`/`dt` 会留下残缺占位符的问题",
+          "hash": "97a9447468f10a3d02c013b0345f044a2eaaa6587c5f8162ef28abcba92c4a09",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-fixes-57",
+          "en": "Fixed masked (password-style) inputs such as the login code field letting their text be pasted back with Ctrl+Y elsewhere or saved to prompt history when cleared with double Esc",
+          "zh": "修复了掩码（密码式）输入框（如登录验证码字段）的文本可被 Ctrl+Y 粘贴到别处，或在用双 Esc 清空时被保存到 prompt 历史记录的问题",
+          "hash": "d29df02031c9f932043d75b310f1f83dcbeba6f67023ab7627b52c0acfe0dba3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-fixes-58",
+          "en": "Fixed Ctrl+Backspace deleting one character instead of a word in search boxes",
+          "zh": "修复了搜索框中 Ctrl+Backspace 只删除一个字符而非一个单词的问题",
+          "hash": "30b00b555120d6cc8c3d4bda5c4da530faa7cd5d4ae7927348e92914f3d0f67e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.239-fixes-59",
+          "en": "Fixed a request rejected by an organization policy check being re-sent before the rejection was shown",
+          "zh": "修复了被组织策略检查拒绝的请求在拒绝结果展示前被重新发送的问题",
+          "hash": "68744fbaa108a2b3a025a3736acba12dfe2dcee1b0cd7fd8ad895cb169562d93",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增全屏渲染器与 /claude-api upgrade，修复 Bedrock 流式传输重复计费及大量会话与界面问题。",
+    "highlights": [
+      {
+        "title": "全屏渲染器扩展至更多环境",
+        "category": "新功能",
+        "detail": "Bedrock、Vertex、Foundry 等此前被排除的环境现在也提供一次性全屏渲染器，这些环境中的新安装默认以全屏启动。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.239-added-1"
+        ]
+      },
+      {
+        "title": "新增 /claude-api upgrade",
+        "category": "新功能",
+        "detail": "可将 Python 项目从 anthropic 0.x 迁移到 1.x，并更新了该 skill 的 Python 1.x 参考文档。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/claude-api upgrade",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.239-added-2"
+        ]
+      },
+      {
+        "title": "修复 Bedrock 流式传输重复计费",
+        "category": "修复",
+        "detail": "在剥离响应 Content-Type 头的代理后，Bedrock 流式传输会失效，导致每轮以非流式方式重跑，使计费 API 调用量悄然翻倍。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.239-fixes-22"
+        ]
+      },
+      {
+        "title": "成本估算计入美国推理溢价",
+        "category": "改进",
+        "detail": "/cost、状态栏与 --max-budget-usd 现在包含数据驻留工作区的 1.1× 仅美国推理溢价，预算判断更准确。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/cost",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.239-changed-3"
+        ]
+      },
+      {
+        "title": "Windows 支持跨 session 消息",
+        "category": "改进",
+        "detail": "Windows 上的 session 现在可通过 SendMessage 互相发消息，并用 ListAgents 找到彼此，与 macOS、Linux 一致。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.239-changed-19"
+        ]
+      },
+      {
+        "title": "修复 Esc 竞态导致重复执行",
+        "category": "修复",
+        "detail": "有 prompt 排队时按 Esc 可能让下一轮提前结束，使 session 在 Claude 仍在工作时显示空闲，并让后续重提交重复执行操作。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.239-fixes-26"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

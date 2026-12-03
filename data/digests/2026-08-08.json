@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-08",
+  "versions": [
+    "2.1.226",
+    "2.1.225"
+  ],
+  "tldr": "2026-08-08 发布 2.1.225 与 2.1.226：新增网关支出限额与 agents 工作区信任提示，改进 Remote Control 与 SendMessage，并修复多项认证、会话与稳定性问题；无破坏性变更。",
+  "highlights": [
+    {
+      "title": "网关支出限额支持",
+      "category": "新功能",
+      "detail": "用量警告现在支持网关支出限额，达到上限时会说明限额、重置时间及运营方消息。",
+      "action": "需使用 2.1.225 版本的网关才能生效。",
+      "example": null,
+      "version": "2.1.225",
+      "item_ids": [
+        "2.1.225-added-1"
+      ]
+    },
+    {
+      "title": "agents 工作区信任提示",
+      "category": "新功能",
+      "detail": "claude agents 对不受信任目录新增工作区信任提示，行为与 claude 一致。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude agents",
+        "caption": "命令示例"
+      },
+      "version": "2.1.225",
+      "item_ids": [
+        "2.1.225-added-2"
+      ]
+    },
+    {
+      "title": "SendMessage 支持主动发起",
+      "category": "改进",
+      "detail": "可按名称与其他机器上的 Remote Control session 发起对话，ListAgents 显示为 name [ref]；已确认接收方不会被本机同名 session 替换。",
+      "action": null,
+      "example": null,
+      "version": "2.1.225",
+      "item_ids": [
+        "2.1.225-changed-3",
+        "2.1.225-changed-4"
+      ]
+    },
+    {
+      "title": "修复 OAuth token 被替换",
+      "category": "修复",
+      "detail": "临时 401 不再用短期 token 替换长期 CLAUDE_CODE_OAUTH_TOKEN，避免无头 session 重启前不可用。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_OAUTH_TOKEN",
+        "caption": "相关环境变量"
+      },
+      "version": "2.1.225",
+      "item_ids": [
+        "2.1.225-fixes-6"
+      ]
+    },
+    {
+      "title": "修复 macOS MCP OAuth 401",
+      "category": "修复",
+      "detail": "钥匙串读取超时后不再间歇性出现大量 401 错误。",
+      "action": null,
+      "example": null,
+      "version": "2.1.225",
+      "item_ids": [
+        "2.1.225-fixes-7"
+      ]
+    },
+    {
+      "title": "修复会话与 Remote Control，提升整体可靠性",
+      "category": "修复",
+      "detail": "修复跨 session 消息滞留、压缩后恢复 Remote Control 历史损坏、网页版误报卡住及 VSCode Focus 视图折叠等问题；2.1.226 集中修复已知缺陷，提升运行稳定性与可靠性，未引入新功能或行为变更。",
+      "action": null,
+      "example": null,
+      "version": "2.1.225 / 2.1.226",
+      "item_ids": [
+        "2.1.225-fixes-9",
+        "2.1.225-fixes-10",
+        "2.1.225-fixes-13",
+        "2.1.225-fixes-14",
+        "2.1.226-other-1"
+      ]
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "6677e51699b24728f5bdba96b0a78e21a3dda1eba63be15e8fe2e3b79cbc96fa"
+}

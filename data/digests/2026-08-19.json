@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-19",
+  "versions": [
+    "2.1.236"
+  ],
+  "tldr": "新增 ANTHROPIC_DEFAULT_MODEL 与跨 session 空闲通知，强化沙箱与自动模式，修复多项渲染和 session 问题。",
+  "highlights": [
+    {
+      "title": "新增默认模型环境变量",
+      "category": "新功能",
+      "detail": "可用 ANTHROPIC_DEFAULT_MODEL 指定新 session 启动模型；/model 选择仍会覆盖且重启后保留。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "ANTHROPIC_DEFAULT_MODEL",
+        "caption": "相关环境变量"
+      },
+      "item_ids": [
+        "2.1.236-added-1"
+      ],
+      "version": "2.1.236"
+    },
+    {
+      "title": "跨 session 空闲通知",
+      "category": "新功能",
+      "detail": "SendMessage 新增 notify_when_idle，可让本机另一 session 空闲时发一次通知，无需轮询，支持 macOS 和 Linux。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.236-added-2"
+      ],
+      "version": "2.1.236"
+    },
+    {
+      "title": "沙箱通配符拒绝优先",
+      "category": "安全",
+      "detail": "macOS 上 **/.env 等通配符读取拒绝规则在允许区域内优先生效，且无法通过重命名被拒文件绕过。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.236-changed-4"
+      ],
+      "version": "2.1.236"
+    },
+    {
+      "title": "拼错命令不再模糊执行",
+      "category": "改进",
+      "detail": "对拼错或当前不可用的斜杠命令按 Enter 会提示错误，而非运行最接近的模糊匹配；前缀和别名仍可用。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.236-changed-9"
+      ],
+      "version": "2.1.236"
+    },
+    {
+      "title": "自动模式审查更严格",
+      "category": "改进",
+      "detail": "自动模式下 Monitor 允许规则被搁置，Monitor 命令像 Bash 一样受审查；git 状态检查也不再被仓库设置误导。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.236-improvements-15",
+        "2.1.236-improvements-17"
+      ],
+      "version": "2.1.236"
+    },
+    {
+      "title": "修复全屏渲染与目录删除问题",
+      "category": "修复",
+      "detail": "修复全屏渲染器启动失败后永久失效、调整终端大小后消息延迟显示，以及工作目录被删导致复制和后台功能失效。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.236-fixes-18",
+        "2.1.236-fixes-19",
+        "2.1.236-fixes-23"
+      ],
+      "version": "2.1.236"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "8a293d8dd24ae6667a172dc2964658824539d93f72227bd46518344835c7bbb7"
+}

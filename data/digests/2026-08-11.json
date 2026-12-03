@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-11",
+  "versions": [
+    "2.1.228"
+  ],
+  "tldr": "加固 claude.ai skill 同步，改进跨 session 消息与 Vertex 凭据处理，并修复多项稳定性问题。",
+  "highlights": [
+    {
+      "title": "加固 claude.ai skill 同步",
+      "category": "安全",
+      "detail": "同步的 skill 不再遮蔽本地命令或 MCP prompt，描述经清理并加标记，正文不会在本机执行 `!` 命令或展开 `@` 文件。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.228-changed-1"
+      ],
+      "version": "2.1.228"
+    },
+    {
+      "title": "Write 工具放宽覆盖规则",
+      "category": "改进",
+      "detail": "较新模型可覆盖本 session 中未读取过的现有文件，与 Edit 规则一致；较旧模型仍需先读取。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.228-changed-3"
+      ],
+      "version": "2.1.228"
+    },
+    {
+      "title": "跨 session 消息更清晰",
+      "category": "改进",
+      "detail": "发送者与正文直接内联显示，不再折叠为一行；远程控制 session 的消息以远程 session 名称作为发送者。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.228-improvements-5"
+      ],
+      "version": "2.1.228"
+    },
+    {
+      "title": "Vertex 凭据快速失败",
+      "category": "改进",
+      "detail": "过期或缺失的 Google Cloud 凭据现在数秒内报错，不再重试数分钟，节省等待时间。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.228-improvements-6"
+      ],
+      "version": "2.1.228"
+    },
+    {
+      "title": "修复重绘停止与模型回退",
+      "category": "修复",
+      "detail": "修复交互式 session 布局错误后停止重绘，以及 `/tui` 在已用 `/model` 切换后回退到旧模型的问题。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/tui",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.228-fixes-8",
+        "2.1.228-fixes-10"
+      ],
+      "version": "2.1.228"
+    },
+    {
+      "title": "修复清理误删与设置合并",
+      "category": "修复",
+      "detail": "session 清理不再删除项目 memory 文件夹内容；marketplace 条目改为整体合并，避免继承其他层级的自定义 headers。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.228-fixes-15",
+        "2.1.228-fixes-17"
+      ],
+      "version": "2.1.228"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "52e77139ba616e069e8d0a3427875e638ccf34e287bf9b1141a01e8ad210e18d"
+}

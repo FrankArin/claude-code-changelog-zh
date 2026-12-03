@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "version": "2.1.227",
+  "date": "2026-08-10",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "8e16857052982ab7b8dfe2f752d417f40249f97011cdde7a78067bef28ab2e77",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:11:43+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.227-other-1",
+          "en": "Fixed feature flags being evaluated without the user's subscription tier when a session started with an expired login token, which could wrongly prompt Max plan users to enable usage credits for Fable",
+          "zh": "修复了 session 以过期登录 token 启动时，功能开关未按用户订阅层级评估的问题；该问题可能错误地提示 Max 套餐用户为 Fable 启用用量额度",
+          "hash": "4db10226a23685d2805ac52c8b22a0d79aacf7931155d2b077d0f0c2c04114bd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.227-other-2",
+          "en": "Fixed every Bash command failing under `claude-code-action` with `allowed_non_write_users` on GitHub-hosted runners",
+          "zh": "修复了在 GitHub 托管的运行器上，启用 `allowed_non_write_users` 时 `claude-code-action` 下所有 Bash 命令均失败的问题",
+          "hash": "0690c2038a7b6d44e82b4eedf9b0a43d20a7ead0815c771b973b69cef019eaa9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.227-other-3",
+          "en": "Fixed `/tui` bringing back a conversation that had been rewound to before its first message",
+          "zh": "修复了 `/tui` 会恢复已被回退到首条消息之前的对话的问题",
+          "hash": "7a6d52eb1b0b6eff9a72e18a9429547e8267721b40d86e0646de23951c7d51cb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.227-other-4",
+          "en": "Improved slash-command menu: blue now marks only the selected row, matched characters are bolded instead of recolored, and emoji or accented names keep their glyphs",
+          "zh": "改进斜杠命令菜单：蓝色现在仅标记选中行，匹配字符改为加粗而非变色，emoji 或带重音符号的名称保留原有字形",
+          "hash": "bd3866311e1f07f80eb54b348a3ecd46d99dcfc5ddd85812a0e799cc50dd5255",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.227-other-5",
+          "en": "Improved performance: fewer event-loop stalls on file-not-found suggestions and at-mention size checks",
+          "zh": "改进性能：减少文件未找到建议和 at-mention 大小检查时的事件循环卡顿",
+          "hash": "e15202c4e6602613319eb3d6adfd6349da7714edb68b88753ff4f685bb9a826b",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "修复登录令牌过期时的订阅层级误判、GitHub 运行器 Bash 失败及 /tui 恢复旧对话等问题。",
+    "highlights": [
+      {
+        "title": "修复订阅层级误判",
+        "category": "修复",
+        "detail": "会话以过期登录令牌启动时，功能开关未按订阅层级评估，可能错误提示 Max 用户为 Fable 启用用量额度。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.227-other-1"
+        ]
+      },
+      {
+        "title": "修复 GitHub 运行器 Bash 失败",
+        "category": "修复",
+        "detail": "在 GitHub 托管运行器上启用 allowed_non_write_users 时，claude-code-action 下所有 Bash 命令均失败，现已修复。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.227-other-2"
+        ]
+      },
+      {
+        "title": "修复 /tui 恢复旧对话",
+        "category": "修复",
+        "detail": "/tui 不再恢复已被回退到首条消息之前的对话，避免显示已废弃的历史内容。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/tui",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.227-other-3"
+        ]
+      },
+      {
+        "title": "斜杠命令菜单样式改进",
+        "category": "改进",
+        "detail": "蓝色仅标记选中行，匹配字符改为加粗而非变色，emoji 与带重音符号的名称保留原有字形。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.227-other-4"
+        ]
+      },
+      {
+        "title": "减少事件循环卡顿",
+        "category": "改进",
+        "detail": "优化文件未找到建议和 at-mention 大小检查，降低事件循环阻塞，提升交互流畅度。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.227-other-5"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

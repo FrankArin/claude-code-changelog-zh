@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-04",
+  "versions": [
+    "2.1.222",
+    "2.1.221"
+  ],
+  "tldr": "2.1.222 含破坏性变更：远程控制自动启动仅能在用户作用域启用，ultraplan 被移除；同时修复 worktree 隔离与代理稳定性。2.1.221 新增 VSCode Focus 视图与沙箱凭据掩码，并修复 Bash/PowerShell 权限绕过。",
+  "highlights": [
+    {
+      "title": "远程控制启动逻辑变更",
+      "category": "破坏性变更",
+      "detail": "仓库本地设置不再能开启远程控制自动启动，仅可关闭；需在用户作用域通过 /config 启用。",
+      "action": "在用户作用域运行 /config 启用远程控制自动启动",
+      "example": {
+        "lang": "bash",
+        "code": "/config",
+        "caption": "命令示例"
+      },
+      "version": "2.1.222",
+      "item_ids": [
+        "2.1.222-changed-1"
+      ]
+    },
+    {
+      "title": "移除 ultraplan 功能",
+      "category": "破坏性变更",
+      "detail": "ultraplan 功能被移除，依赖该功能的用户需改用其他规划方式。",
+      "action": null,
+      "example": null,
+      "version": "2.1.222",
+      "item_ids": [
+        "2.1.222-changed-2"
+      ]
+    },
+    {
+      "title": "修复 Bash 权限绕过",
+      "category": "安全",
+      "detail": "zsh 可能在 [[ ]] 正则条件中执行隐藏命令，绕过 Bash 工具权限检查；受影响的命令现在会请求权限。",
+      "action": null,
+      "example": {
+        "lang": "json",
+        "code": "[[ ]]",
+        "caption": "配置示例"
+      },
+      "version": "2.1.221",
+      "item_ids": [
+        "2.1.221-fixes-23"
+      ]
+    },
+    {
+      "title": "修复 PowerShell 路径检查",
+      "category": "安全",
+      "detail": "Windows 上 PowerShell 权限检查对含引号字符的路径处理有误，此类路径现在会请求批准。",
+      "action": null,
+      "example": null,
+      "version": "2.1.221",
+      "item_ids": [
+        "2.1.221-fixes-24"
+      ]
+    },
+    {
+      "title": "worktree 隔离修复",
+      "category": "修复",
+      "detail": "隔离 session 及其 subagent 不再能对主检出执行破坏性 git 命令，文件编辑与 Bash 均受隔离约束。",
+      "action": null,
+      "example": null,
+      "version": "2.1.222",
+      "item_ids": [
+        "2.1.222-fixes-6"
+      ]
+    },
+    {
+      "title": "VSCode Focus 视图与沙箱凭据掩码",
+      "category": "新功能",
+      "detail": "聊天菜单新增开关，将工具活动折叠为可展开的每轮摘要并显示实时运行工具指示器；Linux 和 WSL 上沙箱凭据文件支持 mode: \"mask\"，macOS 上回退为 deny。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "Ctrl+Alt+F",
+        "caption": "切换 Focus 视图的快捷键"
+      },
+      "version": "2.1.221",
+      "item_ids": [
+        "2.1.221-added-1",
+        "2.1.221-added-2"
+      ]
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "ec4ab11f07752935874d72ee84a25443a85400560162a66c555648855f6f642c"
+}

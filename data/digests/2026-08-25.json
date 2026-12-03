@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-25",
+  "versions": [
+    "2.1.246",
+    "2.1.245",
+    "2.1.243"
+  ],
+  "tldr": "2026-08-25 共发布 3 个版本（2.1.246、2.1.245、2.1.243）：新增自动模式权限标签页、模型选择器与定价设置、/usage 的 Loops 明细；修复 glibc 2.44 启动崩溃、凭据发往第三方网关、MCP 与 API 卡死等问题；2.1.243 含一项破坏性变更，需检查向跨 session socket 写入的脚本。",
+  "highlights": [
+    {
+      "title": "跨 session socket 行为变更（需处理）",
+      "category": "破坏性变更",
+      "detail": "收件箱 socket 会关闭 30 秒内未发送完整行的连接；向该 socket 发送数据的脚本需改为数据就绪后再连接。",
+      "action": "检查向跨 session 消息 socket 写入的脚本，确保连接后立即发送完整行。",
+      "example": null,
+      "version": "2.1.243",
+      "item_ids": [
+        "2.1.243-changed-15"
+      ]
+    },
+    {
+      "title": "凭据不再发往第三方网关",
+      "category": "安全",
+      "detail": "发往 Anthropic 的遥测和指标请求此前会携带为 ANTHROPIC_BASE_URL 配置的 API key；现在凭据只发送到其所属主机。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "ANTHROPIC_BASE_URL",
+        "caption": "相关环境变量"
+      },
+      "version": "2.1.246",
+      "item_ids": [
+        "2.1.246-fixes-53"
+      ]
+    },
+    {
+      "title": "修复 glibc 2.44 启动崩溃",
+      "category": "修复",
+      "detail": "此前在 Arch Linux、CachyOS、Fedora Rawhide 等使用 glibc 2.44 的系统上启动即崩溃，升级后即可正常启动。",
+      "action": null,
+      "example": null,
+      "version": "2.1.245",
+      "item_ids": [
+        "2.1.245-other-1"
+      ]
+    },
+    {
+      "title": "自动模式权限标签页与 Bash 通配符规则警告",
+      "category": "新功能",
+      "detail": "/permissions 新增自动模式标签页，可直接查看和编辑自动模式分类器规则；启动时若 Bash 允许规则在子命令前使用通配符（如 Bash(git * main)），会提示该规则也会匹配插入在子命令前的选项，避免权限范围被意外放大。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/permissions",
+        "caption": "命令示例"
+      },
+      "version": "2.1.246",
+      "item_ids": [
+        "2.1.246-added-2",
+        "2.1.246-added-1"
+      ]
+    },
+    {
+      "title": "模型选择器、定价设置与 /usage Loops 明细",
+      "category": "新功能",
+      "detail": "可用 modelPicker 定制 /model 列表，用 modelPricing 让 /cost 与遥测按组织单价计费，新增 promptCacheTtl 控制缓存时长；/usage 可查看每个 /loop 任务的运行次数、token 消耗与最近一次运行。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/usage",
+        "caption": "命令示例"
+      },
+      "version": "2.1.243",
+      "item_ids": [
+        "2.1.243-added-2",
+        "2.1.243-added-3",
+        "2.1.243-added-4",
+        "2.1.243-added-1"
+      ]
+    },
+    {
+      "title": "稳定性与性能修复",
+      "category": "修复",
+      "detail": "2.1.246 修复全屏渲染空白、超长单行 diff 卡顿、滚动异常与对话记录内存增长，非交互会话截断后自动续传；2.1.243 修复远程 MCP 断线重连、API 无响应约 3 分钟超时重试，并加快启动、降低内存占用。",
+      "action": null,
+      "example": null,
+      "version": "2.1.246",
+      "item_ids": [
+        "2.1.246-fixes-13",
+        "2.1.246-fixes-14",
+        "2.1.246-fixes-15",
+        "2.1.246-fixes-55",
+        "2.1.246-improvements-11",
+        "2.1.243-fixes-28",
+        "2.1.243-fixes-39",
+        "2.1.243-improvements-16",
+        "2.1.243-improvements-17",
+        "2.1.243-improvements-20"
+      ]
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "965c90156f01aa31a45763c9735b5dbac48080769bbf6eae8c53832e4a3054d6"
+}

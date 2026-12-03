@@ -1,0 +1,344 @@
+{
+  "schema_version": 1,
+  "version": "2.1.229",
+  "date": "2026-08-12",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "b847bbf61390c958aa7e146ffc3a9a140dd5bac54955e8531bccdeaad8f4929b",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:11:29+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.229-added-1",
+          "en": "Added server-supplied Claude Code hook support for self-hosted runner sessions, matching managed-environment behavior",
+          "zh": "新增对自托管运行器 session 的服务器下发 Claude Code hook 支持，与托管环境行为一致",
+          "hash": "32dcbbe4dfe890feb1b93625920bfbf83a69870149d80815a4e20fa2052d6440",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.229-added-2",
+          "en": "Added SSE keepalive pings to gateway streaming responses during long thinking pauses, preventing idle-timeout disconnects on Vertex and Bedrock upstreams",
+          "zh": "新增在长时间思考暂停期间向网关流式响应发送 SSE keepalive ping，避免 Vertex 和 Bedrock 上游因空闲超时断开连接",
+          "hash": "837958a966606dc28014b27251823bc19e586e8ffff3eac027ee54760452c03c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.229-added-3",
+          "en": "Added plugin marketplace `command` sources: a local command (e.g. an IDE) prints the plugin directory, which is re-resolved each session and applied without a restart; `mode: \"link\"` uses it in place",
+          "zh": "新增 plugin marketplace 的 `command` 来源：由本地命令（例如 IDE）输出 plugin 目录，每个 session 重新解析并应用，无需重启；`mode: \"link\"` 会就地使用该目录",
+          "hash": "e17f682695c7e6cf60d921df528d0d48fab69c7701df2fa0dfe6719acba9b628",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.229-added-4",
+          "en": "\\[VSCode] Added session groups in the sidebar — right-click to create, rename, or delete; Cmd/Ctrl- or Shift-click to move several sessions at once",
+          "zh": "\\[VSCode] 侧边栏新增 session 分组——右键可创建、重命名或删除；按住 Cmd/Ctrl 或 Shift 点击可一次移动多个 session",
+          "hash": "b2e21f60ad0f288633f05a5e62730a02ae7e74cdedf709f6dcf3411f123ddd74",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.229-changed-5",
+          "en": "Documented `claude remote-control --continue` for resuming the most recent Remote Control session",
+          "zh": "补充文档说明 `claude remote-control --continue`，用于恢复最近的 Remote Control session",
+          "hash": "ba94c74ea345504d6d2a4929e1fba008e7aa905be0575a469b48198ceb73661d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.229-changed-6",
+          "en": "`ListAgents` now marks disconnected Remote Control sessions as `offline` and labels your cloud sessions as `cloud`",
+          "zh": "`ListAgents` 现在将已断开的 Remote Control session 标记为 `offline`，并将你的云端 session 标记为 `cloud`",
+          "hash": "fa15f0bd07145da4cb4d4b60e57b5cedae282c320a7c2187d08e407494675323",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.229-changed-7",
+          "en": "Updated `/login` to repeat the `CLAUDE_CODE_OAUTH_TOKEN` override warning after a successful login",
+          "zh": "更新 `/login`，在登录成功后再次提示 `CLAUDE_CODE_OAUTH_TOKEN` 覆盖警告",
+          "hash": "2984fff661f517ab6ff639270791af1f6340d068d7b4b240a64b16b27362fb78",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.229-changed-8",
+          "en": "Changed `/commit-push-pr` so git/gh commands with dangerous flags (`--force`, `--amend`, `--no-verify`, etc.) are no longer auto-approved",
+          "zh": "变更 `/commit-push-pr`：带危险标志（`--force`、`--amend`、`--no-verify` 等）的 git/gh 命令不再自动批准",
+          "hash": "f49698fec246d3d39afc6010e1fa65cef542ef0391ae64e76ccdd9bd51756f70",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.229-changed-9",
+          "en": "Changed self-hosted runner Windows startup to require an explicit `--base-dir`; there is no default checkout directory on Windows",
+          "zh": "变更自托管运行器的 Windows 启动方式，要求显式指定 `--base-dir`；Windows 上没有默认检出目录",
+          "hash": "0556ef9e7e292168fee63a7e04f573c373661122ec1791fe5920d0449d00af48",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.229-changed-10",
+          "en": "\\[VSCode] \"Report a problem\" and `/bug` now open the built-in feedback dialog instead of a retired survey link",
+          "zh": "\\[VSCode] “Report a problem” 和 `/bug` 现在打开内置反馈对话框，不再跳转到已停用的问卷链接",
+          "hash": "37272d46ac1b004e0ae2489cfd034878796647eb876801d5d51b20c041facd74",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.229-changed-11",
+          "en": "\\[VSCode] Made the `/btw` side-question panel resizable by dragging its boundary, in both side-docked and stacked layouts",
+          "zh": "\\[VSCode] `/btw` 侧边提问面板现在可拖动边界调整大小，侧边停靠和堆叠布局均支持",
+          "hash": "62ddb14c3ed117f3f6170d76f82ae593a354d54af9555cc74963043603b98069",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.229-improvements-12",
+          "en": "Improved workflow fan-outs to stagger same-prefix sibling agents so subsequent agents read the cached prompt prefix instead of re-paying it (`CLAUDE_CODE_WORKFLOW_PREFIX_STAGGER_MS=0` disables)",
+          "zh": "改进工作流扇出：对同前缀的兄弟 agent 错开启动，使后续 agent 读取缓存的 prompt 前缀而无需重复计费（设置 `CLAUDE_CODE_WORKFLOW_PREFIX_STAGGER_MS=0` 可禁用）",
+          "hash": "15ac98d7e8e81ee4ecbd4bb0416b55b4ad5b9cd477923b46f297367ce3bd2cde",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.229-improvements-13",
+          "en": "Improved \"prompt is too long\" errors to explain why automatic compaction could not recover instead of only suggesting `/compact`",
+          "zh": "改进“prompt is too long”错误，说明自动上下文压缩为何无法恢复，而不再只建议使用 `/compact`",
+          "hash": "b85b8a6c13fb7eb57a2a3c2a4bc8e88c3c1b28aa5551451ee309a1a37471a785",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.229-improvements-14",
+          "en": "Improved sandbox: IPv6 literals in network domain lists are now bracketed (`[::1]:443`), and ambiguous spellings are enforced fail-closed and flagged by `/doctor`",
+          "zh": "改进沙箱：网络域名列表中的 IPv6 字面量现在使用方括号（`[::1]:443`），歧义写法按失败关闭处理并由 `/doctor` 标记",
+          "hash": "9d7eb1ac86d21c1466ab70f9bef9ab9f1ef33d333bf1ad7ce9f9d81dadefc519",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "18 bug fixes",
+      "heading_zh": "18 项修复",
+      "items": [
+        {
+          "id": "2.1.229-fixes-15",
+          "en": "Fixed long responses partly disappearing while streaming and being printed twice in the terminal",
+          "zh": "修复长响应在流式输出时部分消失、并在终端中重复打印的问题",
+          "hash": "e467d7e3c6cbad76e0ab2565d5d526b2a91dcf773a511d72c34a7b6acc8ced75",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.229-fixes-16",
+          "en": "Fixed a crash to the error screen (including on `--resume` of the affected session) when a tool call had a non-string `glob`, `file_path`, or `command` value",
+          "zh": "修复当工具调用的 `glob`、`file_path` 或 `command` 值不是字符串时崩溃到错误屏幕的问题（包括对受影响 session 执行 `--resume` 时）",
+          "hash": "58d32431a611b0e1c8bf396a014a76f4787ca7251f4a6663df38db15e22a8282",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.229-fixes-17",
+          "en": "Fixed a RangeError crash when a progress bar or markdown table rendered in a very narrow terminal window (could also crash `claude --continue`/`--resume` at startup)",
+          "zh": "修复在极窄终端窗口中渲染进度条或 Markdown 表格时出现 RangeError 崩溃的问题（也可能导致 `claude --continue`/`--resume` 启动时崩溃）",
+          "hash": "70d62b2282bd3cbcdf00e2fee7e7ea37400744a508d9faa702088121734c37fb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.229-fixes-18",
+          "en": "Fixed a crash on Windows when a tool call or message referenced a file by an extended-length (`\\\\?\\`) or UNC path",
+          "zh": "修复 Windows 上工具调用或消息引用扩展长度路径（`\\\\?\\`）或 UNC 路径时崩溃的问题",
+          "hash": "c6f595a00717cfa7acad92617a3a06d23001bffc4a1b0b8ea85175dc8d85df57",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.229-fixes-19",
+          "en": "Fixed auto mode failing on every tool call for users who disable the attribution header via `CLAUDE_CODE_ATTRIBUTION_HEADER` (direct Anthropic API connections)",
+          "zh": "修复通过 `CLAUDE_CODE_ATTRIBUTION_HEADER` 禁用归属头的用户（直连 Anthropic API）在自动模式下每次工具调用都失败的问题",
+          "hash": "5ebcedb7b5001f4ab188136ebdd9d321c082b037de7b63dbbffc105dd7e67178",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.229-fixes-20",
+          "en": "Fixed `/model` rejecting Sonnet/Opus 1M for claude.ai subscribers using a custom `ANTHROPIC_BASE_URL` gateway",
+          "zh": "修复使用自定义 `ANTHROPIC_BASE_URL` 网关的 claude.ai 订阅用户被 `/model` 拒绝使用 Sonnet/Opus 1M 的问题",
+          "hash": "32a8c6231766fd55a5d7153fac49050634a03c1248440daee81fe0e9b7c2b3af",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.229-fixes-21",
+          "en": "Fixed MCP OAuth with strict authorization servers by using `127.0.0.1` instead of `localhost` in the redirect URI",
+          "zh": "修复了 MCP OAuth 在严格授权服务器下的问题：重定向 URI 中改用 `127.0.0.1` 而非 `localhost`",
+          "hash": "003768718b6b7a1fda419c7b3d822acfd97c8590c6ffd768c570525fc9194a62",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.229-fixes-22",
+          "en": "Fixed Remote Control clients showing a stuck working spinner after a slash command typed in the laptop terminal",
+          "zh": "修复了远程控制客户端在笔记本终端输入斜杠命令后一直显示工作转圈的问题",
+          "hash": "1911b4850a303be3c934b2b5756c099785eab1aa673a0f70de645bed3660a01a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.229-fixes-23",
+          "en": "Fixed the Claude Code Review workflow generated by `/install-github-app` completing without posting its review on the pull request",
+          "zh": "修复了由 `/install-github-app` 生成的 Claude Code Review 工作流在拉取请求上未发布审查就结束的问题",
+          "hash": "7dafaf0ae39459938e02d7f05b5a99a3ba743096b6067d1cf77c1e487f027b83",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.229-fixes-24",
+          "en": "Fixed multi-second UI stalls after editing a file with thousands of IDE diagnostics while the IDE extension is connected",
+          "zh": "修复了在 IDE 扩展已连接时，编辑带有数千条 IDE 诊断信息的文件后界面卡顿数秒的问题",
+          "hash": "2b1fa6b12ed494ef1af5be41c21d3422ca55c17ddb8e6f4fd494e7fc2bc2f713",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.229-fixes-25",
+          "en": "Fixed one-shot `claude plugin` commands leaving a stray liveness file that could prevent cleanup of outdated plugin versions",
+          "zh": "修复了一次性 `claude plugin` 命令遗留多余存活文件、可能导致无法清理过期 plugin 版本的问题",
+          "hash": "a9395920efc873c20385afe65eb6b8691dc92e98f29f9a781b718de8e9330507",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.229-fixes-26",
+          "en": "Fixed dynamic workflows inside CPU-limited containers using the host machine's core count instead of the container's CPU limit",
+          "zh": "修复了 CPU 受限容器内的动态工作流使用宿主机核心数而非容器 CPU 限制的问题",
+          "hash": "a5d7ea78513c7d3b0e42c901e4df76b3723158a1ecc026b8f562a5c8eec1d826",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.229-fixes-27",
+          "en": "Fixed a file-watcher handle leak after atomic file replacements, and an uncaught error on Windows when the scheduled-tasks watcher failed on a network or virtual filesystem",
+          "zh": "修复了原子文件替换后文件监视句柄泄漏的问题，以及 Windows 上计划任务监视器在网络或虚拟文件系统上失败时出现的未捕获错误",
+          "hash": "48a2789af98e7d712f5dde78b237c1dfaf33868bfc5176bdc5c4eb59aee3c9d1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.229-fixes-28",
+          "en": "Fixed SDK and `--input-format stream-json` sessions getting a 400 API error when a whitespace-only message was submitted",
+          "zh": "修复了 SDK 和 `--input-format stream-json` session 在提交仅含空白字符的消息时收到 400 API 错误的问题",
+          "hash": "f2d1d1a112ee290b25b58507ed1b52f44a8d18088b3fb03fdfe8b92ab081c3d9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.229-fixes-29",
+          "en": "Fixed conversations whose messages alone exceed the API's 32 MB request limit retrying compaction when no images or documents can be stripped; they now fail once with a clear message",
+          "zh": "修复了消息本身即超出 API 32 MB 请求限制的对话在无法剥离图片或文档时仍重试上下文压缩的问题；现在会直接失败一次并给出明确提示",
+          "hash": "c140b5d94b9c484b10164dd5058a44c03e420241f59c2f9a15a18526596363ff",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.229-fixes-30",
+          "en": "Fixed OpenTelemetry export from Claude Desktop sessions being rejected by the Desktop-managed gateway when that gateway is also the telemetry endpoint",
+          "zh": "修复了当 Desktop 管理的网关同时作为遥测端点时，Claude Desktop session 的 OpenTelemetry 导出被该网关拒绝的问题",
+          "hash": "9cec576d84d6b00306d5dd85ca01e3c249059a29c4325eb40d5f67416af53f38",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.229-fixes-31",
+          "en": "Fixed self-hosted runner and other remote sessions exiting at startup when `managed-mcp.json` is deployed and the server delivers MCP servers; those servers are now skipped with a warning",
+          "zh": "修复了部署 `managed-mcp.json` 且服务器下发 MCP servers 时，自托管运行器及其他远程 session 在启动时退出的问题；现在会跳过这些 servers 并给出警告",
+          "hash": "874b15fec1452076e3a60dd0cd384147d7b1c9189a69e647d93e8df38aada594",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.229-fixes-32",
+          "en": "Fixed self-hosted runner repository preparation hanging on a Git Credential Manager prompt; git now fails fast when credentials are missing",
+          "zh": "修复了自托管运行器仓库准备过程卡在 Git Credential Manager 提示上的问题；现在缺少凭据时 git 会快速失败",
+          "hash": "70f12b86e6ac3e82672e9008f84416f4d8660b7d96821cb148c3271e5b8dd17b",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增插件命令来源与 SSE 保活，修复流式输出重复、崩溃及网关兼容问题。",
+    "highlights": [
+      {
+        "title": "插件支持命令来源",
+        "category": "新功能",
+        "detail": "plugin marketplace 新增 `command` 来源，由本地命令输出插件目录，每个 session 重新解析并应用，无需重启。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.229-added-3"
+        ]
+      },
+      {
+        "title": "网关流式保活",
+        "category": "新功能",
+        "detail": "长时间思考暂停期间向网关发送 SSE keepalive ping，避免 Vertex 和 Bedrock 上游因空闲超时断开。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.229-added-2"
+        ]
+      },
+      {
+        "title": "危险 git 命令不再自动批准",
+        "category": "破坏性变更",
+        "detail": "`/commit-push-pr` 中带 `--force`、`--amend`、`--no-verify` 等危险标志的 git/gh 命令不再自动批准，需手动确认。",
+        "action": "若依赖自动批准，请调整工作流或手动确认这些命令",
+        "example": {
+          "lang": "bash",
+          "code": "/commit-push-pr",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.229-changed-8"
+        ]
+      },
+      {
+        "title": "Windows 运行器需指定目录",
+        "category": "破坏性变更",
+        "detail": "自托管运行器在 Windows 上启动方式变更，必须显式指定 `--base-dir`，不再有默认检出目录。",
+        "action": "在 Windows 启动命令中显式添加 `--base-dir`",
+        "example": null,
+        "item_ids": [
+          "2.1.229-changed-9"
+        ]
+      },
+      {
+        "title": "修复流式输出重复",
+        "category": "修复",
+        "detail": "修复长响应在流式输出时部分消失并在终端重复打印的问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.229-fixes-15"
+        ]
+      },
+      {
+        "title": "修复多处崩溃",
+        "category": "修复",
+        "detail": "修复工具调用参数非字符串、极窄终端渲染、Windows 扩展长度路径等场景下的崩溃，含 `--resume` 启动崩溃。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude --continue",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.229-fixes-16",
+          "2.1.229-fixes-17",
+          "2.1.229-fixes-18"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

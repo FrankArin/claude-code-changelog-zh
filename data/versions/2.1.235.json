@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "version": "2.1.235",
+  "date": "2026-08-18",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "81b0ea480eaac5cfa17853691313bfe5646205eefe738ffaddb7007e38925215",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:10:20+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.235-added-1",
+          "en": "Added an optional `spellcheck` setting that underlines misspelled words in the prompt input as you type, using your installed `aspell`, `hunspell`, or `ispell`",
+          "zh": "新增可选的 `spellcheck` 设置，在你输入时用已安装的 `aspell`、`hunspell` 或 `ispell` 为 prompt 输入中的拼写错误加下划线",
+          "hash": "cf8d8553f37cab8ddcfbd76eab69160ecb3d7570a44928671d4d761a012b685a",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.235-changed-2",
+          "en": "Vim mode: NORMAL mode and cursor position are now preserved when toggling the detailed transcript (ctrl+o) or closing a panel",
+          "zh": "Vim 模式：切换详细记录（ctrl+o）或关闭面板时，NORMAL 模式和光标位置现在会保留",
+          "hash": "6cacf4e61913528c031d650a0a78db8b146dd903c8ef1f47c2ad01e63e2328ad",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.235-changed-3",
+          "en": "Dialogs: arrow keys and Enter pressed in quick succession now select the option you navigated to instead of the previously highlighted one",
+          "zh": "对话框：快速连续按方向键和 Enter 时，现在会选中你导航到的选项，而不是之前高亮的选项",
+          "hash": "3d073144a6ba2c96cce1c6cc6b803cc2837b896fb8438e4525834b4e5837faa6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.235-changed-4",
+          "en": "`SendMessage` now refuses messages too large for cross-session delivery up front instead of silently dropping them",
+          "zh": "`SendMessage` 现在会提前拒绝超出跨 session 投递大小的消息，而不是静默丢弃",
+          "hash": "4de1bf2a09ae3fcbad2354dd179ab838c96d3ac8a959d07ed080f112a38863f1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.235-changed-5",
+          "en": "Remote Control: `claude rc` now applies the same enterprise-gateway availability check as interactive startup",
+          "zh": "远程控制：`claude rc` 现在会执行与交互式启动相同的企业网关可用性检查",
+          "hash": "914b1485cd54228b23de9151fd7e4d9aba74a53988a80919396da6dca7cee23f",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.235-improvements-6",
+          "en": "Improved memory and CPU usage while cloud sessions such as `/ultrareview` or `/autofix-pr` run in the background — their event streams are no longer re-scanned and re-rendered on every update",
+          "zh": "改进 `/ultrareview` 或 `/autofix-pr` 等云 session 在后台运行时的内存和 CPU 占用——其事件流不再在每次更新时重新扫描和重新渲染",
+          "hash": "e133c58e64034f5937401140bdfac7a612eb9f93de45036c1b2b160c80ba96b3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.235-improvements-7",
+          "en": "Improved permission dialogs: display text and \"don't ask again\" options now always match what a grant would cover, and \"don't ask again\" is withheld when contents cannot be fully displayed",
+          "zh": "改进权限对话框：显示文本和“不再询问”选项现在始终与授权实际覆盖的范围一致；当内容无法完整显示时，不提供“不再询问”",
+          "hash": "747e7c1823cd04e94e82a81ca73845233387ec22770e3e459e4953fa25f6e7bb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.235-improvements-8",
+          "en": "Improved the embedded `grep` in native macOS/Linux builds: pathological patterns now fail fast instead of exhausting memory, and `-m N` with `-A/-C` prints correct context",
+          "zh": "改进原生 macOS/Linux 构建中内嵌的 `grep`：异常模式现在会快速失败，而不是耗尽内存；`-m N` 配合 `-A/-C` 会输出正确的上下文",
+          "hash": "301fdaf3754c58eb0d766934a5e53c901781e86ec8738920a5f5ffb30aa44afa",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.235-improvements-9",
+          "en": "Improved the context-limit error to say when auto-compact is off and point to `/config` to re-enable it",
+          "zh": "改进上下文超限错误：现在会说明自动上下文压缩已关闭，并提示前往 `/config` 重新启用",
+          "hash": "2876232cff9ebd185c3204a5126f314bd53578e51d52d46463d25e0504cf023b",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "10 bug fixes",
+      "heading_zh": "10 项修复",
+      "items": [
+        {
+          "id": "2.1.235-fixes-10",
+          "en": "Fixed whole-prompt-cache invalidation when a language server disconnected or reconnected mid-session",
+          "zh": "修复了 session 中途语言服务器断开或重连时整个 prompt 缓存失效的问题",
+          "hash": "8bacedcb9a9781ecbe934467a743b8b55946a63f7711979ed861e093130a7cdd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.235-fixes-11",
+          "en": "Fixed nested markdown list items misaligning at depth 3+ and added a hanging indent to wrapped list items in the terminal UI",
+          "zh": "修复嵌套 Markdown 列表项在 3 层及以上时错位的问题，并为终端 UI 中换行的列表项添加悬挂缩进",
+          "hash": "b1439338c8c2289b4fb0a4f5c588dc892601d2f57716b912e3e9e34358362252",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.235-fixes-12",
+          "en": "Fixed prompt input highlights (slash commands, keywords, mentions) appearing shifted by one or more characters in some multi-line prompts",
+          "zh": "修复某些多行 prompt 中输入高亮（斜杠命令、关键词、提及）偏移一个或多个字符的问题",
+          "hash": "72d5e8834e23c340ac232612d289694a51c9531717649f602593a879d9c89d3a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.235-fixes-13",
+          "en": "Fixed Shift+Tab inside the permission prompt's comment field approving the edit and granting session-wide edit permission instead of closing the field",
+          "zh": "修复在权限提示的注释字段中按 Shift+Tab 会批准编辑并授予 session 级编辑权限、而不是关闭该字段的问题",
+          "hash": "c78f5a81020d4c53c5d014045741d308f23c9135ee9e7218fef0f57717fc7a68",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.235-fixes-14",
+          "en": "Fixed the Agent tool advertising a general-purpose default in sessions where that agent is unavailable: an omitted `subagent_type` there now gets a clear error listing the available agents",
+          "zh": "修复 Agent 工具在该 agent 不可用的 session 中仍宣称有通用默认 agent 的问题：此时省略 `subagent_type` 会得到明确错误，并列出可用的 agent",
+          "hash": "ed1af5175a9051cf66cfb1268102879038669c1087cf710351cbdf576a60d7a4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.235-fixes-15",
+          "en": "Fixed notebook cell delete/replace approval dialogs silently omitting the existing cell content when the notebook or cell could not be read; the dialog now says why",
+          "zh": "修复 notebook 单元格删除/替换审批对话框在无法读取 notebook 或单元格时静默省略现有单元格内容的问题；对话框现在会说明原因",
+          "hash": "1d4c0f5ad57f85ba13860de34a717027c9ae1a136b50f0c5a8581916b9b37d87",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.235-fixes-16",
+          "en": "Fixed slash commands run while Claude is responding showing HTML entities instead of the actual characters",
+          "zh": "修复 Claude 回复期间运行的斜杠命令显示 HTML 实体而非实际字符的问题",
+          "hash": "0b2ccea8ff8c7932d4d00fbb00e417fd5e5582ac4115f7cff03ecdd777c0ff21",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.235-fixes-17",
+          "en": "Fixed the prompt footer not showing the \"Update installed\" restart notice after a background auto-update",
+          "zh": "修复后台自动更新后 prompt 页脚不显示“Update installed”重启提示的问题",
+          "hash": "5ccad236383a33fbde43fb5f0677ac94d5651072f20b8521b4bfed1f48ed4a66",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.235-fixes-18",
+          "en": "Fixed the expanded task list (`ctrl+t`) always starting collapsed when resuming or relaunching into a session that still has open tasks",
+          "zh": "修复恢复或重新启动到仍有未完成任务列表的 session 时，展开的任务列表（`ctrl+t`）总是以折叠状态启动的问题",
+          "hash": "9a8746b824c2a5b71f99157bac1df574cb5be24bcdcaa342dfbbc1a0090e2cc9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.235-fixes-19",
+          "en": "\\[VSCode] Fixed focus jumping between open Claude tabs on its own when a window with several Claude panels is restored or reloaded",
+          "zh": "\\[VSCode] 修复恢复或重新加载包含多个 Claude 面板的窗口时，焦点在打开的 Claude 标签页之间自行跳转的问题",
+          "hash": "eae7cb60af94fd9dfab876944fad34647a70f7d79a5d56e4260d50f97148db2c",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 spellcheck 拼写检查设置，修复多处 UI 与缓存问题并优化云 session 资源占用。",
+    "highlights": [
+      {
+        "title": "新增 spellcheck 拼写检查",
+        "category": "新功能",
+        "detail": "可选设置，输入时用已安装的 aspell、hunspell 或 ispell 为 prompt 中的拼写错误加下划线。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.235-added-1"
+        ]
+      },
+      {
+        "title": "云 session 资源占用优化",
+        "category": "改进",
+        "detail": "/ultrareview、/autofix-pr 等后台云 session 的事件流不再每次更新都重扫重渲染，降低内存与 CPU 占用。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/ultrareview",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.235-improvements-6"
+        ]
+      },
+      {
+        "title": "权限对话框与授权范围一致",
+        "category": "改进",
+        "detail": "显示文本和“不再询问”选项现在与授权实际覆盖范围一致；内容无法完整显示时不提供“不再询问”。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.235-improvements-7"
+        ]
+      },
+      {
+        "title": "修复 prompt 缓存失效",
+        "category": "修复",
+        "detail": "session 中途语言服务器断开或重连时，不再导致整个 prompt 缓存失效。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.235-fixes-10"
+        ]
+      },
+      {
+        "title": "修复 Shift+Tab 误授权",
+        "category": "修复",
+        "detail": "在权限提示注释字段按 Shift+Tab 不再误批准编辑并授予 session 级编辑权限，而是关闭该字段。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.235-fixes-13"
+        ]
+      },
+      {
+        "title": "Vim 模式保留状态",
+        "category": "修复",
+        "detail": "切换详细记录（ctrl+o）或关闭面板时，NORMAL 模式与光标位置现在会保留。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.235-changed-2"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

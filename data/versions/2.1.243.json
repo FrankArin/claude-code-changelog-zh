@@ -1,0 +1,547 @@
+{
+  "schema_version": 1,
+  "version": "2.1.243",
+  "date": "2026-08-25",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "1848921f45834227cf1da73f435c78c1f31739336fec7719be59aa15c9f7ed8d",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:09:05+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.243-added-1",
+          "en": "Added a Loops breakdown to `/usage`: per-loop run count, total tokens, tokens per run, and last run, so runaway or chatty `/loop` tasks are easy to spot",
+          "zh": "在 `/usage` 中新增 Loops 明细：每个 loop 的运行次数、总 tokens、每次运行的 tokens 以及最近一次运行，便于快速发现失控或输出冗长的 `/loop` 任务",
+          "hash": "e59b87a50afb88ddd8d13639ce5300b0e3e0766b3c7f16d576741ce0f765076a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-added-2",
+          "en": "Added `modelPicker` setting: curate the `/model` picker with an ordered, labeled list of models (any id spelling, including Vertex/Bedrock ids), appended to or replacing the built-in lineup",
+          "zh": "新增 `modelPicker` 设置：用有序、带标签的模型列表（任意 id 写法，包括 Vertex/Bedrock id）定制 `/model` 选择器，可追加到内置列表或替换内置列表",
+          "hash": "286dc45a1fd85b6880df27a78ff87e1f460ff7a0a0747583ea5270eb524de6ca",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-added-3",
+          "en": "Added `promptCacheTtl` and `subagentPromptCacheTtl` settings so API-key and cloud-provider users can keep a 1-hour prompt cache on the main conversation while subagents stay at 5 minutes",
+          "zh": "新增 `promptCacheTtl` 和 `subagentPromptCacheTtl` 设置，使 API-key 和云服务商用户可在主对话中保留 1 小时的 prompt 缓存，同时 subagents 保持 5 分钟",
+          "hash": "ea93c824c33142179b2d1f1dac9efd6019e12dc7ff31c41a5d4115b882c9db0f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-added-4",
+          "en": "Added `modelPricing` managed setting so an organization's contracted per-model rates and discount multiplier are used for `/cost`, the status line, and telemetry cost figures instead of list price",
+          "zh": "新增 `modelPricing` 托管设置，使 `/cost`、状态栏和遥测费用数据使用组织约定的各模型单价和折扣系数，而非标价",
+          "hash": "bd68e58d12e155c6e67af5c8eec5c0454a37cf0a861e8e959f4a89711bcc24a4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-added-5",
+          "en": "Added a keyless sign-in under `/login` → Anthropic Console: \"Sign in with your Console account\" (recommended) alongside creating an API key, so organizations that don't allow API keys can sign in",
+          "zh": "在 `/login` → Anthropic Console 下新增免密钥登录方式：“Sign in with your Console account”（推荐），与创建 API key 并列，使不允许使用 API key 的组织也能登录",
+          "hash": "ee70b337c86580ef757453b7742a7541a9a7f3fe442aadf256bfad2ab4504f5d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-added-6",
+          "en": "Added a `Skipped sources` line to `/status` that lists managed settings sources (for example `managed-settings.json`) present but not applied because a higher-precedence managed source is active",
+          "zh": "在 `/status` 中新增 `Skipped sources` 行，列出存在但未生效的托管设置来源（例如 `managed-settings.json`），原因是更高优先级的托管来源已生效",
+          "hash": "5d9d8e5d538d3c60dc3d1fc12e80ad0bdcbc34a61074dd26527a83b8cc2533a6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-added-7",
+          "en": "Added a `managed` marker in `/mcp` and `/plugins` on claude.ai connectors whose authentication is managed by your organization",
+          "zh": "在 `/mcp` 和 `/plugins` 中，为认证由组织管理的 claude.ai connectors 新增 `managed` 标记",
+          "hash": "406f5b589c30c6d52e315b4d5d6a8cba3b620840fda5d1ebc1e89004c8579ee1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-added-8",
+          "en": "Added a tip pointing claude.ai users who haven't connected GitHub for Claude Code on the web to `/web-setup`",
+          "zh": "新增提示，引导尚未为 Claude Code 网页版连接 GitHub 的 claude.ai 用户前往 `/web-setup`",
+          "hash": "89bf586443b8eb5da15d6bc9c24253340cabe75124209790f7ff0e751f331429",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-added-9",
+          "en": "Added a `/status` line showing whether GitHub is connected for Claude Code on the web (Pro/Max), pointing to `/web-setup` when it isn't",
+          "zh": "新增 `/status` 行，显示是否为 Claude Code 网页版连接了 GitHub（Pro/Max），未连接时指向 `/web-setup`",
+          "hash": "09247084d8608a50a98691599f0542b2c5c6ee5e50469e4b401d5a2d00d629a0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-added-10",
+          "en": "Added the model (and effort level) each subagent ran on to `/tasks` and the agent detail dialogs",
+          "zh": "在 `/tasks` 和 agent 详情对话框中新增每个 subagent 运行所用的模型（及 effort 级别）",
+          "hash": "083ebe734bd82f0d07e3ce1d34e0af178837f45b8e23b9b3972f946676609dab",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.243-changed-11",
+          "en": "Changed the sandboxed Bash tool prompt to no longer list allowed network hosts, so Claude attempts requests (and you can approve new hosts) instead of assuming unlisted hosts are blocked",
+          "zh": "变更沙箱化 Bash 工具的 prompt，不再列出允许的网络主机，使 Claude 直接发起请求（你可批准新主机），而不是假定未列出的主机被阻止",
+          "hash": "f451a6a66e7102bfbc85c7e95b060a489237b5fa9a29fcdace22866d268a619b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-changed-12",
+          "en": "Updated the `/model` picker and the bundled `claude-api` skill to show Sonnet 5's $2/$10 per Mtok pricing as its standard list price rather than a limited-time promo",
+          "zh": "更新 `/model` 选择器和内置 `claude-api` skill，将 Sonnet 5 的每 Mtok $2/$10 定价显示为标准标价，而非限时促销价",
+          "hash": "7ec77f6c1dc838c33c734e655b17c0476c360884223156fe118535276722cbb7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-changed-13",
+          "en": "Changed computer use on macOS so clicking the desktop, Dock, or a Finder window requires granting Finder via the access dialog, like any other app",
+          "zh": "变更 macOS 上的 computer use：点击桌面、Dock 或 Finder 窗口时，需像其他应用一样通过访问对话框授予 Finder 权限",
+          "hash": "c5b8f8e9e1036e797e8692d3587bf5a5a9020ca8308d5fa3f6c9e4d06cd9f51e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-changed-14",
+          "en": "Changed `/model`, `/fast`, and `/effort` to also run immediately instead of queueing until the turn ends on Bedrock, Vertex, and Foundry and when telemetry is disabled",
+          "zh": "变更 `/model`、`/fast` 和 `/effort`：在 Bedrock、Vertex 和 Foundry 上以及禁用遥测时，也会立即执行，而不再排队到本轮结束",
+          "hash": "d1fcbf79de649159bf73939fa3449a4749bec4ad616537591ee4ff802cda4fd9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-changed-15",
+          "en": "Changed the cross-session messaging inbox socket to close connections that send no complete line within 30 seconds; scripts posting to it should connect once their data is ready",
+          "zh": "变更跨 session 消息收件箱 socket：对 30 秒内未发送完整行的连接予以关闭；向其发送数据的脚本应在数据就绪后再连接",
+          "hash": "89fddcec7248451247da16fce2d632e47db1c22f8eda6b57a0f34728727ad780",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "12 improvements",
+      "heading_zh": "12 项改进",
+      "items": [
+        {
+          "id": "2.1.243-improvements-16",
+          "en": "Improved startup time: sandbox and MCP bring-up no longer block the first frame, bare launches skip subcommand registration, and workflow discovery, settings, and trust-store work is cheaper",
+          "zh": "改进启动时间：沙箱和 MCP 启动不再阻塞首帧，裸启动跳过子命令注册，工作流发现、设置和信任存储的处理开销更低",
+          "hash": "db397d64158b9618f4a3456f06dc8d334aefb057af0845a15dd78fa7738f7b29",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-improvements-17",
+          "en": "Improved native install and auto-update download size: the binary is now zstd-compressed (about 75 MB instead of 340 MB on Linux x64)",
+          "zh": "改进原生安装和自动更新的下载体积：二进制文件现采用 zstd 压缩（Linux x64 上约 75 MB，而非 340 MB）",
+          "hash": "b07e31eb323eae8086a6040f458c2dae59b49976e1fcb926b38db33110764a72",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-improvements-18",
+          "en": "Improved attribution of usage telemetry to your organization for sessions that authenticate with `ANTHROPIC_AUTH_TOKEN` directly against the Anthropic API, so its data-handling settings apply",
+          "zh": "改进使用 `ANTHROPIC_AUTH_TOKEN` 直接对 Anthropic API 认证的 session 的用量遥测归属，使其归入你的组织，从而应用该组织的数据处理设置",
+          "hash": "05057d515889d78328d9b797311b8138e841d603590e6524bd530865929dad44",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-improvements-19",
+          "en": "Improved native binary size: about 2 MB smaller by storing the bundled skill and prompt text more compactly",
+          "zh": "改进原生二进制体积：通过更紧凑地存储内置 skill 和 prompt 文本，体积减少约 2 MB",
+          "hash": "e4ab542ed632d4eac59abc1ac2d524683ba8e72d0a604622fd6a7abbccbb9b73",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-improvements-20",
+          "en": "Improved memory usage of native builds: code is now loaded on demand instead of keeping the whole bundle resident (roughly 40–70 MB less memory per session)",
+          "zh": "改进原生构建的内存占用：代码现按需加载，不再常驻整个包（每个 session 约减少 40–70 MB 内存）",
+          "hash": "6c75ee0866b70bb264f0dcf0228320a72770d04048d40c4923d98d2185f5e8c9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-improvements-21",
+          "en": "Improved peak memory usage in long-running sessions (the runtime now garbage-collects sooner as the heap grows)",
+          "zh": "改进长时间运行 session 的峰值内存占用（堆增长时，运行时现在会更早进行垃圾回收）",
+          "hash": "1f8cd117d1c0b13cc628cd4681447683293d04d6b190679f1db285a001a7e2d2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-improvements-22",
+          "en": "Improved `/login` over SSH: the sign-in URL appears immediately, pressing `c` reports how the URL was copied instead of always claiming success, and a hint explains how to select text in fullscreen",
+          "zh": "改进通过 SSH 使用 `/login`：登录 URL 会立即显示；按 `c` 会报告 URL 的复制方式，而不是始终声称复制成功；并新增提示说明如何在全屏模式下选择文本",
+          "hash": "63355214b9e68b418615dd12463b956a49e6febee7a9104d1342f1d8b2a66a93",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-improvements-23",
+          "en": "Improved the error when effort `xhigh`/`max` is used with thinking turned off: it now names the level, the setting that disabled thinking, and `/effort high` as the fix",
+          "zh": "改进在关闭思考时使用 effort `xhigh`/`max` 的报错：现在会指明级别、关闭思考的设置，以及修复方法 `/effort high`",
+          "hash": "72a6b098e2f61b5e921e5b08e8e22254ac896233c271db35bf4fcfa6385129ec",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-improvements-24",
+          "en": "Improved `/loop`: consecutive wake-ups where Claude has nothing to do now fold into a single line in the terminal instead of printing each one",
+          "zh": "改进 `/loop`：Claude 无事可做的连续唤醒现在会在终端中合并为一行，而不是逐条打印",
+          "hash": "ab2fdf08714f7d7abec38d794c9f8f1dc8105dae118e30b077ed39f3e9f8d238",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-improvements-25",
+          "en": "Improved the notice when resuming a conversation whose Remote Control is held by another terminal: it now says sessions on other machines can't be seen from, or reach, this one",
+          "zh": "改进恢复会话时的提示：当该会话的远程控制被另一个终端持有时，现在会说明无法从此终端看到或访问其他机器上的 session",
+          "hash": "d949c6884a185464fb6a78dbd46af02cc593b874d7474dad92eebcfebeda08f7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-improvements-26",
+          "en": "\\[VSCode] Improved history trimming in long sessions: older tool-activity rows are dropped first so your messages and Claude's replies stay visible",
+          "zh": "\\[VSCode] 改进长时间 session 中的历史记录裁剪：优先丢弃较早的工具活动行，使你的消息和 Claude 的回复保持可见",
+          "hash": "4f60aa20a8cb42e1a594de4f0ad0de641dda97bac6fe8a663621fb255ce8bb2b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-improvements-27",
+          "en": "\\[VSCode] Improved attribution of the extension's own usage telemetry to your organization when you are signed in with a Claude account, so its data-handling settings apply",
+          "zh": "\\[VSCode] 改进扩展自身用量遥测的归属：使用 Claude 账号登录时，将其归属到你的组织，从而适用该组织的数据处理设置",
+          "hash": "09a956d812cd62d884ecac78a9aac604c67b5c2785c867d1aa29d7c5fbf34e5b",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "33 bug fixes",
+      "heading_zh": "33 项修复",
+      "items": [
+        {
+          "id": "2.1.243-fixes-28",
+          "en": "Fixed remote MCP servers in non-interactive (`-p`) and SDK sessions never recovering after a dropped connection; they now reconnect automatically or report as failed",
+          "zh": "修复非交互式（`-p`）和 SDK session 中的远程 MCP 服务器在连接断开后始终无法恢复的问题；现在会自动重连或报告为失败",
+          "hash": "057ea8cba3cf8d3f93d895a33ce59bf3db21ebe0ae4d7b471149dc9057e4710f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-fixes-29",
+          "en": "Fixed MCP server sign-in started from the desktop app failing with \"Invalid redirect URI\" on servers that support client ID metadata documents (for example Linear)",
+          "zh": "修复从桌面应用发起的 MCP 服务器登录在支持客户端 ID 元数据文档的服务器（例如 Linear）上因“Invalid redirect URI”而失败的问题",
+          "hash": "84feaa71706b5456e602d65fc0b454de219131121f74bc3aac74010285b4a328",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-fixes-30",
+          "en": "Fixed auto mode staying unavailable at startup when a temporary server-side disable was cached and later flag fetches failed",
+          "zh": "修复当服务端临时禁用被缓存、且后续标志获取失败时，自动模式在启动时始终不可用的问题",
+          "hash": "9ef042843cb16c11d4cef1f14cbf6ce769181c86d41a3eab04506cbcd2164d3c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-fixes-31",
+          "en": "Fixed auto mode tool calls being denied as \"temporarily unavailable\" after about a minute of waiting when the API was briefly overloaded and asked the client to retry",
+          "zh": "修复当 API 短暂过载并要求客户端重试时，自动模式的工具调用在等待约一分钟后被以“temporarily unavailable”拒绝的问题",
+          "hash": "a696d25d4f0311d3e294867f5b6d46ab5384b2dcc586cad1ef1742118693f371",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-fixes-32",
+          "en": "Fixed the `/model` picker silently ignoring an Ultracode selection; picking Ultracode now applies it to the current session",
+          "zh": "修复 `/model` 选择器静默忽略 Ultracode 选择的问题；现在选择 Ultracode 会将其应用到当前 session",
+          "hash": "4ac5db671a6c1db5087141f3aba7eae64e687e8ddafba38a6b70ff2ab90a4da7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-fixes-33",
+          "en": "Fixed `/resume` only listing the 50 most recent sessions; the picker now loads more as you scroll",
+          "zh": "修复 `/resume` 仅列出最近 50 个 session 的问题；选择器现在会随滚动加载更多",
+          "hash": "ced4cc16d609a95cbf864e0b84815fa0bf17d2d1df354d0d740a6e5b4d0cfea1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-fixes-34",
+          "en": "Fixed cloud sessions resuming after a mid-turn restart with a pending hook or background-task notification re-sent as the prompt instead of the normal continuation message",
+          "zh": "修复云 session 在回合中途重启后恢复时，待处理的 hook 或后台任务通知被作为 prompt 重新发送、而非正常续接消息的问题",
+          "hash": "11d3f7b32fe33e31ef874316912c3734655cca8abaec374e13fe6665653b9663",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-fixes-35",
+          "en": "Fixed cross-session messaging silently turning off inside user namespaces and rootless containers after the 2.1.232 socket-directory hardening",
+          "zh": "修复在 2.1.232 的 socket 目录加固后，跨 session 消息传递在用户命名空间和无根容器内被静默关闭的问题",
+          "hash": "e94c561cd99f6d224dbce119928d0a0c3a820d6b356a5ca62ec3e167ce4ab04e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-fixes-36",
+          "en": "Fixed text that hangs outside its container (for example the sign-in URL in `/login`) losing its leading columns when another part of the screen repaints",
+          "zh": "修复超出容器范围的文本（例如 `/login` 中的登录 URL）在屏幕其他部分重绘时丢失前导列的问题",
+          "hash": "b04dd5a94ea7b18961c1e03111a15f528dd3b1b81c29f496807d7b3fbae72347",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-fixes-37",
+          "en": "Fixed `spellcheck` not underlining a misspelled word typed directly after an emoji",
+          "zh": "修复 `spellcheck` 不会为紧跟在 emoji 后输入的拼写错误单词添加下划线的问题",
+          "hash": "b842dc9b030359d9c3de9c0a4db62a8d102823a8309750b74edc6cc8612a3006",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-fixes-38",
+          "en": "Fixed background subagents not waking when their last background Bash task completes",
+          "zh": "修复后台 subagent 在其最后一个后台 Bash 任务完成时未被唤醒的问题",
+          "hash": "bbd6d08c2362735a1919dee12ff0b14073fa3692a02a1f5309e4653a656abd00",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-fixes-39",
+          "en": "Fixed sessions going silent for 10+ minutes when the Anthropic API never starts a response: the request now times out after \\~3 minutes, retries once, then shows `API Error: No response from API`",
+          "zh": "修复当 Anthropic API 始终不开始响应时 session 静默 10 分钟以上的问题：请求现在会在约 3 分钟后超时，重试一次，然后显示 `API Error: No response from API`",
+          "hash": "8af80c3bcb9f7bad065b63e418954b4856d6ad527ee96c38814304a7c3b3f7f2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-fixes-40",
+          "en": "Fixed auth, model-availability, and other client-generated error messages rendering like model output instead of as error lines",
+          "zh": "修复认证、模型可用性及其他客户端生成的错误消息被渲染成模型输出样式、而非错误行样式的问题",
+          "hash": "0dfdfa0cc709d6f1656c7841b7a7c12f5042b006d1b5718428ab5fdb507f5df8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-fixes-41",
+          "en": "Fixed workload identity federation in CI: processes in one job share the exchanged token instead of re-exchanging the single-use token; a rejected exchange fails fast with the server's message",
+          "zh": "修复 CI 中的工作负载身份联合：同一 job 内的进程共享已交换的 token，不再重复交换一次性 token；交换被拒绝时快速失败并显示服务器返回的消息",
+          "hash": "38e66b82de9e376a0f27d4b33ce94cfc766d0b102f974996fe28376866e46ef2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-fixes-42",
+          "en": "Fixed server-managed `companyAnnouncements` not showing at startup in a session that began with signing in (for example the first launch after `/logout`)",
+          "zh": "修复以登录开始的 session（例如执行 `/logout` 后的首次启动）中，服务器管理的 `companyAnnouncements` 在启动时不显示的问题",
+          "hash": "bbd35f673f1ff77c86a83a3f4029ae4cbb90f4429e1f6a26e00db508d5f4d654",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-fixes-43",
+          "en": "Fixed hook `if` conditions like `Bash(cat *)` firing on unrelated Bash commands when the command contained `$()` or backtick command substitution followed by more arguments",
+          "zh": "修复当命令包含 `$()` 或反引号命令替换且后面还有更多参数时，`Bash(cat *)` 这类 hook `if` 条件被无关的 Bash 命令触发的问题",
+          "hash": "f9123b88c4914eed42e8627c7a482983be91d83bb85d758666ab7e5a6e759469",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-fixes-44",
+          "en": "Fixed plugin dependencies declared with a `marketplace` field never resolving when both plugins are loaded together via `--plugin-dir`",
+          "zh": "修复通过 `--plugin-dir` 同时加载两个 plugin 时，使用 `marketplace` 字段声明的 plugin 依赖始终无法解析的问题",
+          "hash": "8f789dee5ffbbc0369c7fc6ed877791f85f4d99b7de18e1a31a1329c49bb85bd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-fixes-45",
+          "en": "Fixed `/reload-plugins` keeping the LSP tool after the last LSP plugin is disabled; it now also warns before an LSP plugin change that would re-read the conversation",
+          "zh": "修复禁用最后一个 LSP plugin 后 `/reload-plugins` 仍保留 LSP 工具的问题；现在若 LSP plugin 变更会导致重新读取对话，也会先给出警告",
+          "hash": "a0b67c549fe35d51d440e0814c0236dea361ab167b4315fc9071aeec22dac8f5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-fixes-46",
+          "en": "Fixed `--agents` silently ignoring invalid JSON or invalid agent definitions; it now exits with a clear error, like `--mcp-config`",
+          "zh": "修复 `--agents` 静默忽略无效 JSON 或无效 agent 定义的问题；现在会像 `--mcp-config` 一样以明确的错误退出",
+          "hash": "40fa969eb361229bb145309f41a9797dab808076170896fb73a97fe1a64efa79",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-fixes-47",
+          "en": "Fixed `/status` showing \"Found invalid entries in: .\" with no filename when `~/.claude.json` has an invalid MCP server entry",
+          "zh": "修复当 `~/.claude.json` 中存在无效的 MCP server 条目时，`/status` 显示 \"Found invalid entries in: .\" 却不显示文件名的问题",
+          "hash": "a0632e25bfe5cb7597299f397f974c6d4777c2fe87cbe67cff72c84c69a27d82",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-fixes-48",
+          "en": "Fixed `/clear` removing the `/rename` session name from the prompt bar even though the name was kept for the new session",
+          "zh": "修复 `/clear` 会从 prompt 栏移除 `/rename` 设置的 session 名称的问题，尽管该名称已为新 session 保留",
+          "hash": "09f18d366b5d2ebe16a3b4ea1316c52120b84ae86957104555eb927fc0ebead4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-fixes-49",
+          "en": "Fixed Ctrl+R history search and up-arrow history breaking when `~/.claude/history.jsonl` contains a malformed entry",
+          "zh": "修复当 `~/.claude/history.jsonl` 包含格式错误的条目时，Ctrl+R 历史搜索和上箭头历史记录失效的问题",
+          "hash": "23ddf0037873b3271e439ba021e4d0a09159a7a6c4ffa960fcba69e3a36a5fd2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-fixes-50",
+          "en": "Fixed Ctrl+\\[ not leaving vim INSERT mode in terminals that encode modified keys (modifyOtherKeys / kitty protocol)",
+          "zh": "修复在会编码修饰键的终端（modifyOtherKeys / kitty 协议）中，Ctrl+\\[ 无法退出 vim INSERT 模式的问题",
+          "hash": "23886e73b7784784d2ac660f5ba8d2837d80bd8e2324eeaff0d0beb97e53adc9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-fixes-51",
+          "en": "Fixed the local IDE connection being routed through `HTTPS_PROXY` (and sometimes failing) when `localhost` was listed in `NO_PROXY` but not lowercase `no_proxy`; both casings are now honored",
+          "zh": "修复当 `NO_PROXY` 中列出 `localhost` 但小写 `no_proxy` 中未列出时，本地 IDE 连接被路由到 `HTTPS_PROXY`（有时还会失败）的问题；现在两种大小写都会生效",
+          "hash": "8a2fcc616251207cb2f004e841c6869068338b19075472c9a476167b9011d0e0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-fixes-52",
+          "en": "Fixed sandbox network-violation details being dropped from the Bash tool result when the blocked command still exited 0 (for example `curl` printing the proxy's 403 page)",
+          "zh": "修复当被阻止的命令仍以 0 退出时（例如 `curl` 打印代理的 403 页面），沙箱网络违规详情从 Bash 工具结果中丢失的问题",
+          "hash": "4baa1ed3b23e5c66016a1836d97327853670fda8b74e121db5d5044fef879798",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-fixes-53",
+          "en": "Fixed the status line `rate_limits` fields and `/usage` still showing a rate-limit window's pre-reset usage percentage after the window reset while the session was idle",
+          "zh": "修复 session 空闲期间某个速率限制窗口重置后，状态栏 `rate_limits` 字段和 `/usage` 仍显示该窗口重置前的用量百分比的问题",
+          "hash": "f33c200057a58cd778a15eb0814fe4aa63919e2563d284eb10cb1f985510cde7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-fixes-54",
+          "en": "Fixed `claude --teleport <session>` exiting on uncommitted changes instead of offering to stash them and continue, as the session picker already does",
+          "zh": "修复 `claude --teleport <session>` 遇到未提交的变更时直接退出，而不是像 session 选择器那样提示暂存这些变更并继续的问题",
+          "hash": "ec04d6a7335a7daf2cc372129d844d8734eef5023f2aab3c5ac63e088428cb1b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-fixes-55",
+          "en": "Fixed `/web-setup` repeatedly asking you to log in when an older GitHub CLI (without `gh auth token`) was already authenticated",
+          "zh": "修复在较旧的 GitHub CLI（不支持 `gh auth token`）已完成认证的情况下，`/web-setup` 反复要求登录的问题",
+          "hash": "dbd57d96c693945f7087776b8ed9b102b5f001b011fae44a45c1cd578b2798f1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-fixes-56",
+          "en": "Fixed Claude in Chrome losing its connection to Claude Code after an auto-update cleaned up the version it was set up with; the native host now launches via the stable `claude` launcher",
+          "zh": "修复 Claude in Chrome 在自动更新清理掉其配置时所用版本后，与 Claude Code 的连接丢失的问题；原生宿主现在通过稳定的 `claude` 启动器启动",
+          "hash": "0ba372ffa3ac8115689323aa587491c29aaae5d8f4c3ee5c47f280dc20048cdb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-fixes-57",
+          "en": "\\[VSCode] Fixed sessions started before feature flags were first fetched (for example right after install) opening in the default permission mode instead of auto mode or your configured default mode",
+          "zh": "\\[VSCode] 修复在首次获取功能标志之前启动的 session（例如刚安装后）以默认权限模式打开，而不是自动模式或你配置的默认模式的问题",
+          "hash": "0910a9ad6ce1c9407e093965a135e43d29865a964682ad12d1c3b05cf5a2b58a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-fixes-58",
+          "en": "\\[VSCode] Fixed Focus view sections you expanded collapsing on their own during subagent tool activity",
+          "zh": "\\[VSCode] 修复 Focus 视图中已展开的区块在 subagent 工具活动期间自行折叠的问题",
+          "hash": "24226984a2418bdcf8d4598eadc94dc2629c86d9e4893ff8fee8771e7ba11dfe",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-fixes-59",
+          "en": "Fixed `claude remote-control` exiting and stranding attached Remote Control sessions when the server drops its environment mid-session; it now recovers",
+          "zh": "修复服务器在 session 中途丢弃其环境时，`claude remote-control` 退出并使已连接的 Remote Control session 陷入孤立的问题；现在会恢复",
+          "hash": "2ce3b098ba44da1ca59a4e7f6b1c526d484fd5df9764dd9024754c34fb0222a9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.243-fixes-60",
+          "en": "Fixed Remote Control sessions served by `claude remote-control` sometimes getting stuck after it was stopped and restarted, for Team and Enterprise members without an admin or owner role",
+          "zh": "修复由 `claude remote-control` 提供服务的 Remote Control session 在停止并重启后有时卡住的问题，影响没有管理员或所有者角色的 Team 和 Enterprise 成员",
+          "hash": "72b4b3dbe9e66c191722bb54ca4cc9bc0694ddcae45d14100a3b82350b01fcc1",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增模型选择器、缓存与定价设置，启动更快、内存更省，并修复大量稳定性问题。",
+    "highlights": [
+      {
+        "title": "新增模型选择器与定价设置",
+        "category": "新功能",
+        "detail": "可用 modelPicker 定制 /model 列表，用 modelPricing 让 /cost 与遥测按组织单价计费，并新增 promptCacheTtl 控制缓存时长。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/model",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.243-added-2",
+          "2.1.243-added-3",
+          "2.1.243-added-4"
+        ]
+      },
+      {
+        "title": "/usage 新增 Loops 明细",
+        "category": "新功能",
+        "detail": "可查看每个 /loop 任务的运行次数、token 消耗与最近一次运行，便于发现失控或输出冗长的循环任务。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/usage",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.243-added-1"
+        ]
+      },
+      {
+        "title": "免 API key 登录 Console",
+        "category": "新功能",
+        "detail": "/login 的 Anthropic Console 下新增账号登录方式，与创建 API key 并列，适用于不允许使用 API key 的组织。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/login",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.243-added-5"
+        ]
+      },
+      {
+        "title": "启动更快、内存更省",
+        "category": "改进",
+        "detail": "沙箱与 MCP 启动不再阻塞首帧，二进制改用 zstd 压缩（Linux x64 约 75 MB），按需加载代码使每 session 省约 40–70 MB 内存。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.243-improvements-16",
+          "2.1.243-improvements-17",
+          "2.1.243-improvements-20"
+        ]
+      },
+      {
+        "title": "修复 MCP 与 API 卡死问题",
+        "category": "修复",
+        "detail": "非交互式与 SDK session 的远程 MCP 断线后可自动重连；API 无响应时约 3 分钟超时重试并报错，不再静默卡住 10 分钟。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.243-fixes-28",
+          "2.1.243-fixes-39"
+        ]
+      },
+      {
+        "title": "跨 session socket 行为变更",
+        "category": "破坏性变更",
+        "detail": "收件箱 socket 会关闭 30 秒内未发送完整行的连接；向该 socket 发送数据的脚本需改为数据就绪后再连接。",
+        "action": "检查向跨 session 消息 socket 写入的脚本，确保连接后立即发送完整行。",
+        "example": null,
+        "item_ids": [
+          "2.1.243-changed-15"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}
