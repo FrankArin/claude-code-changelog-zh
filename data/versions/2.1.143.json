@@ -1,0 +1,358 @@
+{
+  "schema_version": 1,
+  "version": "2.1.143",
+  "date": "2026-05-15",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "2a64f514292fed824ce8abf9abbfb3c9a26c6daecd7cd7e42286bc6b7adabc36",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:43:41+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.143-added-1",
+          "en": "Added plugin dependency enforcement: `claude plugin disable` now refuses when another enabled plugin depends on the target (with a copy-pasteable disable-chain hint), and `claude plugin enable` force-enables transitive dependencies",
+          "zh": "新增 plugin 依赖强制校验：当另一个已启用的 plugin 依赖目标 plugin 时，`claude plugin disable` 现在会拒绝执行（并给出可直接复制的禁用链提示），而 `claude plugin enable` 会强制启用传递依赖",
+          "hash": "4bd29278c0721569bf5012febc875e7e399e4924a060844d7ed39e040185acc7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.143-added-2",
+          "en": "Added projected context cost (per-turn and per-invocation token estimates) to the `/plugin` marketplace browse pane",
+          "zh": "在 `/plugin` marketplace 浏览窗格中新增预估上下文开销（每轮和每次调用的 token 估算）",
+          "hash": "92e45e4a4b0f1c8919271c3609f2c2b0dc408fac6880b605607f163c838b0aa1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.143-added-3",
+          "en": "Added `worktree.bgIsolation: \"none\"` setting to let background sessions edit the working copy directly without `EnterWorktree`, for repos where worktrees are impractical",
+          "zh": "新增 `worktree.bgIsolation: \"none\"` 设置，让后台 session 无需 `EnterWorktree` 即可直接编辑工作副本，适用于 worktree 不实用的仓库",
+          "hash": "2c36484cabdf8730a13a431ce98b7d37c2a80ff3dcddb50c2d6131fb60792809",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.143-changed-4",
+          "en": "PowerShell tool now passes `-ExecutionPolicy Bypass`. Opt out with `CLAUDE_CODE_POWERSHELL_RESPECT_EXECUTION_POLICY=1`",
+          "zh": "PowerShell 工具现在会传入 `-ExecutionPolicy Bypass`。可通过 `CLAUDE_CODE_POWERSHELL_RESPECT_EXECUTION_POLICY=1` 关闭此行为",
+          "hash": "fa75b2b95272a3c4d2e59af620aa370ec0be5cbf4488fdcdb34bf55d7c225614",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.143-changed-5",
+          "en": "Background sessions now preserve the model and effort level you set after waking from idle",
+          "zh": "后台 session 从空闲状态唤醒后，现在会保留你设置的模型和 effort 级别",
+          "hash": "0b760584f392d951859a43f10b2bc333605c2445715663a6757fc47f03e67c94",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.143-changed-6",
+          "en": "Shift+Tab in attached agent sessions now includes auto mode in the cycle",
+          "zh": "在已附加的 agent session 中，Shift+Tab 现在会将自动模式纳入循环",
+          "hash": "c2728b6d57a3c39b6cb7ee92b3c3ee4f792754eee8d9270ecc0dc648b338310d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.143-changed-7",
+          "en": "The PowerShell tool is now enabled by default on Windows for Bedrock, Vertex, and Foundry users. Opt out with `CLAUDE_CODE_USE_POWERSHELL_TOOL=0`.",
+          "zh": "在 Windows 上，PowerShell 工具现在对 Bedrock、Vertex 和 Foundry 用户默认启用。可通过 `CLAUDE_CODE_USE_POWERSHELL_TOOL=0` 关闭。",
+          "hash": "aefb2a488235c017177962a8efaaba5de318da5d7afb974ad95fbd733c9677d4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.143-changed-8",
+          "en": "`claude agents` now accepts `--add-dir`, `--settings`, `--mcp-config`, and `--plugin-dir` and applies them to the dashboard and to background sessions dispatched from it",
+          "zh": "`claude agents` 现在接受 `--add-dir`、`--settings`、`--mcp-config` 和 `--plugin-dir`，并将其应用于仪表板以及从仪表板派发的后台 session",
+          "hash": "14f322a6d1007b7c058901208e57a4ce064f787f61e23a05f3c33cc46c4cd2b4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.143-changed-9",
+          "en": "`claude agents` accepts `--permission-mode`, `--model`, `--effort`, and `--dangerously-skip-permissions` to set defaults for sessions dispatched from the view",
+          "zh": "`claude agents` 接受 `--permission-mode`、`--model`、`--effort` 和 `--dangerously-skip-permissions`，用于为从该视图派发的 session 设置默认值",
+          "hash": "e72c1628e99a03b8ec59ed798282e57df188122ad330a0657d7c467fc5c7bbaf",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.143-changed-10",
+          "en": "`claude --bg --dangerously-skip-permissions` now persists across retire→wake",
+          "zh": "`claude --bg --dangerously-skip-permissions` 现在在 retire→wake 过程中保持生效",
+          "hash": "fbf53f226128ef959c09008e63ac4bb4e57b39f33803f7fb7617483bdf5bee63",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.143-changed-11",
+          "en": "Worktree cleanup no longer falls back to `rm -rf` when `git worktree remove` fails, preventing loss of gitignored or in-progress files",
+          "zh": "当 `git worktree remove` 失败时，worktree 清理不再回退到 `rm -rf`，避免丢失被 gitignore 的文件或进行中的文件",
+          "hash": "da4733f6f915388826d85c4090bd34bfac27e9a7173af892948eead0311de8f0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.143-changed-12",
+          "en": "`/bg` now preserves `--mcp-config`, `--settings`, `--add-dir`, `--plugin-dir`, and `--strict-mcp-config`, so backgrounded sessions keep their MCP servers and settings across respawn.",
+          "zh": "`/bg` 现在会保留 `--mcp-config`、`--settings`、`--add-dir`、`--plugin-dir` 和 `--strict-mcp-config`，使转入后台的 session 在重新生成后仍保留其 MCP 服务器和设置。",
+          "hash": "7422cd5bbf69045529f3b18de3571de3baa4a4e9058870b9bc299a3c2c5fbf15",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.143-changed-13",
+          "en": "Background sessions launched from `claude agents` now honor `permissions.defaultMode` from settings.json (was previously overridden to auto mode)",
+          "zh": "从 `claude agents` 启动的后台 session 现在遵循 settings.json 中的 `permissions.defaultMode`（此前会被覆盖为自动模式）",
+          "hash": "36e4232da1d1f2488fb5a659310bf35fd8f9332e002c47ac572c3241e59b18cf",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.143-changed-14",
+          "en": "`/bg` and `←`-detach now preserve `--fallback-model`, so backgrounded workers degrade to the fallback model on overload instead of hard-failing.",
+          "zh": "`/bg` 和 `←` 分离现在会保留 `--fallback-model`，使转入后台的 worker 在过载时降级到回退模型，而不是直接失败。",
+          "hash": "326d2e587e55330f800ffcc0f16f5b6ab4ca1fa788bfd699810825ef341da251",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.143-changed-15",
+          "en": "`/bg` and `←`-detach now preserve `--allow-dangerously-skip-permissions`, so the forked worker keeps bypass-permissions available in its Shift+Tab cycle.",
+          "zh": "`/bg` 和 `←` 分离现在会保留 `--allow-dangerously-skip-permissions`，使派生出的 worker 在其 Shift+Tab 循环中仍可使用 bypass-permissions。",
+          "hash": "1fa28d986bd2c4e5efe9d56b1cadb74e874552ba53b57233e00fa0fc1913ee9b",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "18 bug fixes",
+      "heading_zh": "18 项修复",
+      "items": [
+        {
+          "id": "2.1.143-fixes-16",
+          "en": "Fixed a corrupt `.credentials.json` with a non-array `scopes` value hanging the CLI on startup or silently aborting OAuth token refresh",
+          "zh": "修复了 `.credentials.json` 损坏（`scopes` 值不是数组）导致 CLI 启动时挂起或静默中止 OAuth token 刷新的问题",
+          "hash": "264d40ad10a0f50d6b6fe7e32944d6a6121437b511e23ff59a81cdf33154f158",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.143-fixes-17",
+          "en": "Fixed right-click paste in `claude agents` on Windows Terminal and WSL",
+          "zh": "修复了在 Windows Terminal 和 WSL 上 `claude agents` 中右键粘贴的问题",
+          "hash": "ebe91d1d4c74658cdabad1bb5c3a2e4637a8f883f8f43ca5e5bb5da68fe03369",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.143-fixes-18",
+          "en": "Fixed stop hooks that block repeatedly looping forever — the turn now ends with a warning after 8 consecutive blocks (override via `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP`)",
+          "zh": "修复了会反复阻止的 stop hook 无限循环的问题——连续 8 次阻止后该轮会以警告结束（可通过 `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` 覆盖）",
+          "hash": "c860e227576c1cd37bd6e5ca206279e49b316d0a854b21137a887aa736f42a0c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.143-fixes-19",
+          "en": "Fixed Esc/Ctrl+C not cancelling a pending `/loop` wakeup while Claude is idle between iterations",
+          "zh": "修复了在 Claude 于迭代之间空闲时，Esc/Ctrl+C 无法取消待处理的 `/loop` 唤醒的问题",
+          "hash": "1ce05a1d6808fac5cdd45ddf0cbf91238a27662e06e8a83730c032410aa1679e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.143-fixes-20",
+          "en": "Fixed `/goal` evaluator firing while background shells or delegated subagents are still running",
+          "zh": "修复了在后台 shell 或委派的 subagent 仍在运行时 `/goal` 评估器被触发的问题",
+          "hash": "e62a0a6d8869fb31af91712496f1aa1a126fa8d8cce282fd646642a28612fc3b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.143-fixes-21",
+          "en": "Fixed `NO_COLOR`/`FORCE_COLOR` in settings.json `env` stripping Claude Code's own UI colors — they now apply to subprocesses only",
+          "zh": "修复 settings.json 的 `env` 中 `NO_COLOR`/`FORCE_COLOR` 会剥离 Claude Code 自身 UI 颜色的问题——现在它们仅作用于子进程",
+          "hash": "66b559c3585377dcbbbce331f0dfaa32aa7abec95e6a61322bc57b21b1a07f7b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.143-fixes-22",
+          "en": "Fixed agent view spawning repeated PowerShell processes on Windows when listing sessions",
+          "zh": "修复 Windows 上 agent 视图列出 session 时反复启动 PowerShell 进程的问题",
+          "hash": "8dcfa862a44d36915719c277ddff9189051b2dfebb6832b9c458e0b05bb36625",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.143-fixes-23",
+          "en": "Fixed `/bg` without a prompt sending \"continue\" to the forked session — the fork now waits for input",
+          "zh": "修复不带 prompt 的 `/bg` 会向派生 session 发送 \"continue\" 的问题——现在派生 session 会等待输入",
+          "hash": "7a39505566fbbc63973b37bdba54b66dffefefab2ab5277a8972153512c1ade5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.143-fixes-24",
+          "en": "Fixed `--agent <name>` not finding plugin-contributed agents without the `plugin:` prefix",
+          "zh": "修复 `--agent <name>` 在不带 `plugin:` 前缀时无法找到 plugin 提供的 agent 的问题",
+          "hash": "07383dbf227de68149124dce09c680a9efd0368dfef9ef52abee6b5d08214db7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.143-fixes-25",
+          "en": "Fixed deleting a session from agent view not removing its transcript file",
+          "zh": "修复从 agent 视图删除 session 时未删除其对话记录文件的问题",
+          "hash": "d6b9fb11501f4805694b9ff48958aa5adc2b14ee44e4345e1401486294edbf96",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.143-fixes-26",
+          "en": "Fixed stale-fragment rendering when scrolling in attached background sessions on Windows Terminal",
+          "zh": "修复在 Windows Terminal 中滚动已附加的后台 session 时出现残留片段渲染的问题",
+          "hash": "615150121d5b93ed4a4f3b2cb141b9d3d0c820a0fde324558a476407f23e10e6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.143-fixes-27",
+          "en": "Fixed background agents false-positive worker-stall detection storm after host sleep or macOS App Nap",
+          "zh": "修复主机休眠或 macOS App Nap 后后台 agent 误报 worker 停滞检测风暴的问题",
+          "hash": "84fb7130c28f821ac1e158b08bbe704d9e66a0e4f55b218cea6f4814d85d35bc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.143-fixes-28",
+          "en": "Fixed 5xx error messages pointing at status.claude.com instead of naming the configured gateway or cloud provider",
+          "zh": "修复 5xx 错误消息指向 status.claude.com 而非指明所配置的 gateway 或云服务商的问题",
+          "hash": "23798a515dd6de6cc3165a0b12b06b087b937bf022a4f704a584de05dabeaf23",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.143-fixes-29",
+          "en": "Fixed background sessions silently capturing IDE file references into the warm spare's input, which caused the reference to be prepended to the next prompt dispatched from `claude agents`",
+          "zh": "修复后台 session 会静默将 IDE 文件引用捕获到热备实例的输入中，导致该引用被附加到从 `claude agents` 派发的下一个 prompt 之前的问题",
+          "hash": "be0fc01d0c460602fdd2abed5210b6277ced80b931c978102d2b304aa91cdd88",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.143-fixes-30",
+          "en": "Fixed background-job sessions on macOS getting \"Operation not permitted\" errors when reading files under `~/Documents`, `~/Desktop`, or `~/Downloads`, even with Full Disk Access granted.",
+          "zh": "修复 macOS 上后台任务 session 在读取 `~/Documents`、`~/Desktop` 或 `~/Downloads` 下的文件时出现 \"Operation not permitted\" 错误的问题，即使已授予完全磁盘访问权限。",
+          "hash": "de792ebd25abc71b422b787215a75422f206dae4fcd75628bd878ef1e3c33f81",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.143-fixes-31",
+          "en": "Fixed: on Windows, pressing ← in `claude agents` while a response was streaming could leave the agents list unresponsive to all input",
+          "zh": "修复：在 Windows 上，当响应正在流式输出时在 `claude agents` 中按 ← 可能导致 agents 列表对所有输入无响应",
+          "hash": "df9b66d5092389a5e0c29e76f51655c775cbd3212e36adb1acab0ae7ab69e5b9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.143-fixes-32",
+          "en": "Fixed: background daemon spawn now falls back to the running binary when the `~/.local/bin/claude` launcher is missing or non-executable",
+          "zh": "修复：当 `~/.local/bin/claude` 启动器缺失或不可执行时，后台守护进程启动现在会回退到正在运行的二进制文件",
+          "hash": "767b1d72fb493f8ce2ddde5c06cd1d496185a0553cb946c417494f31de9c48de",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.143-fixes-33",
+          "en": "Fixed `claude agents --allow-dangerously-skip-permissions` defaulting dispatched sessions to bypass mode instead of making it available in the permission cycle",
+          "zh": "修复 `claude agents --allow-dangerously-skip-permissions` 会将派发的 session 默认设为绕过模式，而非使其在权限循环中可选的问题",
+          "hash": "ea892e1306e233e886ae11a28d91483853dfa75a6129626b44c9b53f2cfecb55",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "强化 plugin 依赖校验与后台会话参数保留，并修复多项稳定性问题。",
+    "highlights": [
+      {
+        "title": "Plugin 依赖强制校验",
+        "category": "新功能",
+        "detail": "禁用被其他已启用 plugin 依赖的 plugin 时会被拒绝，并提示禁用链；启用时会自动带上传递依赖。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude plugin disable",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.143-added-1"
+        ]
+      },
+      {
+        "title": "后台会话保留启动参数",
+        "category": "改进",
+        "detail": "/bg 与分离操作现在保留 MCP 配置、settings、add-dir、plugin-dir、fallback-model 等参数，重新生成后不丢失。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/bg",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.143-changed-12",
+          "2.1.143-changed-14",
+          "2.1.143-changed-15"
+        ]
+      },
+      {
+        "title": "PowerShell 工具默认启用",
+        "category": "改进",
+        "detail": "Windows 上对 Bedrock、Vertex、Foundry 用户默认启用 PowerShell 工具，并传入 -ExecutionPolicy Bypass。",
+        "action": "如需关闭，设置 CLAUDE_CODE_USE_POWERSHELL_TOOL=0；如需保留执行策略，设置 CLAUDE_CODE_POWERSHELL_RESPECT_EXECUTION_POLICY=1。",
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_USE_POWERSHELL_TOOL=0",
+          "caption": "关闭 PowerShell 工具"
+        },
+        "item_ids": [
+          "2.1.143-changed-4",
+          "2.1.143-changed-7"
+        ]
+      },
+      {
+        "title": "claude agents 新增参数",
+        "category": "新功能",
+        "detail": "仪表板及其派发的后台会话现在接受 --add-dir、--settings、--mcp-config、--plugin-dir 以及权限、模型、effort 默认值。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude agents",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.143-changed-8",
+          "2.1.143-changed-9"
+        ]
+      },
+      {
+        "title": "凭据损坏导致启动挂起",
+        "category": "修复",
+        "detail": "修复 .credentials.json 中 scopes 非数组时 CLI 启动挂起或 OAuth 刷新静默中止的问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.143-fixes-16"
+        ]
+      },
+      {
+        "title": "stop hook 无限循环",
+        "category": "修复",
+        "detail": "连续 8 次阻止后该轮以警告结束，避免反复阻塞。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_STOP_HOOK_BLOCK_CAP",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.143-fixes-18"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

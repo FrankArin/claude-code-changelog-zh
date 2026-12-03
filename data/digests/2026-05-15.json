@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "date": "2026-05-15",
+  "versions": [
+    "2.1.143"
+  ],
+  "tldr": "强化 plugin 依赖校验与后台会话参数保留，并修复多项稳定性问题。",
+  "highlights": [
+    {
+      "title": "Plugin 依赖强制校验",
+      "category": "新功能",
+      "detail": "禁用被其他已启用 plugin 依赖的 plugin 时会被拒绝，并提示禁用链；启用时会自动带上传递依赖。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude plugin disable",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.143-added-1"
+      ],
+      "version": "2.1.143"
+    },
+    {
+      "title": "后台会话保留启动参数",
+      "category": "改进",
+      "detail": "/bg 与分离操作现在保留 MCP 配置、settings、add-dir、plugin-dir、fallback-model 等参数，重新生成后不丢失。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/bg",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.143-changed-12",
+        "2.1.143-changed-14",
+        "2.1.143-changed-15"
+      ],
+      "version": "2.1.143"
+    },
+    {
+      "title": "PowerShell 工具默认启用",
+      "category": "改进",
+      "detail": "Windows 上对 Bedrock、Vertex、Foundry 用户默认启用 PowerShell 工具，并传入 -ExecutionPolicy Bypass。",
+      "action": "如需关闭，设置 CLAUDE_CODE_USE_POWERSHELL_TOOL=0；如需保留执行策略，设置 CLAUDE_CODE_POWERSHELL_RESPECT_EXECUTION_POLICY=1。",
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_USE_POWERSHELL_TOOL=0",
+        "caption": "关闭 PowerShell 工具"
+      },
+      "item_ids": [
+        "2.1.143-changed-4",
+        "2.1.143-changed-7"
+      ],
+      "version": "2.1.143"
+    },
+    {
+      "title": "claude agents 新增参数",
+      "category": "新功能",
+      "detail": "仪表板及其派发的后台会话现在接受 --add-dir、--settings、--mcp-config、--plugin-dir 以及权限、模型、effort 默认值。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude agents",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.143-changed-8",
+        "2.1.143-changed-9"
+      ],
+      "version": "2.1.143"
+    },
+    {
+      "title": "凭据损坏导致启动挂起",
+      "category": "修复",
+      "detail": "修复 .credentials.json 中 scopes 非数组时 CLI 启动挂起或 OAuth 刷新静默中止的问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.143-fixes-16"
+      ],
+      "version": "2.1.143"
+    },
+    {
+      "title": "stop hook 无限循环",
+      "category": "修复",
+      "detail": "连续 8 次阻止后该轮以警告结束，避免反复阻塞。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_STOP_HOOK_BLOCK_CAP",
+        "caption": "相关环境变量"
+      },
+      "item_ids": [
+        "2.1.143-fixes-18"
+      ],
+      "version": "2.1.143"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "61fbf315333a1e914eea35c30a278ddc030237880a9d6ef39f813a74dbd727e2"
+}

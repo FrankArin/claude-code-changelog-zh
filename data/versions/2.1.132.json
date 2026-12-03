@@ -1,0 +1,328 @@
+{
+  "schema_version": 1,
+  "version": "2.1.132",
+  "date": "2026-05-06",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "dd38644be2a094bdbf3194646edd77d83f782eaa38c0856efa351618749223a1",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:45:25+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.132-added-1",
+          "en": "Added `CLAUDE_CODE_SESSION_ID` environment variable to the Bash tool subprocess environment, matching the `session_id` passed to hooks",
+          "zh": "新增 `CLAUDE_CODE_SESSION_ID` 环境变量到 Bash 工具子进程环境，与传给 hooks 的 `session_id` 保持一致",
+          "hash": "ef9f9de3abcfa854cdce14675a1f560c046678119da302c21376cedb22ce6e8a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.132-added-2",
+          "en": "Added `CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN=1` env var to opt out of the fullscreen alternate-screen renderer and keep the conversation in the terminal's native scrollback",
+          "zh": "新增 `CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN=1` 环境变量，用于退出全屏备用屏幕渲染器，让对话保留在终端原生回滚缓冲区中",
+          "hash": "fff982036675f7ef24a0c78e8fa15fc45cf0419c64e81da884d3a3cda492aaec",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.132-added-3",
+          "en": "Added a \"Pasting…\" footer hint while a Ctrl+V image paste is being read from the clipboard",
+          "zh": "新增“Pasting…”页脚提示，在从剪贴板读取 Ctrl+V 图片粘贴时显示",
+          "hash": "1acdb590c4a8998c57d212b136100bf70ea33a8265d8e2d29a483b8971c48b99",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.132-changed-4",
+          "en": "Updated the `/tui fullscreen` startup banner to describe additional renderer benefits (lower memory usage, mouse support, auto-copy on select)",
+          "zh": "更新 `/tui fullscreen` 启动横幅，说明渲染器的更多优势（更低内存占用、鼠标支持、选中即自动复制）",
+          "hash": "e9353969e471dc9cbad39d325e17abad687c9c942a4167f802712f6728a62111",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.132-improvements-5",
+          "en": "Improved visual consistency in slash command dialogs and `/login`, `/upgrade`, `/extra-usage` dialog spacing",
+          "zh": "改进斜杠命令对话框的视觉一致性，以及 `/login`、`/upgrade`、`/extra-usage` 对话框的间距",
+          "hash": "94ec8a3e995ca14ed6a11874a6dfa9494dedb03474a1a77005a34ff05b79ef42",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "23 bug fixes",
+      "heading_zh": "23 项修复",
+      "items": [
+        {
+          "id": "2.1.132-fixes-6",
+          "en": "Fixed external SIGINT (e.g. IDE stop button, `kill -INT`) not running graceful shutdown — terminal modes are now restored and the `--resume` hint is printed instead of an abrupt exit",
+          "zh": "修复外部 SIGINT（如 IDE 停止按钮、`kill -INT`）未执行优雅关闭的问题——现在会恢复终端模式并打印 `--resume` 提示，而不是直接退出",
+          "hash": "6112e0919da4be315b281bfddfa76f745a49f1a29fdc5581b251144ff218d9d2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.132-fixes-7",
+          "en": "Fixed an uncaught exception when the terminal is closed or SSH disconnects mid-session under the native build",
+          "zh": "修复原生构建下终端被关闭或 SSH 在 session 中途断开时出现的未捕获异常",
+          "hash": "57eb1552378798733ef9161258ed64a24074f2e426edb16f78414b387cedd462",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.132-fixes-8",
+          "en": "Fixed `--resume` failing with `no low surrogate in string` when a tool error truncation split an emoji; pre-corrupted sessions are sanitized on load",
+          "zh": "修复当工具错误截断拆分 emoji 时 `--resume` 因 `no low surrogate in string` 而失败的问题；已损坏的 session 会在加载时被清理",
+          "hash": "45dc4603dba62df82743cdc38a1f0bfb706e20777c92094b13258e0c17f6ea8d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.132-fixes-9",
+          "en": "Fixed `--permission-mode` flag being ignored when resuming a plan-mode session with `-p --continue`/`--resume`, and plan mode not being re-applied after `ExitPlanMode` within the same session",
+          "zh": "修复使用 `-p --continue`/`--resume` 恢复 plan 模式 session 时 `--permission-mode` 标志被忽略的问题，以及同一 session 内 `ExitPlanMode` 后 plan 模式未重新应用的问题",
+          "hash": "a87200003b3c8e3bf1966e9f6ac09f66789492503d0e5446451bbd0cfe6e2886",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.132-fixes-10",
+          "en": "Fixed fullscreen mode showing a blank screen after laptop sleep/wake or Ctrl+Z/`fg` until the next keystroke or stream output",
+          "zh": "修复全屏模式在笔记本睡眠/唤醒或 Ctrl+Z/`fg` 后显示空白屏幕、直到下一次按键或流输出才恢复的问题",
+          "hash": "5ba12c0b4b0bad3f2be0697ced6144c262589e7b793de9aa61822a40994f7973",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.132-fixes-11",
+          "en": "Fixed cursor landing mid-grapheme on Ctrl+E/A/K/U/arrow keys when an Indic conjunct or ZWJ emoji wraps across lines",
+          "zh": "修复当印度语系连字或 ZWJ emoji 跨行换行时，Ctrl+E/A/K/U/方向键使光标落在字素中间的问题",
+          "hash": "09e8a6eac30a87f8c7a9688b9cf95f7e7b2ccb6851209bb62162c2369e380073",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.132-fixes-12",
+          "en": "Fixed vim operators corrupting text containing decomposed (NFD) accented characters",
+          "zh": "修复 vim 操作符破坏包含分解（NFD）重音字符的文本的问题",
+          "hash": "1438eec66425624e3b953ecc621b2df0139be87d50b1f74faa6efb6a99d4c577",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.132-fixes-13",
+          "en": "Fixed pasting text starting with `/` silently swallowing the input or triggering an unknown-command reply",
+          "zh": "修复粘贴以 `/` 开头的文本时静默吞掉输入或触发未知命令回复的问题",
+          "hash": "b373a70ebbf20d729b40c8eae0312c004aa11ec456c1d38c6becef39cf7eaf63",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.132-fixes-14",
+          "en": "Fixed pasting dumping stray escape sequences into the prompt when focus events or mouse-tracking reports interleave with the bracketed paste",
+          "zh": "修复当焦点事件或鼠标跟踪报告与括号粘贴交错时，粘贴将杂散转义序列写入 prompt 的问题",
+          "hash": "1b08045102ca15be22094c0fe7f8b063167ec729765b76e80970959f44f9e7f0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.132-fixes-15",
+          "en": "Fixed mouse wheel scrolling being too fast in Cursor and VS Code 1.92–1.104 due to an upstream xterm.js bug",
+          "zh": "修复 Cursor 和 VS Code 1.92–1.104 中因上游 xterm.js bug 导致鼠标滚轮滚动过快的问题",
+          "hash": "35dbb5c610e4b2f91e08676bd47b5f7cc11d30e906a90a9c6398ed373947d7a9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.132-fixes-16",
+          "en": "Fixed scroll-wheel handling in JetBrains IDE 2025.2 terminals (spurious arrow keys, wrong-direction events, runaway acceleration)",
+          "zh": "修复 JetBrains IDE 2025.2 终端中的滚轮处理问题（虚假方向键、方向错误事件、加速失控）",
+          "hash": "a369ff22c26b94a6243604c169e2307afcaa0fce9d80467213f27742f59be4e6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.132-fixes-17",
+          "en": "Fixed `/usage` Ctrl+S hanging when copying the stats screenshot to the clipboard on Linux/X11",
+          "zh": "修复在 Linux/X11 上将统计截图复制到剪贴板时 `/usage` Ctrl+S 卡住的问题",
+          "hash": "9fe1110205651baab3c613fc912ee6f4f42db9d018e9d2e055f4269a598d6931",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.132-fixes-18",
+          "en": "Fixed `/terminal-setup` showing a contradictory error in Windows Terminal — Shift+Enter is natively supported there",
+          "zh": "修复 `/terminal-setup` 在 Windows Terminal 中显示矛盾错误的问题——该终端原生支持 Shift+Enter",
+          "hash": "6fd9c0b08af1a8c316be5031f7ff3914afbe7eb8d98860d7b04e690bc9e5fc4b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.132-fixes-19",
+          "en": "Fixed `/effort` picker not reflecting the `CLAUDE_CODE_EFFORT_LEVEL` env var override",
+          "zh": "修复 `/effort` 选择器未反映 `CLAUDE_CODE_EFFORT_LEVEL` 环境变量覆盖的问题",
+          "hash": "9add13739285b46ee145e7e708515c7d4f869db6d08b16d705cf9942080394f4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.132-fixes-20",
+          "en": "Fixed `/status` showing the wrong default model for some users",
+          "zh": "修复 `/status` 对部分用户显示错误默认模型的问题",
+          "hash": "25b7c16b6c2d59799404f5e6e21d67cd77427cc75dd8c3aeedd3034c9ed7d983",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.132-fixes-21",
+          "en": "Fixed slash command autocomplete popup being capped at \\~3–5 visible commands instead of scaling with terminal height",
+          "zh": "修复斜杠命令自动补全弹窗最多只显示约 3–5 条命令、不随终端高度缩放的问题",
+          "hash": "0276e37a65dbc5ec738a49c5229aa8e59dda1513943380b05066fe2b9035bf29",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.132-fixes-22",
+          "en": "Fixed statusline `context_window` token counts reflecting cumulative session totals instead of current context usage",
+          "zh": "修复状态栏 `context_window` 的 token 数显示为 session 累计总量而非当前上下文用量的问题",
+          "hash": "c36f84be6d2db1eadbd306695c13f615757325428417f9607037002c098ef5ef",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.132-fixes-23",
+          "en": "Fixed Alt+T (thinking toggle) not working on macOS terminals without \"Option as Meta\" enabled (iTerm2, Terminal.app defaults)",
+          "zh": "修复在未启用“Option as Meta”的 macOS 终端（iTerm2、Terminal.app 默认设置）中 Alt+T（思考开关）无法使用的问题",
+          "hash": "8f33860031be1b7b372bede4171708bb3d728aabdf36d6962a59c031c7874534",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.132-fixes-24",
+          "en": "Fixed dead keyboard input on Windows after re-opening a background session from `claude agents`",
+          "zh": "修复在 Windows 上从 `claude agents` 重新打开后台 session 后键盘输入无响应的问题",
+          "hash": "a9570f09e40ffa243067c3280b7117730b8c22ae7eeae83a297f06c354a525e7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.132-fixes-25",
+          "en": "Fixed unbounded memory growth (10GB+ RSS) when a stdio MCP server writes non-protocol data to stdout",
+          "zh": "修复 stdio MCP server 向 stdout 写入非协议数据时内存无限增长（RSS 超过 10GB）的问题",
+          "hash": "22c47d995b2145575994d58a2f1ec8b6519d7f55c75fb5528f6d0da5858ceec0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.132-fixes-26",
+          "en": "Fixed MCP servers that connect but fail `tools/list` silently showing 0 tools — they now retry once and show \"connected · tools fetch failed\" in `/mcp`",
+          "zh": "修复 MCP server 连接成功但 `tools/list` 失败时静默显示 0 个工具的问题——现在会重试一次，并在 `/mcp` 中显示“connected · tools fetch failed”",
+          "hash": "722d7f6aa57c6c58674b0d7b5d4167f4af27ea311603a4fdf3bcaa89ca13dd18",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.132-fixes-27",
+          "en": "Fixed unauthorized claude.ai MCP connectors showing as \"failed\" instead of \"needs auth\", and headless `-p` mode retrying non-transient 4xx connection failures",
+          "zh": "修复未授权的 claude.ai MCP connector 显示为“failed”而非“needs auth”的问题，以及无头 `-p` 模式对非暂时性 4xx 连接失败进行重试的问题",
+          "hash": "3bda33a074f6eb47f22e44ea4cc52c5ab3dbbc31588a84303b966ce976231e64",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.132-fixes-28",
+          "en": "Fixed Bedrock and Vertex 400 errors when `ENABLE_PROMPT_CACHING_1H` is set",
+          "zh": "修复设置 `ENABLE_PROMPT_CACHING_1H` 时 Bedrock 和 Vertex 出现 400 错误的问题",
+          "hash": "01e182e623520e2e6224c6386c8294284e92b511e24067a44e49d36d931dc92b",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增会话 ID 环境变量与全屏开关，并修复大量终端、粘贴与 MCP 问题。",
+    "highlights": [
+      {
+        "title": "新增会话 ID 环境变量",
+        "category": "新功能",
+        "detail": "Bash 工具子进程现在能读到 CLAUDE_CODE_SESSION_ID，与 hooks 收到的 session_id 一致，便于脚本关联同一会话。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_SESSION_ID",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.132-added-1"
+        ]
+      },
+      {
+        "title": "可关闭全屏备用屏幕",
+        "category": "新功能",
+        "detail": "设置 CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN=1 可退出全屏渲染器，让对话留在终端原生回滚缓冲区中。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN=1",
+          "caption": "退出全屏备用屏幕渲染"
+        },
+        "item_ids": [
+          "2.1.132-added-2"
+        ]
+      },
+      {
+        "title": "外部中断优雅关闭",
+        "category": "修复",
+        "detail": "IDE 停止按钮或 kill -INT 等外部 SIGINT 现在会恢复终端模式并打印 --resume 提示，而不是直接退出。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.132-fixes-6"
+        ]
+      },
+      {
+        "title": "修复粘贴与光标问题",
+        "category": "修复",
+        "detail": "粘贴以 / 开头的文本不再吞掉输入或触发未知命令；跨行连字与 ZWJ emoji 下光标不再落在字素中间。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.132-fixes-13",
+          "2.1.132-fixes-11"
+        ]
+      },
+      {
+        "title": "MCP 内存与工具列表修复",
+        "category": "修复",
+        "detail": "stdio MCP server 向 stdout 写非协议数据不再导致内存无限增长；tools/list 失败会重试一次并显示“connected · tools fetch failed”。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/mcp",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.132-fixes-25",
+          "2.1.132-fixes-26"
+        ]
+      },
+      {
+        "title": "恢复会话与权限模式修复",
+        "category": "修复",
+        "detail": "-p --continue/--resume 恢复 plan 模式会话时 --permission-mode 不再被忽略，ExitPlanMode 后 plan 模式也会重新应用。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "-p --continue",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.132-fixes-9"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

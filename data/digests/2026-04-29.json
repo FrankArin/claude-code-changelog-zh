@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "date": "2026-04-29",
+  "versions": [
+    "2.1.123"
+  ],
+  "tldr": "修复设置 CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1 时 OAuth 认证因 401 重试循环而失败的问题。",
+  "highlights": [
+    {
+      "title": "修复 OAuth 认证失败",
+      "category": "修复",
+      "detail": "设置 CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1 后，OAuth 认证会陷入 401 重试循环而失败；本次修复后认证可正常完成。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1",
+        "caption": "配置示例"
+      },
+      "item_ids": [
+        "2.1.123-other-1"
+      ],
+      "version": "2.1.123"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "5a52cf2074f4c2b37afca08d122bd0d429fe0a11bd6380266db340327dc2bc96"
+}

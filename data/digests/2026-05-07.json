@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "date": "2026-05-07",
+  "versions": [
+    "2.1.133"
+  ],
+  "tldr": "新增 worktree 基准与沙箱路径设置，修复凭据、代理、effort 隔离等多项问题",
+  "highlights": [
+    {
+      "title": "worktree 基准设置变更",
+      "category": "破坏性变更",
+      "detail": "新增 worktree.baseRef 设置，默认 fresh 使 EnterWorktree 改回从 origin/<default> 建分支，不再沿用本地 HEAD，未推送提交可能不在新 worktree 中。",
+      "action": "如需在新 worktree 保留未推送提交，请设置 worktree.baseRef: \"head\"",
+      "example": null,
+      "item_ids": [
+        "2.1.133-added-1"
+      ],
+      "version": "2.1.133"
+    },
+    {
+      "title": "新增沙箱二进制路径设置",
+      "category": "新功能",
+      "detail": "Linux/WSL 下可通过 sandbox.bwrapPath 和 sandbox.socatPath 指定自定义 bubblewrap 与 socat 二进制位置。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.133-added-2"
+      ],
+      "version": "2.1.133"
+    },
+    {
+      "title": "管理员父层级策略合并",
+      "category": "新功能",
+      "detail": "新增 parentSettingsBehavior 键，管理员可选择将 SDK managedSettings 纳入策略合并。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.133-added-3"
+      ],
+      "version": "2.1.133"
+    },
+    {
+      "title": "hook 可读取 effort 级别",
+      "category": "改进",
+      "detail": "hook 通过 effort.level 字段和 $CLAUDE_EFFORT 环境变量获取当前 effort 级别，Bash 命令也可读取该变量。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.133-changed-4"
+      ],
+      "version": "2.1.133"
+    },
+    {
+      "title": "修复凭据与代理问题",
+      "category": "修复",
+      "detail": "修复刷新 token 竞争导致并行 session 全部 401，以及 MCP OAuth 全流程未遵循 HTTP(S)_PROXY/NO_PROXY/mTLS 的问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.133-fixes-8",
+        "2.1.133-fixes-12"
+      ],
+      "version": "2.1.133"
+    },
+    {
+      "title": "修复 effort 与 subagent 问题",
+      "category": "修复",
+      "detail": "修复 /effort 跨 session 串扰及 IDE effort 变更被丢弃，并修复 subagent 无法通过 Skill 工具发现 skill。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/effort",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.133-fixes-15",
+        "2.1.133-fixes-16"
+      ],
+      "version": "2.1.133"
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "c292cd6415ed44019e14a473e1ce46d3f98765774f85776c2e5e3ae5b0b503fc"
+}

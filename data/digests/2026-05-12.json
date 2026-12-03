@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "date": "2026-05-12",
+  "versions": [
+    "2.1.140"
+  ],
+  "tldr": "更新配色、插件警告与子代理匹配，并修复多项后台与设置问题。",
+  "highlights": [
+    {
+      "title": "插件默认目录被忽略时告警",
+      "category": "改进",
+      "detail": "当 plugin.json 设置了对应键导致默认组件文件夹被静默忽略时，插件会在 /doctor、claude plugin list 和 /plugin 中给出警告，便于排查组件未加载。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/doctor",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.140-changed-2"
+      ],
+      "version": "2.1.140"
+    },
+    {
+      "title": "子代理类型匹配更宽松",
+      "category": "改进",
+      "detail": "Agent 工具的 subagent_type 现在不区分大小写和分隔符，例如 \"Code Reviewer\" 可解析为 code-reviewer，减少因命名格式导致的匹配失败。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.140-improvements-3"
+      ],
+      "version": "2.1.140"
+    },
+    {
+      "title": "修复 /goal 静默挂起",
+      "category": "修复",
+      "detail": "设置 disableAllHooks 或 allowManagedHooksOnly 时 /goal 不再无限挂起，改为显示明确提示信息。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/goal",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.140-fixes-4"
+      ],
+      "version": "2.1.140"
+    },
+    {
+      "title": "修复后台服务与远程设置问题",
+      "category": "修复",
+      "detail": "修复 claude --bg 空闲退出时报连接中断、企业端点安全软件下启动失败、远程托管设置 401 不重试及市场自动更新策略未持久化等问题。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude --bg",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.140-fixes-6",
+        "2.1.140-fixes-7",
+        "2.1.140-fixes-8",
+        "2.1.140-fixes-9"
+      ],
+      "version": "2.1.140"
+    },
+    {
+      "title": "修复设置热重载与 Windows 卡顿",
+      "category": "修复",
+      "detail": "符号链接设置文件不再触发多余 ConfigChange hooks；Windows 上可执行文件缺失时不再反复同步启动 where.exe 导致事件循环卡顿。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.140-fixes-5",
+        "2.1.140-fixes-11"
+      ],
+      "version": "2.1.140"
+    },
+    {
+      "title": "更新 agent 配色方案",
+      "category": "改进",
+      "detail": "调整了 agent 的配色方案，界面显示随之变化。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.140-changed-1"
+      ],
+      "version": "2.1.140"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "4648d1bcd2da6d56c6112aa3cd2f9f4059dfee5e8df556377b98cd7b3912459d"
+}

@@ -2,10 +2,37 @@
   "schema_version": 1,
   "date": "2026-05-19",
   "versions": [
-    "2.1.145"
+    "2.1.145",
+    "2.1.144"
   ],
-  "tldr": "新增 claude agents --json 与 OTEL agent 属性，修复权限绕过及多项稳定性问题。",
+  "tldr": "2026-05-19 发布 2.1.145 与 2.1.144：新增 agents JSON 输出、OTEL subagent 追踪、/resume 支持后台 session；修复权限提示绕过、启动挂起与终端乱码等多项问题，无破坏性变更。",
   "highlights": [
+    {
+      "title": "修复权限提示绕过",
+      "category": "安全",
+      "detail": "Bash 中为不在允许列表的环境变量做裸变量赋值时此前会被自动批准，现已修正。",
+      "action": null,
+      "example": null,
+      "version": "2.1.145",
+      "item_ids": [
+        "2.1.145-fixes-9"
+      ]
+    },
+    {
+      "title": "/model 仅改当前 session",
+      "category": "改进",
+      "detail": "/model 现在只影响当前 session 的模型；如需为新 session 设默认模型，需在模型选择器中按 d 单独设置。",
+      "action": "如需更改新 session 的默认模型，请在模型选择器中按 d 设置",
+      "example": {
+        "lang": "bash",
+        "code": "/model",
+        "caption": "命令示例"
+      },
+      "version": "2.1.144",
+      "item_ids": [
+        "2.1.144-changed-4"
+      ]
+    },
     {
       "title": "新增 agents JSON 输出",
       "category": "新功能",
@@ -16,71 +43,50 @@
         "code": "claude agents --json",
         "caption": "命令示例"
       },
+      "version": "2.1.145",
       "item_ids": [
         "2.1.145-added-1"
-      ],
-      "version": "2.1.145"
+      ]
     },
     {
-      "title": "OTEL 追踪支持 subagent",
-      "category": "改进",
-      "detail": "tool span 新增 agent_id 与 parent_agent_id，并修正父子关系，后台 subagent 的 span 正确嵌套。",
-      "action": null,
-      "example": null,
-      "item_ids": [
-        "2.1.145-added-2"
-      ],
-      "version": "2.1.145"
-    },
-    {
-      "title": "插件安装前预览内容",
-      "category": "改进",
-      "detail": "/plugin 的 Discover 与 Browse 界面在安装前展示命令、agents、skills、hooks 及 MCP/LSP 服务器。",
+      "title": "/resume 支持后台 session",
+      "category": "新功能",
+      "detail": "通过 claude --bg 或 agent 视图启动的 session 现在会与交互式 session 一同出现在 /resume 中，并标记为 bg，便于统一恢复。",
       "action": null,
       "example": {
         "lang": "bash",
-        "code": "/plugin",
+        "code": "/resume",
         "caption": "命令示例"
       },
+      "version": "2.1.144",
       "item_ids": [
-        "2.1.145-changed-4"
-      ],
-      "version": "2.1.145"
+        "2.1.144-added-1"
+      ]
     },
     {
-      "title": "修复权限提示绕过",
-      "category": "安全",
-      "detail": "Bash 中为不在允许列表的环境变量做裸变量赋值时此前会被自动批准，现已修正。",
-      "action": null,
-      "example": null,
-      "item_ids": [
-        "2.1.145-fixes-9"
-      ],
-      "version": "2.1.145"
-    },
-    {
-      "title": "Read 工具截断返回",
-      "category": "改进",
-      "detail": "整文件读取超出 token 限制时返回截断的第一页并附 PARTIAL view 提示，而非直接报错。",
-      "action": null,
-      "example": null,
-      "item_ids": [
-        "2.1.145-improvements-8"
-      ],
-      "version": "2.1.145"
-    },
-    {
-      "title": "修复 skill 无限循环",
+      "title": "修复启动最长挂起 75 秒",
       "category": "修复",
-      "detail": "使用 context: fork 的 skill 可能反复调用自身导致无限循环，现已修复。",
+      "detail": "当 api.anthropic.com 因强制门户、防火墙或 VPN 不可达时，启动不再长时间挂起，旁路 API 调用会在 15 秒后超时。",
       "action": null,
       "example": null,
+      "version": "2.1.144",
       "item_ids": [
-        "2.1.145-fixes-20"
-      ],
-      "version": "2.1.145"
+        "2.1.144-fixes-21"
+      ]
+    },
+    {
+      "title": "修复终端乱码与显示损坏",
+      "category": "修复",
+      "detail": "错过窗口大小调整事件后输出乱码可在下一帧自动恢复；超长 session 中逐渐出现的字形陈旧或乱码问题也已修复。",
+      "action": null,
+      "example": null,
+      "version": "2.1.144",
+      "item_ids": [
+        "2.1.144-fixes-22",
+        "2.1.144-fixes-23"
+      ]
     }
   ],
   "breaking": false,
-  "summary_hash": "4dc52d444086dc167b7f434d0bcd70e33bb2c90133caa668f700df0d486e0d8b"
+  "summary_hash": "79514ae9637523548f149198dfa663a2f53d265a6fc872fe702384374b6da98f"
 }

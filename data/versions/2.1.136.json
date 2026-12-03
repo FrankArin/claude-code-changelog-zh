@@ -1,0 +1,482 @@
+{
+  "schema_version": 1,
+  "version": "2.1.136",
+  "date": "2026-05-08",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "c8e81a08bb2f5b3fbd8874df093aef5e5a6bd9e4d8b113d4764c949f847bd44e",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:45:05+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.136-added-1",
+          "en": "Added `CLAUDE_CODE_ENABLE_FEEDBACK_SURVEY_FOR_OTEL` to re-enable the session quality survey for enterprises capturing responses through OpenTelemetry",
+          "zh": "新增 `CLAUDE_CODE_ENABLE_FEEDBACK_SURVEY_FOR_OTEL`，为通过 OpenTelemetry 收集响应的企业重新启用 session 质量调查",
+          "hash": "de017ee04f16cdc5a35c20b09efc73c8eb2f7502d2d60a0f35f6f35652ce9d6b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-added-2",
+          "en": "Added `settings.autoMode.hard_deny` for auto mode classifier rules that block unconditionally regardless of user intent or allow exceptions",
+          "zh": "新增 `settings.autoMode.hard_deny`，用于自动模式分类器规则：无论用户意图如何、是否存在允许例外，都会无条件拦截",
+          "hash": "cc6534519e996fe039295072dfd5ea586cd5859dc1d20b816ba5a96e875d4277",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.136-changed-3",
+          "en": "WSL2: image paste from Windows clipboard now works via a PowerShell fallback when xclip/wl-paste cannot read image data",
+          "zh": "WSL2：当 xclip/wl-paste 无法读取图像数据时，现在可通过 PowerShell 回退从 Windows 剪贴板粘贴图像",
+          "hash": "286721c9f94fc1471e05363c17b7d43c8066376b2833d985a9385167788a3c6c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-changed-4",
+          "en": "Changed plugin marketplace removal key to `d` (matching delete elsewhere) instead of `r` which collided with retry",
+          "zh": "将 plugin marketplace 的移除键改为 `d`（与其他位置的删除操作一致），不再使用与重试冲突的 `r`",
+          "hash": "38ac17f800498ca383bffec289a7885b5ac1a7edd1e5b8bb8eac2bd6b47a7c22",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.136-improvements-5",
+          "en": "Improved visual consistency across slash command dialogs: standardized footer hints, dialog spacing, and arrow-key styling, and the dialog frame now appears immediately during loading instead of popping in after",
+          "zh": "改进各斜杠命令对话框的视觉一致性：统一底部提示、对话框间距和方向键样式；对话框边框现在在加载时立即出现，不再延迟弹出",
+          "hash": "a3311d3339e132f48f266990129af93f2a296709001bfd76b841e2dc2ba0b866",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-improvements-6",
+          "en": "Improved error message when `--worktree` collides with an existing or stale worktree",
+          "zh": "改进 `--worktree` 与现有或过期 worktree 冲突时的错误信息",
+          "hash": "14b582996ba69092f9e712dc18243158f6cd18ad48ea62502ff0c50199198e87",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "46 bug fixes",
+      "heading_zh": "46 项修复",
+      "items": [
+        {
+          "id": "2.1.136-fixes-7",
+          "en": "Fixed MCP servers configured in `.mcp.json`, plugins, and claude.ai connectors silently disappearing after `/clear` in the VS Code extension, JetBrains plugin, and Agent SDK",
+          "zh": "修复在 VS Code 扩展、JetBrains 插件和 Agent SDK 中，通过 `.mcp.json` 配置的 MCP 服务器、plugins 和 claude.ai connectors 在执行 `/clear` 后静默消失的问题",
+          "hash": "1a0cf33ddaf4513f292674db2bd0fbebbd9530811fc4ae977b4228d76d791474",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-8",
+          "en": "Fixed a rare login loop where a concurrent credential write could overwrite a freshly-rotated OAuth token and force re-login",
+          "zh": "修复一种罕见的登录循环：并发写入凭据可能覆盖刚轮换的 OAuth token，导致被迫重新登录",
+          "hash": "86eaab83aec29d558c38e6557c660dc7c116faccb8de1f124cc2ecf787b507df",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-9",
+          "en": "Fixed MCP OAuth refresh tokens being lost when multiple servers refresh concurrently — users with several remote MCP servers should no longer need daily re-authentication",
+          "zh": "修复多个服务器并发刷新时 MCP OAuth 刷新 token 丢失的问题——配置了多个远程 MCP 服务器的用户不再需要每天重新认证",
+          "hash": "71a55f50ff776fbfed9b348445791db4088be8dd2e7eaa8bb9c73e4104e53e88",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-10",
+          "en": "Fixed an API error (400) when extended thinking emitted a redacted thinking block after a tool call",
+          "zh": "修复扩展思考在工具调用后输出经过脱敏的 thinking 块时出现的 API 错误（400）",
+          "hash": "bf7b34e4dadfd25cb9871f63664c6d2ba4982f9015658f10cafab8eafd1f5a95",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-11",
+          "en": "Fixed `--resume` / `--continue` not finding sessions when the project path contains underscores",
+          "zh": "修复项目路径包含下划线时 `--resume` / `--continue` 找不到 sessions 的问题",
+          "hash": "e476dda86f3a9f7d47023f65546e6f5803411fe3d7c133de1fe4a22aff053eb3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-12",
+          "en": "Fixed plan mode not blocking file writes when a matching `Edit(...)` allow rule exists",
+          "zh": "修复存在匹配的 `Edit(...)` 允许规则时计划模式未阻止文件写入的问题",
+          "hash": "99ccdaa3a07b81a956ab39d08ff8eb0262cfa9791b498f94d74ed9acc7c8e6c5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-13",
+          "en": "Fixed plugin `Stop`/`UserPromptSubmit` hooks failing when cache cleanup deletes a version still in use by a running session",
+          "zh": "修复缓存清理删除了仍被运行中 session 使用的版本时，plugin 的 `Stop`/`UserPromptSubmit` hooks 失败的问题",
+          "hash": "4c1a85b7bd7b4633c04affe68d9d9206e2fc9aa3f93f833e6244ffba5a16978a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-14",
+          "en": "Fixed colors appearing at wrong positions in bash command output and markdown code blocks",
+          "zh": "修复 bash 命令输出和 markdown 代码块中颜色出现在错误位置的问题",
+          "hash": "adc08150bb5d28d4a0978b9c63d3bd3f13faa68c9a56ada0cc7cfd74edc7f4f7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-15",
+          "en": "Fixed ReasonML diffs rendering corrupted \"undefined\" text artifacts at word-diff boundaries",
+          "zh": "修复 ReasonML diff 在词级 diff 边界处渲染出损坏的“undefined”文本 artifact 的问题",
+          "hash": "b1e15a5b299688717dd54d913d71749d7eae5aa7aa6fe6762f6c2944d3e49ac5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-16",
+          "en": "Fixed worktree exit dialog warning about uncommitted files in the wrong directory after worktree removal",
+          "zh": "修复移除 worktree 后，worktree 退出对话框在错误目录中警告未提交文件的问题",
+          "hash": "343cc42b1e9128fbd86e7e8e6a729b15847f9b216264d90ee241a1bd1a1c8381",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-17",
+          "en": "Fixed `@` file picker not matching files created mid-session in small non-git directories",
+          "zh": "修复 `@` 文件选择器无法匹配小型非 git 目录中在 session 期间新建的文件的问题",
+          "hash": "adaa81eab1c0048dce8d63f7329efa35844cd5c10c2171927791a58b8231d13c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-18",
+          "en": "Fixed `@`-mention file picker not finding files in directories with more than 100 entries",
+          "zh": "修复 `@` 提及文件选择器在条目超过 100 个的目录中找不到文件的问题",
+          "hash": "f293b5c4253b5468f37b13283ad112f7ee9e42187706518a4bbc530bca0b7a38",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-19",
+          "en": "Fixed failed tool calls not being click-to-expand in fullscreen mode when their output was truncated",
+          "zh": "修复全屏模式下输出被截断的失败工具调用无法点击展开的问题",
+          "hash": "acd8039484da9489208d73a9cc40fdd03f332422945856ca9b95bea6a67e4cc9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-20",
+          "en": "Fixed Backspace and Ctrl+Backspace getting swapped after using Ctrl+G to open an external editor on terminals with persistent extended-key modes",
+          "zh": "修复在启用持久扩展键模式的终端上使用 Ctrl+G 打开外部编辑器后，Backspace 与 Ctrl+Backspace 功能互换的问题",
+          "hash": "501a967aa80d5c6a432b5f83eb870d3588a22e1f271d9ee722f3aadecd464103",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-21",
+          "en": "Fixed `/usage` weekly reset showing time of day instead of the calendar date",
+          "zh": "修复 `/usage` 每周重置显示的是具体时刻而非日历日期的问题",
+          "hash": "18aea0f0d1a7850e4c31c03795bd4199d7314c216cdc08b746be05cbd13e15fc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-22",
+          "en": "Fixed welcome banner ellipsis causing column overflow on CJK terminals",
+          "zh": "修复欢迎横幅中的省略号在 CJK 终端上导致列溢出的问题",
+          "hash": "e00f74185f80e8d2f163f46df5d1746faa06f46ceaadbfbab690c65c65a059d5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-23",
+          "en": "Fixed `/insights` crash when session history contains tool calls with malformed input fields",
+          "zh": "修复 session 历史中包含输入字段格式错误的工具调用时 `/insights` 崩溃的问题",
+          "hash": "1978e04285d4363515c8961e7092d845c0a5d5c07ff014eab77116f40eff723f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-24",
+          "en": "Fixed a renderer crash when a tool's collapsibility classification changes mid-session",
+          "zh": "修复工具的可折叠分类在 session 中途变化时渲染器崩溃的问题",
+          "hash": "da5ecec42ea1e4351567306a7b0b11b96759d59ac43f219e7d291536fcabd16e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-25",
+          "en": "Fixed a `skills` entry in `plugin.json` hiding the plugin's default `skills/` directory, and listing a file path now shows an error instead of failing silently",
+          "zh": "修复 `plugin.json` 中的 `skills` 条目会隐藏 plugin 默认 `skills/` 目录的问题；现在列出文件路径会显示错误，而不是静默失败",
+          "hash": "fe83086685990f51cadeae96aee9cc922d96d1496b73576415684601b48e865d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-26",
+          "en": "Fixed IDE shell-integration lock files not respecting `CLAUDE_CONFIG_DIR`",
+          "zh": "修复 IDE shell 集成锁文件不遵循 `CLAUDE_CONFIG_DIR` 的问题",
+          "hash": "75318f2b7875f8c0eb9600d4817667af7d7d489d93a14cfa9c148ff3de732d06",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-27",
+          "en": "Fixed trailing whitespace in copied terminal output during streaming",
+          "zh": "修复流式输出期间复制的终端输出带有尾部空白的问题",
+          "hash": "6f028e3c9753c5bbc2c8bacf41f027297457a1d087408b8e515a25e15ef8a64c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-28",
+          "en": "Fixed plugin uninstall and enable/disable not matching slugs case-insensitively",
+          "zh": "修复 plugin 卸载和启用/禁用时 slug 匹配未忽略大小写的问题",
+          "hash": "5c07b189068c83b81aad65ff76eeafac3fe87bcd88afae0d54a38ac6918a3412",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-29",
+          "en": "Fixed tool error truncation marker showing a negative count for surrogate-pair strings",
+          "zh": "修复工具错误截断标记对代理对字符串显示负数计数的问题",
+          "hash": "52a0d7a52a525ce3ddc021275118c860dc07f471574a32bdd6854ba4634898d5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-30",
+          "en": "Fixed env vars from `CLAUDE_ENV_FILE` SessionStart hooks going stale after `/resume` or `/clear`",
+          "zh": "修复 `CLAUDE_ENV_FILE` SessionStart hook 设置的环境变量在 `/resume` 或 `/clear` 后失效的问题",
+          "hash": "9d28d31996ebd7c91f796f247e431dd5166cb8c4ac4736af3a15c47386250c61",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-31",
+          "en": "Fixed `/branch` saving a multi-line session title when given a pasted multi-line name",
+          "zh": "修复 `/branch` 在传入粘贴的多行名称时保存多行 session 标题的问题",
+          "hash": "7ecb7f8101d1983734aec1e16a9d1897942c669a645bb6960fff9756c1f19835",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-32",
+          "en": "Fixed a stray leading space on the second line of wrapped text at the column boundary",
+          "zh": "修复折行文本在列边界处第二行出现多余前导空格的问题",
+          "hash": "4a4393c50d9cbd0df860fa2abda3bed2e9647751fb4e999b35eeee2fe390331c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-33",
+          "en": "Fixed Esc not dismissing dialogs in `/install-github-app`, `/desktop`, `/resume`, and `/web-setup`",
+          "zh": "修复 Esc 无法关闭 `/install-github-app`、`/desktop`、`/resume` 和 `/web-setup` 中对话框的问题",
+          "hash": "399e28f2038b6c8e045c5359731cc653e6279c2866e214df9e43ff257d67e37e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-34",
+          "en": "Fixed `/doctor` MCP schema errors not naming the missing field or showing the source file path",
+          "zh": "修复 `/doctor` 的 MCP schema 错误未指明缺失字段或未显示源文件路径的问题",
+          "hash": "19631c27657ff642a87388f8bf4f8e6d0b822fd1ac0cedbcd9845c4e052a3d26",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-35",
+          "en": "Fixed Bash permission prompts showing an internal parser diagnostic instead of a user-readable explanation",
+          "zh": "修复 Bash 权限提示显示内部解析器诊断信息而非用户可读说明的问题",
+          "hash": "f0a5c288f4a82b98106552e55f604c63564a2f7849d359d159a0627c95840f34",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-36",
+          "en": "Fixed plugin slash commands with spaces (e.g. `/myplugin review`) not resolving to their namespaced form",
+          "zh": "修复带空格的 plugin 斜杠命令（如 `/myplugin review`）无法解析为带命名空间形式的问题",
+          "hash": "d1a5a7bb16281a81bc7c8f1771e31f74983759c3b6b89f911c0c10c9665f2a74",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-37",
+          "en": "Fixed `AskUserQuestion` discarding multi-select answers when supplied as an array",
+          "zh": "修复 `AskUserQuestion` 在以数组形式提供多选答案时丢弃答案的问题",
+          "hash": "4597eca54206fcc487a4e7727f98c4f36d1ad480d3a4a2547266cfb7edffc1e1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-38",
+          "en": "Fixed `/clear <name>` not labeling the cleared session for `/resume`",
+          "zh": "修复 `/clear <name>` 未为已清除的 session 添加标签以供 `/resume` 使用的问题",
+          "hash": "6460e8cc7e0092fcb28209ef991cbc8693b5a040fdee48496a27ecdda1b71ad3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-39",
+          "en": "Fixed `CronList` output missing qualifiers and the scheduled prompt",
+          "zh": "修复 `CronList` 输出缺少限定符和定时 prompt 的问题",
+          "hash": "7f10dd4653b71830ada20b3fbb513304111743517356a50a8997ad78c2bc9af6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-40",
+          "en": "Fixed \"Jump to bottom\" overlay leaving color artifacts on CJK characters in fullscreen mode",
+          "zh": "修复全屏模式下“跳到底部”浮层在 CJK 字符上留下颜色残影的问题",
+          "hash": "0c6f1b27952a2f38c91d90f45aba12842663b06749282c641b744c864dd69a1f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-41",
+          "en": "Fixed wide markdown tables leaving a stale bordered render in terminal scrollback while streaming",
+          "zh": "修复流式输出时宽 markdown 表格在终端回滚缓冲区中残留带边框渲染的问题",
+          "hash": "2fb1e2040ac30df7fc6752fe279184679a20c9374badffe2c68d87789072e8f8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-42",
+          "en": "Fixed pasted text being silently dropped when a long prompt with a pasted-text placeholder was auto-truncated",
+          "zh": "修复含粘贴文本占位符的长 prompt 被自动截断时，粘贴的文本被静默丢弃的问题",
+          "hash": "87dc6475bcc79a21db95a186584a19dabd48098567f9e812a10341af2120e49b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-43",
+          "en": "Fixed `/release-notes` getting stuck on an old version after a failed changelog refresh",
+          "zh": "修复更新日志刷新失败后 `/release-notes` 卡在旧版本的问题",
+          "hash": "fb1884338e87dabec7fc077d9d81ba76711ae0c195d1dc3e261d019dbd23c613",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-44",
+          "en": "Fixed `/mcp` server list not scrolling when there are more servers than fit in the terminal",
+          "zh": "修复 `/mcp` 服务器列表在服务器数量超出终端可显示范围时无法滚动的问题",
+          "hash": "5070ebfe72844c73e132244819c5f3e880f42b747abb036409f01c38343c6836",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-45",
+          "en": "Fixed mid-input slash command autocomplete not working after an initial slash command",
+          "zh": "修复在输入开头使用斜杠命令后，输入中途的斜杠命令自动补全失效的问题",
+          "hash": "18a5fab832c5d234b4f2f157406a40b279cd97a8d7469353e41cc43c3b5dcae5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-46",
+          "en": "Fixed scrolling to bottom re-engaging auto-follow with `autoScrollEnabled: false`",
+          "zh": "修复在 `autoScrollEnabled: false` 时滚动到底部会重新启用自动跟随的问题",
+          "hash": "154bdc4f23be48152e9f351f5446cf4c1f33898884d8a4c856aec6497b4c04f9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-47",
+          "en": "Fixed prompt suggestions being auto-submitted by Enter on an empty input instead of requiring Tab or arrow to accept",
+          "zh": "修复 prompt 建议在空输入下按 Enter 会被自动提交、而非需要按 Tab 或方向键接受的问题",
+          "hash": "ba98e1d86cf07427cece12ece60387537e2d9bf70fe1ef075a8d841ccc6783ae",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-48",
+          "en": "Fixed keyboard shortcut hints not reflecting rebound keys from `keybindings.json`",
+          "zh": "修复键盘快捷键提示未反映 `keybindings.json` 中重新绑定的按键的问题",
+          "hash": "a112d48ae0fa9d05f98ac0c9739979a9f200b4ed718687a0b51bfa53612884c6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-49",
+          "en": "Fixed `/settings` language change being reverted on Escape after confirming",
+          "zh": "修复在 `/settings` 中确认更改语言后按 Escape 会将其还原的问题",
+          "hash": "210cb50a02cd2aafc3982058d4c0acfee9e02b5acbc41fa9f805f62b35cdac93",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-50",
+          "en": "Fixed `/terminal-setup` only appearing in autocomplete on exact name match instead of partial prefixes",
+          "zh": "修复 `/terminal-setup` 仅在名称完全匹配时才出现在自动补全中、部分前缀无法匹配的问题",
+          "hash": "b5a18774e7f46f2dd73f75da60110c19751ee46f315285197c5313b75772b20d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-51",
+          "en": "Fixed \"Chat about this\" on an `AskUserQuestion` dialog erasing the question text",
+          "zh": "修复在 `AskUserQuestion` 对话框中选择“Chat about this”会清除问题文本的问题",
+          "hash": "2ff27c50e6d2d651e2d6c69fbe72cf27e7f56ca0a0f580aead6fc50cbbd07994",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.136-fixes-52",
+          "en": "Fixed MCP tool results being invisible when the server returns content blocks",
+          "zh": "修复服务器返回内容块时 MCP 工具结果不可见的问题",
+          "hash": "fa57cc883c2cc29259d428f98658c6b3961ff784428ff92f056830d73dc60327",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增自动模式硬拒绝与反馈调查开关，修复 MCP 认证丢失、登录循环及大量 UI 问题。",
+    "highlights": [
+      {
+        "title": "新增自动模式硬拒绝规则",
+        "category": "新功能",
+        "detail": "新增 settings.autoMode.hard_deny，可配置无条件拦截的自动模式分类器规则，不受用户意图或允许例外影响。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.136-added-2"
+        ]
+      },
+      {
+        "title": "企业反馈调查开关",
+        "category": "新功能",
+        "detail": "新增 CLAUDE_CODE_ENABLE_FEEDBACK_SURVEY_FOR_OTEL，为通过 OpenTelemetry 收集响应的企业重新启用 session 质量调查。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_ENABLE_FEEDBACK_SURVEY_FOR_OTEL",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.136-added-1"
+        ]
+      },
+      {
+        "title": "MCP 刷新令牌不再丢失",
+        "category": "修复",
+        "detail": "修复多个远程 MCP 服务器并发刷新时 OAuth 刷新令牌丢失的问题，用户不再需要每天重新认证。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.136-fixes-9"
+        ]
+      },
+      {
+        "title": "修复登录循环",
+        "category": "修复",
+        "detail": "修复并发写入凭据覆盖刚轮换的 OAuth token 导致被迫重新登录的罕见登录循环。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.136-fixes-8"
+        ]
+      },
+      {
+        "title": "/clear 后配置不再消失",
+        "category": "修复",
+        "detail": "修复 VS Code 扩展、JetBrains 插件和 Agent SDK 中通过 .mcp.json 配置的 MCP 服务器、plugins 和 connectors 在执行 /clear 后静默消失的问题。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/clear",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.136-fixes-7"
+        ]
+      },
+      {
+        "title": "插件市场移除键改为 d",
+        "category": "改进",
+        "detail": "plugin marketplace 的移除键由与重试冲突的 r 改为 d，与其他位置的删除操作保持一致。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.136-changed-4"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

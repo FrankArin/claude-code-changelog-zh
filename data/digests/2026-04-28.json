@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "date": "2026-04-28",
+  "versions": [
+    "2.1.122",
+    "2.1.121",
+    "2.1.120"
+  ],
+  "tldr": "今日发布 2.1.120–2.1.122 三个版本：新增 Bedrock 服务层级、MCP alwaysLoad、plugin prune 与 claude ultrareview 子命令；修复多处内存泄漏、遥测禁用失效及 Bedrock/Vertex 结构化输出问题，无破坏性变更。",
+  "highlights": [
+    {
+      "title": "新增 claude ultrareview 子命令",
+      "category": "新功能",
+      "detail": "可在 CI 或脚本中非交互运行 /ultrareview，结果输出到 stdout，支持 --json，成功退出码 0、失败为 1。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude ultrareview [target]",
+        "caption": "命令示例"
+      },
+      "version": "2.1.120",
+      "item_ids": [
+        "2.1.120-added-1"
+      ]
+    },
+    {
+      "title": "修复遥测禁用失效",
+      "category": "安全",
+      "detail": "DISABLE_TELEMETRY 与 CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC 此前对 API 和企业用户未抑制用量指标，现已生效。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+        "caption": "相关环境变量"
+      },
+      "version": "2.1.120",
+      "item_ids": [
+        "2.1.120-fixes-16"
+      ]
+    },
+    {
+      "title": "新增 Bedrock 服务层级变量",
+      "category": "新功能",
+      "detail": "可通过 ANTHROPIC_BEDROCK_SERVICE_TIER 选择 default、flex 或 priority 服务层级，并以请求头发送。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "ANTHROPIC_BEDROCK_SERVICE_TIER",
+        "caption": "相关环境变量"
+      },
+      "version": "2.1.122",
+      "item_ids": [
+        "2.1.122-added-1"
+      ]
+    },
+    {
+      "title": "MCP 工具可常驻加载",
+      "category": "新功能",
+      "detail": "MCP 服务器配置新增 alwaysLoad 选项，设为 true 后该服务器的所有工具跳过工具搜索延迟，始终可用。",
+      "action": null,
+      "example": null,
+      "version": "2.1.121",
+      "item_ids": [
+        "2.1.121-added-1"
+      ]
+    },
+    {
+      "title": "新增 plugin prune 命令",
+      "category": "新功能",
+      "detail": "可移除孤立自动安装的 plugin 依赖，plugin uninstall --prune 会级联执行清理。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude plugin prune",
+        "caption": "命令示例"
+      },
+      "version": "2.1.121",
+      "item_ids": [
+        "2.1.121-added-2"
+      ]
+    },
+    {
+      "title": "修复多处内存泄漏",
+      "category": "修复",
+      "detail": "修复大量图片处理、/usage 及长时间运行工具导致的内存无限制增长，避免 RSS 达数 GB。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/usage",
+        "caption": "命令示例"
+      },
+      "version": "2.1.121",
+      "item_ids": [
+        "2.1.121-fixes-22",
+        "2.1.121-fixes-23",
+        "2.1.121-fixes-24"
+      ]
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "777a26f2caa27bfe1c7e7d23d350946e7a7664475ac58f6194eaf41e0cbe515d"
+}

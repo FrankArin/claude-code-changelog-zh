@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "date": "2026-05-06",
+  "versions": [
+    "2.1.132",
+    "2.1.131",
+    "2.1.129"
+  ],
+  "tldr": "2026-05-06 共发布 3 个版本（2.1.132、2.1.131、2.1.129）。2.1.129 含破坏性变更：网关模型发现改为需显式开启，插件清单 themes/monitors 需迁入 experimental；同时新增插件 URL 加载与包管理器自动更新。2.1.132 新增会话 ID 环境变量与全屏开关并修复多项终端、粘贴与 MCP 问题；2.1.131 修复 Windows 扩展激活与 Mantle 端点认证。",
+  "highlights": [
+    {
+      "title": "网关模型发现需显式开启",
+      "category": "破坏性变更",
+      "detail": "2.1.126–2.1.128 中自动启用的网关 /v1/models 发现，现需设置环境变量才生效，未设置的用户将看不到网关模型列表。",
+      "action": "如需继续使用网关模型发现，请设置 CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1",
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1",
+        "caption": "启用网关模型发现"
+      },
+      "version": "2.1.129",
+      "item_ids": [
+        "2.1.129-changed-5"
+      ]
+    },
+    {
+      "title": "插件清单 themes/monitors 迁移",
+      "category": "破坏性变更",
+      "detail": "themes 与 monitors 应声明在 experimental 下；顶层写法仍可用但 claude plugin validate 会警告，未来可能移除。",
+      "action": "将插件清单中的 themes 和 monitors 移入 \"experimental\" 对象",
+      "example": {
+        "lang": "bash",
+        "code": "claude plugin validate",
+        "caption": "命令示例"
+      },
+      "version": "2.1.129",
+      "item_ids": [
+        "2.1.129-changed-4"
+      ]
+    },
+    {
+      "title": "新增插件 URL 加载",
+      "category": "新功能",
+      "detail": "可通过 --plugin-url 从 URL 拉取插件 zip 归档，仅在当前 session 生效，便于临时试用未发布的插件。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "--plugin-url <url>",
+        "caption": "从 URL 加载插件"
+      },
+      "version": "2.1.129",
+      "item_ids": [
+        "2.1.129-added-1"
+      ]
+    },
+    {
+      "title": "包管理器后台自动更新",
+      "category": "新功能",
+      "detail": "Homebrew 或 WinGet 安装的用户设置该变量后，Claude Code 会在后台执行升级并提示重启，省去手动更新。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_PACKAGE_MANAGER_AUTO_UPDATE",
+        "caption": "启用包管理器自动更新"
+      },
+      "version": "2.1.129",
+      "item_ids": [
+        "2.1.129-added-3"
+      ]
+    },
+    {
+      "title": "新增会话 ID 环境变量与全屏开关",
+      "category": "新功能",
+      "detail": "Bash 工具子进程现在能读到 CLAUDE_CODE_SESSION_ID，与 hooks 收到的 session_id 一致；设置 CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN=1 可退出全屏渲染器，让对话留在终端原生回滚缓冲区中。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN=1",
+        "caption": "退出全屏备用屏幕渲染"
+      },
+      "version": "2.1.132",
+      "item_ids": [
+        "2.1.132-added-1",
+        "2.1.132-added-2"
+      ]
+    },
+    {
+      "title": "修复 Windows 扩展激活与 Mantle 端点认证",
+      "category": "修复",
+      "detail": "打包 SDK 中硬编码构建路径导致 createRequire polyfill 缺陷，使 VS Code 扩展在 Windows 上无法激活；Mantle 端点请求缺少 x-api-key 请求头导致认证失败，均已修复。",
+      "action": null,
+      "example": null,
+      "version": "2.1.131",
+      "item_ids": [
+        "2.1.131-other-1",
+        "2.1.131-other-2"
+      ]
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "6f95817bec6c45d2bcc83d5fbfec87df916a737b32515f833e2216e94b202296"
+}

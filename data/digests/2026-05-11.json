@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "date": "2026-05-11",
+  "versions": [
+    "2.1.139"
+  ],
+  "tldr": "新增 agent 视图、/goal 与 /scroll-speed 命令，并修复大量稳定性与显示问题。",
+  "highlights": [
+    {
+      "title": "新增 agent 视图",
+      "category": "新功能",
+      "detail": "研究预览功能，用单一列表集中展示所有 session 的运行、等待与完成状态，便于统一管理。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude agents",
+        "caption": "启动 agent 视图"
+      },
+      "item_ids": [
+        "2.1.139-added-1"
+      ],
+      "version": "2.1.139"
+    },
+    {
+      "title": "新增 /goal 命令",
+      "category": "新功能",
+      "detail": "设置完成条件后 Claude 会跨多轮持续工作直至满足，浮层实时显示耗时、轮次与 token。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/goal",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.139-added-2"
+      ],
+      "version": "2.1.139"
+    },
+    {
+      "title": "API key 会禁用云功能",
+      "category": "破坏性变更",
+      "detail": "设置 ANTHROPIC_API_KEY、apiKeyHelper 或 ANTHROPIC_AUTH_TOKEN 后，即使已登录 Claude.ai，远程控制、/schedule、MCP connectors 与通知偏好也会被禁用。",
+      "action": "如需使用这些功能，请取消设置对应的 API key 或认证变量。",
+      "example": {
+        "lang": "bash",
+        "code": "/schedule",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.139-changed-17"
+      ],
+      "version": "2.1.139"
+    },
+    {
+      "title": "hook 新增 exec 形式",
+      "category": "新功能",
+      "detail": "hook 支持 args 字段直接启动命令而不经 shell，路径占位符无需加引号；PostToolUse 可用 continueOnBlock 把拒绝原因反馈给 Claude。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.139-added-6",
+        "2.1.139-added-7"
+      ],
+      "version": "2.1.139"
+    },
+    {
+      "title": "修复认证死锁",
+      "category": "修复",
+      "detail": "凭据过期与 forceRemoteSettingsRefresh 同时存在时会卡死 auth login/logout/status 且无法恢复，现已修复。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude auth login",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.139-fixes-19"
+      ],
+      "version": "2.1.139"
+    },
+    {
+      "title": "MCP 内存与重连改进",
+      "category": "修复",
+      "detail": "HTTP/SSE 服务器流式传输非协议数据时内存无限增长的问题已修复，响应体按每帧 16 MB 截断；/mcp 重连可应用 .mcp.json 修改。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/mcp",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.139-fixes-22",
+        "2.1.139-changed-10"
+      ],
+      "version": "2.1.139"
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "97546c465c2a0e603acffddd980000128004c08c7864706d52f70dd78bf01277"
+}

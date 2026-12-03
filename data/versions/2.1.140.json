@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "version": "2.1.140",
+  "date": "2026-05-12",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "018e8bc765870d2827d6136f725df07804ec3119d0a029bfd7c6459ee580ea45",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:44:24+00:00"
+  },
+  "groups": [
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.140-changed-1",
+          "en": "Updated agent color palette",
+          "zh": "更新了 agent 配色方案",
+          "hash": "1468b789c99700864bd3eb82efcd9cd7be54967b0187b9db1e6c5712d4990846",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.140-changed-2",
+          "en": "Plugins now warn when a default component folder (e.g. `commands/`) is silently ignored because `plugin.json` sets the matching key. Shown in `/doctor`, `claude plugin list`, and `/plugin`.",
+          "zh": "当 `plugin.json` 设置了对应的键、导致默认组件文件夹（如 `commands/`）被静默忽略时，plugins 现在会发出警告。该警告显示在 `/doctor`、`claude plugin list` 和 `/plugin` 中。",
+          "hash": "9f743609b1dc14fb31d88810b0abc9f48b74da22f140f0a7b1e4c3c8c9b5d7f6",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.140-improvements-3",
+          "en": "Improved Agent tool `subagent_type` matching to accept case- and separator-insensitive values (e.g. `\"Code Reviewer\"` resolves to `code-reviewer`)",
+          "zh": "改进了 Agent 工具 `subagent_type` 的匹配，现在接受不区分大小写和分隔符的值（例如 `\"Code Reviewer\"` 可解析为 `code-reviewer`）",
+          "hash": "6eb96ade388695c9e63271acb0b2a65ca1677f707166c74b12ba733d7fc3abd2",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "10 bug fixes",
+      "heading_zh": "10 项修复",
+      "items": [
+        {
+          "id": "2.1.140-fixes-4",
+          "en": "Fixed `/goal` silently hanging when `disableAllHooks` or `allowManagedHooksOnly` is set — now shows a clear message instead of an indicator that never resolves",
+          "zh": "修复了设置 `disableAllHooks` 或 `allowManagedHooksOnly` 时 `/goal` 静默挂起的问题——现在会显示明确的提示信息，而不是一个永远无法结束的指示器",
+          "hash": "f48d9d4e04a6355596c9c4bc7a5c592c979cdbb74b9b295a2e96b298fa0ce903",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.140-fixes-5",
+          "en": "Fixed a regression in settings hot-reload where symlinked settings files caused misattributed change events and spurious `ConfigChange` hooks",
+          "zh": "修复了设置热重载中的一个回归问题：符号链接的设置文件会导致变更事件归属错误，并触发多余的 `ConfigChange` hooks",
+          "hash": "07ac6f8a990882c51b5ef14f3fffec865f348712662501db1dd96ba128ff7e4e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.140-fixes-6",
+          "en": "Fixed `claude --bg` failing with \"connection dropped mid-request\" when the background service was about to idle-exit",
+          "zh": "修复了后台服务即将空闲退出时，`claude --bg` 报“connection dropped mid-request”失败的问题",
+          "hash": "b9cb0674bb32b9047a1f066cff62dbdaa3bebd4648cc01388e0449f5fd35aa05",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.140-fixes-7",
+          "en": "Fixed background service startup failing on machines with enterprise endpoint security by allowing more time",
+          "zh": "修复了在部署了企业端点安全软件的机器上后台服务启动失败的问题，通过允许更长的启动时间解决",
+          "hash": "825f5aaf1bcab5dbaeb74a915d92bb24df39fd07381d05650d97ece3455d7519",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.140-fixes-8",
+          "en": "Fixed remote managed settings not retrying on 401 — now retries once with a force-refreshed token",
+          "zh": "修复了远程托管设置在收到 401 时不重试的问题——现在会强制刷新 token 后重试一次",
+          "hash": "19926a7efe2c55e6d23964fddc1eac50e260a96dc47807705714919250b6e5e4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.140-fixes-9",
+          "en": "Fixed managed `extraKnownMarketplaces` auto-update policy not being persisted to `known_marketplaces.json`",
+          "zh": "修复了托管的 `extraKnownMarketplaces` 自动更新策略未持久化到 `known_marketplaces.json` 的问题",
+          "hash": "5777eba8bb18c4451ba471fcc39b703f9bdb734d3f19b496db14425a08519383",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.140-fixes-10",
+          "en": "Fixed `/loop` scheduling redundant wakeups to poll for background tasks that already notify on completion",
+          "zh": "修复了 `/loop` 会安排多余的唤醒去轮询那些在完成时已会发出通知的后台任务的问题",
+          "hash": "247c811fd20d4fa15b60baa047050f281f6e6d790ad17ff2cb6a8dc10ad9dcc9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.140-fixes-11",
+          "en": "Fixed a recurring event-loop stall on Windows when a missing executable (e.g. `gh`) triggered synchronous `where.exe` re-spawns on every check",
+          "zh": "修复了 Windows 上一个反复出现的事件循环卡顿问题：当某个可执行文件缺失（如 `gh`）时，每次检查都会同步重新启动 `where.exe`",
+          "hash": "fa7960cf130fafd7ab88ecb4b732b374d2d1fa9c0d35c8bf4284e532cf3183d7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.140-fixes-12",
+          "en": "Fixed `Read` tool calls failing validation when `offset` is passed as a whitespace-padded or `+`-prefixed string",
+          "zh": "修复了 `Read` 工具调用在 `offset` 以带空白填充或带 `+` 前缀的字符串传入时校验失败的问题",
+          "hash": "a20f84bf0f65ea491ae98b09ce2259598a33075bcfa7ebd9a04ebedbed3d6764",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.140-fixes-13",
+          "en": "Fixed native terminal cursor not staying at the input caret when the terminal loses focus",
+          "zh": "修复了终端失去焦点时原生终端光标未停留在输入光标处的问题",
+          "hash": "1ef9a2006e6a68ff799ac4356cb5cbe83afaf7d05096cb2cbe365564e6b239bf",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "更新配色、插件警告与子代理匹配，并修复多项后台与设置问题。",
+    "highlights": [
+      {
+        "title": "插件默认目录被忽略时告警",
+        "category": "改进",
+        "detail": "当 plugin.json 设置了对应键导致默认组件文件夹被静默忽略时，插件会在 /doctor、claude plugin list 和 /plugin 中给出警告，便于排查组件未加载。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/doctor",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.140-changed-2"
+        ]
+      },
+      {
+        "title": "子代理类型匹配更宽松",
+        "category": "改进",
+        "detail": "Agent 工具的 subagent_type 现在不区分大小写和分隔符，例如 \"Code Reviewer\" 可解析为 code-reviewer，减少因命名格式导致的匹配失败。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.140-improvements-3"
+        ]
+      },
+      {
+        "title": "修复 /goal 静默挂起",
+        "category": "修复",
+        "detail": "设置 disableAllHooks 或 allowManagedHooksOnly 时 /goal 不再无限挂起，改为显示明确提示信息。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/goal",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.140-fixes-4"
+        ]
+      },
+      {
+        "title": "修复后台服务与远程设置问题",
+        "category": "修复",
+        "detail": "修复 claude --bg 空闲退出时报连接中断、企业端点安全软件下启动失败、远程托管设置 401 不重试及市场自动更新策略未持久化等问题。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude --bg",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.140-fixes-6",
+          "2.1.140-fixes-7",
+          "2.1.140-fixes-8",
+          "2.1.140-fixes-9"
+        ]
+      },
+      {
+        "title": "修复设置热重载与 Windows 卡顿",
+        "category": "修复",
+        "detail": "符号链接设置文件不再触发多余 ConfigChange hooks；Windows 上可执行文件缺失时不再反复同步启动 where.exe 导致事件循环卡顿。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.140-fixes-5",
+          "2.1.140-fixes-11"
+        ]
+      },
+      {
+        "title": "更新 agent 配色方案",
+        "category": "改进",
+        "detail": "调整了 agent 的配色方案，界面显示随之变化。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.140-changed-1"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

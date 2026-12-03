@@ -1,0 +1,362 @@
+{
+  "schema_version": 1,
+  "version": "2.1.118",
+  "date": "2026-04-23",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "35978a334a9f12dc9d9f202d890324f933c191c067b45d512d4cd12c6d3a803a",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:47:11+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.118-added-1",
+          "en": "Added vim visual mode (`v`) and visual-line mode (`V`) with selection, operators, and visual feedback",
+          "zh": "新增 vim 可视模式（`v`）和可视行模式（`V`），支持选区、操作符和可视反馈",
+          "hash": "189a0fae76273b2348278931c891aca30968ad84bb92d827a0a6f24220135640",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.118-added-2",
+          "en": "Added `DISABLE_UPDATES` env var to completely block all update paths including manual `claude update` — stricter than `DISABLE_AUTOUPDATER`",
+          "zh": "新增 `DISABLE_UPDATES` 环境变量，可完全阻止所有更新路径，包括手动执行 `claude update`——比 `DISABLE_AUTOUPDATER` 更严格",
+          "hash": "33710e532a00299a3d8d20c5c561e1ae9e618bfc1b3f5b3a15aeeeb315ff2364",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.118-added-3",
+          "en": "Added a \"Don't ask again\" option to the auto mode opt-in prompt",
+          "zh": "在自动模式选择加入提示中新增“不再询问”选项",
+          "hash": "0f80ea4f80618d725ca45f1b6cb300b2beea068bbcc33fccfdfbae6955864cc5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.118-added-4",
+          "en": "Added `claude plugin tag` to create release git tags for plugins with version validation",
+          "zh": "新增 `claude plugin tag`，可为 plugin 创建发布用 git tag，并带版本校验",
+          "hash": "536afd22e91238ed19a853b667a7b59adeba741420bf3a8d6edf8322e787e263",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.118-changed-5",
+          "en": "Merged `/cost` and `/stats` into `/usage` — both remain as typing shortcuts that open the relevant tab",
+          "zh": "将 `/cost` 和 `/stats` 合并为 `/usage`——两者仍作为快捷输入保留，会打开对应标签页",
+          "hash": "655a874d13e648d12cd7ba1c11b4d52494952a55c849fc7efadcc7eb965ddee9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.118-changed-6",
+          "en": "Create and switch between named custom themes from `/theme`, or hand-edit JSON files in `~/.claude/themes/`; plugins can also ship themes via a `themes/` directory",
+          "zh": "可在 `/theme` 中创建命名自定义主题并切换，也可手动编辑 `~/.claude/themes/` 下的 JSON 文件；plugin 还可通过 `themes/` 目录提供主题",
+          "hash": "34d168228278e87ef2af4e4d1df212103905f486e7db5b682124f7a052cda08c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.118-changed-7",
+          "en": "Hooks can now invoke MCP tools directly via `type: \"mcp_tool\"`",
+          "zh": "hook 现在可通过 `type: \"mcp_tool\"` 直接调用 MCP 工具",
+          "hash": "12cf5f03323ade3ad66da53d5e83c73e16bd87a644e4b06e39afecfc42a506f3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.118-changed-8",
+          "en": "WSL on Windows can now inherit Windows-side managed settings via the `wslInheritsWindowsSettings` policy key",
+          "zh": "Windows 上的 WSL 现在可通过 `wslInheritsWindowsSettings` 策略键继承 Windows 侧的管理设置",
+          "hash": "709f70b47eccf6151e38ebd5124602a6eef5c108180f7f1fecce149b563bc031",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.118-changed-9",
+          "en": "Auto mode: include `\"$defaults\"` in `autoMode.allow`, `autoMode.soft_deny`, or `autoMode.environment` to add custom rules alongside the built-in list instead of replacing it",
+          "zh": "自动模式：在 `autoMode.allow`、`autoMode.soft_deny` 或 `autoMode.environment` 中加入 `\"$defaults\"`，即可在内置列表基础上追加自定义规则，而不是替换内置列表",
+          "hash": "5244a1bf276863534fa7c087a941858677b74b5fe0b8fd503e299dcaa6077b4a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.118-changed-10",
+          "en": "`--continue`/`--resume` now find sessions that added the current directory via `/add-dir`",
+          "zh": "`--continue`/`--resume` 现在能找到通过 `/add-dir` 添加了当前目录的 session",
+          "hash": "c9a48af6ff7e3cf87fc4101eaab1a4a510d5ea5aff176169d8fd48b037a7af6b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.118-changed-11",
+          "en": "`/color` now syncs the session accent color to claude.ai/code when Remote Control is connected",
+          "zh": "连接远程控制时，`/color` 现在会将 session 强调色同步到 claude.ai/code",
+          "hash": "708a040b41b2b1f8a2c91686bf41c872ba832cfc8b2db51bdd4af92d6083cdf6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.118-changed-12",
+          "en": "The `/model` picker now honors `ANTHROPIC_DEFAULT_*_MODEL_NAME`/`_DESCRIPTION` overrides when using a custom `ANTHROPIC_BASE_URL` gateway",
+          "zh": "使用自定义 `ANTHROPIC_BASE_URL` 网关时，`/model` 选择器现在会遵循 `ANTHROPIC_DEFAULT_*_MODEL_NAME`/`_DESCRIPTION` 覆盖项",
+          "hash": "e04a814e99db02281f1efcb5bd92aec802a05bf274075b87076d9b30e14e82e4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.118-changed-13",
+          "en": "When auto-update skips a plugin due to another plugin's version constraint, the skip now appears in `/doctor` and the `/plugin` Errors tab",
+          "zh": "当自动更新因另一个 plugin 的版本约束而跳过某个 plugin 时，跳过原因现在会显示在 `/doctor` 和 `/plugin` 的 Errors 标签页中",
+          "hash": "9534432719ec734f8ea79a7b3e5b2dabc4cafee546296e24ac5b8e076752fbdb",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "21 bug fixes",
+      "heading_zh": "21 项修复",
+      "items": [
+        {
+          "id": "2.1.118-fixes-14",
+          "en": "Fixed `/mcp` menu hiding OAuth Authenticate/Re-authenticate actions for servers configured with `headersHelper`, and HTTP/SSE MCP servers with custom headers being stuck in \"needs authentication\" after a transient 401",
+          "zh": "修复 `/mcp` 菜单对配置了 `headersHelper` 的服务器隐藏 OAuth 认证/重新认证操作的问题，以及带自定义 header 的 HTTP/SSE MCP 服务器在遇到临时 401 后卡在“需要认证”状态的问题",
+          "hash": "d56940ebec0c95d192cec0000f43bdfeff4ee3b8487e25b7f8b3303ac5cd5ba1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.118-fixes-15",
+          "en": "Fixed MCP servers whose OAuth token response omits `expires_in` requiring re-authentication every hour",
+          "zh": "修复 MCP 服务器 OAuth token 响应未包含 `expires_in` 时每小时都需要重新认证的问题",
+          "hash": "a02472f98aed1a92776678d9c5603dbd50f8a9dbfb26811676cfb2cb1743f834",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.118-fixes-16",
+          "en": "Fixed MCP step-up authorization silently refreshing instead of prompting for re-consent when the server's `insufficient_scope` 403 names a scope the current token already has",
+          "zh": "修复当服务器的 `insufficient_scope` 403 指明当前 token 已拥有的 scope 时，MCP 升级授权静默刷新而不提示重新授权的问题",
+          "hash": "1f1469e2156455589b71467bb27c10bebd14d3176ec5e75d8caf9400b9610421",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.118-fixes-17",
+          "en": "Fixed an unhandled promise rejection when an MCP server's OAuth flow times out or is cancelled",
+          "zh": "修复 MCP 服务器 OAuth 流程超时或被取消时出现的未处理 promise rejection",
+          "hash": "45c9846fe3c106de3d45de069beafc92d48678504bcaf7a72c65683a48b6af4b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.118-fixes-18",
+          "en": "Fixed MCP OAuth refresh proceeding without its cross-process lock under contention",
+          "zh": "修复 MCP OAuth 刷新在竞争情况下未持有跨进程锁就继续执行的问题",
+          "hash": "2e69eb009b48c5ce004d7140389eb66427519d05a9550d1dc05c524702591b7c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.118-fixes-19",
+          "en": "Fixed macOS keychain race where a concurrent MCP token refresh could overwrite a freshly-refreshed OAuth token, causing unexpected \"Please run /login\" prompts",
+          "zh": "修复 macOS keychain 竞态问题：并发的 MCP token 刷新可能覆盖刚刷新好的 OAuth token，导致意外出现“Please run /login”提示",
+          "hash": "e3926fbcd69a074cf64bf1fa4ed3140ce01a4091777db8a28e0f7e7818c8176a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.118-fixes-20",
+          "en": "Fixed OAuth token refresh failing when the server revokes a token before its local expiry time",
+          "zh": "修复服务器在本地过期时间之前吊销 token 时 OAuth token 刷新失败的问题",
+          "hash": "2e5b69fb21f7aa5f37e4b4c35081536821fe489d5a215f71cc67c730da280f6f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.118-fixes-21",
+          "en": "Fixed credential save crash on Linux/Windows corrupting `~/.claude/.credentials.json`",
+          "zh": "修复了 Linux/Windows 上保存凭据时崩溃、导致 `~/.claude/.credentials.json` 损坏的问题",
+          "hash": "1d994776288f487cbfd026916d3d7799c951d3fc6ba644ca0dcbab433c482e16",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.118-fixes-22",
+          "en": "Fixed `/login` having no effect in a session launched with `CLAUDE_CODE_OAUTH_TOKEN` — the env token is now cleared so disk credentials take effect",
+          "zh": "修复了在使用 `CLAUDE_CODE_OAUTH_TOKEN` 启动的 session 中 `/login` 不生效的问题——现在会清除环境变量中的 token，使磁盘上的凭据生效",
+          "hash": "593b6af28c1e01e0c94b564f1d2b848bc419edcdd39e5d12b629f19454c7c076",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.118-fixes-23",
+          "en": "Fixed unreadable text in the \"new messages\" scroll pill and `/plugin` badges",
+          "zh": "修复了“new messages”滚动提示条和 `/plugin` 徽章中文字无法阅读的问题",
+          "hash": "260de4006c9eebc0bf896eff8c4b051de91660d7bbf701077ca963ade955b4da",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.118-fixes-24",
+          "en": "Fixed plan acceptance dialog offering \"auto mode\" instead of \"bypass permissions\" when running with `--dangerously-skip-permissions`",
+          "zh": "修复了使用 `--dangerously-skip-permissions` 运行时，计划确认对话框提供“自动模式”而非“bypass permissions”的问题",
+          "hash": "53d57508822f779d2a03bc9fb3a107a6e19a842d3cddc1340cf9bf5e3f9b3603",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.118-fixes-25",
+          "en": "Fixed agent-type hooks failing with \"Messages are required for agent hooks\" when configured for events other than `Stop` or `SubagentStop`",
+          "zh": "修复了 agent 类型的 hook 在配置为 `Stop` 或 `SubagentStop` 以外的事件时，报错“Messages are required for agent hooks”的问题",
+          "hash": "dba78ae49de17155f1187b14398cf2c6997ad5c0285e63340bca9fa99a965ba3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.118-fixes-26",
+          "en": "Fixed `prompt` hooks re-firing on tool calls made by an agent-hook verifier subagent",
+          "zh": "修复了 `prompt` hook 在 agent hook 校验 subagent 发起工具调用时重复触发的问题",
+          "hash": "f1dff461a78780af071488d8d80c0c948a5fc4cd1ae8d37625984064e5f0383f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.118-fixes-27",
+          "en": "Fixed `/fork` writing the full parent conversation to disk per fork — now writes a pointer and hydrates on read",
+          "zh": "修复了 `/fork` 每次分叉都将完整父对话写入磁盘的问题——现在只写入指针，读取时再补全",
+          "hash": "dfacb74646072b743b3be0732365b84c9492c25a9c2cd005ab79df11d074778e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.118-fixes-28",
+          "en": "Fixed Alt+K / Alt+X / Alt+^ / Alt+\\_ freezing keyboard input",
+          "zh": "修复了 Alt+K / Alt+X / Alt+^ / Alt+\\_ 导致键盘输入卡死的问题",
+          "hash": "e06539f44e74382c93dc736a03bcde54d4db14537539b53e5305b52e4cdb7804",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.118-fixes-29",
+          "en": "Fixed connecting to a remote session overwriting your local `model` setting in `~/.claude/settings.json`",
+          "zh": "修复了连接远程 session 时覆盖 `~/.claude/settings.json` 中本地 `model` 设置的问题",
+          "hash": "e560ed0a5ba2ae21249734174450d1c8a4c73f06b54852e6ddc935720594e2d9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.118-fixes-30",
+          "en": "Fixed typeahead showing \"No commands match\" error when pasting file paths that start with `/`",
+          "zh": "修复了粘贴以 `/` 开头的文件路径时，输入提示区显示“No commands match”错误的问题",
+          "hash": "31c5cafcf1955b4d3d728e20abaa935dcd63febad320c0cc95f4870512436b74",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.118-fixes-31",
+          "en": "Fixed `plugin install` on an already-installed plugin not re-resolving a dependency installed at the wrong version",
+          "zh": "修复了对已安装 plugin 执行 `plugin install` 时，无法重新解析以错误版本安装的依赖的问题",
+          "hash": "842f901ae5842f6370fd2f9d11493db12cd8363475452172c382191d79e0afa7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.118-fixes-32",
+          "en": "Fixed unhandled errors from file watcher on invalid paths or fd exhaustion",
+          "zh": "修复了文件监视器在路径无效或 fd 耗尽时产生的未处理错误",
+          "hash": "5e47c10f17ce1e4dc7ceeccbe1d70ef0b6ee525df937ad32b1c18fb639b90685",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.118-fixes-33",
+          "en": "Fixed Remote Control sessions getting archived on transient CCR initialization blips during JWT refresh",
+          "zh": "修复了 Remote Control session 在 JWT 刷新期间因 CCR 初始化短暂异常而被归档的问题",
+          "hash": "ac1ebb96e6838b43ab9301c91bb3cbf53859df6a857f23a7dd632a0963c9d657",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.118-fixes-34",
+          "en": "Fixed subagents resumed via `SendMessage` not restoring the explicit `cwd` they were spawned with",
+          "zh": "修复了通过 `SendMessage` 恢复的 subagent 未恢复其启动时指定的显式 `cwd` 的问题",
+          "hash": "4d065d249abb292849ce529152a03e209292efdbf8492bcbb1fdca011e0a8c14",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 vim 可视模式、DISABLE_UPDATES 与 plugin tag，合并 /usage，并修复多项 MCP OAuth 与凭据问题。",
+    "highlights": [
+      {
+        "title": "vim 可视模式上线",
+        "category": "新功能",
+        "detail": "编辑器新增 v 可视模式与 V 可视行模式，支持选区、操作符和可视反馈，vim 用户可完整进行块选择操作。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.118-added-1"
+        ]
+      },
+      {
+        "title": "新增 DISABLE_UPDATES",
+        "category": "新功能",
+        "detail": "该环境变量可彻底阻断所有更新路径，包括手动 claude update，比 DISABLE_AUTOUPDATER 更严格，适合锁定版本的环境。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude update",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.118-added-2"
+        ]
+      },
+      {
+        "title": "/cost 与 /stats 合并为 /usage",
+        "category": "改进",
+        "detail": "两个命令合并为 /usage，旧命令仍可作为快捷输入打开对应标签页，现有习惯不受影响。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/cost",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.118-changed-5"
+        ]
+      },
+      {
+        "title": "自动模式支持 $defaults",
+        "category": "改进",
+        "detail": "在 autoMode.allow、soft_deny 或 environment 中加入 \"$defaults\"，即可在内置规则基础上追加自定义规则，而非整体替换。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.118-changed-9"
+        ]
+      },
+      {
+        "title": "修复 MCP OAuth 多项问题",
+        "category": "修复",
+        "detail": "修复 headersHelper 服务器隐藏认证操作、缺少 expires_in 导致每小时重认证、403 静默刷新、刷新竞态及 macOS keychain 覆盖 token 等问题。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/mcp",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.118-fixes-14",
+          "2.1.118-fixes-15",
+          "2.1.118-fixes-16",
+          "2.1.118-fixes-18",
+          "2.1.118-fixes-19"
+        ]
+      },
+      {
+        "title": "修复凭据文件损坏与 /login",
+        "category": "修复",
+        "detail": "修复 Linux/Windows 保存凭据崩溃导致 .credentials.json 损坏，以及 CLAUDE_CODE_OAUTH_TOKEN 启动的 session 中 /login 不生效的问题。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/login",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.118-fixes-21",
+          "2.1.118-fixes-22"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

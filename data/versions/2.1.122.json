@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "version": "2.1.122",
+  "date": "2026-04-28",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "0b2a579e43046c78e5a054e5d84c574a053faa0ba468192d215314a5dcbf00a2",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:46:19+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.122-added-1",
+          "en": "Added `ANTHROPIC_BEDROCK_SERVICE_TIER` environment variable to select a Bedrock service tier (`default`, `flex`, or `priority`), sent as the `X-Amzn-Bedrock-Service-Tier` header",
+          "zh": "新增 `ANTHROPIC_BEDROCK_SERVICE_TIER` 环境变量，用于选择 Bedrock 服务层级（`default`、`flex` 或 `priority`），并以 `X-Amzn-Bedrock-Service-Tier` 请求头发送",
+          "hash": "68b69b79143bc2f02fe909cae81ec0d8bfaef8cb2690526db2d57827f7f6417c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.122-added-2",
+          "en": "OpenTelemetry: added `claude_code.at_mention` log event for `@`-mention resolution",
+          "zh": "OpenTelemetry：新增 `claude_code.at_mention` 日志事件，用于记录 `@` 提及的解析",
+          "hash": "4e0d2db05510a14b16cf4d144852b4704fec09a99505179a6fee8ee3f7f54b2b",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.122-changed-3",
+          "en": "Pasting a PR URL into the `/resume` search box now finds the session that created that PR (GitHub, GitHub Enterprise, GitLab, and Bitbucket)",
+          "zh": "在 `/resume` 搜索框中粘贴 PR URL 时，现在能找到创建该 PR 的 session（支持 GitHub、GitHub Enterprise、GitLab 和 Bitbucket）",
+          "hash": "aa02836e67594ffc035bda6397f6f62400bdc1fe2a16635db8ca48e64daa86dc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.122-changed-4",
+          "en": "`/mcp` now shows claude.ai connectors hidden by a manually-added server with the same URL, with a hint to remove the duplicate",
+          "zh": "`/mcp` 现在会显示被同 URL 的手动添加服务器所隐藏的 claude.ai connector，并提示移除重复项",
+          "hash": "91ecb7d291308757462254a857e4ef1d98946945f913aaeda9b677a0287a20ad",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.122-changed-5",
+          "en": "Clarified the `/mcp` message shown when an MCP server is still unauthorized after the browser sign-in flow",
+          "zh": "明确了 MCP 服务器在浏览器登录流程后仍未授权时 `/mcp` 显示的消息",
+          "hash": "5daebde591703996eb04023b49f4b0a09097cce452e661acf294d81fd83062c5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.122-changed-6",
+          "en": "OpenTelemetry: numeric attributes on `api_request`/`api_error` log events are now emitted as numbers, not strings",
+          "zh": "OpenTelemetry：`api_request`/`api_error` 日志事件中的数值属性现在以数字而非字符串形式输出",
+          "hash": "5b3e7edc6416f526577a4c6c41629e49bc7f25b953d5a63af539b92c1c44aef9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.122-changed-7",
+          "en": "Voice mode: keybindings bound to Caps Lock now show an error since terminals don't deliver Caps Lock as a key event",
+          "zh": "语音模式：绑定到 Caps Lock 的快捷键现在会显示错误，因为终端不会将 Caps Lock 作为按键事件传递",
+          "hash": "89524b9e019833f5feb9ca276937256fb8027ca3bb8cc810c78a2a6aa9be78e2",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "11 bug fixes",
+      "heading_zh": "11 项修复",
+      "items": [
+        {
+          "id": "2.1.122-fixes-8",
+          "en": "Fixed `/branch` producing forks that fail with \"tool\\_use ids were found without tool\\_result blocks\" when the source session contained entries from rewound timelines",
+          "zh": "修复了当源 session 包含来自回退时间线的条目时，`/branch` 产生的分叉会因“tool\\_use ids were found without tool\\_result blocks”而失败的问题",
+          "hash": "2ef10139606443c053a28cf3cbc5e76e01f388eab05e3a2c07458de7013537b4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.122-fixes-9",
+          "en": "Fixed `/model` not showing the Effort option for Bedrock application inference profile ARNs, and those ARNs not receiving `output_config.effort`",
+          "zh": "修复了 `/model` 对 Bedrock 应用程序推理配置文件 ARN 不显示 Effort 选项，以及这些 ARN 未收到 `output_config.effort` 的问题",
+          "hash": "3cbe8522d18a992921c3e7152b4a32a9be5cbee50cf783203fcecb1edc94f2c5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.122-fixes-10",
+          "en": "Fixed Vertex AI / Bedrock returning `invalid_request_error: output_config: Extra inputs are not permitted` on session-title generation and other structured-output queries",
+          "zh": "修复了 Vertex AI / Bedrock 在生成 session 标题及其他结构化输出查询时返回 `invalid_request_error: output_config: Extra inputs are not permitted` 的问题",
+          "hash": "94a844fa4f1328df71467df203a10e19b49f2a98d9d68596a7ab0ed7581b5a95",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.122-fixes-11",
+          "en": "Fixed Vertex AI `count_tokens` endpoint returning 400 errors for users behind proxy gateways",
+          "zh": "修复了位于代理网关之后的用户调用 Vertex AI `count_tokens` 端点时返回 400 错误的问题",
+          "hash": "a46771293c9de573f03c29ac9e1c8f62ec49e6ef10e81cd0ad69a93e75dc48c9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.122-fixes-12",
+          "en": "Fixed `spinnerTipsOverride.excludeDefault` not suppressing the time-based spinner tips",
+          "zh": "修复了 `spinnerTipsOverride.excludeDefault` 无法抑制基于时间的 spinner 提示的问题",
+          "hash": "e7df73a600cd596e207a3c1d31af429f9a96f350b56209b4f041102e3e158e77",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.122-fixes-13",
+          "en": "Fixed ToolSearch missing MCP tools that connected after session start in nonblocking mode",
+          "zh": "修复了 ToolSearch 在非阻塞模式下遗漏 session 启动后才连接的 MCP 工具的问题",
+          "hash": "c439312f457a7da163162be752dbe21c4e5278612fe3c419e607777564fade6e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.122-fixes-14",
+          "en": "Fixed `!exit` / `!quit` in bash mode terminating the CLI instead of running as a shell command",
+          "zh": "修复了 bash 模式下的 `!exit` / `!quit` 会终止 CLI 而非作为 shell 命令执行的问题",
+          "hash": "5228fc795e0028dbeff3823b6c698484c4c7254599d1e6ac0b9d5fe5c076f1dd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.122-fixes-15",
+          "en": "Fixed images sent to newer models being resized to 2576px per side instead of the correct 2000px maximum",
+          "zh": "修复了发送给较新模型的图片被调整为每边 2576px 而非正确的最大 2000px 的问题",
+          "hash": "1bb891efcbc86ee6094534cf7e194fcda8fb0a92e3d6572c5db6df5895202b1a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.122-fixes-16",
+          "en": "Fixed remote control session idle status redrawing twice per second, which could flood `tmux -CC` control pipes and pause the terminal",
+          "zh": "修复了远程控制 session 的空闲状态每秒重绘两次、可能淹没 `tmux -CC` 控制管道并导致终端暂停的问题",
+          "hash": "5d8bb8551acc1ea62ed643bf4711e09ae420787ccfa2b46ba094f8ab8c4bfc2f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.122-fixes-17",
+          "en": "Fixed assistant messages appearing blank in some sessions due to a stale view preference",
+          "zh": "修复了因过期的视图偏好导致部分 session 中助手消息显示为空白的问题",
+          "hash": "60cd803dbedd1f8093e372df020c8747f6fe4b3308d581501652b406b50a469a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.122-fixes-18",
+          "en": "Fixed a malformed hooks entry in `settings.json` no longer invalidating the entire file",
+          "zh": "修复了 `settings.json` 中格式错误的 hooks 条目会导致整个文件失效的问题",
+          "hash": "19db8f4e4d1ad225bd20b8bfa60c594f60f5c69d1374a21527503755f404174b",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 Bedrock 服务层级环境变量与 OTel 事件，修复多项 Bedrock/Vertex 及会话问题。",
+    "highlights": [
+      {
+        "title": "新增 Bedrock 服务层级变量",
+        "category": "新功能",
+        "detail": "可通过 ANTHROPIC_BEDROCK_SERVICE_TIER 选择 default、flex 或 priority 服务层级，并以请求头发送。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "ANTHROPIC_BEDROCK_SERVICE_TIER",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.122-added-1"
+        ]
+      },
+      {
+        "title": "新增 @提及 OTel 事件",
+        "category": "新功能",
+        "detail": "OpenTelemetry 新增 claude_code.at_mention 日志事件，便于追踪 @ 提及的解析情况。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.122-added-2"
+        ]
+      },
+      {
+        "title": "/resume 支持粘贴 PR URL",
+        "category": "改进",
+        "detail": "在 /resume 搜索框粘贴 PR 链接即可定位创建该 PR 的 session，覆盖 GitHub、GitLab、Bitbucket 等。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/resume",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.122-changed-3"
+        ]
+      },
+      {
+        "title": "修复 Bedrock/Vertex 结构化输出",
+        "category": "修复",
+        "detail": "解决生成会话标题等结构化输出查询时报 output_config 额外输入不被允许的错误，并修复推理配置 ARN 的 Effort 选项。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/model",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.122-fixes-9",
+          "2.1.122-fixes-10"
+        ]
+      },
+      {
+        "title": "修复 /branch 分叉失败",
+        "category": "修复",
+        "detail": "源 session 含回退时间线条目时，分叉不再因 tool_use 缺少 tool_result 而失败。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/branch",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.122-fixes-8"
+        ]
+      },
+      {
+        "title": "修复 hooks 配置失效",
+        "category": "修复",
+        "detail": "settings.json 中格式错误的 hooks 条目不再导致整个配置文件失效。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.122-fixes-18"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

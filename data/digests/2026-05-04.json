@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "date": "2026-05-04",
+  "versions": [
+    "2.1.128"
+  ],
+  "tldr": "改进 /mcp、/model 与插件加载，修复大量 UI、MCP 与恢复相关问题。",
+  "highlights": [
+    {
+      "title": "MCP 保留名与工具数显示",
+      "category": "破坏性变更",
+      "detail": "`workspace` 成为保留的 MCP 服务器名，同名服务器会被跳过并告警；`/mcp` 现显示各服务器工具数并标记零工具连接。",
+      "action": "若已有名为 workspace 的 MCP 服务器，请改名后重新连接。",
+      "example": {
+        "lang": "bash",
+        "code": "/mcp",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.128-changed-7",
+        "2.1.128-changed-2"
+      ],
+      "version": "2.1.128"
+    },
+    {
+      "title": "子进程不再继承 OTEL 变量",
+      "category": "破坏性变更",
+      "detail": "Bash、hooks、MCP、LSP 子进程不再继承 `OTEL_*`，依赖这些变量上报埋点的应用需自行显式传入。",
+      "action": "在命令或 hook 中显式设置所需的 OTEL 环境变量。",
+      "example": null,
+      "item_ids": [
+        "2.1.128-changed-6"
+      ],
+      "version": "2.1.128"
+    },
+    {
+      "title": "插件与通道能力增强",
+      "category": "新功能",
+      "detail": "`--plugin-dir` 支持 `.zip` 归档；`--channels` 支持控制台 API key 认证，托管设置组织需开启 `channelsEnabled`。",
+      "action": "使用托管设置的控制台组织需设置 `channelsEnabled: true` 才能启用 channels。",
+      "example": null,
+      "item_ids": [
+        "2.1.128-changed-3",
+        "2.1.128-changed-4"
+      ],
+      "version": "2.1.128"
+    },
+    {
+      "title": "EnterWorktree 保留未推送提交",
+      "category": "修复",
+      "detail": "现在按文档从本地 HEAD 创建分支，而非 origin 默认分支，未推送的提交不再丢失。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.128-changed-10"
+      ],
+      "version": "2.1.128"
+    },
+    {
+      "title": "大输入与并行工具修复",
+      "category": "修复",
+      "detail": "修复通过 stdin 向 `claude -p` 传入超 10 MB 内容的崩溃循环，以及并行只读命令失败时取消同批调用的问题。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude -p",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.128-fixes-17",
+        "2.1.128-fixes-25"
+      ],
+      "version": "2.1.128"
+    },
+    {
+      "title": "终端与 UI 多项修复",
+      "category": "修复",
+      "detail": "修复 Kitty 下 `/exit` 多余通知、全屏长 URL 无法逐行点击、不支持 OSC 8 时链接标签丢失及进度指示器闪烁等问题。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/exit",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.128-fixes-14",
+        "2.1.128-fixes-18",
+        "2.1.128-fixes-23",
+        "2.1.128-fixes-30"
+      ],
+      "version": "2.1.128"
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "ae69d4bfaae3cda48f30a4372e32cf86abd1ef997ac5bdcfc1076867d4b4ce66"
+}

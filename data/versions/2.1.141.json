@@ -1,0 +1,559 @@
+{
+  "schema_version": 1,
+  "version": "2.1.141",
+  "date": "2026-05-13",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "3af94def3176bee528a35b5bba0b79389c32f5b6007488cf4455edf465bc053a",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:44:16+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.141-added-1",
+          "en": "Added `terminalSequence` field to hook JSON output so hooks can emit desktop notifications, window titles, and bells without a controlling terminal",
+          "zh": "为 hook JSON 输出新增 `terminalSequence` 字段，使 hooks 无需控制终端即可发出桌面通知、设置窗口标题和响铃",
+          "hash": "d5bcdf231c1b862fed36f73600613af5fa3225c174a7ea7b65592afeb7742165",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-added-2",
+          "en": "Added `CLAUDE_CODE_PLUGIN_PREFER_HTTPS` to clone GitHub plugin sources over HTTPS instead of SSH, for environments without a GitHub SSH key",
+          "zh": "新增 `CLAUDE_CODE_PLUGIN_PREFER_HTTPS`，用于通过 HTTPS 而非 SSH 克隆 GitHub plugin 源，适用于没有 GitHub SSH 密钥的环境",
+          "hash": "67deb431512f8753f4aace8202d2007357507904c0446e833cbc461d648bac09",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-added-3",
+          "en": "Added `ANTHROPIC_WORKSPACE_ID` environment variable for workload identity federation — scopes the minted token to a specific workspace when the federation rule covers more than one",
+          "zh": "新增 `ANTHROPIC_WORKSPACE_ID` 环境变量，用于工作负载身份联合——当联合规则覆盖多个工作区时，将签发的 token 限定到特定工作区",
+          "hash": "174e6dc4ab94b9467155fb002954789835f6da1338c00443e2110713e45e01de",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-added-4",
+          "en": "Added `claude agents --cwd <path>` to scope the session list to a directory",
+          "zh": "新增 `claude agents --cwd <path>`，用于将 session 列表限定到某个目录",
+          "hash": "9623017695be02f9a04b8f0eedb51c3ce4cabf7efb376879fb45d22ff66834b5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-added-5",
+          "en": "Rewind menu: added \"Summarize up to here\" to compress earlier context while keeping recent turns intact",
+          "zh": "回退菜单：新增“Summarize up to here”，用于压缩较早的上下文，同时保持最近的轮次不变",
+          "hash": "a50b93208bbb2b89a8edf1eeef651fc86c1c63d109e6c177253c52191335b995",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.141-changed-6",
+          "en": "`/feedback` can now include recent sessions (last 24 hours or 7 days) for issues spanning more than the current session",
+          "zh": "`/feedback` 现在可以包含最近的 sessions（最近 24 小时或 7 天），用于处理超出当前 session 范围的问题",
+          "hash": "b940b5f7db13aa25d314069e06c6ea75d98b2cd995495cd9ec2dada0e0f5727a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-changed-7",
+          "en": "Auto mode permission dialog now explains when a `permissions.ask` rule caused the prompt",
+          "zh": "自动模式权限对话框现在会说明何时是 `permissions.ask` 规则触发了该提示",
+          "hash": "45705d1ace8c6d345d5c1e0d3f81402015d18bf4c1df76d3c9daf7984df8f57d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-changed-8",
+          "en": "Restored the \"view diff in your IDE\" option on file-edit permission prompts when an IDE is connected",
+          "zh": "当连接了 IDE 时，文件编辑权限提示上恢复了“在 IDE 中查看 diff”选项",
+          "hash": "6fa8baa85bb0964e11269e7a246e59fefdb70b88813efe7811f3539ae313b28b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-changed-9",
+          "en": "Background agents launched via `/bg` or `←←` now preserve the current permission mode instead of reverting to default",
+          "zh": "通过 `/bg` 或 `←←` 启动的后台 agents 现在会保留当前权限模式，而不是回退到默认模式",
+          "hash": "5426491a6ca244ea2f1cb11af54721369cfb57306df04dcc40b612aa4ac69700",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-changed-10",
+          "en": "`claude agents`: agents that finish work but leave a background shell running now move to Completed instead of staying under Working",
+          "zh": "`claude agents`：已完成工作但仍有后台 shell 在运行的 agents 现在会移到“已完成”，而不是停留在“进行中”",
+          "hash": "dc9e1a52602b65275457a4741f5f03d3e54a134dadf2264002ab691aba2e4db1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-changed-11",
+          "en": "Bedrock: `awsCredentialExport` now always runs when configured instead of being skipped when ambient AWS credentials resolve, fixing auth for cross-account access",
+          "zh": "Bedrock：`awsCredentialExport` 现在在配置后始终运行，而不是在环境 AWS 凭证可解析时被跳过，从而修复跨账户访问的认证",
+          "hash": "e7302191385191e96983d277eb5f48bb9a3b1116d8ba2c455efb218ece088354",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-changed-12",
+          "en": "\\[VSCode] Voice mode: the WSL error now suggests installing `sox libsox-fmt-pulse` for WSLg users",
+          "zh": "\\[VSCode] 语音模式：WSL 错误现在会建议 WSLg 用户安装 `sox libsox-fmt-pulse`",
+          "hash": "5ecdb64c02a5d36187391919576aebd57ef428925d7b07421f915c44bf604f75",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-changed-13",
+          "en": "`claude agents`: launching a session no longer fails when the pre-warmed background worker is unhealthy — now falls back to a fresh launch",
+          "zh": "`claude agents`：当预热的后台 worker 不健康时，启动 session 不再失败——现在会回退到全新启动",
+          "hash": "091b34e1693864cb2e7b71ec34f7c61ce58462115e966b3f6a33bcd480ad3b16",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-changed-14",
+          "en": "`claude agents` no longer shows empty placeholder sessions left over from backgrounding a fresh REPL, and shows onboarding text when entered via ← with no other agents",
+          "zh": "`claude agents` 不再显示因将全新 REPL 转入后台而遗留的空占位 sessions，并且在通过 ← 进入且没有其他 agents 时显示引导文本",
+          "hash": "9ddab733502f92a850378fee2ca6806873c5b328d2acfb83e98db89fd9b04402",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-changed-15",
+          "en": "Empty idle background sessions left over from `←` are now automatically retired by the daemon after 5 minutes",
+          "zh": "由 `←` 遗留的空闲后台 sessions 现在会在 5 分钟后由守护进程自动回收",
+          "hash": "3653f0423030ab429e331ff01682a14b9c13020c27174bc0840eb3e8ac270587",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.141-improvements-16",
+          "en": "Improved spinner feedback during long thinking periods — the spinner now warms to amber after 10 seconds to signal Claude is still working",
+          "zh": "改进长时间思考期间的 spinner 反馈——spinner 现在会在 10 秒后变为琥珀色，表示 Claude 仍在工作",
+          "hash": "ac7fa25ade84bd69d081afea764c0c14c1c9742c17c5384cd380890c483807fd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-improvements-17",
+          "en": "Improved plugin menu navigation: `→`/Tab switch tabs, `↑` moves to the tab strip, and tab headers and search box are clickable in fullscreen mode",
+          "zh": "改进 plugin 菜单导航：`→`/Tab 切换标签页，`↑` 移到标签栏，标签页标题和搜索框在全屏模式下可点击",
+          "hash": "b2c4fa9b00563f007ea828b5735eeb351753c289decafae91a5f5f075a0ef06a",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "44 bug fixes",
+      "heading_zh": "44 项修复",
+      "items": [
+        {
+          "id": "2.1.141-fixes-18",
+          "en": "Fixed background side-queries sending an unavailable Haiku model ID on Bedrock/Vertex/Foundry/gateway when no `ANTHROPIC_SMALL_FAST_MODEL` override is set — now falls back to the main-loop model",
+          "zh": "修复后台侧查询在 Bedrock/Vertex/Foundry/网关 上未设置 `ANTHROPIC_SMALL_FAST_MODEL` 覆盖时发送不可用的 Haiku 模型 ID 的问题——现在会回退到主循环模型",
+          "hash": "3b66e12fdc21e3c7a3ed3051b74c5cddc4a97c7d686b03f857392a8e8e26de2a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-19",
+          "en": "Fixed `claude daemon status` and `/doctor` on Windows throwing when the daemon pipe key file is locked or unreadable — now shows the underlying error instead of an opaque failure",
+          "zh": "修复 Windows 上 `claude daemon status` 和 `/doctor` 在守护进程管道密钥文件被锁定或不可读时抛错的问题——现在会显示底层错误，而不是不透明的失败",
+          "hash": "5b3dafc42948a178acc022c2becdb425395baaba77f4a26d0671ef15a8dd0827",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-20",
+          "en": "Fixed `claude agents` showing the agent-type list instead of the dashboard when launched through a wrapper that adds flags",
+          "zh": "修复 `claude agents` 在通过添加了参数的包装器启动时显示 agent 类型列表而不是仪表盘的问题",
+          "hash": "b440d5c581051e1825e7f7c75def68dac6a370c8ad58d41a38d85b2db776847d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-21",
+          "en": "Fixed `claude agents` opening a crashed session firing redundant dispatches when the working directory was deleted",
+          "zh": "修复 `claude agents` 打开已崩溃的 session 时，若工作目录已被删除会触发多余派发的问题",
+          "hash": "12fb6042bd6818218782582c9df1ee7522e964f2c58a8b3df05689eba8015b34",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-22",
+          "en": "Fixed background jobs on a custom `ANTHROPIC_BASE_URL` gateway not getting auto-named — the namer now uses the main model when no Haiku model is configured",
+          "zh": "修复使用自定义 `ANTHROPIC_BASE_URL` 网关时后台任务无法自动命名的问题——未配置 Haiku 模型时，命名器现在改用主模型",
+          "hash": "54d469a7ec54b98d5dfcbd6ee0d9782f41a7a7362a08ecf06ee288d8c99e3f97",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-23",
+          "en": "Fixed `/model` in one session silently changing the autocompact threshold in other concurrent sessions",
+          "zh": "修复一个 session 中的 `/model` 会静默更改其他并发 session 的自动压缩阈值的问题",
+          "hash": "dfed5dc9395f386391273ad31b6931e3158dea993fbe3ddc2b626897056f1271",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-24",
+          "en": "Fixed switching permission mode while a tool-permission prompt is open not auto-dismissing the prompt when the new setting permits the tool",
+          "zh": "修复工具权限提示打开时切换权限模式，若新设置允许该工具，提示未自动关闭的问题",
+          "hash": "0da9ee97c97a4272884544f4fa9bce268d46b241248efc1f4733e898a19c7d75",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-25",
+          "en": "Fixed pressing Enter while a permission/dialog prompt is open also submitting text in the input box",
+          "zh": "修复权限提示或对话框打开时按 Enter 会同时提交输入框中文本的问题",
+          "hash": "f85c955d2f0ee510bfbff8b9d186a334c60302e457950f247c8831b4ef8a0e30",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-26",
+          "en": "Fixed hooks receiving a non-existent `transcript_path` after `EnterWorktree` switches the working directory",
+          "zh": "修复 `EnterWorktree` 切换工作目录后，hooks 收到不存在的 `transcript_path` 的问题",
+          "hash": "4741239332071234c05d41cac40aef7c1b4fa4dd1fdaba4869a1045bf7f37b35",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-27",
+          "en": "Fixed markdown tables with cell wrapping falling back to the vertical key-value layout instead of rendering as a bordered grid (regression in 2.1.136)",
+          "zh": "修复单元格换行的 markdown 表格回退为纵向键值布局、而非渲染为带边框网格的问题（2.1.136 中的回归）",
+          "hash": "b52133ba48af1c77d961c219f16fb0bdae52464ee4c0dfd2b9e4b0da98cc17ad",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-28",
+          "en": "Fixed cancelled prompts being removed from Up-arrow history when auto-restored into the input box, avoiding duplicate entries",
+          "zh": "修复被取消的 prompts 自动恢复到输入框时从上箭头历史中移除的问题，避免重复条目",
+          "hash": "0c418c0a5169e73dab490f2013ecde6e40eadbd76cae1ff5fe37beb9aedddb6f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-29",
+          "en": "Fixed prompts cancelled with Ctrl+C/Esc before any response being dropped from Up-arrow history",
+          "zh": "修复在任何响应之前用 Ctrl+C/Esc 取消的 prompts 从上箭头历史中丢失的问题",
+          "hash": "def261c3e9ae4bd20ac4e94fba314ac54d6239697d3874552b569d6d35db5cd8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-30",
+          "en": "Fixed Ctrl+C not interrupting a running turn while in vim INSERT/VISUAL mode",
+          "zh": "修复在 vim INSERT/VISUAL 模式下 Ctrl+C 无法中断正在运行的轮次的问题",
+          "hash": "cc5cfa89987116b815adeab85deea1b42cc059e16187189aa4c39d9ffcd1a96e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-31",
+          "en": "Fixed alternative `chat:submit` keybindings (e.g. `meta+enter`, `ctrl+enter`) not working when `enter` is rebound to `chat:newline`",
+          "zh": "修复当 `enter` 被重新绑定为 `chat:newline` 时，备用的 `chat:submit` 键绑定（如 `meta+enter`、`ctrl+enter`）不生效的问题",
+          "hash": "ac7751d7d3c143b4dc80f2426c673157eb3188857845a10adde8baaba20c8889",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-32",
+          "en": "Fixed prompt suggestions being silently disabled when an output style was configured",
+          "zh": "修复配置了输出样式时 prompt 建议被静默禁用的问题",
+          "hash": "294cadd5e11af207c712d7ef13017772fce4f7d883fd52c384b3159c9b2bf7e2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-33",
+          "en": "Fixed `spinnerVerbs` setting not being honored in turn-completion messages",
+          "zh": "修复轮次完成消息中未遵循 `spinnerVerbs` 设置的问题",
+          "hash": "3edc2f305efcb8c947b5d74bc92d3c1f8f8ec0f08e5ac12a0c27c7d2b39689b1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-34",
+          "en": "Fixed AskUserQuestion popup hiding the last line of preceding chat content",
+          "zh": "修复 AskUserQuestion 弹窗遮挡前面聊天内容最后一行的问题",
+          "hash": "94525b106ca409f3ceb429de0f1901026f4d6e609febad4316ff473dbf75428f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-35",
+          "en": "Fixed Web Search status showing \"Did 0 searches\" when searches returned errors",
+          "zh": "修复搜索返回错误时 Web Search 状态显示“Did 0 searches”的问题",
+          "hash": "9dd8355cb0eda9e5b3c6881452ebcfd0ba8e9403f8d9010bede5855ffc90884f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-36",
+          "en": "Fixed multi-line statusline output dropping or corrupting rows when any line exceeds terminal width",
+          "zh": "修复多行状态栏输出在任一行超出终端宽度时丢弃或损坏行的问题",
+          "hash": "4079d1f21992b41d577a5a32d0600217aa13efe99ff9bbcc297fc78b89a6e189",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-37",
+          "en": "Fixed light-ansi theme using invisible white for diff context lines on light backgrounds — now uses black",
+          "zh": "修复 light-ansi 主题在浅色背景上对 diff 上下文行使用不可见的白色的问题——现改用黑色",
+          "hash": "671ae57142d883d50863d9cbf4580c437b03c00753d3193f3c08d6a268a59730",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-38",
+          "en": "Fixed error overlay dumping minified bundle source that hid the original error message",
+          "zh": "修复错误浮层输出压缩后的 bundle 源码、掩盖原始错误消息的问题",
+          "hash": "6225a27cbcba8c151282b0ca6ae5be45f8e89cacd8955aaea2f8408b25d3b0db",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-39",
+          "en": "Fixed pressing Enter after typing a feedback survey rating digit submitting it as a chat message instead of the rating",
+          "zh": "修复在反馈调查中输入评分数字后按 Enter 会将其作为聊天消息提交、而非提交评分的问题",
+          "hash": "0bcb1457460ca586b1c54733649b4a51d72d38e2a4c8d070e0d54f2203048acc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-40",
+          "en": "Fixed pressing `x` on a selected subagent in the agent panel typing into the prompt instead of stopping the agent",
+          "zh": "修复在 agent 面板中对选中的 subagent 按 `x` 会输入到 prompt 中、而非停止该 agent 的问题",
+          "hash": "a6b55be8d7958a0c9d17a23039749af89f0a0ab172407d0716fdd518078a5aba",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-41",
+          "en": "Fixed session title being derived from plugin monitor notifications before the user's first prompt",
+          "zh": "修复了在用户首次 prompt 之前，session 标题取自 plugin 监控通知的问题",
+          "hash": "0d136fdf9fec7a9956fe427cfeb6ad7cb7f40c54dc85bef3aaca2971c1922cb6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-42",
+          "en": "Fixed \"Allowed by PermissionRequest hook\" repeating once per tool call under a collapsed read/search group",
+          "zh": "修复了在折叠的读取/搜索分组下，\"Allowed by PermissionRequest hook\" 每次工具调用都重复出现的问题",
+          "hash": "52dce43c0c5718d681e7da7189b9bd6e14dfb1f72d76093a0a11104792549444",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-43",
+          "en": "Fixed `/tui` silently dropping running background shells and subagents — now refuses and asks to wait for them to finish",
+          "zh": "修复了 `/tui` 静默丢弃正在运行的后台 shell 和 subagent 的问题——现在会拒绝并提示等待它们完成",
+          "hash": "6976694aea37aaba86036fcc89e9395e180929b134daefecdc675bc0753f1e49",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-44",
+          "en": "Fixed welcome banner showing \"API Usage Billing\" on Bedrock, Vertex, Foundry, and other third-party providers — now shows the provider name",
+          "zh": "修复了欢迎横幅在 Bedrock、Vertex、Foundry 及其他第三方提供商上显示 \"API Usage Billing\" 的问题——现在显示提供商名称",
+          "hash": "92f96b1aafc6f283d9363c8ffbc12acbd499f47be69df58cb4694ceb45ee6203",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-45",
+          "en": "Fixed `/mcp` server list not keeping the focused server visible in short terminals in fullscreen mode",
+          "zh": "修复了全屏模式下 `/mcp` 服务器列表在较矮的终端中无法保持聚焦服务器可见的问题",
+          "hash": "a6d22c9145cace3645ea047f495d7cb5b9a30a783cc36da35e4768b1d32f9a47",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-46",
+          "en": "Fixed redaction in `/feedback` bundles producing invalid JSON for quoted values like session IDs",
+          "zh": "修复了 `/feedback` 打包中的脱敏处理对 session ID 等带引号的值生成无效 JSON 的问题",
+          "hash": "76c740ef32739fe614e8ce5b2674a6fdce968f0cf17a1903e51ff2b64865727f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-47",
+          "en": "Fixed desktop and third-party provider sessions incorrectly inheriting `apiKeyHelper`/`ANTHROPIC_AUTH_TOKEN` from host managed-settings",
+          "zh": "修复了桌面应用和第三方提供商的 session 错误地从宿主机 managed-settings 继承 `apiKeyHelper`/`ANTHROPIC_AUTH_TOKEN` 的问题",
+          "hash": "d529bdba59c43a3c9082e98a44711ffcd4315e15d66a473d87ba9c3c562c3724",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-48",
+          "en": "Fixed early analytics events being silently dropped when fired before logger initialization",
+          "zh": "修复了在日志初始化之前触发的早期分析事件被静默丢弃的问题",
+          "hash": "09195d5596c80976f0c44558f66cc0862838e30e15e7e39c14203d5ce5a2d293",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-49",
+          "en": "Fixed `claude plugin install` failing for plugins whose marketplace `ref` no longer exists upstream when a `sha` is also pinned",
+          "zh": "修复了当 plugin 的 marketplace `ref` 在上游已不存在但同时也固定了 `sha` 时，`claude plugin install` 失败的问题",
+          "hash": "62d5d95ea4665e325e511d50df6d2cfbfaec81a1b0ab2167f08088ea729b4dac",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-50",
+          "en": "Fixed plugin details pane showing 0 MCP servers for plugins that declare them via `.mcp.json`",
+          "zh": "修复了 plugin 详情面板对通过 `.mcp.json` 声明 MCP 服务器的 plugin 显示 0 个 MCP 服务器的问题",
+          "hash": "61c93c7dadb2c62b5ddbc2d3fbefd1c3b83d0f805eacc7d87cf66ddbe45954a8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-51",
+          "en": "Fixed plugin MCP servers with unset config variables showing a generic connection failure instead of a \"config issue\" message with a fix-it hint; malformed `.mcp.json` entries no longer drop other MCP servers",
+          "zh": "修复了配置变量未设置的 plugin MCP 服务器显示通用连接失败、而非带有修复提示的 \"config issue\" 消息的问题；格式错误的 `.mcp.json` 条目不再导致其他 MCP 服务器被丢弃",
+          "hash": "294020cf1863ac2a1af2b5ea172dcc40f9de47a323db4ab2490d287739e23a80",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-52",
+          "en": "Fixed MCP server configs using POSIX shell parameter expansions (e.g. `${var%pattern}`) being incorrectly flagged as missing environment variables",
+          "zh": "修复了使用 POSIX shell 参数展开（如 `${var%pattern}`）的 MCP 服务器配置被错误标记为缺少环境变量的问题",
+          "hash": "25f1bba6a81923c3b71f6415a95b4f6eb7daec99862aaf22ec92bbeb16c6a61a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-53",
+          "en": "Fixed MCP HTTP/SSE servers returning 403 on connect showing as \"failed\" instead of \"needs auth\"",
+          "zh": "修复了连接时返回 403 的 MCP HTTP/SSE 服务器显示为 \"failed\" 而非 \"needs auth\" 的问题",
+          "hash": "6fc7d4855c2bdf95e640c61cd9d634f1eb153ebb0aa42a031dceffd535059588",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-54",
+          "en": "Fixed remote MCP servers disconnecting unnecessarily when the optional server-events stream failed to reconnect — tool calls continue over POST",
+          "zh": "修复了可选的服务器事件流重连失败时远程 MCP 服务器不必要地断开连接的问题——工具调用继续通过 POST 进行",
+          "hash": "1de0ccd9fbfa0d659dd65e40ae6c82ad249ae543febc73df03c32fe302ee03bd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-55",
+          "en": "Fixed Remote Control MCP connectors all failing with 401 when the worker session token rotated mid-session",
+          "zh": "修复了 worker session token 在 session 中途轮换时 Remote Control MCP connector 全部以 401 失败的问题",
+          "hash": "0c58ce1c04be1a6e26a54a297da2f4945ceda1ab35b774661169797d5a25b76d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-56",
+          "en": "Fixed Remote Control automatically re-enrolling a trusted device when the server rejects a stale token, instead of looping through `/login`",
+          "zh": "修复了服务器拒绝过期 token 时 Remote Control 自动重新注册受信任设备、而非循环进入 `/login` 的问题",
+          "hash": "4fdad8235e619b14364d9611fe4bbe492b8fd881c838946a40e5e91fda196709",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-57",
+          "en": "Fixed a race where early OTel spans could be silently dropped in SDK/headless mode with beta tracing enabled",
+          "zh": "修复了启用 beta 追踪时，SDK/headless 模式下早期 OTel span 可能被静默丢弃的竞态问题",
+          "hash": "ee9246b6a9fb3876c28e1030f8ac3e68ffe9d425a317d7c80989cfb3d4d95aaf",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-58",
+          "en": "Fixed custom `voice:pushToTalk` keybindings and `\"space\": null` unbinds being silently ignored",
+          "zh": "修复了自定义 `voice:pushToTalk` 键位绑定和 `\"space\": null` 解绑被静默忽略的问题",
+          "hash": "79f5b94eac4b260b3d2b9d6da116559879cd20c94029a87dfe17f35b500c0729",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-59",
+          "en": "Fixed Windows Alt+V image paste reporting \"no image found\" when the clipboard contains a screenshot",
+          "zh": "修复了 Windows 上剪贴板包含截图时 Alt+V 图片粘贴报告 \"no image found\" 的问题",
+          "hash": "302b0c6f68bd59abe9eb9a3d8305711a088eb5d760cd24734f5d2517642f76bd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-60",
+          "en": "Fixed SDK \"Claude Code native binary not found\" on Linux when both glibc and musl platform packages are installed",
+          "zh": "修复了 Linux 上同时安装 glibc 和 musl 平台包时 SDK 报 \"Claude Code native binary not found\" 的问题",
+          "hash": "3b20da53ebcf49566e832b9ff745a144d80ec2b4be0d8eb0729cc8d1142f4bbe",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.141-fixes-61",
+          "en": "\\[VSCode] Fixed in-chat mic showing no feedback when the microphone produced only silence — now shows \"No audio detected\"",
+          "zh": "\\[VSCode] 修复聊天内麦克风在仅采集到静音时没有任何反馈的问题——现在会显示“No audio detected”",
+          "hash": "b3d646f546f8ac7c4e876fdbd9ca0490f195cd43a2676b9802a8aafcc0930b74",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 hook 终端序列、插件 HTTPS 克隆与工作区 ID，并修复大量 MCP、权限与界面问题。",
+    "highlights": [
+      {
+        "title": "Hook 可发桌面通知",
+        "category": "新功能",
+        "detail": "hook JSON 输出新增 terminalSequence 字段，hooks 无需控制终端即可发出桌面通知、设置窗口标题和响铃。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.141-added-1"
+        ]
+      },
+      {
+        "title": "插件改用 HTTPS 克隆",
+        "category": "新功能",
+        "detail": "新增 CLAUDE_CODE_PLUGIN_PREFER_HTTPS，让没有 GitHub SSH 密钥的环境也能克隆插件源。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_PLUGIN_PREFER_HTTPS",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.141-added-2"
+        ]
+      },
+      {
+        "title": "工作区 ID 与 agents 过滤",
+        "category": "新功能",
+        "detail": "新增 ANTHROPIC_WORKSPACE_ID 限定联合身份 token 的工作区，以及 claude agents --cwd 按目录过滤会话。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "ANTHROPIC_WORKSPACE_ID",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.141-added-3",
+          "2.1.141-added-4"
+        ]
+      },
+      {
+        "title": "上下文压缩与反馈增强",
+        "category": "改进",
+        "detail": "回退菜单新增“Summarize up to here”压缩早期上下文；/feedback 可附带最近 24 小时或 7 天的会话。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/feedback",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.141-added-5",
+          "2.1.141-changed-6"
+        ]
+      },
+      {
+        "title": "修复 MCP 与权限问题",
+        "category": "修复",
+        "detail": "修复 MCP 配置误报缺环境变量、403 显示为失败、token 轮换导致 401，以及权限提示未自动关闭等问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.141-fixes-52",
+          "2.1.141-fixes-53",
+          "2.1.141-fixes-55",
+          "2.1.141-fixes-24"
+        ]
+      },
+      {
+        "title": "修复后台模型与输入问题",
+        "category": "修复",
+        "detail": "后台侧查询在网关未配置 Haiku 时回退主模型；修复权限对话框打开时 Enter 误提交输入框文本。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "ANTHROPIC_SMALL_FAST_MODEL",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.141-fixes-18",
+          "2.1.141-fixes-25"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

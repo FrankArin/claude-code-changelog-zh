@@ -1,0 +1,479 @@
+{
+  "schema_version": 1,
+  "version": "2.1.144",
+  "date": "2026-05-19",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "a8e1a6613402d6c2ed066abee93189c8455ec9983d516b42e1a632a08ba5bf37",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:43:28+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.144-added-1",
+          "en": "Added `/resume` support for background sessions — sessions started via `claude --bg` or agent view now appear alongside interactive ones, marked with `bg`",
+          "zh": "新增 `/resume` 对后台 session 的支持——通过 `claude --bg` 或 agent 视图启动的 session 现在会与交互式 session 一同显示，并标记为 `bg`",
+          "hash": "47b6f1e05c2a34cc2f6eca5016db3cc9e6b2b383fd6cac287ff8056cd637de7f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-added-2",
+          "en": "Added elapsed duration to background subagent completion notifications (e.g. \"Agent completed · 3h 2m 5s\")",
+          "zh": "后台 subagent 完成通知中新增已用时长（例如“Agent completed · 3h 2m 5s”）",
+          "hash": "56e1fd87ef76b95c74bf6b0fcdf3320977154b224d04678f2c99769a8a9303b2",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.144-changed-3",
+          "en": "The `/plugin` browse and discover panes now show when a plugin was last updated",
+          "zh": "`/plugin` 的浏览和发现面板现在会显示 plugin 最近一次更新的时间",
+          "hash": "1e53841049e94bb76cfbc9fdc6d88c2a2b4a0e95c100d0362a4d5e9b86001024",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-changed-4",
+          "en": "`/model` now changes the model for the current session only; press `d` in the model picker to set a default for new sessions",
+          "zh": "`/model` 现在仅更改当前 session 的模型；在模型选择器中按 `d` 可为新 session 设置默认模型",
+          "hash": "7272f22843af75d408d870cce2dfd5e70ff99d29364178142e1928bd8a2be250",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-changed-5",
+          "en": "Renamed \"extra usage\" to \"usage credits\" across CLI copy; `/extra-usage` is now `/usage-credits` (old name still works)",
+          "zh": "CLI 文案中的“extra usage”已重命名为“usage credits”；`/extra-usage` 现为 `/usage-credits`（旧名称仍可用）",
+          "hash": "374d894df1af4c54baa84ca0884bd671190c062eba978676c7ae29125d5b201a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-changed-6",
+          "en": "Reduced terminal rendering glitches in VS Code by reducing spinner animation color count",
+          "zh": "通过减少 spinner 动画的颜色数量，减少了 VS Code 中的终端渲染故障",
+          "hash": "b1b9bddacd250d3364cab18e6948046446ab7657df525fe120f59eb0454138b6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-changed-7",
+          "en": "Fewer spurious tool errors during search: `head`/`tail` file views now satisfy the read-before-edit check, and a \"no matches\" result (exit code 1) from `egrep`, `fgrep`, `git grep`, or `git diff` is no longer reported as a command failure",
+          "zh": "减少了搜索过程中误报的工具错误：`head`/`tail` 文件视图现在可满足编辑前先读取的检查，且 `egrep`、`fgrep`、`git grep` 或 `git diff` 返回“无匹配”结果（退出码 1）时不再被报告为命令失败",
+          "hash": "974be9e816107f3395188d6c648a4151d8ed1460d66d5c21d52b72c1e9ddc3f7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-changed-8",
+          "en": "Resumed sessions now keep the model they were using instead of picking up another session's `/model` choice",
+          "zh": "恢复的 session 现在会保留其原本使用的模型，而不再沿用其他 session 的 `/model` 选择",
+          "hash": "99e4ce158d03555958ff4be7889b46a015287fc69f1d6f96f525606f0abd9c4e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-changed-9",
+          "en": "`/bg` and `←`-detach now preserve directories added via `/add-dir`",
+          "zh": "`/bg` 和 `←` 分离现在会保留通过 `/add-dir` 添加的目录",
+          "hash": "471984e3796ccb30e2fd4679d6e9d633654f6682c64cd59b85457254eec0e3cd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-changed-10",
+          "en": "`claude agents` / `--bg` rejection messages now name the specific gate (non-TTY, env var, or setting) instead of a generic message",
+          "zh": "`claude agents` / `--bg` 的拒绝消息现在会指明具体的限制条件（非 TTY、环境变量或设置），而不再使用通用消息",
+          "hash": "0a6c00501ede6399857c573ad6f219cf099c2d77b044f36c9b35b0c2ec08f6c8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-changed-11",
+          "en": "`claude --bg --name <label>` now echoes the name in the post-spawn confirmation",
+          "zh": "`claude --bg --name <label>` 现在会在启动后的确认信息中回显该名称",
+          "hash": "e23f00915f63cc3ab818971de78b23b4af54e19423d77640bf1c1ffffe4db789",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-changed-12",
+          "en": "`claude agents`: renaming a background session with Ctrl+R now updates the attached session's banner immediately",
+          "zh": "`claude agents`：使用 Ctrl+R 重命名后台 session 后，已附加 session 的横幅现在会立即更新",
+          "hash": "6cb9a55833e124b5667bab2f9c2f827f69134aa8aad7fc376286a5a23b6ecd05",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-changed-13",
+          "en": "Background session worktree isolation guard now applies for non-git VCS users with `WorktreeCreate` hooks configured",
+          "zh": "后台 session 的 worktree 隔离保护现在对配置了 `WorktreeCreate` hooks 的非 git VCS 用户同样生效",
+          "hash": "949683db0c3c5f26fd5b6e022f3c7578a8a69b67ec096c03c296924da540e6e8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-changed-14",
+          "en": "Plugin marketplace add/update now respects `CLAUDE_CODE_PLUGIN_PREFER_HTTPS`",
+          "zh": "Plugin marketplace 的添加/更新现在会遵循 `CLAUDE_CODE_PLUGIN_PREFER_HTTPS`",
+          "hash": "3381a79ee0fd6944ca3a854ed93f648eab6549b43bd7827e7740283b28188377",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-changed-15",
+          "en": "`/plugin` now returns to the Installed list after enabling, disabling, or uninstalling a plugin",
+          "zh": "`/plugin` 现在会在启用、禁用或卸载 plugin 后返回已安装列表",
+          "hash": "32fb17f0e488a440a69280a02aed4825000311fd28fb2dff23d07228c2cd3b31",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-changed-16",
+          "en": "`/doctor` now shows an exec-form example when a command hook is missing the `command` field",
+          "zh": "当命令 hook 缺少 `command` 字段时，`/doctor` 现在会显示 exec 形式的示例",
+          "hash": "3afbaa530bb0aa4c297efe0da768d8029a0e33dbf523cd81492a0b38682dc5dc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-changed-17",
+          "en": "Skill-listing truncation is no longer shown as a startup notification — run `/doctor` for the full breakdown",
+          "zh": "skill 列表截断不再作为启动通知显示——运行 `/doctor` 可查看完整明细",
+          "hash": "cd1e7b47d0a11d19b0ec879c7de602017521cb45cc0249bbf8793872d895f1ec",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-changed-18",
+          "en": "The post-survey follow-up hint now appears after every non-dismiss survey response with context-aware copy, making it easier to share more detail via /feedback.",
+          "zh": "问卷后的后续提示现在会在每次非忽略的问卷回复后出现，并带有上下文相关的文案，便于通过 /feedback 分享更多细节。",
+          "hash": "2676447a047742bdc23fa05c02b501b91e87e5304391583dc4c9633391a3ad7d",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.144-improvements-19",
+          "en": "Improved recovery from rare pre-response stream stalls — now retries streaming once instead of falling back to a slower non-streaming request",
+          "zh": "改进了对罕见的响应前流式传输停滞的恢复——现在会重试一次流式传输，而不再回退到较慢的非流式请求",
+          "hash": "fc72cd6bc9700fb5ff6c39ce23dacb670e9c20e1c8acc50e6fa8ad19fc0cdda3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-improvements-20",
+          "en": "Improved SDK/headless MCP startup: pre-wait now overlaps startup instead of blocking before the first turn (up to 2s faster with slow MCP servers)",
+          "zh": "改进了 SDK/headless 的 MCP 启动：预等待现在与启动过程重叠，而不再在首轮之前阻塞（MCP 服务器较慢时最多快 2 秒）",
+          "hash": "6daa0e00648d385392158a6c3eab2eca3892fa338c08c2720c57e3dd1b920c9b",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "30 bug fixes",
+      "heading_zh": "30 项修复",
+      "items": [
+        {
+          "id": "2.1.144-fixes-21",
+          "en": "Fixed startup hanging up to 75s when `api.anthropic.com` is unreachable (captive portal, firewall, VPN issues) — side-channel API calls now time out after 15s",
+          "zh": "修复了 `api.anthropic.com` 无法访问（强制门户、防火墙、VPN 问题）时启动最多挂起 75 秒的问题——旁路 API 调用现在会在 15 秒后超时",
+          "hash": "bcede296dccec1a1c9eac87950fdaa1f844d8c7b48a1680c9001a9049ced4058",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-fixes-22",
+          "en": "Fixed garbled terminal output after a missed window-resize event (e.g. dragging a VS Code split-pane divider) — now self-heals on the next frame instead of requiring Ctrl+L",
+          "zh": "修复了错过窗口大小调整事件（例如拖动 VS Code 分屏分隔条）后终端输出乱码的问题——现在会在下一帧自动恢复，无需按 Ctrl+L",
+          "hash": "d1031ee8e524e971716a072ebc07ac1bcfc8289d4b38e3879cc6061edbfe7772",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-fixes-23",
+          "en": "Fixed progressive terminal display corruption (stale/garbled glyphs) that could appear in very long sessions and only cleared on terminal resize or restart",
+          "zh": "修复了超长 session 中可能出现的终端显示逐渐损坏（字形陈旧/乱码）问题，此前只有调整终端大小或重启才能清除",
+          "hash": "3cdd1b5125af86c33cd64d2260eea786d0f13e0253e67de7bc1fea939ee48aac",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-fixes-24",
+          "en": "Fixed macOS background sessions crashing with \"exit 1 before init\" when the project lives under a Full Disk Access-protected folder (regression in 2.1.143)",
+          "zh": "修复了项目位于受完全磁盘访问权限保护的文件夹下时，macOS 后台 session 以“exit 1 before init”崩溃的问题（2.1.143 中的回归）",
+          "hash": "df1fb9221ce6428975d404d80fe7c9d5b9f6cf2dbca26b638da31984d2fdfd78",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-fixes-25",
+          "en": "Fixed an unrecoverable conversation when reading a file whose image extension doesn't match its contents (e.g. HTML saved as .png) — now falls back to text",
+          "zh": "修复了读取图像扩展名与内容不符的文件（例如保存为 .png 的 HTML）时对话无法恢复的问题——现在会回退为按文本处理",
+          "hash": "18032392471b49024e96f245da7125bb9096a831de66e282d1bd0ec249599ec4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-fixes-26",
+          "en": "Fixed `/branch` failing with \"No conversation to branch\" after entering a worktree or in some background sessions",
+          "zh": "修复了进入 worktree 后或在某些后台 session 中，`/branch` 报“No conversation to branch”失败的问题",
+          "hash": "63bb4acb1ff09e1be6e8434988594d569cfea95601dd392ef587623badd17e7c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-fixes-27",
+          "en": "Fixed pressing Escape in the AskUserQuestion notes field aborting the turn instead of returning to answer selection",
+          "zh": "修复了在 AskUserQuestion 备注字段中按 Escape 会中止本轮对话而非返回答案选择的问题",
+          "hash": "c795e61ec603e5c5f6693ceab3f21014c65947effefb3a15740551adc454ff9b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-fixes-28",
+          "en": "Fixed model selection not applying when changed via the IDE model picker or `applyFlagSettings` after startup",
+          "zh": "修复了启动后通过 IDE 模型选择器或 `applyFlagSettings` 更改模型选择时不生效的问题",
+          "hash": "a9e85c03199fe7064fc71d3f813d662e7b357f15dd4f6f3a3ed01b2cc9df8405",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-fixes-29",
+          "en": "Fixed Bedrock and Vertex users unable to select \"Opus (1M context)\" from the `/model` picker (regression in v2.1.129)",
+          "zh": "修复了 Bedrock 和 Vertex 用户无法从 `/model` 选择器中选择“Opus (1M context)”的问题（v2.1.129 中的回归）",
+          "hash": "6874128159ce7af024a02346d399dd4603d207e1991583649f5f4b0040ed6df5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-fixes-30",
+          "en": "Fixed remote-session login failing with \"Can't access this organization\" for users with `forceLoginMethod` and `forceLoginOrgUUID` set",
+          "zh": "修复了设置了 `forceLoginMethod` 和 `forceLoginOrgUUID` 的用户在远程 session 登录时报“Can't access this organization”失败的问题",
+          "hash": "183cc6158372668a2d3f1f78fb77afa660c8a0460c94a1e2415ce4f0f58f1970",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-fixes-31",
+          "en": "Fixed MCP servers with paginated `tools/list` responses only returning the first page, silently dropping tools",
+          "zh": "修复了 `tools/list` 响应分页的 MCP 服务器只返回第一页、静默丢弃工具的问题",
+          "hash": "8bd5447066d610fa0096fcd3f27a6fe7f151352d618565fe1a649fef1de84b18",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-fixes-32",
+          "en": "Fixed MCP images with unsupported MIME types (e.g. SVG) breaking the conversation — now saved to disk and referenced in the tool result",
+          "zh": "修复了 MIME 类型不受支持的 MCP 图像（例如 SVG）导致对话中断的问题——现在会保存到磁盘并在工具结果中引用",
+          "hash": "f1610a004ff85ff30691572df8afb248f343d1d60fb8134eb3b819a46bfec6c6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-fixes-33",
+          "en": "Fixed file descriptor exhaustion when a build runs inside a skill directory — non-`.md` files no longer trigger skill reloads",
+          "zh": "修复了在 skill 目录内运行构建时文件描述符耗尽的问题——非 `.md` 文件不再触发 skill 重新加载",
+          "hash": "12b5422235d25a4e986d99300f599473b120e32e85b702401bd702bd417c7895",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-fixes-34",
+          "en": "Fixed session title being generated from plugin monitor output instead of the user's first prompt",
+          "zh": "修复了 session 标题根据 plugin 监控输出而非用户的首个 prompt 生成的问题",
+          "hash": "cdc89ecbaa43388b0a38367d537629c7f7271d1a9b45c9193c11290e8201e1d7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-fixes-35",
+          "en": "Fixed Skill tool failing with permission error in headless mode (regression in v2.1.141)",
+          "zh": "修复了 Skill 工具在无头模式下因权限错误而失败的问题（v2.1.141 中的回归）",
+          "hash": "f539b2d210e0d94038793354a3b689e9d1869a2515bf6a88b5a1ea88a50d2294",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-fixes-36",
+          "en": "Fixed plugins enabled in your own settings showing \"not cached\" errors after first load on a fresh machine; plugins enabled only by a project's `.claude/settings.json` now show an actionable `claude plugin install` hint",
+          "zh": "修复了在自身设置中启用的 plugins 在新机器上首次加载后显示“not cached”错误的问题；仅由项目的 `.claude/settings.json` 启用的 plugins 现在会显示可操作的 `claude plugin install` 提示",
+          "hash": "0de984ba918ac2dc6af54ec2a98cd2f86a8bb524643ce27cefa64b3d8ae4e6bc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-fixes-37",
+          "en": "Fixed `claude mcp list` silently reporting no servers when `.mcp.json` can't be parsed (e.g. using VS Code's `\"servers\"` key instead of `\"mcpServers\"`) — now shows configuration errors",
+          "zh": "修复了 `.mcp.json` 无法解析（例如使用 VS Code 的 `\"servers\"` 键而非 `\"mcpServers\"`）时 `claude mcp list` 静默报告无服务器的问题——现在会显示配置错误",
+          "hash": "845f538cf302d876c8a6f6886686f426f3ce408833234c91ed71cb55247286cc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-fixes-38",
+          "en": "Fixed background side-queries on custom `ANTHROPIC_BASE_URL` setups and Bedrock Mantle not using Haiku — now falls back correctly when a first-party API key is configured or no Haiku model is set",
+          "zh": "修复了自定义 `ANTHROPIC_BASE_URL` 配置和 Bedrock Mantle 上的后台旁路查询未使用 Haiku 的问题——现在在配置了第一方 API 密钥或未设置 Haiku 模型时会正确回退",
+          "hash": "27713eaf56f6b6160ec1fceb30c1d1b7b2aa3c96865e1ebf1689b02949d1c4a2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-fixes-39",
+          "en": "Fixed scrolling in attached background sessions on Windows — PgUp/PgDn, mouse wheel, and Ctrl+O transcript navigation now work",
+          "zh": "修复了 Windows 上附加的后台 session 中的滚动问题——PgUp/PgDn、鼠标滚轮和 Ctrl+O 对话记录导航现在均可使用",
+          "hash": "a043c1c662ec7e0b044c9d2be9994e2176ace402a0bec59da4b4fa69ed65db86",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-fixes-40",
+          "en": "Fixed a crash when closing the terminal while attached to a background session",
+          "zh": "修复了在附加到后台 session 时关闭终端导致的崩溃",
+          "hash": "c4f5bee68820b3bff31dbd7c68a1c52b7685a5660ac31f0e592d2e93b68fe7ae",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-fixes-41",
+          "en": "Fixed on Windows, pressing ← in `claude agents` leaving the list unresponsive to keyboard input",
+          "zh": "修复 Windows 上在 `claude agents` 中按 ← 后列表无法响应键盘输入的问题",
+          "hash": "1d40fd96e0cfdc916eff5476ef3b65ddc38f1312283a6e072a2ce3f2eaf52975",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-fixes-42",
+          "en": "Fixed ghost characters at the left edge when switching panes in Agent View on Windows Terminal with CJK content",
+          "zh": "修复在 Windows Terminal 中于 Agent View 切换窗格时，CJK 内容左侧边缘出现残影字符的问题",
+          "hash": "bbfc374772b6516a7029257ce4dcc6b37aa9835baf19a7fc806b11b907167c99",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-fixes-43",
+          "en": "Fixed Edit/Write refusing with \"background session hasn't isolated its changes yet\" right after detaching a session that was already editing in place",
+          "zh": "修复在刚分离一个已在原地编辑的 session 后，Edit/Write 立即以“background session hasn't isolated its changes yet”拒绝执行的问题",
+          "hash": "311e24e2e8361a442e1d6f1069709dea98cdb5366426f70587ee4d87f2ab0a1b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-fixes-44",
+          "en": "Fixed `claude respawn <id>` on a stopped background session showing \"stopped\" instead of running",
+          "zh": "修复对已停止的后台 session 执行 `claude respawn <id>` 时显示“stopped”而非运行中的问题",
+          "hash": "b4fc81a36f9018be0f3555ffad46ebd4f91bebfe85230c329f8431740a3f94d4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-fixes-45",
+          "en": "Fixed `/resume` picker not showing sessions forked from a background session",
+          "zh": "修复 `/resume` 选择器不显示从后台 session 分叉出的 session 的问题",
+          "hash": "fe697aafb56b0f30ede66155ca6296da8273d583a4802ff530563a5e19f38064",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-fixes-46",
+          "en": "Fixed opening a session from `claude agents` or running `claude logs <id>` hanging when the background service is unresponsive — now times out after 10s with a recovery hint",
+          "zh": "修复后台服务无响应时，从 `claude agents` 打开 session 或运行 `claude logs <id>` 会挂起的问题——现在会在 10 秒后超时并给出恢复提示",
+          "hash": "9278c32969e71f3a8250aef7bba0718b656dca2228ce16027685d4a565544920",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-fixes-47",
+          "en": "Fixed background Bash tasks spawned by subagents staying \"Running\" in SDK task panels after the process exits",
+          "zh": "修复 subagent 派生的后台 Bash 任务在进程退出后仍于 SDK 任务面板中显示为“Running”的问题",
+          "hash": "935d19253d4b1efeb0df0c43699f81d91984dc3ab0cef9b0f0ff53fba72b49a9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-fixes-48",
+          "en": "Fixed completed or stopped background sessions briefly failing to wake being permanently marked as a startup crash",
+          "zh": "修复已完成或已停止的后台 session 在短暂唤醒失败后被永久标记为启动崩溃的问题",
+          "hash": "404bb99455103e79ad94633faf000bcf361b4ccfa9122153691ef194b7bc0cae",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-fixes-49",
+          "en": "Fixed markdown links in `claude agents` attached sessions rendering as plain text instead of clickable hyperlinks",
+          "zh": "修复 `claude agents` 已附加 session 中的 markdown 链接被渲染为纯文本而非可点击超链接的问题",
+          "hash": "2834f7f67cf749d5220f7168b766a7549b732a59cdc77357b0bd8d7f810ac768",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.144-fixes-50",
+          "en": "Fixed custom `spinnerVerbs` applying to the post-turn duration message — past-tense built-ins like \"Worked for 5s\" are restored there",
+          "zh": "修复自定义 `spinnerVerbs` 会作用于回合结束后的耗时消息的问题——此处已恢复“Worked for 5s”这类过去时内置文案",
+          "hash": "a38e36e9a7a95373f55763b1eb94b9d778e11604848e74ca0c9e40c4ad62d4bc",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "增强后台 session 与 /resume、/model 体验，修复启动挂起、终端乱码及多项回归。",
+    "highlights": [
+      {
+        "title": "/resume 支持后台 session",
+        "category": "新功能",
+        "detail": "通过 claude --bg 或 agent 视图启动的 session 现在会与交互式 session 一同出现在 /resume 中，并标记为 bg，便于统一恢复。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/resume",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.144-added-1"
+        ]
+      },
+      {
+        "title": "/model 仅改当前 session",
+        "category": "改进",
+        "detail": "/model 现在只影响当前 session 的模型；如需为新 session 设默认模型，需在模型选择器中按 d 单独设置。",
+        "action": "如需更改新 session 的默认模型，请在模型选择器中按 d 设置",
+        "example": {
+          "lang": "bash",
+          "code": "/model",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.144-changed-4"
+        ]
+      },
+      {
+        "title": "extra usage 更名 usage credits",
+        "category": "改进",
+        "detail": "CLI 文案中的 extra usage 已重命名为 usage credits，命令 /extra-usage 改为 /usage-credits，旧名称仍可用。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/extra-usage",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.144-changed-5"
+        ]
+      },
+      {
+        "title": "修复启动最长挂起 75 秒",
+        "category": "修复",
+        "detail": "当 api.anthropic.com 因强制门户、防火墙或 VPN 不可达时，启动不再长时间挂起，旁路 API 调用会在 15 秒后超时。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.144-fixes-21"
+        ]
+      },
+      {
+        "title": "修复终端乱码与显示损坏",
+        "category": "修复",
+        "detail": "错过窗口大小调整事件后输出乱码可在下一帧自动恢复；超长 session 中逐渐出现的字形陈旧或乱码问题也已修复。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.144-fixes-22",
+          "2.1.144-fixes-23"
+        ]
+      },
+      {
+        "title": "修复多项回归问题",
+        "category": "修复",
+        "detail": "修复 macOS 后台 session 崩溃、Bedrock/Vertex 无法选 Opus 1M、无头模式 Skill 权限失败等回归，建议升级。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/model",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.144-fixes-24",
+          "2.1.144-fixes-29",
+          "2.1.144-fixes-35"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "version": "2.1.142",
+  "date": "2026-05-14",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "4d828f5058a0d811344f465c47651c6876f953e53e8e92a3dca7c464bf1a4d9e",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:43:53+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.142-added-1",
+          "en": "Added new `claude agents` flags: `--add-dir`, `--settings`, `--mcp-config`, `--plugin-dir`, `--permission-mode`, `--model`, `--effort`, and `--dangerously-skip-permissions` to configure dispatched background sessions",
+          "zh": "新增 `claude agents` 标志：`--add-dir`、`--settings`、`--mcp-config`、`--plugin-dir`、`--permission-mode`、`--model`、`--effort` 和 `--dangerously-skip-permissions`，用于配置派发的后台 session",
+          "hash": "a530a5cf3bf1c41f1832a81fde926bdc1e6d36f477dfdcfdd2bae557681696e6",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.142-changed-2",
+          "en": "Fast mode now uses Opus 4.7 by default (previously Opus 4.6). Set `CLAUDE_CODE_OPUS_4_6_FAST_MODE_OVERRIDE=1` to pin fast mode to Opus 4.6",
+          "zh": "快速模式现在默认使用 Opus 4.7（此前为 Opus 4.6）。设置 `CLAUDE_CODE_OPUS_4_6_FAST_MODE_OVERRIDE=1` 可将快速模式固定为 Opus 4.6",
+          "hash": "57052865e432eb079494f1ea5ee937286312e84ae3f28bc902462f9aa4f6c6e2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.142-changed-3",
+          "en": "Plugins with a root-level `SKILL.md` and no `skills/` subdirectory are now surfaced as a skill",
+          "zh": "根目录含 `SKILL.md` 且没有 `skills/` 子目录的 plugin 现在会作为 skill 呈现",
+          "hash": "5dcfcb5113fc30b024301941a2aa7e015c7099cbd8922a5fcdc2b1cbd6783d36",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.142-changed-4",
+          "en": "The `/plugin` details pane and `claude plugin details` now show LSP servers a plugin provides",
+          "zh": "`/plugin` 详情面板和 `claude plugin details` 现在会显示 plugin 提供的 LSP 服务器",
+          "hash": "7152e48a34cb3cba2ddaf6117310779dc1efbd48e641525be8127ce8f5dfa059",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.142-changed-5",
+          "en": "`/web-setup` warns before replacing an existing GitHub App connection",
+          "zh": "`/web-setup` 在替换现有 GitHub App 连接前会发出警告",
+          "hash": "2043bc9b250b03bc4b28ef45e504b07a18d6fcc06e2a415664e8192716a7f34e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.142-changed-6",
+          "en": "Removed stale `/model claude-sonnet-4-20250514` suggestion from Usage Policy refusal messages",
+          "zh": "从使用政策拒绝消息中移除了过时的 `/model claude-sonnet-4-20250514` 建议",
+          "hash": "8691946c5933b478998f168edd91bfadc94dcb922558fa48f825ce3a10dedcfa",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.142-improvements-7",
+          "en": "Improved reactive compaction: the first summarize attempt now seeds from the original request's overflow size, avoiding a wasted near-full-context retry",
+          "zh": "改进响应式上下文压缩：首次摘要尝试现在以原始请求的溢出大小作为初始值，避免一次接近上下文窗口上限的无用重试",
+          "hash": "aa16e3ad8d098497f2eb602e60cae6081169b0b7c46512b09325db63862baccf",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.142-improvements-8",
+          "en": "Improved hook configuration error: configuring a prompt- or agent-type hook for `SessionStart`/`Setup`/`SubagentStart` now shows a clear \"use a command-type hook instead\" error",
+          "zh": "改进 hook 配置错误：为 `SessionStart`/`Setup`/`SubagentStart` 配置 prompt 类型或 agent 类型的 hook 时，现在会显示明确的“请改用 command 类型的 hook”错误",
+          "hash": "3f00da913ddd70c46324c746733377cc3a239a7ba81f3ec0cdc1bd255c13e8fe",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "16 bug fixes",
+      "heading_zh": "16 项修复",
+      "items": [
+        {
+          "id": "2.1.142-fixes-9",
+          "en": "Fixed `MCP_TOOL_TIMEOUT` not raising the per-request fetch timeout for remote HTTP and SSE MCP servers, which capped tool calls at 60 seconds regardless of the configured value",
+          "zh": "修复 `MCP_TOOL_TIMEOUT` 未提高远程 HTTP 和 SSE MCP 服务器单次请求获取超时的问题；此前无论配置值如何，工具调用都被限制在 60 秒",
+          "hash": "44baf7c06caecf24ead4fef716faf009550ef5bd380d780d04f18234ceb1062f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.142-fixes-10",
+          "en": "Fixed background sessions not recognizing pre-existing git worktrees, blocking Edit while EnterWorktree refused to create a duplicate",
+          "zh": "修复后台 session 无法识别已存在的 git worktree，导致 Edit 被阻止、而 EnterWorktree 又拒绝创建重复 worktree 的问题",
+          "hash": "c3427b40b145ce6d96ddb0dfd14529e2e8506226d0a5d72a66b42001efd6c146",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.142-fixes-11",
+          "en": "Fixed background sessions disappearing and daemon reconnect failing after macOS sleep/wake — the daemon now detects clock jumps instead of treating them as elapsed idle time",
+          "zh": "修复 macOS 睡眠/唤醒后后台 session 消失、守护进程重连失败的问题——守护进程现在会检测时钟跳变，而不是将其视为已流逝的空闲时间",
+          "hash": "92f5fdc9b62c1bc086ae14f95d08a608e09024011dd1b654585b3b99320da9f4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.142-fixes-12",
+          "en": "Fixed daemon not exiting cleanly after the binary is upgraded (e.g. `brew upgrade`), causing dispatched agents to crash-loop on the deleted path",
+          "zh": "修复二进制升级后（例如 `brew upgrade`）守护进程未正常退出的问题，该问题会导致派发的 agent 在已删除的路径上反复崩溃重启",
+          "hash": "30e42f65336d7d79152d6aa03249200fb89bbe2a129656d6162425d0360bdb4a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.142-fixes-13",
+          "en": "Fixed background agents crash-looping when the Claude-in-Chrome extension is connected without a shared tab",
+          "zh": "修复 Claude-in-Chrome 扩展已连接但没有共享标签页时后台 agent 反复崩溃重启的问题",
+          "hash": "65282bd40aa739cdb0849c60166825709b7286bf9d058a63f6ee4b4f0b1a0a43",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.142-fixes-14",
+          "en": "Fixed clicking links in an attached `claude agents` session — the background worker's headless browser shim no longer applies while attached",
+          "zh": "修复在已附加的 `claude agents` session 中点击链接的问题——附加期间不再应用后台 worker 的无头浏览器 shim",
+          "hash": "60ddc3cf6e8c060f112a42c336ffd2c88727f3ca607d9bd6399e4c3dcc517f15",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.142-fixes-15",
+          "en": "Fixed `claude agents` \"v to open in editor\" using the daemon's default editor instead of your shell's `$EDITOR`/`$VISUAL`",
+          "zh": "修复 `claude agents` 的“v 在编辑器中打开”使用守护进程默认编辑器而非 shell 的 `$EDITOR`/`$VISUAL` 的问题",
+          "hash": "f5d3b9b8782e3a7e12cf30ea1a87fac2fa9b4bc61d795ebc05540493e75ec3c9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.142-fixes-16",
+          "en": "Fixed `claude agents` deadlocking on Windows with network-drive working directories; Ctrl+C now works during startup",
+          "zh": "修复 `claude agents` 在 Windows 上使用网络驱动器工作目录时死锁的问题；Ctrl+C 现在在启动期间可用",
+          "hash": "a57cb8f952fb5b8aa6700892b6c6cd7761b17a2d424a34560e299f90323506d7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.142-fixes-17",
+          "en": "Fixed background-color bleed when attaching to a `claude agents` session from Apple Terminal or other 256-color-only terminals",
+          "zh": "修复从 Apple Terminal 或其他仅支持 256 色的终端附加到 `claude agents` session 时背景色渗出（bleed）的问题",
+          "hash": "4ef5e10ff7e7dbe07115e6c51716f2a1deb4e4d436537de76eb4c4bbd0053f61",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.142-fixes-18",
+          "en": "Fixed `claude --bg --dangerously-skip-permissions` not persisting across retire/wake",
+          "zh": "修复 `claude --bg --dangerously-skip-permissions` 在 retire/wake 后无法保持的问题",
+          "hash": "b8f0d99c2149a20567823b1619526c475fbb5e68a5344460edcb58dc6a460fc4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.142-fixes-19",
+          "en": "Fixed session titles being derived from the URL when the first message is a link",
+          "zh": "修复首条消息为链接时 session 标题取自 URL 的问题",
+          "hash": "58dd7241d762e34d8ee860f9d52429d3e637b2cdc72d1f53425da9dd9854a94c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.142-fixes-20",
+          "en": "Fixed redundant `set_model` requests from remote clients injecting duplicate `/model` breadcrumbs into the transcript",
+          "zh": "修复远程客户端发出的冗余 `set_model` 请求向对话记录注入重复 `/model` 面包屑的问题",
+          "hash": "f644330c7ddb86d4fa6034cbdee33c0a06a7042fc69085434a4b34ea94032a0e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.142-fixes-21",
+          "en": "Fixed plugins using `skills: [\"./\"]` showing a false \"path escapes plugin directory\" error",
+          "zh": "修复使用 `skills: [\"./\"]` 的 plugin 误报“path escapes plugin directory”错误的问题",
+          "hash": "0d18e4f04f5f6d39741334c08204d32378eeb84647b4e6a1c2aa968f22a27189",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.142-fixes-22",
+          "en": "Fixed plugin cache cleanup deleting the active plugin version directory when no installation metadata is present",
+          "zh": "修复在缺少安装元数据时，plugin 缓存清理会删除当前活动 plugin 版本目录的问题",
+          "hash": "a60da7dd2a0b26243de467ee82eded48c0dcce7ea6e550d00eedacd9b878a464",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.142-fixes-23",
+          "en": "Fixed `/plugin` browse pane showing \"0 installs\" for newly published plugins",
+          "zh": "修复 `/plugin` 浏览面板对新发布的 plugin 显示“0 installs”的问题",
+          "hash": "89ffa42da6d6a0f73888e33c86e24d67a45e4bc389c304559033a9c17ae29283",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.142-fixes-24",
+          "en": "Fixed plugin advisories not naming every `plugin.json` key that shadows a default folder",
+          "zh": "修复 plugin 提示未列出所有会覆盖默认文件夹的 `plugin.json` 键的问题",
+          "hash": "f928337948ca8fb4905a7322e8ce7cbeb848097731ca2cd619a2840b568b80c6",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 claude agents 配置标志，快速模式默认升级至 Opus 4.7，并修复后台会话与 MCP 超时等多项问题。",
+    "highlights": [
+      {
+        "title": "agents 新增配置标志",
+        "category": "新功能",
+        "detail": "claude agents 支持 --add-dir、--settings、--mcp-config、--plugin-dir、--permission-mode、--model、--effort 和 --dangerously-skip-permissions，用于配置派发的后台 session。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude agents",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.142-added-1"
+        ]
+      },
+      {
+        "title": "快速模式默认改用 Opus 4.7",
+        "category": "改进",
+        "detail": "快速模式默认模型从 Opus 4.6 升级为 Opus 4.7；如需沿用旧模型，可设置环境变量固定为 Opus 4.6。",
+        "action": "如需继续使用 Opus 4.6，请设置 CLAUDE_CODE_OPUS_4_6_FAST_MODE_OVERRIDE=1",
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_OPUS_4_6_FAST_MODE_OVERRIDE=1",
+          "caption": "将快速模式固定为 Opus 4.6"
+        },
+        "item_ids": [
+          "2.1.142-changed-2"
+        ]
+      },
+      {
+        "title": "修复 MCP 工具超时",
+        "category": "修复",
+        "detail": "MCP_TOOL_TIMEOUT 现在能正确提高远程 HTTP 和 SSE MCP 服务器的单次请求超时，此前工具调用被固定限制在 60 秒。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.142-fixes-9"
+        ]
+      },
+      {
+        "title": "修复后台 session 稳定性",
+        "category": "修复",
+        "detail": "修复 macOS 睡眠唤醒后后台 session 消失、二进制升级后守护进程未退出导致反复崩溃，以及 git worktree 识别失败等问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.142-fixes-10",
+          "2.1.142-fixes-11",
+          "2.1.142-fixes-12"
+        ]
+      },
+      {
+        "title": "plugin 与 skill 展示改进",
+        "category": "改进",
+        "detail": "根目录含 SKILL.md 且无 skills/ 子目录的 plugin 会作为 skill 呈现；/plugin 详情面板和 claude plugin details 会显示 plugin 提供的 LSP 服务器。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/plugin",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.142-changed-3",
+          "2.1.142-changed-4"
+        ]
+      },
+      {
+        "title": "修复 plugin 缓存与路径误报",
+        "category": "修复",
+        "detail": "修复 skills: [\"./\"] 误报路径逃逸、缺少安装元数据时缓存清理误删活动版本，以及浏览面板显示 0 installs 等问题。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/plugin",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.142-fixes-21",
+          "2.1.142-fixes-22",
+          "2.1.142-fixes-23"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

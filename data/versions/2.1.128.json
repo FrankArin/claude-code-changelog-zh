@@ -1,0 +1,373 @@
+{
+  "schema_version": 1,
+  "version": "2.1.128",
+  "date": "2026-05-04",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "bbb60c872a8814b9a6b810faae6aa4404f7ddc147e35047ac0fde56a9e421cb2",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:45:55+00:00"
+  },
+  "groups": [
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.128-changed-1",
+          "en": "Bare `/color` (no args) now picks a random session color",
+          "zh": "不带参数的 `/color` 现在会随机选择一个 session 颜色",
+          "hash": "dce4fcfb984a5425fb3bd4f323924744b201487a802d5e56ba51dc4c9427dd72",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.128-changed-2",
+          "en": "`/mcp` now shows the tool count for connected servers and flags servers that connected with 0 tools",
+          "zh": "`/mcp` 现在会显示已连接服务器的工具数量，并标记连接成功但工具数为 0 的服务器",
+          "hash": "1c7c6095193ab3573b22243a93b3f99fc0d17d54cf9abecdcd2034ea5fc26913",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.128-changed-3",
+          "en": "`--plugin-dir` now accepts `.zip` plugin archives in addition to directories",
+          "zh": "`--plugin-dir` 现在除目录外还接受 `.zip` plugin 归档",
+          "hash": "28a2cb74a24e38721f86d98b3351b6eb2ee460fd31f350ca8740aa678e9de21d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.128-changed-4",
+          "en": "`--channels` now works with console (API key) authentication — console orgs with managed settings must set `channelsEnabled: true` to enable",
+          "zh": "`--channels` 现在支持控制台（API key）认证——使用托管设置的控制台组织必须设置 `channelsEnabled: true` 才能启用",
+          "hash": "69666faacd22edf72b51154c3701b7c1dabd8df787dc152b7308823e14696e09",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.128-changed-5",
+          "en": "Updated `/model` picker: collapsed duplicate Opus 4.7 entries, and current Opus now shows as \"Opus\" instead of \"Opus 4.7\"",
+          "zh": "更新 `/model` 选择器：合并了重复的 Opus 4.7 条目，当前 Opus 现在显示为 \"Opus\" 而非 \"Opus 4.7\"",
+          "hash": "73f6be4df7eb0e6f701cce8aa0baa2cd51e23fb7c0c3a5db30b82e4b22f78e32",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.128-changed-6",
+          "en": "Subprocesses (Bash, hooks, MCP, LSP) no longer inherit `OTEL_*` environment variables, so OTEL-instrumented apps run via the Bash tool no longer pick up the CLI's own OTLP endpoint",
+          "zh": "子进程（Bash、hooks、MCP、LSP）不再继承 `OTEL_*` 环境变量，因此通过 Bash 工具运行的 OTEL 埋点应用不再读取 CLI 自身的 OTLP 端点",
+          "hash": "107a662b0ad248186769dae655c5f2c2a439dd7005723c8272dd60c85870f9f4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.128-changed-7",
+          "en": "MCP: `workspace` is now a reserved server name — existing servers with that name will be skipped with a warning",
+          "zh": "MCP：`workspace` 现在是保留的服务器名称——使用该名称的现有服务器将被跳过并给出警告",
+          "hash": "aa2ffa1df9ee4d084f5c1da9c44731219f09500877d9d53467001d3ded16d7fe",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.128-changed-8",
+          "en": "Reconnecting MCP servers no longer flood the conversation with full tool-name lists on every reconnect — re-announced tools are summarized by server prefix",
+          "zh": "重连 MCP 服务器时，不再在每次重连时用完整的工具名称列表刷屏对话——重新通告的工具按服务器前缀汇总",
+          "hash": "3f527a4d0b60ad91e77bc184bbc6c318e345c28ee56b21be0ed0e2fcf604194f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.128-changed-9",
+          "en": "SDK hosts now receive a persistent `localSettings` suggestion for Bash permission prompts, so \"Always allow\" writes to `.claude/settings.local.json`",
+          "zh": "SDK 宿主现在会收到针对 Bash 权限提示的持久化 `localSettings` 建议，因此\"始终允许\"会写入 `.claude/settings.local.json`",
+          "hash": "8fe7cb4cd2de1680826b2d4ea66e67aa80288a88624ce0b9e7ec57731184dc53",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.128-changed-10",
+          "en": "`EnterWorktree` now creates the new branch from local HEAD as documented, instead of `origin/<default-branch>` — unpushed commits are no longer dropped",
+          "zh": "`EnterWorktree` 现在按文档所述从本地 HEAD 创建新分支，而非从 `origin/<default-branch>` 创建——未推送的提交不再丢失",
+          "hash": "f12457e6a225d0ef88752700563ae10a643ee2e429f65a7352c77fa051c2c85c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.128-changed-11",
+          "en": "Auto mode: when the classifier can't evaluate an action, the error now includes a hint (retry, `/compact`, or run with `--debug`)",
+          "zh": "自动模式：当分类器无法评估某个操作时，错误信息现在会附带提示（重试、`/compact` 或使用 `--debug` 运行）",
+          "hash": "337e9e117e31fea0d07fe5a49d99340f90304d6e5805da63c387ac2799c99582",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.128-changed-12",
+          "en": "Headless `--output-format stream-json`: `init.plugin_errors` now includes `--plugin-dir` load failures in addition to dependency demotions",
+          "zh": "无头模式 `--output-format stream-json`：`init.plugin_errors` 现在除依赖降级外，还会包含 `--plugin-dir` 加载失败",
+          "hash": "d153170630f20ad3bc8c1c2745ca2c1c369bd0435bf914c53d88ed9016a7f3b7",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "25 bug fixes",
+      "heading_zh": "25 项修复",
+      "items": [
+        {
+          "id": "2.1.128-fixes-13",
+          "en": "Fixed focus mode briefly dimming the previous response when submitting a new prompt",
+          "zh": "修复了专注模式下提交新 prompt 时上一条回复短暂变暗的问题",
+          "hash": "0b84c986d8a99b53ee442271ee4c37864ea13009d6c780a31edab583a721ff68",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.128-fixes-14",
+          "en": "Fixed stray \"4;0;\" desktop notification on every `/exit` in Kitty and other terminals that interpret OSC 9 as a notification",
+          "zh": "修复了在 Kitty 及其他将 OSC 9 解释为通知的终端中，每次 `/exit` 都会出现多余的 \"4;0;\" 桌面通知的问题",
+          "hash": "4aafaccd25aea1bc8ac2267ab692d716b27e2d8ed6b1d82eb39b6aa6dbd705cd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.128-fixes-15",
+          "en": "Fixed Remote Control showing an empty \"Opening your options…\" message on rate limit instead of actionable upsell options",
+          "zh": "修复了远程控制在遇到用量限制时显示空的 \"Opening your options…\" 消息、而非可操作的升级选项的问题",
+          "hash": "c848d28ab970611803946bee22b967e5c5f80ed78a38532df1b63bcd536546b1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.128-fixes-16",
+          "en": "Fixed drag-and-drop image upload hanging on \"Pasting text…\" when the image read fails",
+          "zh": "修复了图片读取失败时拖放上传图片卡在 \"Pasting text…\" 的问题",
+          "hash": "affe3e54d2530f0ac4f713eb920e6ee53a611a8b44a6ea6afc105e25791c78dc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.128-fixes-17",
+          "en": "Fixed crash loop when piping very large input (>10 MB) to `claude -p` via stdin",
+          "zh": "修复了通过 stdin 向 `claude -p` 管道输入超大内容（>10 MB）时的崩溃循环",
+          "hash": "5a7470c5cb255999eca0cc96ee2418e7fe3a1ee114d8cb3905db128abd41a920",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.128-fixes-18",
+          "en": "Fixed long URLs not being individually clickable on every wrapped row in fullscreen mode",
+          "zh": "修复了全屏模式下长 URL 在每一行换行处无法单独点击的问题",
+          "hash": "625e51b328bb2da04a45a03a69377ecac0a24f16e018ced69f4a676f26e7e292",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.128-fixes-19",
+          "en": "Fixed `/plugin` Components panel showing \"Marketplace 'inline' not found\" for plugins loaded via `--plugin-dir`",
+          "zh": "修复了 `/plugin` 组件面板对通过 `--plugin-dir` 加载的 plugins 显示 \"Marketplace 'inline' not found\" 的问题",
+          "hash": "61068ba93c6a91930bb0f80eb5a19ff225649fafac31f8846fa8addbfa8f659b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.128-fixes-20",
+          "en": "Fixed MCP tool results dropping images when the server returns both structured content and content blocks",
+          "zh": "修复了 MCP 服务器同时返回结构化内容和内容块时，工具结果丢弃图片的问题",
+          "hash": "d69b7e77e987fd95642867e8bbe1f1fed238b6ef4aaff47f0cce8767ba460651",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.128-fixes-21",
+          "en": "Fixed fenced code blocks inside list items carrying leading whitespace into the clipboard on copy-paste",
+          "zh": "修复列表项内的围栏代码块在复制粘贴时把前导空白带入剪贴板的问题",
+          "hash": "05e22d8e87f6b814d9d2ea4e09fa0b04faee9327dcac995724a98ca2c4885f4a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.128-fixes-22",
+          "en": "Fixed tab navigation in `/config` stranding focus — the tab header now stays focused so arrows and Esc keep working",
+          "zh": "修复 `/config` 中标签页导航导致焦点丢失的问题——标签页标题现在保持聚焦，方向键和 Esc 仍可正常使用",
+          "hash": "1314e54d89854a91ea0591a5060b6080c2f148954b8418b341e060b246edd3ab",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.128-fixes-23",
+          "en": "Fixed markdown link labels being lost on terminals without OSC 8 hyperlink support — links now render as `label (url)` instead of just the URL",
+          "zh": "修复在不支持 OSC 8 超链接的终端上 Markdown 链接标签丢失的问题——链接现在渲染为 `label (url)`，而不是仅显示 URL",
+          "hash": "3bc6697c2d6d4a9e8a9c7a27c22bc92b5a172fa6da50354e5f2861af0cd76ed9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.128-fixes-24",
+          "en": "Fixed sessions on 1M-context models with a smaller autocompact window being falsely blocked with \"Prompt is too long\" before reaching the actual API limit",
+          "zh": "修复在 1M 上下文模型上、自动压缩窗口较小时，session 在到达实际 API 限制前就被错误地以“Prompt is too long”阻止的问题",
+          "hash": "9708fd5b3035985b67f79c769315a179a101905a5854edcdc2a8642f54c87da7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.128-fixes-25",
+          "en": "Fixed parallel shell tool calls: a failing read-only command (grep, git diff, ls) no longer cancels sibling calls",
+          "zh": "修复并行 shell 工具调用：失败的只读命令（grep、git diff、ls）不再取消同批的其他调用",
+          "hash": "fd951df6e3083eccd113dd7fb1fd6f1fb1451d88ecdf071144173b67d57b1b8f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.128-fixes-26",
+          "en": "Fixed banner showing \"with X effort\" on models that don't support effort",
+          "zh": "修复在不支持 effort 的模型上横幅仍显示“with X effort”的问题",
+          "hash": "0987a1256bdcfaecff2ced9ca4206fa7568b9b92461c17dd7b283b66fae6a8c9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.128-fixes-27",
+          "en": "Fixed `/fast` on 3P providers fuzzy-matching to an unrelated skill instead of showing \"not available\"",
+          "zh": "修复在第三方提供商上 `/fast` 被模糊匹配到无关 skill、而不是显示“not available”的问题",
+          "hash": "474992236812a1323d6c81cd8d6be0e565aa51dc9a696caa0e886a3e646d9a84",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.128-fixes-28",
+          "en": "Fixed Bedrock default model resolving to `global.*` instead of the region-appropriate prefix",
+          "zh": "修复 Bedrock 默认模型解析为 `global.*` 而非区域对应前缀的问题",
+          "hash": "742e78d36298a869bff74746d3110b5176256ff085ebab263d358009dd5be881",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.128-fixes-29",
+          "en": "Fixed vim mode: `Space` in NORMAL mode now moves the cursor right, matching standard vi/vim behavior",
+          "zh": "修复 vim 模式：NORMAL 模式下的 `Space` 现在将光标右移，与标准 vi/vim 行为一致",
+          "hash": "b19a66745993ec0fff3c3a6a969c1dc1c9ed78258f6e820f1d0441700b8c34aa",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.128-fixes-30",
+          "en": "Fixed terminal progress indicator (OSC 9;4) flickering off between tool calls — stays visible across the full turn",
+          "zh": "修复终端进度指示器（OSC 9;4）在工具调用之间闪烁消失的问题——现在在整个回合中保持可见",
+          "hash": "9ab13db8ae29928113f79f5bf37a498576c7497377c580d6a81df357a776975d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.128-fixes-31",
+          "en": "Fixed `/rename` without args failing on resumed sessions whose last entry is a compact boundary",
+          "zh": "修复对最后一条记录为压缩边界的恢复 session 执行不带参数的 `/rename` 时失败的问题",
+          "hash": "8156548e48675b1e6f7531854318ee443bf5c82dfdf30fe4c577e3314d276173",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.128-fixes-32",
+          "en": "Fixed stale \"remote-control is active\" status lines from prior sessions appearing after `--resume`/`--continue`",
+          "zh": "修复 `--resume`/`--continue` 后出现先前 session 遗留的“remote-control is active”状态栏的问题",
+          "hash": "3d9aa11c67e00042b1a72d7437ae8c9197c5e3668d15210a51d863fe7e64ff85",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.128-fixes-33",
+          "en": "Fixed stale `installed_plugins.json` entries pointing at deleted cache directories polluting PATH",
+          "zh": "修复 `installed_plugins.json` 中指向已删除缓存目录的过期条目污染 PATH 的问题",
+          "hash": "89f67fd26bfdb00e9e87930f69bedd3399d9e6c26ee0cabc2714a988c8e0600a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.128-fixes-34",
+          "en": "Fixed MCP stdio servers receiving corrupted arguments when `CLAUDE_CODE_SHELL_PREFIX` is set and an argument contains spaces or shell metacharacters",
+          "zh": "修复在设置 `CLAUDE_CODE_SHELL_PREFIX` 且参数包含空格或 shell 元字符时，MCP stdio 服务器收到损坏参数的问题",
+          "hash": "a91bb2fe7ce3e4e18048a959d94980d86afbe7a4ce38edd8a0158735637aa498",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.128-fixes-35",
+          "en": "Fixed sub-agent progress summaries missing the prompt cache (\\~3× `cache_creation` reduction)",
+          "zh": "修复 subagent 进度摘要未命中 prompt 缓存的问题（`cache_creation` 减少约 3 倍）",
+          "hash": "42b8aa7e542dec903c0606f8820630a1eae20ac78f43629751bc7a4bf136ff98",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.128-fixes-36",
+          "en": "Fixed `/plugin update` never detecting new versions of npm-sourced plugins",
+          "zh": "修复 `/plugin update` 始终无法检测 npm 来源 plugin 新版本的问题",
+          "hash": "1741857e2fdfc8bbb90499a05980c0b8228b000c1df54c63406fa9c9e1020ca1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.128-fixes-37",
+          "en": "Fixed sub-agent summaries firing repeatedly while a sub-agent's transcript is static, capping worst-case token cost on idle sub-agents",
+          "zh": "修复 subagent 的对话记录静止时 subagent 摘要反复触发的问题，限制空闲 subagent 的最坏 token 开销",
+          "hash": "583078b1031840281e8cb2b248acc536946f6237e126d0ef25a01eeb912ab25e",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "改进 /mcp、/model 与插件加载，修复大量 UI、MCP 与恢复相关问题。",
+    "highlights": [
+      {
+        "title": "MCP 保留名与工具数显示",
+        "category": "破坏性变更",
+        "detail": "`workspace` 成为保留的 MCP 服务器名，同名服务器会被跳过并告警；`/mcp` 现显示各服务器工具数并标记零工具连接。",
+        "action": "若已有名为 workspace 的 MCP 服务器，请改名后重新连接。",
+        "example": {
+          "lang": "bash",
+          "code": "/mcp",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.128-changed-7",
+          "2.1.128-changed-2"
+        ]
+      },
+      {
+        "title": "子进程不再继承 OTEL 变量",
+        "category": "破坏性变更",
+        "detail": "Bash、hooks、MCP、LSP 子进程不再继承 `OTEL_*`，依赖这些变量上报埋点的应用需自行显式传入。",
+        "action": "在命令或 hook 中显式设置所需的 OTEL 环境变量。",
+        "example": null,
+        "item_ids": [
+          "2.1.128-changed-6"
+        ]
+      },
+      {
+        "title": "插件与通道能力增强",
+        "category": "新功能",
+        "detail": "`--plugin-dir` 支持 `.zip` 归档；`--channels` 支持控制台 API key 认证，托管设置组织需开启 `channelsEnabled`。",
+        "action": "使用托管设置的控制台组织需设置 `channelsEnabled: true` 才能启用 channels。",
+        "example": null,
+        "item_ids": [
+          "2.1.128-changed-3",
+          "2.1.128-changed-4"
+        ]
+      },
+      {
+        "title": "EnterWorktree 保留未推送提交",
+        "category": "修复",
+        "detail": "现在按文档从本地 HEAD 创建分支，而非 origin 默认分支，未推送的提交不再丢失。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.128-changed-10"
+        ]
+      },
+      {
+        "title": "大输入与并行工具修复",
+        "category": "修复",
+        "detail": "修复通过 stdin 向 `claude -p` 传入超 10 MB 内容的崩溃循环，以及并行只读命令失败时取消同批调用的问题。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude -p",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.128-fixes-17",
+          "2.1.128-fixes-25"
+        ]
+      },
+      {
+        "title": "终端与 UI 多项修复",
+        "category": "修复",
+        "detail": "修复 Kitty 下 `/exit` 多余通知、全屏长 URL 无法逐行点击、不支持 OSC 8 时链接标签丢失及进度指示器闪烁等问题。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/exit",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.128-fixes-14",
+          "2.1.128-fixes-18",
+          "2.1.128-fixes-23",
+          "2.1.128-fixes-30"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

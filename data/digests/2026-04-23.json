@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "date": "2026-04-23",
+  "versions": [
+    "2.1.119",
+    "2.1.118"
+  ],
+  "tldr": "2.1.119 与 2.1.118 合并发布：新增 prUrlTemplate、vim 可视模式、DISABLE_UPDATES 等能力，/config 设置持久化，/cost 与 /stats 合并为 /usage；同时修复 MCP OAuth、凭据损坏、多行粘贴等多项问题。无破坏性变更，仅 Vertex AI 工具搜索需按需手动启用。",
+  "highlights": [
+    {
+      "title": "新增 prUrlTemplate 设置",
+      "category": "新功能",
+      "detail": "页脚 PR 徽章可指向自定义代码审查 URL，不再固定为 github.com，适配自建审查平台。",
+      "action": null,
+      "example": null,
+      "version": "2.1.119",
+      "item_ids": [
+        "2.1.119-added-1"
+      ]
+    },
+    {
+      "title": "vim 可视模式上线",
+      "category": "新功能",
+      "detail": "编辑器新增 v 可视模式与 V 可视行模式，支持选区、操作符和可视反馈，vim 用户可完整进行块选择操作。",
+      "action": null,
+      "example": null,
+      "version": "2.1.118",
+      "item_ids": [
+        "2.1.118-added-1"
+      ]
+    },
+    {
+      "title": "新增 DISABLE_UPDATES",
+      "category": "新功能",
+      "detail": "该环境变量可彻底阻断所有更新路径，包括手动 claude update，比 DISABLE_AUTOUPDATER 更严格，适合锁定版本的环境。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude update",
+        "caption": "命令示例"
+      },
+      "version": "2.1.118",
+      "item_ids": [
+        "2.1.118-added-2"
+      ]
+    },
+    {
+      "title": "/config 设置持久化与 /usage 合并",
+      "category": "改进",
+      "detail": "主题、编辑器模式、verbose 等设置写入 ~/.claude/settings.json 并参与覆盖优先级；/cost 与 /stats 合并为 /usage，旧命令仍可打开对应标签页。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/config",
+        "caption": "命令示例"
+      },
+      "version": "2.1.119",
+      "item_ids": [
+        "2.1.119-changed-3",
+        "2.1.118-changed-5"
+      ]
+    },
+    {
+      "title": "修复 MCP OAuth 与凭据问题",
+      "category": "修复",
+      "detail": "修复 headersHelper 隐藏认证、缺少 expires_in 导致每小时重认证、403 静默刷新、刷新竞态及 macOS keychain 覆盖 token；同时修复凭据文件损坏与 /login 不生效。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/mcp",
+        "caption": "命令示例"
+      },
+      "version": "2.1.118",
+      "item_ids": [
+        "2.1.118-fixes-14",
+        "2.1.118-fixes-15",
+        "2.1.118-fixes-16",
+        "2.1.118-fixes-18",
+        "2.1.118-fixes-19",
+        "2.1.118-fixes-21",
+        "2.1.118-fixes-22"
+      ]
+    },
+    {
+      "title": "Vertex AI 默认禁用工具搜索",
+      "category": "改进",
+      "detail": "避免不支持的 beta header 错误；如需使用可通过 ENABLE_TOOL_SEARCH 环境变量重新启用。",
+      "action": "如需在 Vertex AI 上使用工具搜索，请设置 ENABLE_TOOL_SEARCH 环境变量。",
+      "example": null,
+      "version": "2.1.119",
+      "item_ids": [
+        "2.1.119-changed-18"
+      ]
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "2fd4d9105b3cf02b9ee6879013a91f3459d0e3581f65540d6e535b7bf03cf4dd"
+}

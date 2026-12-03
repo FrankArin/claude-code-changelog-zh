@@ -1,0 +1,335 @@
+{
+  "schema_version": 1,
+  "version": "2.1.126",
+  "date": "2026-05-01",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "d6ebb5efeda3314338984841c3e9a5218a664b0d087dd707e583cf8f7e0a3d4c",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:46:08+00:00"
+  },
+  "groups": [
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.126-changed-1",
+          "en": "The `/model` picker now lists models from your gateway's `/v1/models` endpoint when `ANTHROPIC_BASE_URL` points at an Anthropic-compatible gateway",
+          "zh": "当 `ANTHROPIC_BASE_URL` 指向兼容 Anthropic 的网关时，`/model` 选择器现在会列出该网关 `/v1/models` 端点中的模型",
+          "hash": "72d1c927af6237214dfb4fc63d1d01b81df644c97dadc6e5777ca26565b5d910",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.126-changed-2",
+          "en": "* Added `claude project purge [path]` to delete all Claude Code state for a project (transcripts, tasks, file history, config entry) — supports `--dry-run`, `-y/--yes`, `-i/--interactive`, and `--all`",
+          "zh": "* 新增 `claude project purge [path]`，用于删除某个项目的所有 Claude Code 状态（对话记录、任务、文件历史、配置项）——支持 `--dry-run`、`-y/--yes`、`-i/--interactive` 和 `--all`",
+          "hash": "60d5759b47e192b25986c45841b011b1b106ee0180c9aec10ec99a2f60e781aa",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.126-changed-3",
+          "en": "`--dangerously-skip-permissions` now bypasses prompts for writes to `.claude/`, `.git/`, `.vscode/`, shell config files, and other previously-protected paths (catastrophic removal commands still prompt as a safety net)",
+          "zh": "`--dangerously-skip-permissions` 现在对写入 `.claude/`、`.git/`、`.vscode/`、shell 配置文件及其他此前受保护的路径不再弹出提示（灾难性删除命令仍会提示，作为安全兜底）",
+          "hash": "05489c7c11600e19ec75044dae4be19fade902112743b72f3126e263f718d210",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.126-changed-4",
+          "en": "`claude auth login` now accepts the OAuth code pasted into the terminal when the browser callback can't reach localhost (WSL2, SSH, containers)",
+          "zh": "当浏览器回调无法访问 localhost 时（WSL2、SSH、容器），`claude auth login` 现在接受粘贴到终端中的 OAuth 授权码",
+          "hash": "4e1e643373823a9f2df3562eacd89adf0485dc98ac0f195f6b12e8e5978d8c9e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.126-changed-5",
+          "en": "`claude_code.skill_activated` OpenTelemetry event now fires for user-typed slash commands and carries a new `invocation_trigger` attribute (`\"user-slash\"`, `\"claude-proactive\"`, or `\"nested-skill\"`)",
+          "zh": "`claude_code.skill_activated` OpenTelemetry 事件现在会在用户手动输入斜杠命令时触发，并带有新的 `invocation_trigger` 属性（`\"user-slash\"`、`\"claude-proactive\"` 或 `\"nested-skill\"`）",
+          "hash": "548ac72dfd53af03f03a53b9a32a7da28207d97ff13d524397d15ae5daed90f4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.126-changed-6",
+          "en": "Auto mode: the spinner now turns red when a permission check stalls, instead of looking like the tool is running",
+          "zh": "自动模式：权限检查卡住时，加载指示器现在会变红，而不再看起来像工具正在运行",
+          "hash": "5cf0148fa8b84c89ab0360b85bd5c267af9e7b5dd202c7b6480b56fc4b671625",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.126-changed-7",
+          "en": "Host-managed deployments (`CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST`) no longer auto-disable analytics on Bedrock/Vertex/Foundry",
+          "zh": "由主机托管的部署（`CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST`）在 Bedrock/Vertex/Foundry 上不再自动禁用分析",
+          "hash": "aa3a806b19e81d8a252699045c6d612dc69620c466c8c7d2f9623f4345084056",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.126-changed-8",
+          "en": "Windows: PowerShell 7 installed via the Microsoft Store, MSI without PATH, or `.NET global tool` is now detected",
+          "zh": "Windows：现在可以检测到通过 Microsoft Store 安装的 PowerShell 7、未加入 PATH 的 MSI 安装，以及 `.NET global tool` 安装",
+          "hash": "b442b25f13e9dcbd035cd597d641209aebc58e35e973f183b5d0fd9e18d6cf25",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.126-changed-9",
+          "en": "Windows: when the PowerShell tool is enabled, Claude now treats PowerShell as the primary shell instead of defaulting to Bash",
+          "zh": "Windows：启用 PowerShell 工具后，Claude 现在将 PowerShell 视为主要 shell，而不再默认使用 Bash",
+          "hash": "825bd0f2162e7d9b132e2fda083d47f2d896aa9161ada0e5fcab85f05dac3961",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.126-changed-10",
+          "en": "Read tool: removed the per-file malware-assessment reminder that could cause spurious refusals and \"this is not malware\" commentary on legacy models",
+          "zh": "Read 工具：移除了逐文件的恶意软件评估提醒，该提醒可能导致误拒以及旧版模型输出“这不是恶意软件”之类的评论",
+          "hash": "98e95766b0931e69efdb793a23e6644fc82330038763e21dd26ce5411d0cbc9a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.126-changed-11",
+          "en": "Bounded total size of file-modified reminders when a linter touches many files at once",
+          "zh": "限制了 linter 一次改动大量文件时，文件已修改提醒的总大小",
+          "hash": "af4675e5fee4e363d02aec56ff8cd68fe8d6e3285873bf90c2dfe27a57613eb9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.126-changed-12",
+          "en": "Windows: clipboard writes no longer expose copied content in process command-line arguments visible to EDR/SIEM telemetry; also fixes >22KB selections not reaching the clipboard",
+          "zh": "Windows：剪贴板写入不再在进程命令行参数中暴露复制的内容（这些参数可被 EDR/SIEM 遥测看到）；同时修复了超过 22KB 的选择内容无法写入剪贴板的问题",
+          "hash": "09138d6ee4c54d9dd7edc9b5b5e4795cb99a8890b6c5771aa55d7d936d2530c2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.126-changed-13",
+          "en": "PowerShell tool: bare `--` (e.g. `git diff -- file`) is no longer mis-flagged as the `--%` stop-parsing token",
+          "zh": "PowerShell 工具：单独的 `--`（例如 `git diff -- file`）不再被误判为 `--%` 停止解析标记",
+          "hash": "45188bc82805329b40d6f1c91682ee0112751ce58a3021e19fca3972b8ab0c6d",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "19 bug fixes",
+      "heading_zh": "19 项修复",
+      "items": [
+        {
+          "id": "2.1.126-fixes-14",
+          "en": "**Security:** Fixed `allowManagedDomainsOnly` / `allowManagedReadPathsOnly` being ignored when a higher-priority managed-settings source lacked a `sandbox` block",
+          "zh": "**安全修复：** 修复了当更高优先级的托管设置来源缺少 `sandbox` 块时，`allowManagedDomainsOnly` / `allowManagedReadPathsOnly` 被忽略的问题",
+          "hash": "f17aff734ebc90b519666710438d4441fafe6d8d1b908cf5acfdfac9e2bba21c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.126-fixes-15",
+          "en": "Fixed pasting an image larger than 2000px breaking the session — images are now downscaled on paste, and oversized images in history are automatically removed and the request retried",
+          "zh": "修复了粘贴大于 2000px 的图片导致 session 中断的问题——现在粘贴时会缩小图片，历史记录中过大的图片会被自动移除并重试请求",
+          "hash": "cd82bb48c586983f8d09d483947f0e921a99d88a6d572b25e5a43068e5fc4586",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.126-fixes-16",
+          "en": "Fixed showing the login screen for \"OAuth not allowed for organization\" errors — now shows guidance to contact your admin",
+          "zh": "修复了遇到“OAuth not allowed for organization”错误时仍显示登录界面的问题——现在会提示联系管理员",
+          "hash": "b11d2c0853f459b07c329fe760840c1ceaeb42db0f4be6beeb3710a631d332d2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.126-fixes-17",
+          "en": "Fixed OAuth login failing with timeout on slow or proxied connections, in IPv6-only devcontainers, and when the browser callback can't reach localhost",
+          "zh": "修复了在慢速或代理连接、仅 IPv6 的 devcontainer 中，以及浏览器回调无法访问 localhost 时，OAuth 登录超时失败的问题",
+          "hash": "21f807402d1b9f05cc138b239e8ba48486d31b2ce0d55f438c72028e0747c738",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.126-fixes-18",
+          "en": "Fixed a rare race where a concurrent credential write could clear a valid OAuth refresh token",
+          "zh": "修复了一个罕见的竞态问题：并发的凭据写入可能清除有效的 OAuth 刷新 token",
+          "hash": "7fe0370f1ed1f9d9312ff857da9b2bb93f756a69b8dfbd87138d66e3319a5f70",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.126-fixes-19",
+          "en": "Fixed API retry countdown sticking at \"0s\" instead of counting down between attempts",
+          "zh": "修复了 API 重试倒计时卡在“0s”而不在两次尝试之间倒计时的问题",
+          "hash": "2e6eb3480399ce59a08652de9563dd2e72ce4dfa53e6a7e98e271f9b2ad316ae",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.126-fixes-20",
+          "en": "Fixed \"Stream idle timeout\" error after waking Mac from sleep mid-request",
+          "zh": "修复了请求进行中 Mac 从睡眠唤醒后出现“Stream idle timeout”错误的问题",
+          "hash": "8ad3375272083c919924ecf9bbf72aab41341b387d95bc239c74459fd2fe0ab6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.126-fixes-21",
+          "en": "Fixed background and remote sessions falsely aborting with \"Stream idle timeout\" during long model thinking pauses",
+          "zh": "修复后台 session 和远程 session 在模型长时间思考暂停期间误报“Stream idle timeout”而中止的问题",
+          "hash": "f09b736fae8b0790d3b4ed90f8f1662fa3005371517f1f1223ff4ce5a519cf37",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.126-fixes-22",
+          "en": "Fixed a hang where the assistant could finish thinking but show no output after a run of empty turns",
+          "zh": "修复连续多轮空回复后，助手完成思考却不显示任何输出而卡住的问题",
+          "hash": "a3c790a750eaad4595435e47b36c6349e3e78b48f2004b8df7fea1fa34ca7e6f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.126-fixes-23",
+          "en": "Fixed overly fast trackpad scrolling in Cursor and VS Code 1.92–1.104 integrated terminals",
+          "zh": "修复 Cursor 和 VS Code 1.92–1.104 集成终端中触控板滚动过快的问题",
+          "hash": "208e371f6f7e555c7e0310c30a2c14c4ca8b7bf31d26e72ab10861963a17f038",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.126-fixes-24",
+          "en": "Fixed claude.ai MCP connectors being suppressed by manual servers stuck in needs-auth state",
+          "zh": "修复 claude.ai MCP connector 因手动配置的服务器卡在 needs-auth 状态而被抑制的问题",
+          "hash": "0126dfc3855376977d5ee7cf7071a37f52f095767b9ad6defa98e710ce583337",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.126-fixes-25",
+          "en": "Fixed Japanese/Korean/Chinese text rendering as garbled characters on Windows in no-flicker mode",
+          "zh": "修复 Windows 无闪烁模式下日文、韩文、中文显示为乱码的问题",
+          "hash": "90559e1903fd30cdabafa9dfacc2abd0a86554e830fe264299297e8a28d1585e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.126-fixes-26",
+          "en": "Fixed `Ctrl+L` clearing the prompt input — it now only forces a screen redraw, matching readline behavior",
+          "zh": "修复 `Ctrl+L` 清空 prompt 输入的问题——现在它只强制重绘屏幕，与 readline 行为一致",
+          "hash": "f8e4b8b714af2edf5effa7eaec700104c3746d9f69f7114ae6592b963ccec428",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.126-fixes-27",
+          "en": "Fixed deferred tools (WebSearch, WebFetch, etc.) not being available to skills with `context: fork` and other subagents on their first turn",
+          "zh": "修复延迟加载的工具（WebSearch、WebFetch 等）在首轮无法供使用 `context: fork` 的 skill 及其他 subagent 使用的问题",
+          "hash": "3629be030de8c9fa0366e1c8b4adcb881c388e025a15f4ccd5b028f01bc52b54",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.126-fixes-28",
+          "en": "Fixed plan-mode tools being unavailable in interactive sessions launched with `--channels`",
+          "zh": "修复通过 `--channels` 启动的交互式 session 中 plan-mode 工具不可用的问题",
+          "hash": "718189fb567df2530393204343a584fe20b7ee704301391b57253884a911082b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.126-fixes-29",
+          "en": "Fixed `/plugin` Uninstall reporting \"Enabled\" instead of \"Uninstalled\"",
+          "zh": "修复 `/plugin` 卸载时显示“Enabled”而非“Uninstalled”的问题",
+          "hash": "e2c37f2be1dbf3ca11382af42902809c60307ecc8a273ed0e426e3f092db758a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.126-fixes-30",
+          "en": "Fixed `/remote-control` retries appearing stuck on \"connecting…\" — each retry now shows its result",
+          "zh": "修复 `/remote-control` 重试时看似卡在“connecting…”的问题——现在每次重试都会显示结果",
+          "hash": "2d6e4d32adec95be27141b375adafdbbbad67efa6277dee0f2f95f7099f0fde1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.126-fixes-31",
+          "en": "Fixed Remote Control failure notification not showing the error reason for initial connection failures",
+          "zh": "修复 Remote Control 失败通知在首次连接失败时不显示错误原因的问题",
+          "hash": "f86ea10ae470ba08f2d1f5540f6c694f83a1b22e4aeaab337e493bfcec4db77c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.126-fixes-32",
+          "en": "Fixed Agent SDK hang when the model emits a malformed tool name in a parallel tool call batch",
+          "zh": "修复模型在并行工具调用批次中输出格式错误的工具名时 Agent SDK 卡住的问题",
+          "hash": "0ec90860a72a6940ff5a3458fafc4f5383bae33a9a1b8ec1df60afa8ea1865d7",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增项目状态清理命令与网关模型列表，修复多项登录、流超时与安全配置问题。",
+    "highlights": [
+      {
+        "title": "新增项目状态清理命令",
+        "category": "新功能",
+        "detail": "可用 claude project purge 删除指定项目的对话记录、任务、文件历史与配置，支持预演与交互确认。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude project purge [path]",
+          "caption": "清理指定项目的全部 Claude Code 状态"
+        },
+        "item_ids": [
+          "2.1.126-changed-2"
+        ]
+      },
+      {
+        "title": "网关模型自动列出",
+        "category": "改进",
+        "detail": "当 ANTHROPIC_BASE_URL 指向兼容网关时，/model 选择器会读取该网关的 /v1/models 端点，无需手动填写模型名。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/model",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.126-changed-1"
+        ]
+      },
+      {
+        "title": "跳过权限提示范围扩大",
+        "category": "改进",
+        "detail": "--dangerously-skip-permissions 对写入 .claude/、.git/、.vscode/ 和 shell 配置文件不再提示，灾难性删除命令仍会拦截。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.126-changed-3"
+        ]
+      },
+      {
+        "title": "修复沙箱托管设置被忽略",
+        "category": "安全",
+        "detail": "修复高优先级托管设置缺少 sandbox 块时 allowManagedDomainsOnly 与 allowManagedReadPathsOnly 失效的问题，避免网络与读取限制被绕过。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.126-fixes-14"
+        ]
+      },
+      {
+        "title": "修复登录与流超时问题",
+        "category": "修复",
+        "detail": "OAuth 登录在慢速代理、仅 IPv6 环境及 localhost 回调不可达时不再超时，并支持粘贴授权码；Mac 唤醒与长思考暂停不再误报 Stream idle timeout。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude auth login",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.126-changed-4",
+          "2.1.126-fixes-17",
+          "2.1.126-fixes-20",
+          "2.1.126-fixes-21"
+        ]
+      },
+      {
+        "title": "修复大图粘贴中断会话",
+        "category": "修复",
+        "detail": "粘贴超过 2000px 的图片会自动缩小，历史中过大的图片会被移除并重试请求，不再导致 session 中断。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.126-fixes-15"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "date": "2026-05-14",
+  "versions": [
+    "2.1.142"
+  ],
+  "tldr": "新增 claude agents 配置标志，快速模式默认升级至 Opus 4.7，并修复后台会话与 MCP 超时等多项问题。",
+  "highlights": [
+    {
+      "title": "agents 新增配置标志",
+      "category": "新功能",
+      "detail": "claude agents 支持 --add-dir、--settings、--mcp-config、--plugin-dir、--permission-mode、--model、--effort 和 --dangerously-skip-permissions，用于配置派发的后台 session。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude agents",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.142-added-1"
+      ],
+      "version": "2.1.142"
+    },
+    {
+      "title": "快速模式默认改用 Opus 4.7",
+      "category": "改进",
+      "detail": "快速模式默认模型从 Opus 4.6 升级为 Opus 4.7；如需沿用旧模型，可设置环境变量固定为 Opus 4.6。",
+      "action": "如需继续使用 Opus 4.6，请设置 CLAUDE_CODE_OPUS_4_6_FAST_MODE_OVERRIDE=1",
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_OPUS_4_6_FAST_MODE_OVERRIDE=1",
+        "caption": "将快速模式固定为 Opus 4.6"
+      },
+      "item_ids": [
+        "2.1.142-changed-2"
+      ],
+      "version": "2.1.142"
+    },
+    {
+      "title": "修复 MCP 工具超时",
+      "category": "修复",
+      "detail": "MCP_TOOL_TIMEOUT 现在能正确提高远程 HTTP 和 SSE MCP 服务器的单次请求超时，此前工具调用被固定限制在 60 秒。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.142-fixes-9"
+      ],
+      "version": "2.1.142"
+    },
+    {
+      "title": "修复后台 session 稳定性",
+      "category": "修复",
+      "detail": "修复 macOS 睡眠唤醒后后台 session 消失、二进制升级后守护进程未退出导致反复崩溃，以及 git worktree 识别失败等问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.142-fixes-10",
+        "2.1.142-fixes-11",
+        "2.1.142-fixes-12"
+      ],
+      "version": "2.1.142"
+    },
+    {
+      "title": "plugin 与 skill 展示改进",
+      "category": "改进",
+      "detail": "根目录含 SKILL.md 且无 skills/ 子目录的 plugin 会作为 skill 呈现；/plugin 详情面板和 claude plugin details 会显示 plugin 提供的 LSP 服务器。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/plugin",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.142-changed-3",
+        "2.1.142-changed-4"
+      ],
+      "version": "2.1.142"
+    },
+    {
+      "title": "修复 plugin 缓存与路径误报",
+      "category": "修复",
+      "detail": "修复 skills: [\"./\"] 误报路径逃逸、缺少安装元数据时缓存清理误删活动版本，以及浏览面板显示 0 installs 等问题。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/plugin",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.142-fixes-21",
+        "2.1.142-fixes-22",
+        "2.1.142-fixes-23"
+      ],
+      "version": "2.1.142"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "2598aab4d63189525612335aca7d5c2e6779fb3bd1bf19a1ee5609c98ecc42d6"
+}

@@ -1,0 +1,315 @@
+{
+  "schema_version": 1,
+  "version": "2.1.129",
+  "date": "2026-05-06",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "df5aca836ac77b4d37f3e4539aa68ca3d91b05e9ad98bd78f44718eff38d86ef",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:45:40+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.129-added-1",
+          "en": "Added `--plugin-url <url>` flag to fetch a plugin `.zip` archive from a URL for the current session",
+          "zh": "新增 `--plugin-url <url>` 标志，用于从 URL 获取 plugin 的 `.zip` 归档，供当前 session 使用",
+          "hash": "b779fdfbb8329ee732260894c699cf31509d7791aa4fe546ca19395683d2f713",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.129-added-2",
+          "en": "Added `CLAUDE_CODE_FORCE_SYNC_OUTPUT=1` env var to force-enable synchronized output on terminals that auto-detection misses (e.g. Emacs `eat`)",
+          "zh": "新增 `CLAUDE_CODE_FORCE_SYNC_OUTPUT=1` 环境变量，用于在自动检测遗漏的终端（如 Emacs `eat`）上强制启用同步输出",
+          "hash": "a866b8af5890f3c5c062f79a3bacc184e0e46a0b269d06bcd621a2f680b0fe1f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.129-added-3",
+          "en": "Added `CLAUDE_CODE_PACKAGE_MANAGER_AUTO_UPDATE`: when set on Homebrew or WinGet installations, Claude Code runs the upgrade command in the background and prompts to restart",
+          "zh": "新增 `CLAUDE_CODE_PACKAGE_MANAGER_AUTO_UPDATE`：在 Homebrew 或 WinGet 安装上设置后，Claude Code 会在后台运行升级命令并提示重启",
+          "hash": "a097067e4566dd4c88992c8edc8e41db9154e772905415a1ffc666e84a8ea037",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.129-changed-4",
+          "en": "Plugin manifests: `themes` and `monitors` should now be declared under `\"experimental\": { ... }`. Top-level declarations still work but `claude plugin validate` will warn",
+          "zh": "plugin 清单：`themes` 和 `monitors` 现在应声明在 `\"experimental\": { ... }` 下。顶层声明仍然可用，但 `claude plugin validate` 会给出警告",
+          "hash": "4adf797979af6fd415aa29a4f1d98a0cc33a821677f4b84a6891af0dce0f45f5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.129-changed-5",
+          "en": "Gateway `/v1/models` discovery for the `/model` picker is now opt-in via `CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1` (was automatic in 2.1.126–2.1.128)",
+          "zh": "`/model` 模型选择器的网关 `/v1/models` 发现功能现在改为通过 `CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1` 选择启用（在 2.1.126–2.1.128 中为自动启用）",
+          "hash": "51c2b04166380f9fd1a9edc33b2338e4b9c6c6b1d581371b4438bc68e46c9bcd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.129-changed-6",
+          "en": "Ctrl+R history picker now defaults to searching all prompts across all projects, matching pre-2.1.124 behavior. Press Ctrl+S to narrow to the current project or session",
+          "zh": "Ctrl+R 历史选择器现在默认搜索所有项目中的所有 prompt，与 2.1.124 之前的行为一致。按 Ctrl+S 可缩小到当前项目或 session",
+          "hash": "a87521581992a4ce28c60c6551cc373aedee456ab12c5f9d57946b1e95e15b00",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.129-changed-7",
+          "en": "Third-party deployments (Bedrock, Vertex, Foundry, or `ANTHROPIC_BASE_URL` gateway) no longer see spinner tips pointing at first-party Anthropic surfaces",
+          "zh": "第三方部署（Bedrock、Vertex、Foundry 或 `ANTHROPIC_BASE_URL` 网关）不再显示指向 Anthropic 第一方界面的加载提示",
+          "hash": "1c436451ce460121458de871c82a6f097fe55d8a41acdea983fca271a329ea08",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.129-changed-8",
+          "en": "`skillOverrides` setting now works: `off` hides from model and `/`, `user-invocable-only` hides from model only, `name-only` collapses description",
+          "zh": "`skillOverrides` 设置现在生效：`off` 对模型和 `/` 隐藏，`user-invocable-only` 仅对模型隐藏，`name-only` 折叠描述",
+          "hash": "c71ed5187fe43200aad9e48d15083653572aec35a22909957b455ba4560a718c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.129-changed-9",
+          "en": "The `claude_code.pull_request.count` OTel metric now counts PRs/MRs created via MCP tools, not just shell commands",
+          "zh": "`claude_code.pull_request.count` OTel 指标现在会计入通过 MCP 工具创建的 PR/MR，而不仅是 shell 命令",
+          "hash": "a77949b4d9882dbc35e80303c7595b701d6f827238df9f6bdcd191e5d336b11e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.129-changed-10",
+          "en": "Policy refusal error messages now include the API Request ID for easier support debugging",
+          "zh": "策略拒绝错误消息现在包含 API Request ID，便于支持调试",
+          "hash": "44492fb07492324210fab7d242d91ae812124449eab8b8f57e81e718055aae3b",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "17 bug fixes",
+      "heading_zh": "17 项修复",
+      "items": [
+        {
+          "id": "2.1.129-fixes-11",
+          "en": "Fixed API errors with unrecognized 400 status codes showing raw JSON instead of the underlying error message",
+          "zh": "修复了未识别的 400 状态码 API 错误显示原始 JSON 而非底层错误消息的问题",
+          "hash": "44ff11a757de05abc11b00dfa68bfce874dd49f0c314b4851663140d5e71b70e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.129-fixes-12",
+          "en": "Fixed `/clear` not resetting the terminal tab title after a conversation",
+          "zh": "修复了 `/clear` 在对话结束后未重置终端标签页标题的问题",
+          "hash": "95515890cdce32cdf4211227753a5ce83c2f54aa1729f014745bfdd114a47163",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.129-fixes-13",
+          "en": "Fixed session title chip from `/rename` disappearing while a permission or other dialog is active",
+          "zh": "修复了权限提示或其他对话框处于活动状态时，`/rename` 的 session 标题标签消失的问题",
+          "hash": "67835101656dc4bdfeaad94a5e68392c5811dc87a587f9f40d8c9b3d54b5876a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.129-fixes-14",
+          "en": "Fixed agent panel below the prompt being hidden when subagents are running (regression in 2.1.122)",
+          "zh": "修复了 subagent 运行时 prompt 下方的 agent 面板被隐藏的问题（2.1.122 中的回归）",
+          "hash": "88b263b75fe929a39528e17309fcfdeadcbf5eb45c5659f3eddb5a05e8f35392",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.129-fixes-15",
+          "en": "Fixed external-editor handoff (Ctrl+G) blanking the conversation history above the prompt",
+          "zh": "修复了外部编辑器交接（Ctrl+G）导致 prompt 上方的对话历史被清空的问题",
+          "hash": "55fa4c81e1aca301515c370948b7964d64f9229b68e7a513be041e9361851835",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.129-fixes-16",
+          "en": "Fixed `/context` dumping its rendered ASCII visualization grid into the conversation, wasting \\~1.6k tokens per call",
+          "zh": "修复了 `/context` 将其渲染的 ASCII 可视化网格输出到对话中、每次调用浪费约 1.6k tokens 的问题",
+          "hash": "950eaef1e2293e499e5bce52a3e537f55b497ea0d42d5c68dfa44ec835500014",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.129-fixes-17",
+          "en": "Fixed `/agents` Library list arrow-key navigation: the highlighted agent now stays visible when the list exceeds the viewport",
+          "zh": "修复了 `/agents` 库列表的方向键导航：当列表超出视口时，高亮的 agent 现在保持可见",
+          "hash": "e87560baf11593db9fefd6ae256c399a3fe907f0e4787aea08f849c54bd4c143",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.129-fixes-18",
+          "en": "Fixed `/branch` success message not including the new branch's session id for `/resume`",
+          "zh": "修复了 `/branch` 成功消息未包含新分支的 session id（供 `/resume` 使用）的问题",
+          "hash": "2a4c685045444095cc9780bd6439e0dc335a738d1a9b4e6047e71d4e2178d388",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.129-fixes-19",
+          "en": "Fixed bold headers with keycap/ZWJ/skin-tone emoji losing trailing characters in fullscreen mode",
+          "zh": "修复了全屏模式下带键帽/ZWJ/肤色 emoji 的粗体标题丢失尾部字符的问题",
+          "hash": "d0316d4ca24e2820d53ff922ceed6b4022ba8295e5b95f089e68d7250f187161",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.129-fixes-20",
+          "en": "Fixed server-managed settings policy not applying for enterprise/team users whose stored OAuth credentials lacked the `user:inference` scope",
+          "zh": "修复了存储的 OAuth 凭据缺少 `user:inference` 范围的企业/团队用户无法应用服务器管理的设置策略的问题",
+          "hash": "b6bf406af073b08e87c2047f37f1c2ad2aa21acfad77a144aa7f3fc441fb0986",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.129-fixes-21",
+          "en": "Fixed OAuth refresh race after wake-from-sleep that could log out all running sessions",
+          "zh": "修复休眠唤醒后 OAuth 刷新竞态可能导致所有运行中的 session 被登出的问题",
+          "hash": "bb742d1500f19b554f89ba1d0b279b3d8114329b6a387e4dcbfef65e4b7e0d22",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.129-fixes-22",
+          "en": "Fixed 1-hour prompt cache TTL being silently downgraded to 5 minutes",
+          "zh": "修复 1 小时 prompt 缓存 TTL 被静默降级为 5 分钟的问题",
+          "hash": "6e2c5aabbfd6fb7b8b3f875cb25ec365cae40044972aadd54153df3f783cee87",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.129-fixes-23",
+          "en": "Fixed cache-miss warning appearing spuriously after `/clear` or compaction when changing `/effort` or `/model`",
+          "zh": "修复在 `/clear` 或上下文压缩后切换 `/effort` 或 `/model` 时误报缓存未命中警告的问题",
+          "hash": "99e9e5c3bc8b102727bd9706167b143f7ed793a9871d5ce42a96e714faf998ab",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.129-fixes-24",
+          "en": "Fixed `Bash(mkdir *)`, `Bash(touch *)` and similar allow rules not being honored for in-project paths",
+          "zh": "修复 `Bash(mkdir *)`、`Bash(touch *)` 等允许规则对项目内路径不生效的问题",
+          "hash": "30b042bf8d26d337f02a47dfddbea51c6511b588d2bef7e9299fe67f11bbe975",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.129-fixes-25",
+          "en": "Fixed `deniedMcpServers` patterns with a `*://` scheme wildcard not matching mixed-case hostnames",
+          "zh": "修复带 `*://` 协议通配符的 `deniedMcpServers` 模式无法匹配大小写混合主机名的问题",
+          "hash": "7def281008fd75ecd0f74d24bf5259748a79a9bb08e470266915314c85e94d04",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.129-fixes-26",
+          "en": "Fixed harmless WebSocket warning being logged as an error in `--debug` during voice mode",
+          "zh": "修复语音模式下 `--debug` 将无害的 WebSocket 警告记录为错误的问题",
+          "hash": "84ff7b212b26995e6a53dd8905dcbe8b7cb3cbbbb290abe18f4628743b945d78",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.129-fixes-27",
+          "en": "\\[VSCode] Fixed `/clear` not clearing the conversation context and displayed transcript",
+          "zh": "\\[VSCode] 修复 `/clear` 未清除对话上下文和已显示记录的问题",
+          "hash": "172ecbfcbdeab7e93b968cff432a31f3bf813fe27ed8268733443994a51c1f7d",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增插件 URL 加载与包管理器自动更新，网关模型发现改为需显式开启，并修复多项回归与缓存问题。",
+    "highlights": [
+      {
+        "title": "网关模型发现需显式开启",
+        "category": "破坏性变更",
+        "detail": "2.1.126–2.1.128 中自动启用的网关 /v1/models 发现，现需设置环境变量才生效，未设置的用户将看不到网关模型列表。",
+        "action": "如需继续使用网关模型发现，请设置 CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1",
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1",
+          "caption": "启用网关模型发现"
+        },
+        "item_ids": [
+          "2.1.129-changed-5"
+        ]
+      },
+      {
+        "title": "插件清单 themes/monitors 迁移",
+        "category": "破坏性变更",
+        "detail": "themes 与 monitors 应声明在 experimental 下；顶层写法仍可用但 claude plugin validate 会警告，未来可能移除。",
+        "action": "将插件清单中的 themes 和 monitors 移入 \"experimental\" 对象",
+        "example": {
+          "lang": "bash",
+          "code": "claude plugin validate",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.129-changed-4"
+        ]
+      },
+      {
+        "title": "新增插件 URL 加载",
+        "category": "新功能",
+        "detail": "可通过 --plugin-url 从 URL 拉取插件 zip 归档，仅在当前 session 生效，便于临时试用未发布的插件。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "--plugin-url <url>",
+          "caption": "从 URL 加载插件"
+        },
+        "item_ids": [
+          "2.1.129-added-1"
+        ]
+      },
+      {
+        "title": "包管理器后台自动更新",
+        "category": "新功能",
+        "detail": "Homebrew 或 WinGet 安装的用户设置该变量后，Claude Code 会在后台执行升级并提示重启，省去手动更新。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_PACKAGE_MANAGER_AUTO_UPDATE",
+          "caption": "启用包管理器自动更新"
+        },
+        "item_ids": [
+          "2.1.129-added-3"
+        ]
+      },
+      {
+        "title": "Ctrl+R 恢复全项目搜索",
+        "category": "改进",
+        "detail": "历史选择器默认重新搜索所有项目的 prompt，与 2.1.124 前一致；按 Ctrl+S 可缩小到当前项目或 session。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.129-changed-6"
+        ]
+      },
+      {
+        "title": "修复缓存与登录等回归",
+        "category": "修复",
+        "detail": "修复 1 小时 prompt 缓存 TTL 被降为 5 分钟、休眠唤醒后 OAuth 刷新竞态导致登出、/context 每次浪费约 1.6k tokens 及 agent 面板隐藏等问题。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/context",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.129-fixes-22",
+          "2.1.129-fixes-21",
+          "2.1.129-fixes-16",
+          "2.1.129-fixes-14"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

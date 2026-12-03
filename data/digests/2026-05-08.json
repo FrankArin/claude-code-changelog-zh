@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "date": "2026-05-08",
+  "versions": [
+    "2.1.136"
+  ],
+  "tldr": "新增自动模式硬拒绝与反馈调查开关，修复 MCP 认证丢失、登录循环及大量 UI 问题。",
+  "highlights": [
+    {
+      "title": "新增自动模式硬拒绝规则",
+      "category": "新功能",
+      "detail": "新增 settings.autoMode.hard_deny，可配置无条件拦截的自动模式分类器规则，不受用户意图或允许例外影响。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.136-added-2"
+      ],
+      "version": "2.1.136"
+    },
+    {
+      "title": "企业反馈调查开关",
+      "category": "新功能",
+      "detail": "新增 CLAUDE_CODE_ENABLE_FEEDBACK_SURVEY_FOR_OTEL，为通过 OpenTelemetry 收集响应的企业重新启用 session 质量调查。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_ENABLE_FEEDBACK_SURVEY_FOR_OTEL",
+        "caption": "相关环境变量"
+      },
+      "item_ids": [
+        "2.1.136-added-1"
+      ],
+      "version": "2.1.136"
+    },
+    {
+      "title": "MCP 刷新令牌不再丢失",
+      "category": "修复",
+      "detail": "修复多个远程 MCP 服务器并发刷新时 OAuth 刷新令牌丢失的问题，用户不再需要每天重新认证。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.136-fixes-9"
+      ],
+      "version": "2.1.136"
+    },
+    {
+      "title": "修复登录循环",
+      "category": "修复",
+      "detail": "修复并发写入凭据覆盖刚轮换的 OAuth token 导致被迫重新登录的罕见登录循环。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.136-fixes-8"
+      ],
+      "version": "2.1.136"
+    },
+    {
+      "title": "/clear 后配置不再消失",
+      "category": "修复",
+      "detail": "修复 VS Code 扩展、JetBrains 插件和 Agent SDK 中通过 .mcp.json 配置的 MCP 服务器、plugins 和 connectors 在执行 /clear 后静默消失的问题。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/clear",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.136-fixes-7"
+      ],
+      "version": "2.1.136"
+    },
+    {
+      "title": "插件市场移除键改为 d",
+      "category": "改进",
+      "detail": "plugin marketplace 的移除键由与重试冲突的 r 改为 d，与其他位置的删除操作保持一致。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.136-changed-4"
+      ],
+      "version": "2.1.136"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "1f135b21ed933f9717f38281519b63f19ff69b613ef16ce67422e14213567836"
+}

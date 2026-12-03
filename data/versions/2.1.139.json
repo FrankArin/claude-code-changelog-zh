@@ -1,0 +1,475 @@
+{
+  "schema_version": 1,
+  "version": "2.1.139",
+  "date": "2026-05-11",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "24006ffacd8520957cf7f7ce4a0b6f036b20c6d36b21819f1a3f49fd32f4ea27",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:44:42+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.139-added-1",
+          "en": "Added agent view (Research Preview): a single list of every Claude Code session — running, blocked on you, or done. Run `claude agents` to get started. See [https://code.claude.com/docs/en/agent-view](https://code.claude.com/docs/en/agent-view.md)",
+          "zh": "新增 agent 视图（研究预览）：以单一列表展示所有 Claude Code session——运行中、等待你处理或已完成。运行 `claude agents` 即可开始。参见 [https://code.claude.com/docs/en/agent-view](https://code.claude.com/docs/en/agent-view.md)",
+          "hash": "1bf86e9203ddcc65d6f7aed67b9e5f3a0f1ada7639e0bc007950dfa7d36f7cb9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-added-2",
+          "en": "Added `/goal` command: set a completion condition and Claude keeps working across turns until it's met. Works in interactive, `-p`, and Remote Control. Shows live elapsed/turns/tokens as an overlay panel",
+          "zh": "新增 `/goal` 命令：设置完成条件后，Claude 会跨多轮持续工作，直到条件满足。支持交互模式、`-p` 和远程控制。以浮层面板实时显示已用时间/轮次/tokens",
+          "hash": "0592d00a65f09abcfce09ccd1c5c732c8ecc5ccd9d250daa7fa8331f97ab2e16",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-added-3",
+          "en": "Added `/scroll-speed` command to tune mouse wheel scroll speed with a live preview",
+          "zh": "新增 `/scroll-speed` 命令，可通过实时预览调整鼠标滚轮滚动速度",
+          "hash": "6e87d70023c50f4c050d3bc07b8b09aecc22958a84120d997acee3cdd13f793e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-added-4",
+          "en": "Added `claude plugin details <name>` to show a plugin's component inventory and projected per-session token cost",
+          "zh": "新增 `claude plugin details <name>`，用于显示 plugin 的组件清单及预计每 session 的 token 开销",
+          "hash": "dda9cf3824d9a7182a77c8a04749ad9d9e641b824392524e7e05c3c08bd06ccd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-added-5",
+          "en": "Added transcript view navigation: `?` for keyboard shortcuts, `{`/`}` to jump between user prompts, `v` to toggle shortcut panel",
+          "zh": "新增对话记录视图导航：`?` 查看键盘快捷键，`{`/`}` 在用户 prompt 之间跳转，`v` 切换快捷键面板",
+          "hash": "653826bb7e123cecd64d2c6acb98a277f10b0671e0d54156cdd3dbfbd2107f58",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-added-6",
+          "en": "Added hook `args: string[]` field (exec form) that spawns the command directly without a shell, so path placeholders never need quoting",
+          "zh": "新增 hook `args: string[]` 字段（exec 形式），直接启动命令而不经过 shell，因此路径占位符无需加引号",
+          "hash": "6e386a7fc5ab9efa1b8c03ab551b3c481da18f027c27cf9bfc674c35d4f85ebb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-added-7",
+          "en": "Added hook `continueOnBlock` config option for `PostToolUse` — set to `true` to feed the hook's rejection reason back to Claude and continue the turn",
+          "zh": "新增 `PostToolUse` 的 hook `continueOnBlock` 配置项——设为 `true` 可将 hook 的拒绝原因反馈给 Claude 并继续本轮",
+          "hash": "857cd93823f160cede1243a8f4f83f2866e03764ae9769cd3b21ce024cba15bf",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.139-changed-8",
+          "en": "MCP stdio servers now receive `CLAUDE_PROJECT_DIR` in their environment, matching hooks. Plugin configs can reference `${CLAUDE_PROJECT_DIR}` in commands",
+          "zh": "MCP stdio 服务器现在会在其环境中收到 `CLAUDE_PROJECT_DIR`，与 hooks 一致。plugin 配置可在命令中引用 `${CLAUDE_PROJECT_DIR}`",
+          "hash": "b87ca81c12edcda9ddd5f27cc468ac28452d04a2bc996697efa27b82f7138a27",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-changed-9",
+          "en": "Compaction prompt now asks the model to preserve sensitive user instructions",
+          "zh": "上下文压缩 prompt 现在会要求模型保留敏感的用户指令",
+          "hash": "61c8efb78651ae01bd2fcd5f1c08b7ea40d97f71275df9b9b9c33151d8a9b5e7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-changed-10",
+          "en": "`/mcp` Reconnect now picks up `.mcp.json` edits without a restart, and shows the HTTP status and URL when reconnecting fails",
+          "zh": "`/mcp` 的 Reconnect 现在无需重启即可应用 `.mcp.json` 的修改，并在重连失败时显示 HTTP 状态和 URL",
+          "hash": "19f23d5f765d2049c0f1ef24f0219093f6a44d250205a1281e8530a88a19bf36",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-changed-11",
+          "en": "`/context all` per-skill token estimates now account for the model's tokenizer and show rounded values",
+          "zh": "`/context all` 的每 skill token 估算现在会考虑模型的 tokenizer，并显示取整后的值",
+          "hash": "53e2f449db3649497d160f863e3f84388fee1a192d7544a515a1965d8e16c032",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-changed-12",
+          "en": "`claude plugin install <name>@<marketplace>` now auto-refreshes the marketplace and retries before reporting a plugin as not found",
+          "zh": "`claude plugin install <name>@<marketplace>` 现在会先自动刷新 marketplace 并重试，再报告 plugin 未找到",
+          "hash": "8d8b10aca098ed93a5417aff04f4f7234c5821fd634eefd71cfb01619fc276b3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-changed-13",
+          "en": "`/plugin` installed-plugin details now show hook event names and MCP server names cleanly",
+          "zh": "`/plugin` 的已安装 plugin 详情现在会清晰显示 hook 事件名称和 MCP 服务器名称",
+          "hash": "94a815c2d49712ce2e50865b0ecbeda73fb75e31d2a5b4d8719569acd5eede54",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-changed-14",
+          "en": "`/context` now shows the providing plugin's name for plugin-sourced skills",
+          "zh": "`/context` 现在会为来自 plugin 的 skills 显示提供该 skill 的 plugin 名称",
+          "hash": "ac593242f790b60cf527b63d54ee8eac1e567883b5e40987fb1eae0a1efff225",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-changed-15",
+          "en": "Remote MCP server reconnect retry on transient failures is now enabled for all users",
+          "zh": "远程 MCP 服务器在瞬时故障时的重连重试现已对所有用户启用",
+          "hash": "493319e5502c14667b035f5cc54e4b5e44ffc30d2ca16af1030d05891c7059ad",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-changed-16",
+          "en": "API requests from subagents now carry `x-claude-code-agent-id` / `x-claude-code-parent-agent-id` headers, and `claude_code.llm_request` OTEL spans include `agent_id` / `parent_agent_id` attributes",
+          "zh": "来自 subagents 的 API 请求现在会携带 `x-claude-code-agent-id` / `x-claude-code-parent-agent-id` 请求头，且 `claude_code.llm_request` OTEL span 会包含 `agent_id` / `parent_agent_id` 属性",
+          "hash": "6c7ef526086b9855de11d61df199df6011b3e0b11d54dee33025c39ccfeb6472",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-changed-17",
+          "en": "Remote Control, `/schedule`, claude.ai MCP connectors, and notification preferences are now disabled when `ANTHROPIC_API_KEY` / `apiKeyHelper` / `ANTHROPIC_AUTH_TOKEN` is set, even if a Claude.ai login also exists. Unset the API key to use these features",
+          "zh": "当设置了 `ANTHROPIC_API_KEY` / `apiKeyHelper` / `ANTHROPIC_AUTH_TOKEN` 时，即使同时存在 Claude.ai 登录，远程控制、`/schedule`、claude.ai MCP connectors 和通知偏好设置现在也会被禁用。取消设置 API key 即可使用这些功能",
+          "hash": "a9f7f289ccf3ec120985b776171e53c647dd69d7951454cf4024fcf68777b55f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-changed-18",
+          "en": "\\[VSCode] Press Cmd/Ctrl+Shift+T to reopen the most recently closed session tab, configurable via `claudeCode.enableReopenClosedSessionShortcut`",
+          "zh": "\\[VSCode] 按 Cmd/Ctrl+Shift+T 可重新打开最近关闭的 session 标签页，可通过 `claudeCode.enableReopenClosedSessionShortcut` 配置",
+          "hash": "4ca7d1e25544181fc3b144ede89548a7f975e8e30af4249f18261f52ce5139d1",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "32 bug fixes",
+      "heading_zh": "32 项修复",
+      "items": [
+        {
+          "id": "2.1.139-fixes-19",
+          "en": "Fixed a deadlock where expired credentials and the `forceRemoteSettingsRefresh` policy setting blocked `claude auth login`/`logout`/`status` with no way to recover",
+          "zh": "修复了一个死锁问题：凭据过期与 `forceRemoteSettingsRefresh` 策略设置同时存在时，会阻塞 `claude auth login`/`logout`/`status` 且无法恢复",
+          "hash": "bc5b8023775a63d2cd6ab5d1d0dd11ab05efd03bd994b5ec860464ae7663f2e0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-fixes-20",
+          "en": "Fixed `autoAllowBashIfSandboxed` not auto-approving commands with shell expansions like `$VAR` and `$(cmd)`",
+          "zh": "修复了 `autoAllowBashIfSandboxed` 不会自动批准包含 `$VAR` 和 `$(cmd)` 等 shell 展开的命令的问题",
+          "hash": "b30e49fbc7088b986ac28820c03bd95c7f7a0bb3693c666c8bcdacacd3c270fe",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-fixes-21",
+          "en": "Fixed a bug where a hook writing to the terminal could corrupt an on-screen interactive prompt; hooks now run without terminal access",
+          "zh": "修复了 hook 写入终端时可能破坏屏幕上交互式提示的问题；hook 现在运行时不再访问终端",
+          "hash": "5310f9c064ab22970a9f799cc172b5f5ca2574f842d11ec52bf0dd440c2057fd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-fixes-22",
+          "en": "Fixed unbounded memory growth when an HTTP/SSE MCP server streams non-protocol data — response bodies now capped at 16 MB per SSE frame",
+          "zh": "修复了 HTTP/SSE MCP 服务器流式传输非协议数据时内存无限增长的问题——响应体现在按每个 SSE 帧上限 16 MB 截断",
+          "hash": "09796c51ba90ac95538df9d39e3e8ced65cb68eb1dc03d572876a56f46f3f759",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-fixes-23",
+          "en": "Fixed `Skill(name *)` permission rules — the wildcard form now works as a prefix match, matching `Bash(ls *)` behavior",
+          "zh": "修复了 `Skill(name *)` 权限规则——通配符形式现在按前缀匹配生效，与 `Bash(ls *)` 行为一致",
+          "hash": "7aff660eb91a5edc2a1830c1d214d22b43d82e759f31143f63d69a699fd29cf8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-fixes-24",
+          "en": "Fixed settings hot-reload not detecting edits to symlinked `~/.claude/settings.json`",
+          "zh": "修复了设置热重载无法检测到对符号链接 `~/.claude/settings.json` 的修改的问题",
+          "hash": "c6f69b3e3fca6bc33d080a6120aaa87b374aba157414dd178ebd3f7b7bbf12e2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-fixes-25",
+          "en": "Fixed plugin details failing to load when the marketplace key differs from the manifest name",
+          "zh": "修复了 marketplace 键与 manifest 名称不一致时 plugin 详情加载失败的问题",
+          "hash": "5d0e0b5908d35da5661507b71579ca4edbf18292cb806f8cbc1148a2dfa7e43b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-fixes-26",
+          "en": "Fixed `/model` picker \"Default\" row not reflecting `ANTHROPIC_DEFAULT_OPUS_MODEL`/`ANTHROPIC_DEFAULT_SONNET_MODEL` overrides",
+          "zh": "修复了 `/model` 选择器中“Default”行未反映 `ANTHROPIC_DEFAULT_OPUS_MODEL`/`ANTHROPIC_DEFAULT_SONNET_MODEL` 覆盖值的问题",
+          "hash": "b94f1515252d9c37bd35cc7fc9f192d12a65abb92cd9ff14fa6daa2671400a60",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-fixes-27",
+          "en": "Fixed spurious \"stream idle timeout\" 5 minutes after a response completed, caused by the watchdog timer not being cleared on stream cancellation",
+          "zh": "修复了响应完成后 5 分钟出现虚假“stream idle timeout”的问题，原因是流取消时未清除看门狗定时器",
+          "hash": "735c3a4296af5292a28f74b42d896b58a45d63d3793d32c67ed0d8fe2b111a0f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-fixes-28",
+          "en": "Fixed silent `exit 1` when 10+ MCP servers are configured and the cache directory is unwritable — the error message now includes the underlying cause",
+          "zh": "修复了配置 10 个以上 MCP 服务器且缓存目录不可写时静默 `exit 1` 的问题——错误信息现在会包含底层原因",
+          "hash": "a4c8662bee0801022096203c54d42ee895926b3bd8ee9fccb5cd038bb9ede738",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-fixes-29",
+          "en": "Fixed a typing cursor blinking on tab names, list pointers, and select rows in dialogs",
+          "zh": "修复了对话框中的标签名、列表指针和选择行上出现输入光标闪烁的问题",
+          "hash": "561700a71f24f4a6fce12ee2979f009a6f78f8c6b411f5d0a3732c1268a7725b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-fixes-30",
+          "en": "Fixed transcript view letter shortcuts not working after mouse click",
+          "zh": "修复了鼠标点击后转录视图的字母快捷键失效的问题",
+          "hash": "3c86d8d62db326b4806c0abf2f365e48fc88eb51b5d557f9c77feef61620a9ac",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-fixes-31",
+          "en": "Fixed Bash-mode up-arrow history repeating the first entry and clobbering the in-progress draft",
+          "zh": "修复了 Bash 模式下上箭头历史重复第一条记录并覆盖正在编辑的草稿的问题",
+          "hash": "d5e531e39133743b8145bcd30bca4cff2b781791c98f60b7829af66709f18f85",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-fixes-32",
+          "en": "Fixed pasting or dropping multiple images only inserting the last one",
+          "zh": "修复了粘贴或拖入多张图片时只插入最后一张的问题",
+          "hash": "b9028155bb085393d716852e6424028d98ab5c400bfc25263c7c3ca16bac3d25",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-fixes-33",
+          "en": "Fixed hyperlinks using unreadable dark navy on dark themes — they now adapt to the active theme",
+          "zh": "修复了深色主题下超链接使用难以辨认的深藏青色的问题——现在会适配当前主题",
+          "hash": "cb2c87a34aea724e1d2d49a31b3b25078d7f71f4ac5c17dac81f2367ea14e245",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-fixes-34",
+          "en": "Fixed model picker showing a redundant \"Current model\" row for third-party users whose model is set to the `opus` alias",
+          "zh": "修复了模型选择器为模型设为 `opus` 别名的第三方用户显示多余“Current model”行的问题",
+          "hash": "3dfea5fb211458af00dc196bbbab903c1e207630543b023aeac12fa9fadd3b42",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-fixes-35",
+          "en": "Fixed legacy Opus picker entry on PAYG 3P providers resolving to the same model as the default entry",
+          "zh": "修复了按量付费第三方提供商上旧版 Opus 选择器条目解析为与默认条目相同模型的问题",
+          "hash": "0f11629a20f4bfc845f9a61c3d2c759c69bc04802c31de2da63676065b015eaf",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-fixes-36",
+          "en": "Fixed mouse wheel scrolling speed in Cursor and VS Code 1.92–1.104; the trackpad now scrolls at a steady rate and the mouse wheel keeps \\~3 lines per notch",
+          "zh": "修复了 Cursor 和 VS Code 1.92–1.104 中鼠标滚轮滚动速度的问题；触控板现在以稳定速率滚动，鼠标滚轮保持每格约 3 行",
+          "hash": "94850be63b83f0f375e402aec0753d8fd4a742174276884d1cc377213e79c99a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-fixes-37",
+          "en": "Fixed scroll behavior in Windows Terminal and VS Code when attached to background sessions",
+          "zh": "修复了 Windows Terminal 和 VS Code 连接到后台 session 时的滚动行为",
+          "hash": "c165365a14164f5738e27554f56d781f79ce6a5cc6b512d3691140f687454f07",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-fixes-38",
+          "en": "Fixed MCP resources from disconnected servers lingering in `@server:` autocomplete",
+          "zh": "修复了已断开服务器的 MCP 资源残留在 `@server:` 自动补全中的问题",
+          "hash": "9c41872c16f6bf3b565ad40235419aadcde7154d837dc90cdc0fb0e331247aab",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-fixes-39",
+          "en": "Fixed two-file diff snippets over-reporting the number of truncated lines by one",
+          "zh": "修复了两文件 diff 片段多报一行截断行数的问题",
+          "hash": "49fa15abf1706b913736d86c531480229ec0c82c2da656f1eb4689128fd25078",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-fixes-40",
+          "en": "Fixed Grep results not relativizing Windows drive-letter paths and count mode reporting wrong totals for single-file paths",
+          "zh": "修复了 Grep 结果未将 Windows 盘符路径转为相对路径，以及计数模式对单文件路径报告错误总数的问题",
+          "hash": "c13047633e03a8a5a2d629bda7e3f7dbde67404e4e904e3b18904f1d9b25a308",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-fixes-41",
+          "en": "Fixed border-embedded text overflowing on CJK/emoji due to visual cell width miscalculation",
+          "zh": "修复因可视单元格宽度计算错误，导致边框内嵌文本在 CJK/emoji 上溢出的问题",
+          "hash": "22c6b4ed98d833475393ed0ad78a5545001bd1d1767fff7308f326285fd2b367",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-fixes-42",
+          "en": "Fixed fuzzy-match highlighting splitting emoji and astral-plane characters mid-pair",
+          "zh": "修复模糊匹配高亮将 emoji 和星平面字符从字符对中间拆分的问题",
+          "hash": "a5e9a2d49efbae9e765b278985cf1a58467e43ba7eddc9e88c2eba4e4bcd02df",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-fixes-43",
+          "en": "Fixed skill argument names containing regex metacharacters breaking argument substitution",
+          "zh": "修复 skill 参数名包含正则元字符时导致参数替换失效的问题",
+          "hash": "2e4c7ef9018ad223360bea850a13e16b9d4492aff1dcd0214b775c28085e51c9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-fixes-44",
+          "en": "Fixed ProgressBar rendering a full block for an almost-full fractional cell",
+          "zh": "修复 ProgressBar 在接近满格的小数单元格上渲染出完整方块的问题",
+          "hash": "0b298f551fb170b03e8cf314cc43378c6e86d7cb4a1bbdb5aca4e85e54af75e6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-fixes-45",
+          "en": "Fixed task polling and `fs.watch` being resurrected when the last subscriber leaves while a fetch is in flight",
+          "zh": "修复在 fetch 进行中最后一个订阅者离开时，任务轮询和 `fs.watch` 被重新唤醒的问题",
+          "hash": "0f3d9d0eaed4a349ca998feeeb54c246858036c763f921573be251acdc97bdcf",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-fixes-46",
+          "en": "Fixed plugin dependency resolution leaving a stale count when the manifest name differs from the source identifier",
+          "zh": "修复当 manifest 名称与源标识符不一致时，plugin 依赖解析遗留过期计数的问题",
+          "hash": "0092774e4ef9c7d5856f54088cd8cb49df04a5c18414a8117c65dd7a704d61db",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-fixes-47",
+          "en": "Fixed Insights Time-of-Day chart skewing when a session has an unparseable timestamp",
+          "zh": "修复当某个 session 存在无法解析的时间戳时，Insights 时段图表出现偏差的问题",
+          "hash": "6ec4db9509cfa8cb29e24627ff992f1f87a620aea8df694501a037f2263ca85e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-fixes-48",
+          "en": "Fixed keybindings using only the cmd/super/win modifier being flagged as unparseable",
+          "zh": "修复仅使用 cmd/super/win 修饰符的键绑定被标记为无法解析的问题",
+          "hash": "cb5d0afcf1ccb2ea69df8ef842668a93994818fc09c3a7448a3cdc981751d26b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-fixes-49",
+          "en": "Fixed `claude_code.active_time.total` OpenTelemetry metric not being emitted in `--print` mode",
+          "zh": "修复 `--print` 模式下未发出 `claude_code.active_time.total` OpenTelemetry 指标的问题",
+          "hash": "2bdd6d75189a527be833761f70b3327b2054e3adc2aa532adeec1a2c72bdc185",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.139-fixes-50",
+          "en": "Fixed `claude plugin update` not preserving cross-plugin symlinks inside a marketplace",
+          "zh": "修复 `claude plugin update` 未保留 marketplace 内跨 plugin 符号链接的问题",
+          "hash": "e72622b0650a4d2e69d6a9748c677003eece822de3073a2c232e741698e9aaf0",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 agent 视图、/goal 与 /scroll-speed 命令，并修复大量稳定性与显示问题。",
+    "highlights": [
+      {
+        "title": "新增 agent 视图",
+        "category": "新功能",
+        "detail": "研究预览功能，用单一列表集中展示所有 session 的运行、等待与完成状态，便于统一管理。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude agents",
+          "caption": "启动 agent 视图"
+        },
+        "item_ids": [
+          "2.1.139-added-1"
+        ]
+      },
+      {
+        "title": "新增 /goal 命令",
+        "category": "新功能",
+        "detail": "设置完成条件后 Claude 会跨多轮持续工作直至满足，浮层实时显示耗时、轮次与 token。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/goal",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.139-added-2"
+        ]
+      },
+      {
+        "title": "API key 会禁用云功能",
+        "category": "破坏性变更",
+        "detail": "设置 ANTHROPIC_API_KEY、apiKeyHelper 或 ANTHROPIC_AUTH_TOKEN 后，即使已登录 Claude.ai，远程控制、/schedule、MCP connectors 与通知偏好也会被禁用。",
+        "action": "如需使用这些功能，请取消设置对应的 API key 或认证变量。",
+        "example": {
+          "lang": "bash",
+          "code": "/schedule",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.139-changed-17"
+        ]
+      },
+      {
+        "title": "hook 新增 exec 形式",
+        "category": "新功能",
+        "detail": "hook 支持 args 字段直接启动命令而不经 shell，路径占位符无需加引号；PostToolUse 可用 continueOnBlock 把拒绝原因反馈给 Claude。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.139-added-6",
+          "2.1.139-added-7"
+        ]
+      },
+      {
+        "title": "修复认证死锁",
+        "category": "修复",
+        "detail": "凭据过期与 forceRemoteSettingsRefresh 同时存在时会卡死 auth login/logout/status 且无法恢复，现已修复。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude auth login",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.139-fixes-19"
+        ]
+      },
+      {
+        "title": "MCP 内存与重连改进",
+        "category": "修复",
+        "detail": "HTTP/SSE 服务器流式传输非协议数据时内存无限增长的问题已修复，响应体按每帧 16 MB 截断；/mcp 重连可应用 .mcp.json 修改。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/mcp",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.139-fixes-22",
+          "2.1.139-changed-10"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

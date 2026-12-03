@@ -1,0 +1,390 @@
+{
+  "schema_version": 1,
+  "version": "2.1.121",
+  "date": "2026-04-28",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "6ce31b6f9eb4fb35d3a59cf289e04e26113377c1c0570dd1dd5d0d978882170b",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:46:32+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.121-added-1",
+          "en": "Added `alwaysLoad` option to MCP server config — when `true`, all tools from that server skip tool-search deferral and are always available",
+          "zh": "MCP 服务器配置新增 `alwaysLoad` 选项——设为 `true` 时，该服务器的所有工具跳过工具搜索延迟，始终可用",
+          "hash": "07c9796507ecf63a789d396fb3afc335cc7689c86d0d509f8716dc0f27f6c628",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.121-added-2",
+          "en": "Added `claude plugin prune` to remove orphaned auto-installed plugin dependencies; `plugin uninstall --prune` cascades",
+          "zh": "新增 `claude plugin prune`，用于移除孤立自动安装的 plugin 依赖；`plugin uninstall --prune` 会级联执行",
+          "hash": "874835095bdc24c700ebb99c663492be3333a1a8a563eb9881db399ded63e8ed",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.121-added-3",
+          "en": "Added a type-to-filter search box to `/skills` so you can find a skill in long lists without scrolling",
+          "zh": "`/skills` 新增输入即过滤的搜索框，长列表中无需滚动即可找到 skill",
+          "hash": "d82ceb0f251b59f8952454fdfc31e756000d76b0fea75c72744f1a1d59d1d819",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.121-added-4",
+          "en": "OpenTelemetry: added `stop_reason`, `gen_ai.response.finish_reasons`, and `user_system_prompt` (gated behind `OTEL_LOG_USER_PROMPTS`) to LLM request spans",
+          "zh": "OpenTelemetry：LLM 请求 span 新增 `stop_reason`、`gen_ai.response.finish_reasons` 和 `user_system_prompt`（受 `OTEL_LOG_USER_PROMPTS` 控制）",
+          "hash": "b692a68192085a17f40658469044f9eae32e603087888be8a2585fd5e4cf6ece",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.121-changed-5",
+          "en": "PostToolUse hooks can now replace tool output for all tools via `hookSpecificOutput.updatedToolOutput` (previously MCP-only)",
+          "zh": "PostToolUse hook 现在可通过 `hookSpecificOutput.updatedToolOutput` 替换所有工具的输出（此前仅限 MCP）",
+          "hash": "2857a3c2c2a4fd4d65db444f7f2466c76df823258f9dbb4badfbb33d5b6a7ccf",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.121-changed-6",
+          "en": "Fullscreen mode: typing into the prompt no longer jumps scroll back to the bottom after you've scrolled up to read earlier output",
+          "zh": "全屏模式：向上滚动查看先前输出后，在 prompt 中输入不再把滚动位置跳回底部",
+          "hash": "05822e355aa99d691f8c77991abdf94a9b78d82340c8e66344d6e8c9c75cd131",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.121-changed-7",
+          "en": "Dialogs that overflow the terminal are now scrollable with arrow keys, PgUp/PgDn, home/end, and mouse wheel in both fullscreen and non-fullscreen modes",
+          "zh": "超出终端高度的对话框现在可在全屏和非全屏模式下用方向键、PgUp/PgDn、home/end 和鼠标滚轮滚动",
+          "hash": "0993e834f7a906d6e0f44d39885c4323c45b6d6167fcda88742e91e82b2f8ea2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.121-changed-8",
+          "en": "Clicking any line of a long URL that wraps across rows in fullscreen mode now opens the full URL",
+          "zh": "全屏模式下，点击跨行折行的长 URL 的任意一行，现在会打开完整 URL",
+          "hash": "7e231e473bfbdf9ebf404fa6248783dabe69fdc54f87fbb754859f05ecacc2fc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.121-changed-9",
+          "en": "SDK and `claude -p`: `CLAUDE_CODE_FORK_SUBAGENT=1` now works in non-interactive sessions",
+          "zh": "SDK 和 `claude -p`：`CLAUDE_CODE_FORK_SUBAGENT=1` 现在可在非交互式 session 中生效",
+          "hash": "1b5e1cd51dda2546c2ce819fa261d511cbc6460130962b9006d06d8d52ef7489",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.121-changed-10",
+          "en": "`--dangerously-skip-permissions` no longer prompts for writes to `.claude/skills/`, `.claude/agents/`, and `.claude/commands/`",
+          "zh": "`--dangerously-skip-permissions` 不再对写入 `.claude/skills/`、`.claude/agents/` 和 `.claude/commands/` 弹出提示",
+          "hash": "9af68376bf1b9877fc034928b59ccc0e36caebd4cc4fe2a99bb6b6d1e4f41301",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.121-changed-11",
+          "en": "`/terminal-setup` now enables iTerm2's \"Applications in terminal may access clipboard\" setting so `/copy` works, including from tmux",
+          "zh": "`/terminal-setup` 现在会启用 iTerm2 的“Applications in terminal may access clipboard”设置，使 `/copy` 可用，包括在 tmux 中",
+          "hash": "3a79987d308229e8586648b93b57fb2598d906187389f023903ffc15ee6ade8d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.121-changed-12",
+          "en": "MCP servers that hit a transient error during startup now auto-retry up to 3 times instead of staying disconnected",
+          "zh": "启动时遇到瞬时错误的 MCP 服务器现在会自动重试最多 3 次，而不再保持断开状态",
+          "hash": "7397bdb6181efd43e69ea9dd69ac4ba659e3cd42b75e50e05bfe85f94198f031",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.121-changed-13",
+          "en": "The terminal tab session title is now generated in your configured `language` setting",
+          "zh": "终端标签页 session 标题现在按配置的 `language` 设置生成",
+          "hash": "ab7d28981dc2bb101f600774238bb5ead804ecd53313bb423fa5684e7e76d3ad",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.121-changed-14",
+          "en": "Claude.ai connectors with the same upstream URL are now deduplicated instead of appearing as duplicates",
+          "zh": "上游 URL 相同的 Claude.ai connector 现在会去重，不再重复显示",
+          "hash": "73841b3022ac6edd446857c07f90f3043d0f83a31926870e861320c7ea4beec4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.121-changed-15",
+          "en": "Vertex AI: support X.509 certificate-based Workload Identity Federation (mTLS ADC)",
+          "zh": "Vertex AI：支持基于 X.509 证书的 Workload Identity Federation（mTLS ADC）",
+          "hash": "5056f1f75fda39386e6110767c085e41d8d11c77cd4c1902f34e1c99eef96bf8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.121-changed-16",
+          "en": "Faster startup after upgrading: removed the Recent Activity panel from the release-notes splash",
+          "zh": "升级后启动更快：从版本说明启动画面中移除了 Recent Activity 面板",
+          "hash": "e042b922ddc81afdb2eaaa0818d7590c58d40cd8c7579041d3bf37f1acda5c0f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.121-changed-17",
+          "en": "LSP diagnostic summaries now expand on click/ctrl+o and show the expand hint",
+          "zh": "LSP 诊断摘要现在可通过点击/ctrl+o 展开，并显示展开提示",
+          "hash": "bfdb9c599dc76a3317d2de412d738a44bc45f884775e809f43d6d22f944459cb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.121-changed-18",
+          "en": "SDK: `mcp_authenticate` now supports `redirectUri` for custom scheme completion and claude.ai connectors",
+          "zh": "SDK：`mcp_authenticate` 现在支持 `redirectUri`，用于自定义 scheme 完成和 claude.ai connector",
+          "hash": "59925508a2c9ac327fa32269b12d8cc2b0a7be86023742c8d80a952c6dff009e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.121-changed-19",
+          "en": "\\[VSCode] Voice dictation now respects the `accessibility.voice.speechLanguage` setting when no Claude Code language is configured",
+          "zh": "\\[VSCode] 未配置 Claude Code 语言时，语音听写现在遵循 `accessibility.voice.speechLanguage` 设置",
+          "hash": "ad85c2d66e8ad97f703715741ef4cf7f3e968d2bc111f69a12db4ce5a5650f45",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.121-changed-20",
+          "en": "\\[VSCode] `/context` now opens a native token usage dialog",
+          "zh": "\\[VSCode] `/context` 现在会打开原生 token 用量对话框",
+          "hash": "1e08c2ffa37dccee897d0e0d2d8bfd0e5fd2fa5861bfeb33e616cbf6c0866172",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.121-changed-21",
+          "en": "Reduced peak file descriptor usage during `find` in the Bash tool on large directory trees",
+          "zh": "降低了 Bash 工具在大型目录树上执行 `find` 时的文件描述符峰值占用",
+          "hash": "7386c6e58e726445ae0e0c27244d33615a3ea23b3b8cfe43a770e1be86ad7025",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "18 bug fixes",
+      "heading_zh": "18 项修复",
+      "items": [
+        {
+          "id": "2.1.121-fixes-22",
+          "en": "Fixed unbounded memory growth (multi-GB RSS) when processing many images in a session",
+          "zh": "修复了在 session 中处理大量图片时内存无限制增长（RSS 达数 GB）的问题",
+          "hash": "c0b315d83dab72a7887ba06a6eea9439bc2addd5d7d65e11383e351a8675537f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.121-fixes-23",
+          "en": "Fixed `/usage` leaking up to \\~2GB of memory on machines with large transcript histories",
+          "zh": "修复了在转录历史较大的机器上 `/usage` 泄漏最多约 2GB 内存的问题",
+          "hash": "62696527218bbaf246846efc6a021562bcc0f35af0cdf492f6c0e65892661be1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.121-fixes-24",
+          "en": "Fixed memory leak when long-running tools fail to emit a clear progress event",
+          "zh": "修复了长时间运行的工具未能发出明确进度事件时的内存泄漏",
+          "hash": "5e7cfe17899a7b4f2eef558f9f243be7d13eba05c90e810698d534f64e6306e0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.121-fixes-25",
+          "en": "Fixed Bash tool becoming permanently unusable when the directory Claude was started in is deleted or moved mid-session",
+          "zh": "修复了启动 Claude 时所在的目录在 session 中途被删除或移动后 Bash 工具永久不可用的问题",
+          "hash": "a2eae37411e05094ac3cbacfa298d4d025031e6b67a6a21b03cd0e2eeedbb3bc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.121-fixes-26",
+          "en": "Fixed `--resume` crashing on startup in external builds",
+          "zh": "修复了外部构建中 `--resume` 启动时崩溃的问题",
+          "hash": "f85e7e38f6b956946efc43855f8a93b2a8a67b26ff7e3ad56d0c9f5ce99802ed",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.121-fixes-27",
+          "en": "Fixed `--resume` failing on large sessions when a transcript line was corrupted by an unclean shutdown — the corrupt line is now skipped",
+          "zh": "修复了因非正常关闭导致转录某行损坏时，大型 session 上 `--resume` 失败的问题——现在会跳过损坏的行",
+          "hash": "3b467a6dbac4044641113c08904bae6326bd30f042249b8268d468aa63af8a4d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.121-fixes-28",
+          "en": "Fixed `thinking.type.enabled is not supported` error when using Bedrock application inference profile ARNs",
+          "zh": "修复了使用 Bedrock 应用推理配置文件 ARN 时出现 `thinking.type.enabled is not supported` 错误的问题",
+          "hash": "5c95ff43b26bbfa002ddd8313b74e4afe4a658af8e3d59963505a7a20b46ca1e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.121-fixes-29",
+          "en": "Fixed Microsoft 365 MCP OAuth failing with duplicate or unsupported `prompt` parameter",
+          "zh": "修复了 Microsoft 365 MCP OAuth 因 `prompt` 参数重复或不受支持而失败的问题",
+          "hash": "f2c59d28a5c83e6f2b62e11890486193ca6e2887346ed617d2466f4cc1c4d928",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.121-fixes-30",
+          "en": "Fixed scrollback duplication when pressing Ctrl+L or triggering a redraw in non-fullscreen mode on tmux, GNOME Terminal, Windows Terminal, and Konsole",
+          "zh": "修复了在 tmux、GNOME Terminal、Windows Terminal 和 Konsole 的非全屏模式下按 Ctrl+L 或触发重绘时回滚缓冲区内容重复的问题",
+          "hash": "60d219459a25eb34dfd048d68337894976b70e12376da3050d2d049f4f57181e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.121-fixes-31",
+          "en": "Fixed claude.ai MCP connectors silently disappearing when the connector-list fetch hits a transient auth error at startup",
+          "zh": "修复了启动时获取 connector 列表遇到临时认证错误导致 claude.ai MCP connector 静默消失的问题",
+          "hash": "88ad62a3af1af6ef87e07c2d9ebf27399327c78e4de01cf06115324d75ac592b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.121-fixes-32",
+          "en": "Fixed \"Always allow\" rules for built-in tools in remote sessions not surviving worker restarts",
+          "zh": "修复了远程 session 中内置工具的“始终允许”规则在 worker 重启后失效的问题",
+          "hash": "be4efadf54bed9e29de715c8aa6c3ff9418427917c4ef34c80ff8aad9142964d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.121-fixes-33",
+          "en": "Fixed `NO_PROXY` not being respected for all HTTP clients when set via `managed-settings.json` under the native build",
+          "zh": "修复了原生构建下通过 `managed-settings.json` 设置 `NO_PROXY` 时，部分 HTTP 客户端未遵循该设置的问题",
+          "hash": "debc74bdacada305c69b94c9d6adcb18bfc128db5da036a38cd3e9ebcd5c15e9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.121-fixes-34",
+          "en": "Fixed managed settings approval prompt exiting the session even when accepted — now applies settings and continues",
+          "zh": "修复了托管设置审批提示即使被接受也会退出 session 的问题——现在会应用设置并继续",
+          "hash": "e90cb7f05d43c028d2af0132298309dcf9e02133fe0b1f448bff7e04cf16de35",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.121-fixes-35",
+          "en": "Fixed `/usage` returning \"rate limited\" after a stale OAuth token — now refreshes automatically",
+          "zh": "修复了 OAuth token 过期后 `/usage` 返回“rate limited”的问题——现在会自动刷新",
+          "hash": "76df32d69b765b7a2ee955f43e2f1364a93d081cc5b09cd54d046915d96e28cf",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.121-fixes-36",
+          "en": "Fixed invalid legacy enum values in `settings.json` invalidating the entire settings file",
+          "zh": "修复了 `settings.json` 中无效的旧版枚举值导致整个设置文件失效的问题",
+          "hash": "7e8f43ac57e3424657d76d3b4b73ea5fa6e93aae54bc2a55841a26c3e8a4d36f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.121-fixes-37",
+          "en": "Fixed `/usage` dialog content being clipped when no-flicker mode is off",
+          "zh": "修复了关闭无闪烁模式时 `/usage` 对话框内容被截断的问题",
+          "hash": "83961a90d58a287d225c3d273c660c22240bd327850fef46ec222f0155253d78",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.121-fixes-38",
+          "en": "Fixed `/focus` showing \"Unknown command\" when the fullscreen renderer is off — now explains how to enable it",
+          "zh": "修复了关闭全屏渲染器时 `/focus` 显示“Unknown command”的问题——现在会说明如何启用",
+          "hash": "7fd442d17afb38dd98ac633f584cce378dc8b0a9172f001fe3ab5e36cf86b428",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.121-fixes-39",
+          "en": "Fixed embedded grep/find/rg shell wrappers failing when the running binary is deleted mid-session — now falls back to installed tools",
+          "zh": "修复了运行中的二进制文件在 session 中途被删除时内嵌的 grep/find/rg shell 包装器失败的问题——现在会回退到已安装的工具",
+          "hash": "fb3f29b5926c9197e58b255a06ef573e7ebda994ce6bf37cfe9b6181aff2c681",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 MCP alwaysLoad、plugin prune 与多项内存泄漏修复，并改进全屏滚动体验。",
+    "highlights": [
+      {
+        "title": "MCP 工具可常驻加载",
+        "category": "新功能",
+        "detail": "MCP 服务器配置新增 alwaysLoad 选项，设为 true 后该服务器的所有工具跳过工具搜索延迟，始终可用。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.121-added-1"
+        ]
+      },
+      {
+        "title": "新增 plugin prune 命令",
+        "category": "新功能",
+        "detail": "可移除孤立自动安装的 plugin 依赖，plugin uninstall --prune 会级联执行清理。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude plugin prune",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.121-added-2"
+        ]
+      },
+      {
+        "title": "修复多处内存泄漏",
+        "category": "修复",
+        "detail": "修复大量图片处理、/usage 及长时间运行工具导致的内存无限制增长，避免 RSS 达数 GB。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/usage",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.121-fixes-22",
+          "2.1.121-fixes-23",
+          "2.1.121-fixes-24"
+        ]
+      },
+      {
+        "title": "恢复与启动稳定性修复",
+        "category": "修复",
+        "detail": "--resume 不再因转录行损坏或外部构建崩溃而失败，损坏行会被跳过；启动目录被删也不再让 Bash 永久不可用。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.121-fixes-25",
+          "2.1.121-fixes-26",
+          "2.1.121-fixes-27"
+        ]
+      },
+      {
+        "title": "全屏滚动与对话框改进",
+        "category": "改进",
+        "detail": "全屏下输入不再跳回底部，超高对话框可用方向键、PgUp/PgDn 和鼠标滚轮滚动，折行 URL 点击可打开完整链接。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.121-changed-6",
+          "2.1.121-changed-7",
+          "2.1.121-changed-8"
+        ]
+      },
+      {
+        "title": "Hook 可替换所有工具输出",
+        "category": "改进",
+        "detail": "PostToolUse hook 通过 hookSpecificOutput.updatedToolOutput 可替换所有工具输出，此前仅限 MCP。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.121-changed-5"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

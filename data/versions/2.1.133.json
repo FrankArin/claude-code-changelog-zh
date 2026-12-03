@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "version": "2.1.133",
+  "date": "2026-05-07",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "de6ac00dc1b998b5e65628dae0484115cb731935a71ce2d31439f1eb1675a86f",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:45:13+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.133-added-1",
+          "en": "Added `worktree.baseRef` setting (`fresh` | `head`) to choose whether `--worktree`, `EnterWorktree`, and agent-isolation worktrees branch from `origin/<default>` or local `HEAD`. **Note:** the default `fresh` changes `EnterWorktree`'s base back to `origin/<default>` (it has been local `HEAD` since 2.1.128) — set `worktree.baseRef: \"head\"` to keep unpushed commits in new worktrees",
+          "zh": "新增 `worktree.baseRef` 设置（`fresh` | `head`），用于选择 `--worktree`、`EnterWorktree` 和 agent 隔离 worktree 是从 `origin/<default>` 还是本地 `HEAD` 创建分支。**注意：** 默认值 `fresh` 会将 `EnterWorktree` 的基准改回 `origin/<default>`（自 2.1.128 起一直是本地 `HEAD`）——设置 `worktree.baseRef: \"head\"` 可在新 worktree 中保留未推送的提交",
+          "hash": "c8d0ae18c201955f8ff964b52f65149d396dd5b6192739d6e15e896808c92495",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.133-added-2",
+          "en": "Added `sandbox.bwrapPath` and `sandbox.socatPath` managed settings (Linux/WSL) to specify custom bubblewrap and socat binary locations",
+          "zh": "新增 `sandbox.bwrapPath` 和 `sandbox.socatPath` 托管设置（Linux/WSL），用于指定自定义 bubblewrap 和 socat 二进制文件的位置",
+          "hash": "8bd93edcc10123125a5670741fba8acaba90de19c89e690c3012dd6f813bc2d7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.133-added-3",
+          "en": "Added `parentSettingsBehavior` admin-tier key (`'first-wins' | 'merge'`) to let admins opt SDK `managedSettings` (parent tier) into the policy merge",
+          "zh": "新增 `parentSettingsBehavior` 管理员层级键（`'first-wins' | 'merge'`），让管理员可将 SDK `managedSettings`（父层级）纳入策略合并",
+          "hash": "3f741f5e25b542583b63a021c24e509e846e6b2ef0443675568130064cd2ebac",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.133-changed-4",
+          "en": "Hooks now receive the active effort level via the `effort.level` JSON input field and the `$CLAUDE_EFFORT` environment variable, and Bash tool commands can read `$CLAUDE_EFFORT`",
+          "zh": "hook 现在通过 `effort.level` JSON 输入字段和 `$CLAUDE_EFFORT` 环境变量接收当前 effort 级别，Bash 工具命令也可读取 `$CLAUDE_EFFORT`",
+          "hash": "cc1ca1907af74b5c681ab07f2d1aecf9bcb61b5df7f2fb071d578b1ab89ff4a5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.133-changed-5",
+          "en": "`claude --help` now lists `--remote-control` alongside `--remote-control-session-name-prefix`",
+          "zh": "`claude --help` 现在会在 `--remote-control-session-name-prefix` 旁列出 `--remote-control`",
+          "hash": "fad5f766973b7ea8bfd15b66f500b3b0a279bb600d51ffd56e31728bc89beb29",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.133-improvements-6",
+          "en": "Improved focus mode behavior",
+          "zh": "改进专注模式行为",
+          "hash": "8a49f6d5c64317964cd8c4717e7c38064671da1f9efc982a4cf39347dae71936",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.133-improvements-7",
+          "en": "Improved memory usage by releasing warm-spare background workers under memory pressure",
+          "zh": "在内存压力下释放热备后台 worker，改进内存占用",
+          "hash": "6b9fbb82011ad1b500406afb5cd29462bdb72ecfa1efd7c9f11ce2d62456416f",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "10 bug fixes",
+      "heading_zh": "10 项修复",
+      "items": [
+        {
+          "id": "2.1.133-fixes-8",
+          "en": "Fixed parallel sessions all dead-ending at 401 after a refresh-token race wiped shared credentials",
+          "zh": "修复刷新 token 竞争导致共享凭据被清除后，并行 session 全部因 401 而无法继续的问题",
+          "hash": "ed57907b1b04521f5a4321fa031392b6e6f37a5fbd93c1cca34678e81a7627dd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.133-fixes-9",
+          "en": "Fixed `Edit`/`Write` allow rules scoped to a drive root (`C:\\`) or POSIX `/` matching incorrectly and always prompting",
+          "zh": "修复作用域为驱动器根目录（`C:\\`）或 POSIX `/` 的 `Edit`/`Write` 允许规则匹配错误、始终弹出提示的问题",
+          "hash": "fe0d8f839e414953e29fef77f47f38b483f5b045dc9ea55b240cb3921d899e4b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.133-fixes-10",
+          "en": "Fixed an unhandled rejection (`ECOMPROMISED`) when a history or session-log file lock is compromised by clock skew or slow disk",
+          "zh": "修复当时钟偏移或磁盘缓慢导致历史记录或 session 日志文件锁被破坏时出现的未处理拒绝（`ECOMPROMISED`）",
+          "hash": "aeb1aafb3994897c8e18bdd0a0cc93ff8c615564cf3bae9dfb64c0edc40f4180",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.133-fixes-11",
+          "en": "Fixed pressing Esc during conversation compaction showing a spurious \"Error compacting conversation\" notification",
+          "zh": "修复在对话上下文压缩期间按 Esc 会显示虚假的“Error compacting conversation”通知的问题",
+          "hash": "28c494e763d62b4a1238a4226ff52d46203ec3726485c4c3273c846841b0500f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.133-fixes-12",
+          "en": "Fixed `HTTP(S)_PROXY` / `NO_PROXY` / mTLS not being respected for the full MCP OAuth flow including discovery, dynamic client registration, token exchange, and token refresh",
+          "zh": "修复完整 MCP OAuth 流程（包括发现、动态客户端注册、token 交换和 token 刷新）未遵循 `HTTP(S)_PROXY` / `NO_PROXY` / mTLS 的问题",
+          "hash": "3fa34404b3740c9103f3d8f77533d29970be2a7333b5ee24969735aaf4b443a5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.133-fixes-13",
+          "en": "Fixed Read/Write/Edit being denied on mapped network drives passed via `--add-dir` / SDK `additionalDirectories`",
+          "zh": "修复通过 `--add-dir` / SDK `additionalDirectories` 传入的映射网络驱动器上 Read/Write/Edit 被拒绝的问题",
+          "hash": "7d2dca81013215162954eacd408481d3b912796e2c41827768302644348d4117",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.133-fixes-14",
+          "en": "Fixed Remote Control stop/interrupt from claude.ai not fully canceling the CLI session the same way local Esc does, causing queued messages to never advance after interrupting a stuck tool or prompt",
+          "zh": "修复从 claude.ai 发起的远程控制停止/中断无法像本地 Esc 那样完全取消 CLI session，导致在中断卡住的工具或 prompt 后排队消息始终无法推进的问题",
+          "hash": "cb4225a26c2f4ac546c47bf10ceca261f8db864ea5fd4635ba44f8117e900742",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.133-fixes-15",
+          "en": "Fixed `/effort` in one session unexpectedly changing the effort level of other concurrent sessions, and a related issue where an IDE effort change could be silently dropped",
+          "zh": "修复一个 session 中的 `/effort` 意外改变其他并发 session 的 effort 级别的问题，以及相关的 IDE effort 变更可能被静默丢弃的问题",
+          "hash": "14538c91142bf66cc6e69f270aef3c9871da9c5160ca3a9375a8c98d345d073b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.133-fixes-16",
+          "en": "Fixed subagents not discovering project, user, or plugin skills via the Skill tool",
+          "zh": "修复 subagent 无法通过 Skill 工具发现项目、用户或 plugin skill 的问题",
+          "hash": "ecb1e698d6d85169302d663c8aae7b59db0e8f762eb4015be4d155edcaed59f2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.133-fixes-17",
+          "en": "\\[VSCode] Fixed `claudeCode.claudeProcessWrapper` failing with \"Unsupported platform\" when the extension build doesn't bundle a Claude binary",
+          "zh": "\\[VSCode] 修复当扩展构建未捆绑 Claude 二进制文件时，`claudeCode.claudeProcessWrapper` 因“Unsupported platform”而失败的问题",
+          "hash": "83ed41407bffb250b57a1046fbe1fa2c5fdfe3119d8528800ffdfc940d1bc7f8",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 worktree 基准与沙箱路径设置，修复凭据、代理、effort 隔离等多项问题",
+    "highlights": [
+      {
+        "title": "worktree 基准设置变更",
+        "category": "破坏性变更",
+        "detail": "新增 worktree.baseRef 设置，默认 fresh 使 EnterWorktree 改回从 origin/<default> 建分支，不再沿用本地 HEAD，未推送提交可能不在新 worktree 中。",
+        "action": "如需在新 worktree 保留未推送提交，请设置 worktree.baseRef: \"head\"",
+        "example": null,
+        "item_ids": [
+          "2.1.133-added-1"
+        ]
+      },
+      {
+        "title": "新增沙箱二进制路径设置",
+        "category": "新功能",
+        "detail": "Linux/WSL 下可通过 sandbox.bwrapPath 和 sandbox.socatPath 指定自定义 bubblewrap 与 socat 二进制位置。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.133-added-2"
+        ]
+      },
+      {
+        "title": "管理员父层级策略合并",
+        "category": "新功能",
+        "detail": "新增 parentSettingsBehavior 键，管理员可选择将 SDK managedSettings 纳入策略合并。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.133-added-3"
+        ]
+      },
+      {
+        "title": "hook 可读取 effort 级别",
+        "category": "改进",
+        "detail": "hook 通过 effort.level 字段和 $CLAUDE_EFFORT 环境变量获取当前 effort 级别，Bash 命令也可读取该变量。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.133-changed-4"
+        ]
+      },
+      {
+        "title": "修复凭据与代理问题",
+        "category": "修复",
+        "detail": "修复刷新 token 竞争导致并行 session 全部 401，以及 MCP OAuth 全流程未遵循 HTTP(S)_PROXY/NO_PROXY/mTLS 的问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.133-fixes-8",
+          "2.1.133-fixes-12"
+        ]
+      },
+      {
+        "title": "修复 effort 与 subagent 问题",
+        "category": "修复",
+        "detail": "修复 /effort 跨 session 串扰及 IDE effort 变更被丢弃，并修复 subagent 无法通过 Skill 工具发现 skill。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/effort",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.133-fixes-15",
+          "2.1.133-fixes-16"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "version": "2.1.131",
+  "date": "2026-05-06",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "39a278578ca103ca9f2639c14f65e913d70b6757093999968b97990609bf06c9",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:45:30+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.131-other-1",
+          "en": "Fixed VS Code extension failing to activate on Windows due to a hardcoded build path in the bundled SDK (`createRequire` polyfill bug)",
+          "zh": "修复 VS Code 扩展因打包 SDK 中硬编码的构建路径而无法在 Windows 上激活的问题（`createRequire` polyfill 缺陷）",
+          "hash": "a09e8b8b69c0e39b6c851ba6967f2ce80a73e8511e8a38dc29ab9713c2554a88",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.131-other-2",
+          "en": "Fixed Mantle endpoint authentication failing with missing `x-api-key` header",
+          "zh": "修复 Mantle 端点认证因缺少 `x-api-key` 请求头而失败的问题",
+          "hash": "f85e848b3dd241380e57f691be064facedb3cdd13a899cc5a682cd77c77a3975",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "修复 VS Code 扩展在 Windows 上无法激活及 Mantle 端点认证失败两个问题。",
+    "highlights": [
+      {
+        "title": "修复 Windows 扩展激活",
+        "category": "修复",
+        "detail": "打包 SDK 中硬编码构建路径导致 createRequire polyfill 缺陷，使 VS Code 扩展在 Windows 上无法激活，现已修复。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.131-other-1"
+        ]
+      },
+      {
+        "title": "修复 Mantle 端点认证",
+        "category": "修复",
+        "detail": "Mantle 端点请求缺少 x-api-key 请求头导致认证失败，现已补全该请求头。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.131-other-2"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "version": "2.1.120",
+  "date": "2026-04-28",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "a438cab11d659d401f30c11878a3aeb582aff922cbab9cf40a3b2f56d0b032b6",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:46:42+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.120-added-1",
+          "en": "Added `claude ultrareview [target]` subcommand to run `/ultrareview` non-interactively from CI or scripts — prints findings to stdout (`--json` for raw output) and exits 0 on completion or 1 on failure",
+          "zh": "新增 `claude ultrareview [target]` 子命令，可在 CI 或脚本中以非交互方式运行 `/ultrareview`——将发现结果打印到 stdout（`--json` 输出原始内容），完成时退出码为 0，失败时为 1",
+          "hash": "0514323d18acfea8fdbcaae8b33b294878f238f40244d971ae9956b8f47f5d71",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.120-changed-2",
+          "en": "Windows: Git for Windows (Git Bash) is no longer required — when absent, Claude Code uses PowerShell as the shell tool",
+          "zh": "Windows：不再需要 Git for Windows（Git Bash）——未安装时，Claude Code 使用 PowerShell 作为 shell 工具",
+          "hash": "c06e4e4ec55ca1b59f92a98ae7c8593e9e7db15567c7bc6386c75913c7a96b1a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.120-changed-3",
+          "en": "Skills can now reference the current effort level with `${CLAUDE_EFFORT}` in their content",
+          "zh": "skill 现在可以在其内容中用 `${CLAUDE_EFFORT}` 引用当前 effort 级别",
+          "hash": "54f7788b8fb83f2f46d1b92c0aca4f0c6743e9fe1cf4f454d7d0149dba8bd72b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.120-changed-4",
+          "en": "Set `AI_AGENT` environment variable for subprocesses so `gh` can attribute traffic to Claude Code",
+          "zh": "为子进程设置 `AI_AGENT` 环境变量，使 `gh` 能将流量归因到 Claude Code",
+          "hash": "78943190aa310c37b73dc7009c9f53552b9cc621da13626cdb32f66fdba4c174",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.120-changed-5",
+          "en": "Spinner tips that recommend installing the desktop app or creating skills/agents are now hidden when you already have them",
+          "zh": "当已安装桌面应用或已创建 skill/agent 时，不再显示推荐安装桌面应用或创建 skill/agent 的加载提示",
+          "hash": "97055b90dcdf2525393055921b064c605f3d6b683f057d83eee1ca8e4cde620a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.120-changed-6",
+          "en": "Show a \"use PgUp/PgDn to scroll\" hint when the terminal sends arrow keys instead of scroll events",
+          "zh": "当终端发送方向键而非滚动事件时，显示“使用 PgUp/PgDn 滚动”的提示",
+          "hash": "1ed3965b0c4be4c7d6c1ab39848e7fab37eeacc0a181a0d07a853ece05df49a1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.120-changed-7",
+          "en": "Faster session start when you have many claude.ai connectors configured but not authorized",
+          "zh": "配置了大量 claude.ai connector 但未授权时，session 启动更快",
+          "hash": "b370f4e766061b2f710d64f13d801c13d381b431e0763fdf9f906d2dcdc70992",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.120-changed-8",
+          "en": "The auto mode denial message now links to the configuration docs",
+          "zh": "自动模式的拒绝消息现在会链接到配置文档",
+          "hash": "d1a73dd4ed470258c9d92f0b2be8ce4f1efb7f897d23a1646dc0526bebf02794",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.120-changed-9",
+          "en": "`claude plugin validate` now accepts `$schema`, `version`, and `description` at the top level of `marketplace.json` and `$schema` in `plugin.json`",
+          "zh": "`claude plugin validate` 现在接受 `marketplace.json` 顶层的 `$schema`、`version` 和 `description`，以及 `plugin.json` 中的 `$schema`",
+          "hash": "fe6a4a2299a5497f53e68deaa146e33a7bb0a46b040ac0c5ca3878eda467e148",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.120-changed-10",
+          "en": "Auto-compact in auto mode now displays `auto` (lowercase, no token count) instead of a misleading token value",
+          "zh": "自动模式下的自动上下文压缩现在显示 `auto`（小写，不带 token 数），而不是误导性的 token 值",
+          "hash": "380b9a08aa76e0fd5b5b1165e461219d1beb8584322a2848c234244b1e9fe794",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.120-changed-11",
+          "en": "\\[VSCode] `/usage` now opens the native Account & Usage dialog instead of returning plain-text session cost",
+          "zh": "\\[VSCode] `/usage` 现在打开原生 Account & Usage 对话框，而不是返回纯文本的 session 费用",
+          "hash": "b7ff3d3024844adc7e79452347b21f68db6cab1b16edd4dac2b25a2f3a9791ec",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.120-changed-12",
+          "en": "\\[VSCode] Voice dictation now respects the `language` setting in `~/.claude/settings.json`",
+          "zh": "\\[VSCode] 语音听写现在遵循 `~/.claude/settings.json` 中的 `language` 设置",
+          "hash": "d53931a9969eb0cb44fef515cac596d0ac26ba10e0215d1c714e5a107fea8ece",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "10 bug fixes",
+      "heading_zh": "10 项修复",
+      "items": [
+        {
+          "id": "2.1.120-fixes-13",
+          "en": "Fixed pressing Esc during a stdio MCP tool call closing the entire server connection (regression in 2.1.105)",
+          "zh": "修复在 stdio MCP 工具调用期间按 Esc 会关闭整个服务器连接的问题（2.1.105 中的回归）",
+          "hash": "1bb16c24b04eb1e7b8755acad7989f11eb75f7c7d9fa2dee62b7d2fc09a18e30",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.120-fixes-14",
+          "en": "Fixed `/rewind` and other interactive overlays not responding to keyboard input after launching with `claude --resume`",
+          "zh": "修复使用 `claude --resume` 启动后，`/rewind` 及其他交互式浮层不响应键盘输入的问题",
+          "hash": "a4ef9bc89c97dfbf11fa4ff669ca17e975aaa2f39b5866fb5b6ebdc6854ecd9f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.120-fixes-15",
+          "en": "Fixed terminal scrollback duplication in non-fullscreen mode (resize, dialog dismiss, long sessions)",
+          "zh": "修复非全屏模式下终端回滚缓冲区重复的问题（调整大小、关闭对话框、长时间 session）",
+          "hash": "1b5cc1f456b530b3f56000b8765dbf4cb5551f85eb109d22a0cc1946031efae6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.120-fixes-16",
+          "en": "Fixed `DISABLE_TELEMETRY` / `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` not suppressing usage metrics telemetry for API and enterprise users",
+          "zh": "修复 `DISABLE_TELEMETRY` / `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` 未能对 API 和企业用户抑制用量指标遥测的问题",
+          "hash": "18d1d039a0cabf031a21cc6d7ff75899d2b224076594ca47767657a4ecdb564d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.120-fixes-17",
+          "en": "Fixed false-positive \"Dangerous rm operation\" permission prompts in auto mode for multi-line bash commands containing both a pipe and a redirect",
+          "zh": "修复自动模式下对同时包含管道和重定向的多行 bash 命令误报“Dangerous rm operation”权限提示的问题",
+          "hash": "589ea865c54dceb95eeb9fc0462c0153aab0c05cc83522ec1e844bd8b84e40b3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.120-fixes-18",
+          "en": "Fixed long selection menus clipping below the terminal in fullscreen mode — the focused option now stays on screen as you scroll",
+          "zh": "修复全屏模式下长选择菜单在终端底部被裁剪的问题——滚动时聚焦选项现在会保持在屏幕上",
+          "hash": "7ae8f5ccfe4b052033e6683ef4815fc4f9bbc7873453aeb644c30c639f2855c4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.120-fixes-19",
+          "en": "Fixed Write tool output collapsing instead of expanding when clicking \"+N lines\" in fullscreen",
+          "zh": "修复全屏下点击“+N lines”时 Write 工具输出折叠而非展开的问题",
+          "hash": "3f448c75f3bdd0d68916d808d964730dd3231a601e8760a2ce2c91d5dd9c152f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.120-fixes-20",
+          "en": "Fixed slash command picker jumping while typing, and improved highlight to only match contiguous substrings in blue",
+          "zh": "修复输入时斜杠命令选择器跳动的问题，并改进高亮，使其仅以蓝色匹配连续子串",
+          "hash": "efe18dbe1155ab2117bd15a0e8a2530e5b9134ddc5d0f38b350c96f6674744b3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.120-fixes-21",
+          "en": "Fixed `/plugin` marketplace failing to load when one entry uses an unrecognized source format — that entry is shown but installing it prompts you to update",
+          "zh": "修复当某个条目使用无法识别的源格式时 `/plugin` marketplace 加载失败的问题——该条目仍会显示，但安装时会提示你更新",
+          "hash": "25004fd9fcaacd2c3847cad8bc2c911b0c6a152008f48b3c73111998fa60f584",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.120-fixes-22",
+          "en": "Fixed `find` in the Bash tool exhausting open file descriptors on large directory trees, causing host-wide crashes (macOS/Linux native builds)",
+          "zh": "修复 Bash 工具中的 `find` 在大型目录树上耗尽打开的文件描述符、导致整台主机崩溃的问题（macOS/Linux 原生构建）",
+          "hash": "f64a2b1d1fbe13b1213633453f2d5d4829a6837716cb5ab4c051c776b2a56c41",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 claude ultrareview 子命令，Windows 无需 Git Bash，修复多项交互与遥测问题。",
+    "highlights": [
+      {
+        "title": "新增 ultrareview 子命令",
+        "category": "新功能",
+        "detail": "可在 CI 或脚本中非交互运行 /ultrareview，结果输出到 stdout，支持 --json，成功退出码 0、失败为 1。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude ultrareview [target]",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.120-added-1"
+        ]
+      },
+      {
+        "title": "Windows 不再依赖 Git Bash",
+        "category": "改进",
+        "detail": "未安装 Git for Windows 时自动改用 PowerShell 作为 shell 工具，降低 Windows 环境准备门槛。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.120-changed-2"
+        ]
+      },
+      {
+        "title": "修复遥测禁用失效",
+        "category": "安全",
+        "detail": "DISABLE_TELEMETRY 与 CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC 此前对 API 和企业用户未抑制用量指标，现已生效。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.120-fixes-16"
+        ]
+      },
+      {
+        "title": "修复 MCP 连接被 Esc 断开",
+        "category": "修复",
+        "detail": "stdio MCP 工具调用期间按 Esc 不再关闭整个服务器连接，修复 2.1.105 引入的回归。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.120-fixes-13"
+        ]
+      },
+      {
+        "title": "修复 find 耗尽文件描述符",
+        "category": "修复",
+        "detail": "Bash 工具中的 find 在大型目录树上不再耗尽 fd 导致主机崩溃，适用于 macOS/Linux 原生构建。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.120-fixes-22"
+        ]
+      },
+      {
+        "title": "修复 resume 后浮层无响应",
+        "category": "修复",
+        "detail": "使用 claude --resume 启动后，/rewind 等交互式浮层可正常响应键盘输入。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/rewind",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.120-fixes-14"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

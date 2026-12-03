@@ -1,0 +1,465 @@
+{
+  "schema_version": 1,
+  "version": "2.1.119",
+  "date": "2026-04-23",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "29ec4fcaabc05e84c346df878e572bf0c465d1c7987e754d67c34b7c34ff560b",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-03T09:46:58+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.119-added-1",
+          "en": "Added `prUrlTemplate` setting to point the footer PR badge at a custom code-review URL instead of github.com",
+          "zh": "新增 `prUrlTemplate` 设置，可将页脚 PR 徽章指向自定义代码审查 URL，而非 github.com",
+          "hash": "d2be67289c8e05bda2642fdd84ab2b648a2189781c02b89f42f56acbea70698f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-added-2",
+          "en": "Added `CLAUDE_CODE_HIDE_CWD` environment variable to hide the working directory in the startup logo",
+          "zh": "新增 `CLAUDE_CODE_HIDE_CWD` 环境变量，用于在启动 logo 中隐藏工作目录",
+          "hash": "109e89dc0e818593587f4d6cbcdafe7612572af62d43e19cae880dadfba3c08f",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.119-changed-3",
+          "en": "`/config` settings (theme, editor mode, verbose, etc.) now persist to `~/.claude/settings.json` and participate in project/local/policy override precedence",
+          "zh": "`/config` 设置（主题、编辑器模式、verbose 等）现在会持久化到 `~/.claude/settings.json`，并参与项目/本地/策略覆盖的优先级",
+          "hash": "d9c939a235c0688540a1ef8f52db19308f4c9be33f9c7fb8f89e5c7822ca26e5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-changed-4",
+          "en": "`--from-pr` now accepts GitLab merge-request, Bitbucket pull-request, and GitHub Enterprise PR URLs",
+          "zh": "`--from-pr` 现在支持 GitLab merge-request、Bitbucket pull-request 和 GitHub Enterprise PR URL",
+          "hash": "03d13c91de5380607ccc61bd4ce5381bed7186221f82d3effc216ef0b52d9d3a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-changed-5",
+          "en": "`--print` mode now honors the agent's `tools:` and `disallowedTools:` frontmatter, matching interactive-mode behavior",
+          "zh": "`--print` 模式现在遵循 agent 的 `tools:` 和 `disallowedTools:` frontmatter，与交互模式行为一致",
+          "hash": "e7c7388d25b7beadffa10019390de8f50e3e946cfbb9d714ef2de0f6201c02aa",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-changed-6",
+          "en": "`--agent <name>` now honors the agent definition's `permissionMode` for built-in agents",
+          "zh": "`--agent <name>` 现在对内置 agent 遵循 agent 定义中的 `permissionMode`",
+          "hash": "5c720e20911db3759b4f66124e992fe444cd9a48e44c0d87bbd5d95e3d2a6b09",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-changed-7",
+          "en": "PowerShell tool commands can now be auto-approved in permission mode, matching Bash behavior",
+          "zh": "PowerShell 工具命令现在可在权限模式下自动批准，与 Bash 行为一致",
+          "hash": "c07be319408bf6631f98ccab57089b50b82955e27357a67efe333d858e49e575",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-changed-8",
+          "en": "Hooks: `PostToolUse` and `PostToolUseFailure` hook inputs now include `duration_ms` (tool execution time, excluding permission prompts and PreToolUse hooks)",
+          "zh": "Hooks：`PostToolUse` 和 `PostToolUseFailure` hook 输入现在包含 `duration_ms`（工具执行时间，不含权限提示和 PreToolUse hooks）",
+          "hash": "7efac46440e4a9800ab1eefe5dce18df4d6a7f76466733e5d5cecc418b8a4af0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-changed-9",
+          "en": "Subagent and SDK MCP server reconfiguration now connects servers in parallel instead of serially",
+          "zh": "Subagent 和 SDK MCP 服务器重新配置现在并行连接服务器，而非串行",
+          "hash": "db219a950c1c9cbc7d7bb817371332ea8e3ae04800b094ed4d81c5ac1ea60f3f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-changed-10",
+          "en": "Plugins pinned by another plugin's version constraint now auto-update to the highest satisfying git tag",
+          "zh": "被其他 plugin 版本约束固定的 plugins 现在会自动更新到满足条件的最高 git tag",
+          "hash": "2e4474fbd3fbced88772a240a7c44cac4f13c17fd6e41b8e6a62737b174d1302",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-changed-11",
+          "en": "Vim mode: Esc in INSERT no longer pulls a queued message back into the input; press Esc again to interrupt",
+          "zh": "Vim 模式：在 INSERT 中按 Esc 不再将排队消息拉回输入框；再按一次 Esc 可中断",
+          "hash": "95e357c73b31f3cea691d50f670f3fc6e84badcfd4e41cf8125fd10982658e8a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-changed-12",
+          "en": "Slash command suggestions now highlight the characters that matched your query",
+          "zh": "斜杠命令建议现在会高亮与查询匹配的字符",
+          "hash": "c9c9a41433be43d5388132737603c8025c4260a09a27f50f8184dab7517d3e70",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-changed-13",
+          "en": "Slash command picker now wraps long descriptions onto a second line instead of truncating",
+          "zh": "斜杠命令选择器现在会将过长描述换行到第二行，而非截断",
+          "hash": "ca3b457906a2f71d655f5f477be1da60d5e84a2b0cc5b6536555958ce97dd6b4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-changed-14",
+          "en": "`owner/repo#N` shorthand links in output now use your git remote's host instead of always pointing at github.com",
+          "zh": "输出中的 `owner/repo#N` 简写链接现在使用 git remote 的主机，而非始终指向 github.com",
+          "hash": "5018f7789548a5021ff15ef33b30c85a5e9819c30e82660e7040d2472c061a7e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-changed-15",
+          "en": "Security: `blockedMarketplaces` now correctly enforces `hostPattern` and `pathPattern` entries",
+          "zh": "安全：`blockedMarketplaces` 现在能正确强制执行 `hostPattern` 和 `pathPattern` 条目",
+          "hash": "56672112102d6f3612e340eae226f27fdb5866c6c946b2bad0dc5e519cd32334",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-changed-16",
+          "en": "OpenTelemetry: `tool_result` and `tool_decision` events now include `tool_use_id`; `tool_result` also includes `tool_input_size_bytes`",
+          "zh": "OpenTelemetry：`tool_result` 和 `tool_decision` 事件现在包含 `tool_use_id`；`tool_result` 还包含 `tool_input_size_bytes`",
+          "hash": "d3d3d027655295387782d405e7de3fda01d748caa468b01ea4b51319ca1743ae",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-changed-17",
+          "en": "Status line: stdin JSON now includes `effort.level` and `thinking.enabled`",
+          "zh": "状态栏：stdin JSON 现在包含 `effort.level` 和 `thinking.enabled`",
+          "hash": "b82cfe24101674371be014dfbe903bf65ec26cb4aada9d04d7d267fd8d83e15e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-changed-18",
+          "en": "Tool search is now disabled by default on Vertex AI to avoid an unsupported beta header error (opt in with `ENABLE_TOOL_SEARCH`)",
+          "zh": "工具搜索现在在 Vertex AI 上默认禁用，以避免不支持的 beta header 错误（可通过 `ENABLE_TOOL_SEARCH` 启用）",
+          "hash": "ed04235833b399e3e3653f0b0d727908e6c30472c07976276842224072a06c53",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-changed-19",
+          "en": "Windows: removed false-positive \"Windows requires 'cmd /c' wrapper\" MCP config warning",
+          "zh": "Windows：移除了误报的“Windows requires 'cmd /c' wrapper”MCP 配置警告",
+          "hash": "ede3cca206496733c1afd34299e7081187ba31b7629e7fccda6c3f1cc6efb910",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "32 bug fixes",
+      "heading_zh": "32 项修复",
+      "items": [
+        {
+          "id": "2.1.119-fixes-20",
+          "en": "Fixed pasting CRLF content (Windows clipboards, Xcode console) inserting an extra blank line between every line",
+          "zh": "修复了粘贴 CRLF 内容（Windows 剪贴板、Xcode 控制台）时在每行之间插入多余空行的问题",
+          "hash": "06673f2d8ceab6530986ca33da3908d92ae9e9d9672ab0596fad79a430dbb4c8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-fixes-21",
+          "en": "Fixed multi-line paste losing newlines in terminals using kitty keyboard protocol sequences inside bracketed paste",
+          "zh": "修复在使用 kitty 键盘协议序列的终端中，括号粘贴模式下多行粘贴丢失换行的问题",
+          "hash": "cdcdcd3bec6312257e5f33207079d5755e8e76da947184454c7b258602756a20",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-fixes-22",
+          "en": "Fixed Glob and Grep tools disappearing on native macOS/Linux builds when the Bash tool is denied via permissions",
+          "zh": "修复在原生 macOS/Linux 构建中，通过权限拒绝 Bash 工具后 Glob 和 Grep 工具消失的问题",
+          "hash": "459d2de942e3c96026cda632459efe4f3db275b4af3de5ffe2e3f0bfee8d4e9d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-fixes-23",
+          "en": "Fixed scrolling up in fullscreen mode snapping back to the bottom every time a tool finishes",
+          "zh": "修复全屏模式下向上滚动时，每次工具执行完毕都会跳回底部的问题",
+          "hash": "e021276a415289b9afe5c11697573f2cfc2873eca88c0148e0e0cd67dfb22e12",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-fixes-24",
+          "en": "Fixed MCP HTTP connections failing with \"Invalid OAuth error response\" when servers returned non-JSON bodies for OAuth discovery requests",
+          "zh": "修复当服务器对 OAuth 发现请求返回非 JSON 响应体时，MCP HTTP 连接失败并报“Invalid OAuth error response”的问题",
+          "hash": "cb329f9a62efc2473873e0a995d068f956fd51b59f004d22d421f3a064559447",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-fixes-25",
+          "en": "Fixed Rewind overlay showing \"(no prompt)\" for messages with image attachments",
+          "zh": "修复 Rewind 浮层对带图片附件的消息显示“(no prompt)”的问题",
+          "hash": "d08395b9c7a058af940eaad5870aeea91965ea1897c0250969d10f101a37895b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-fixes-26",
+          "en": "Fixed auto mode overriding plan mode with conflicting \"Execute immediately\" instructions",
+          "zh": "修复自动模式以冲突的“Execute immediately”指令覆盖计划模式的问题",
+          "hash": "97df924230796d42b68d74806ebfedf837c23b3ea50692ed53199e64ff0a445f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-fixes-27",
+          "en": "Fixed async `PostToolUse` hooks that emit no response payload writing empty entries to the session transcript",
+          "zh": "修复不输出响应负载的异步 `PostToolUse` hook 向 session 记录写入空条目的问题",
+          "hash": "f71e067ff4025ce453c36b82f3913152ac272896e6ea89e858b2802b6e612d66",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-fixes-28",
+          "en": "Fixed spinner staying on when a subagent task notification is orphaned in the queue",
+          "zh": "修复当 subagent 任务通知在队列中成为孤儿时加载指示器持续显示的问题",
+          "hash": "932e9d9d617eaff7c6fd81143a8d00c6261c2b02043b53d16c99da1900c346ff",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-fixes-29",
+          "en": "Fixed `@`-file Tab completion replacing the entire prompt when used inside a slash command with an absolute path",
+          "zh": "修复在带绝对路径的斜杠命令中使用 `@` 文件 Tab 补全时替换整个 prompt 的问题",
+          "hash": "2a1e1eedfd3123b18ad1649b233c7888365bb951b6891fb28335238914dda07e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-fixes-30",
+          "en": "Fixed a stray `p` character appearing at the prompt on startup in macOS Terminal.app via Docker or SSH",
+          "zh": "修复通过 Docker 或 SSH 在 macOS Terminal.app 中启动时，prompt 处出现多余 `p` 字符的问题",
+          "hash": "b4c2efc2b2e6091ffcf480b918636e41f72ef88484201cc9211ed3066e3593bc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-fixes-31",
+          "en": "Fixed `${ENV_VAR}` placeholders in `headers` for HTTP/SSE/WebSocket MCP servers not being substituted before requests",
+          "zh": "修复 HTTP/SSE/WebSocket MCP 服务器 `headers` 中的 `${ENV_VAR}` 占位符在请求前未被替换的问题",
+          "hash": "0f9f1b746c97653f41740f6a994f3a8bb371ace8cc47f57ad735085916fd1fa1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-fixes-32",
+          "en": "Fixed MCP OAuth client secret stored via `--client-secret` not being sent during token exchange for servers requiring `client_secret_post`",
+          "zh": "修复通过 `--client-secret` 存储的 MCP OAuth 客户端密钥在要求 `client_secret_post` 的服务器进行 token 交换时未被发送的问题",
+          "hash": "13b50a16d7f87268a5f06835453e9e402d812ce9a6c70284381e1d16773598ea",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-fixes-33",
+          "en": "Fixed `/skills` Enter key closing the dialog instead of pre-filling `/<skill-name>` in the prompt",
+          "zh": "修复 `/skills` 中按 Enter 键关闭对话框而非在 prompt 中预填 `/<skill-name>` 的问题",
+          "hash": "8fe4779e6e6445877b3f7f441b4af91b57b8ad896f4e0fdec5a290fdecfdcfa6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-fixes-34",
+          "en": "Fixed `/agents` detail view mislabeling built-in tools unavailable to subagents as \"Unrecognized\"",
+          "zh": "修复 `/agents` 详情视图将 subagent 不可用的内置工具误标为“Unrecognized”的问题",
+          "hash": "15bd87b3e7f94b87e657d43b0dbf70cb001fcc21775a502441b87137885f5c04",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-fixes-35",
+          "en": "Fixed MCP servers from plugins not spawning on Windows when the plugin cache was incomplete",
+          "zh": "修复当 plugin 缓存不完整时，来自 plugin 的 MCP 服务器在 Windows 上无法启动的问题",
+          "hash": "8dcf4e1a9027a02e0547fdd8b3cb497622d4f106404a909770177e769a99f4ec",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-fixes-36",
+          "en": "Fixed `/export` showing the current default model instead of the model the conversation actually used",
+          "zh": "修复 `/export` 显示当前默认模型而非对话实际使用的模型的问题",
+          "hash": "1bb18208f2e2439b62b69ec3a35168b2fc4bf7569079888311d6c0fc3f65c102",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-fixes-37",
+          "en": "Fixed verbose output setting not persisting after restart",
+          "zh": "修复详细输出设置在重启后不保留的问题",
+          "hash": "dd8aad5e723b72b6f62f09e65ba7ce7e9a4268388706a9a133b6d03de54e13bf",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-fixes-38",
+          "en": "Fixed `/usage` progress bars overlapping with their \"Resets …\" labels",
+          "zh": "修复 `/usage` 进度条与其“Resets …”标签重叠的问题",
+          "hash": "12b019b740d3bbb801643fa445cd19a7239d8f6749bfa29ba485198ecdc705a9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-fixes-39",
+          "en": "Fixed plugin MCP servers failing when `${user_config.*}` references an optional field left blank",
+          "zh": "修复当 `${user_config.*}` 引用留空的可选字段时 plugin MCP 服务器失败的问题",
+          "hash": "6228ac2a4bfd71c7afea834335812ecfdff188836c48728d86914627f3abff26",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-fixes-40",
+          "en": "Fixed list items containing a sentence-final number wrapping the number onto its own line",
+          "zh": "修复包含句末数字的列表项将该数字换行到单独一行的问题",
+          "hash": "67a71d6fe144427d35029e9a4d1d08ded6fa489f61d87d53de914d7814dfc5df",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-fixes-41",
+          "en": "Fixed `/plan` and `/plan open` not acting on the existing plan when entering plan mode",
+          "zh": "修复进入计划模式时 `/plan` 和 `/plan open` 未作用于现有计划的问题",
+          "hash": "1c8d14c4b3b56c6e645dda2c789d47c7e755ba2d724e5de35557bbe638a4cd19",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-fixes-42",
+          "en": "Fixed skills invoked before auto-compaction being re-executed against the next user message",
+          "zh": "修复在自动上下文压缩前调用的 skill 会被针对下一条用户消息重新执行的问题",
+          "hash": "73178309cd558d69427f2b4c4385bcb0c47ebe467bdf3f060cfd5e1ddedda8be",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-fixes-43",
+          "en": "Fixed `/reload-plugins` and `/doctor` reporting load errors for disabled plugins",
+          "zh": "修复 `/reload-plugins` 和 `/doctor` 对已禁用的 plugin 报告加载错误的问题",
+          "hash": "35532c2497028e29a65bd00d00bcb1371c4d62022846f9b7ea8559477442ae4f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-fixes-44",
+          "en": "Fixed Agent tool with `isolation: \"worktree\"` reusing stale worktrees from prior sessions",
+          "zh": "修复带 `isolation: \"worktree\"` 的 Agent 工具复用先前 session 遗留的旧 worktree 的问题",
+          "hash": "d0939c2beabc50d15bd31f8783dc4716825fa4c2d50e9860b3de11776bc28c6d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-fixes-45",
+          "en": "Fixed disabled MCP servers appearing as \"failed\" in `/status`",
+          "zh": "修复已禁用的 MCP 服务器在 `/status` 中显示为“failed”的问题",
+          "hash": "6dedc493bc9ebbeeeb665652d5549959c6d17287967ae098c27eb4010478e7d7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-fixes-46",
+          "en": "Fixed `TaskList` returning tasks in arbitrary filesystem order instead of sorted by ID",
+          "zh": "修复 `TaskList` 按文件系统的任意顺序返回任务、而非按 ID 排序的问题",
+          "hash": "04042c579201eb303c81a4cf332d2618fc4647f7889fb3e9c2b56d1cbe797f58",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-fixes-47",
+          "en": "Fixed spurious \"GitHub API rate limit exceeded\" hints when `gh` output contained PR titles mentioning \"rate limit\"",
+          "zh": "修复当 `gh` 输出中包含提及“rate limit”的 PR 标题时，误报“GitHub API rate limit exceeded”提示的问题",
+          "hash": "6548bff8c667c5cc21dd080774eb1ecb14980cfc3fd01a5f41c1cc3e9513affd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-fixes-48",
+          "en": "Fixed SDK/bridge `read_file` not correctly enforcing size cap on growing files",
+          "zh": "修复 SDK/bridge 的 `read_file` 未能正确对持续增长的文件执行大小上限的问题",
+          "hash": "3d8ea8f1092ed6dd5df4eb99ffc04ffec2e2cf60fe6bf7fa08882a7f104728c5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-fixes-49",
+          "en": "Fixed PR not linked to session when working in a git worktree",
+          "zh": "修复在 git worktree 中工作时 PR 未关联到 session 的问题",
+          "hash": "48f0c6b98e4a9a72ec6182640ff9ab03bfa90a688eb6acc917f194aaec29fe0f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-fixes-50",
+          "en": "Fixed `/doctor` warning about MCP server entries overridden by a higher-precedence scope",
+          "zh": "修复 `/doctor` 对已被更高优先级作用域覆盖的 MCP 服务器条目发出警告的问题",
+          "hash": "9bf42bf0e49977bf8ef9f2646f1feef293bfe5250010ad6310ea03cfda03ceba",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.119-fixes-51",
+          "en": "\\[VSCode] Fixed voice dictation's first recording producing nothing on macOS while the microphone permission prompt is showing",
+          "zh": "\\[VSCode] 修复 macOS 上麦克风权限提示显示期间，语音听写的首次录音没有产生任何内容的问题",
+          "hash": "6954a64043c747b36b12c887651bd15e8172a0eac3dea09b9f40ad8bc31ab1a3",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 prUrlTemplate 与隐藏工作目录的环境变量，/config 设置持久化，并修复大量粘贴、MCP 与 UI 问题。",
+    "highlights": [
+      {
+        "title": "新增 prUrlTemplate 设置",
+        "category": "新功能",
+        "detail": "页脚 PR 徽章可指向自定义代码审查 URL，不再固定为 github.com，适配自建审查平台。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.119-added-1"
+        ]
+      },
+      {
+        "title": "/config 设置持久化",
+        "category": "改进",
+        "detail": "主题、编辑器模式、verbose 等设置写入 ~/.claude/settings.json，并参与项目/本地/策略覆盖优先级。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/config",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.119-changed-3"
+        ]
+      },
+      {
+        "title": "修复 blockedMarketplaces 校验",
+        "category": "安全",
+        "detail": "blockedMarketplaces 现能正确强制执行 hostPattern 和 pathPattern，此前受限市场可能未被拦截。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.119-changed-15"
+        ]
+      },
+      {
+        "title": "--from-pr 支持更多平台",
+        "category": "改进",
+        "detail": "现支持 GitLab MR、Bitbucket PR 和 GitHub Enterprise PR URL，非 GitHub 用户可直接从 PR 启动。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.119-changed-4"
+        ]
+      },
+      {
+        "title": "修复多行粘贴换行丢失",
+        "category": "修复",
+        "detail": "修复 CRLF 内容粘贴插入多余空行，以及 kitty 键盘协议终端中多行粘贴丢失换行的问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.119-fixes-20",
+          "2.1.119-fixes-21"
+        ]
+      },
+      {
+        "title": "Vertex AI 默认禁用工具搜索",
+        "category": "改进",
+        "detail": "避免不支持的 beta header 错误；如需使用可通过 ENABLE_TOOL_SEARCH 环境变量重新启用。",
+        "action": "如需在 Vertex AI 上使用工具搜索，请设置 ENABLE_TOOL_SEARCH 环境变量。",
+        "example": null,
+        "item_ids": [
+          "2.1.119-changed-18"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

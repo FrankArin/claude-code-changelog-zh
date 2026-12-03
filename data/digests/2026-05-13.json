@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "date": "2026-05-13",
+  "versions": [
+    "2.1.141"
+  ],
+  "tldr": "新增 hook 终端序列、插件 HTTPS 克隆与工作区 ID，并修复大量 MCP、权限与界面问题。",
+  "highlights": [
+    {
+      "title": "Hook 可发桌面通知",
+      "category": "新功能",
+      "detail": "hook JSON 输出新增 terminalSequence 字段，hooks 无需控制终端即可发出桌面通知、设置窗口标题和响铃。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.141-added-1"
+      ],
+      "version": "2.1.141"
+    },
+    {
+      "title": "插件改用 HTTPS 克隆",
+      "category": "新功能",
+      "detail": "新增 CLAUDE_CODE_PLUGIN_PREFER_HTTPS，让没有 GitHub SSH 密钥的环境也能克隆插件源。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_PLUGIN_PREFER_HTTPS",
+        "caption": "相关环境变量"
+      },
+      "item_ids": [
+        "2.1.141-added-2"
+      ],
+      "version": "2.1.141"
+    },
+    {
+      "title": "工作区 ID 与 agents 过滤",
+      "category": "新功能",
+      "detail": "新增 ANTHROPIC_WORKSPACE_ID 限定联合身份 token 的工作区，以及 claude agents --cwd 按目录过滤会话。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "ANTHROPIC_WORKSPACE_ID",
+        "caption": "相关环境变量"
+      },
+      "item_ids": [
+        "2.1.141-added-3",
+        "2.1.141-added-4"
+      ],
+      "version": "2.1.141"
+    },
+    {
+      "title": "上下文压缩与反馈增强",
+      "category": "改进",
+      "detail": "回退菜单新增“Summarize up to here”压缩早期上下文；/feedback 可附带最近 24 小时或 7 天的会话。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/feedback",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.141-added-5",
+        "2.1.141-changed-6"
+      ],
+      "version": "2.1.141"
+    },
+    {
+      "title": "修复 MCP 与权限问题",
+      "category": "修复",
+      "detail": "修复 MCP 配置误报缺环境变量、403 显示为失败、token 轮换导致 401，以及权限提示未自动关闭等问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.141-fixes-52",
+        "2.1.141-fixes-53",
+        "2.1.141-fixes-55",
+        "2.1.141-fixes-24"
+      ],
+      "version": "2.1.141"
+    },
+    {
+      "title": "修复后台模型与输入问题",
+      "category": "修复",
+      "detail": "后台侧查询在网关未配置 Haiku 时回退主模型；修复权限对话框打开时 Enter 误提交输入框文本。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "ANTHROPIC_SMALL_FAST_MODEL",
+        "caption": "相关环境变量"
+      },
+      "item_ids": [
+        "2.1.141-fixes-18",
+        "2.1.141-fixes-25"
+      ],
+      "version": "2.1.141"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "d14983f953ec85037935c76dd0ff5427ca3471b2574ec094424f4258c09eaf87"
+}
