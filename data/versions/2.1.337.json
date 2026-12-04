@@ -1,0 +1,946 @@
+{
+  "schema_version": 1,
+  "version": "2.1.337",
+  "date": "2026-12-04",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "558caaeabdf9a42980485f3208be96f6b886bd75a2bae1cebf689597a59befbd",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-04T21:50:10+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.337-added-1",
+          "en": "Added `overflowY=\"scroll\"` for a mod's pane, unbound chords in `ui.key`, a spinner for a running `Progress`, and clickable file paths in a mod's Markdown",
+          "zh": "",
+          "hash": "32bddf60e26b1c11bdda9a2e9f784135a978aa55e9c822d33556a762890c1c7c",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-added-2",
+          "en": "Added `/plugin install <git address>` in the terminal: type or paste a `git@`, `https://` or `owner/repo` address to install a plugin and use it right away",
+          "zh": "",
+          "hash": "77c7f66ead6783cbb9310784ee676312064154afc9f8c54deb1393e0dffb9718",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-added-3",
+          "en": "Added picture cards for mods: in the terminal, a `Button` can hold `Box` and `Image` elements as one control",
+          "zh": "",
+          "hash": "9af4e883b54450526911b21eeabd45e8522bc8e0ba4e347dadf499aac2ba81a5",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-added-4",
+          "en": "Added `built_in` to the MCP server details that hooks receive: Claude Desktop sets it on its own servers, some of which run commands or control the computer",
+          "zh": "",
+          "hash": "d1bb0d4aafb481d48072d6a8e15f3cbe4014c6197118308f5770c1c88f64a6ba",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-added-5",
+          "en": "Added \"Run in background\" for a running skill in Desktop, cloud and Remote Control sessions, except on third-party providers; `background: false` in its frontmatter keeps it in the conversation",
+          "zh": "",
+          "hash": "4e488747443a05d6d02e50907e2709f3f75ff9adff4846e15cafbff6066a3b82",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-added-6",
+          "en": "\\[VSCode] Added a View button to the notification for a session that waits behind another one in the same panel",
+          "zh": "",
+          "hash": "0c7c51272a7558acdaa4036a756cb59e859b20e9388d0e06009a1d56927ad3b4",
+          "status": "fallback"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.337-changed-7",
+          "en": "Self-hosted runner: Changed a session re-opened with nothing to run to be released at `--release-idle-session-min` if that is sooner; a `ready_idle_sessions` metric counts such sessions",
+          "zh": "",
+          "hash": "8a37accf1bec9d292bd0cf5868d06e4131b69feb37647e3d12ff1c8c0edcc7b3",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-changed-8",
+          "en": "Changed most warnings, errors and notices in the conversation to start with a ∷ mark, so they are easier to tell apart from Claude's replies",
+          "zh": "",
+          "hash": "fb3fd4a04945f2ecd3f0479b1596c218e29cc987a4e08963a739aaa4a071f470",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-changed-9",
+          "en": "Changed `claude plugin configure`, `claude plugin install --config` and `/plugin install` to refuse options for a plugin that your organization blocks",
+          "zh": "",
+          "hash": "2d2124112b47a7501dde5234f8953b16f635caf2ab09e7fdfd3703992fe1e961",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-changed-10",
+          "en": "Changed ← and `/background` to refuse a session that uses `CLAUDE_CODE_OAUTH_TOKEN` from your shell when your saved login belongs to another organization",
+          "zh": "",
+          "hash": "20774c1f9123b804c48fb00eec7ec1fc0c3c6c09ae4e7ba7febde50e9cd4e9f4",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-changed-11",
+          "en": "Changed number shortcuts above the prompt, such as a survey's, to ignore a digit that was pasted or recalled from history; it stays in the prompt as text",
+          "zh": "",
+          "hash": "5e087684a36235580a61ac7efc0273f2a732db89f7d2a9597083eb0040da1041",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-changed-12",
+          "en": "Changed sign-in to an Enterprise Admin Console organization to keep the computer's managed allow rules and default mode, and its status line and MCP server list unless the console has its own",
+          "zh": "",
+          "hash": "6a580c99e266ed27525406929f909bde90704c17738ce21fee63df572f40558c",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-changed-13",
+          "en": "Changed `claude -p` and SDK runs to end with `is_error: true` and exit 1 when auto mode could not check an action; set `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1` to opt out",
+          "zh": "",
+          "hash": "8b1f8befdbe55d4eb698645f66ab076cbd356c7b17845f8617f6931d702939ed",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-changed-14",
+          "en": "Changed `allowedMcpServers` to no longer block Claude Code's own Artifacts server; `deniedMcpServers` and your organization's Artifacts setting still do",
+          "zh": "",
+          "hash": "524c281ae1606a37395f1eece4a91505c1f5d10142a6a16627fd8d40d7abd275",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-changed-15",
+          "en": "Changed a click that brings the terminal window to the front to also act on the tab, agent row or suggestion under the pointer, in fullscreen mode",
+          "zh": "",
+          "hash": "0f35df6e07b2fe6adbfc5fe98aed24f8873b83756a298da32d2a8b811c42c0c4",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-changed-16",
+          "en": "Changed `←` to open agent view on the first press right after you empty the prompt or move through prompt history, instead of asking for a second press",
+          "zh": "",
+          "hash": "864a5aff7fa832d6d8278e61844b07f5cad4e88a1a9a855c5b25264f83b29dac",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-changed-17",
+          "en": "Changed self-hosted runners to tell Anthropic's service when their host asks for another model provider, defaults to plan or accept edits mode, or bans auto mode in managed settings",
+          "zh": "",
+          "hash": "6f07b5e5b24d850e483cb9011d107d244e56e6b5ad6160acb066a73602574fb9",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-changed-18",
+          "en": "Changed dialogs to take fewer lines: text fields have no border, and the output style and theme menus are more compact",
+          "zh": "",
+          "hash": "1dde1e6127d2e133ac3ce9a1eeeff3cac7977cc7b4934ee70cd544a0856738a4",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-changed-19",
+          "en": "\\[VSCode] Changed proposed diffs: saving one accepts the edit with no click in it first, and its Accept and Reject icons show at once beside a Claude tab",
+          "zh": "",
+          "hash": "401bf5c1f619d43f0c64434e7c3192625ea5d19b08d2f9066c5e747e35369edf",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-changed-20",
+          "en": "\\[VSCode] Changed permission requests to show soon after you stop using an open menu, not up to 20 seconds later, unless a screen reader is in use",
+          "zh": "",
+          "hash": "5ba4e0eb0591e7d722996c5e4de43bcc2da8d83a553daa35c34cae9bc0dce3ba",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-changed-21",
+          "en": "\\[VSCode] Changed `vscode://anthropic.claude-code/open` links to accept prompts over 5,000 characters again",
+          "zh": "",
+          "hash": "fa80d9e63b80f32043f1eb122987794738fd0ff41ef56cdfff7cc150d773e5f0",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-changed-22",
+          "en": "\\[VSCode] Changed plugin installs to ask only for required options that have no default, with no restart banner after saving them",
+          "zh": "",
+          "hash": "f0404b2fa6a8d7026a96381c633ce8ba3d0fab988859c05f7a0ab9046317d339",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-changed-23",
+          "en": "\\[VSCode] Removed the warning about reading outside the project from permission cards for reads and searches in the new look",
+          "zh": "",
+          "hash": "fe6fb3cb5ec3872a87c5b57ee3d5d1b1e00a8e91ad782a4604c30f04360d3ba4",
+          "status": "fallback"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "12 improvements",
+      "heading_zh": "12 项改进",
+      "items": [
+        {
+          "id": "2.1.337-improvements-24",
+          "en": "Improved memory use of terminal, desktop app and VS Code sessions and of `claude -p`",
+          "zh": "",
+          "hash": "4b23383de5ebc04257effbe117cb6c9b254af495d57466b54906c2f39f243dd7",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-improvements-25",
+          "en": "Improved auto mode on gateways, cloud providers and self-hosted runners: when its safety check is refused or may be blocked, Claude or the session's error says so and who can fix it",
+          "zh": "",
+          "hash": "e4904652f8f6cdddcc89785daa92f07e9f492b08159c2abf4f797e50f65fc5e2",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-improvements-26",
+          "en": "Improved detection of streamed replies damaged on the way, so fewer tool calls run on incomplete input",
+          "zh": "",
+          "hash": "c442793de91f1458213102b1aa95b8ad2cc17651f5e060ca62b8f78b8c137b00",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-improvements-27",
+          "en": "Improved MCP tool calls after compaction on third-party providers or with telemetry or feature flags turned off: Claude now knows which tools it had loaded and can load them again",
+          "zh": "",
+          "hash": "07389e1e33c6d8bc0c2f5cbef9a80c62f5adae95dd2b0f4f3635f2425312a2fc",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-improvements-28",
+          "en": "Improved the file shown when you click a path: it scrolls to the end, ctrl+x tab lets you scroll and close it by keyboard, and paths in replies are underlined only where it can open",
+          "zh": "",
+          "hash": "dafaadd6e1f3667c5821fff25a8bba63c60f86eb2d050a78c1d3e04e6190b0e6",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-improvements-29",
+          "en": "Improved mod panes: tabs keep their scroll place, tabs that don't fit are counted (`+5 more`), and PgUp and PgDn scroll while a text field has focus",
+          "zh": "",
+          "hash": "e521b54d06f1fde9c3a6897c044892b9f5713358b7a1dcd68a63a489bdb5a8b6",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-improvements-30",
+          "en": "Improved plugins installed by `claude plugin install` in another terminal or by a SessionStart hook: an open session can now load them without `/reload-plugins`",
+          "zh": "",
+          "hash": "4a9f30e43be23d59fa7176b1f174f3f7cd3290db39256b5db74585cf6a1b5bf7",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-improvements-31",
+          "en": "Improved key hints in many dialogs: one order and wording, and the first Ctrl+C says what a second one does",
+          "zh": "",
+          "hash": "991dc053c74d614cadbe7b852fdf68aed9bea4edb7ffa15c93ad0ae42fe668fc",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-improvements-32",
+          "en": "Improved auto mode to read a short reply such as \"yes\" together with Claude's question in more sessions, including Remote Control and Team and Enterprise cloud sessions",
+          "zh": "",
+          "hash": "571b560213ff03b5c41d7c88d0242056b322a63f83c567b790743c7f040934fb",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-improvements-33",
+          "en": "Improved the spacing and wording of permission prompts: shorter for shell commands and plan mode, with the command set apart",
+          "zh": "",
+          "hash": "64a79251dee43181ce36875b3464898ecbaa2ebc689fb8ac0a04dcff4f5b2152",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-improvements-34",
+          "en": "Improved memory use in long fullscreen sessions where Code Mode scripts make many MCP calls",
+          "zh": "",
+          "hash": "355e5382dfbfcd1820e337914ef279d83a230d86a215467cd5eee4f482f1b68a",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-improvements-35",
+          "en": "\\[VSCode] Improved the new look: the sessions view follows VS Code's own lists with New session and New group in its title bar, and most tool text opens in an editor only from \"Open in editor\"",
+          "zh": "",
+          "hash": "a5823abe79461d3a940f517a60df7265c2bb8118822adafd2dd36f5bddc42e51",
+          "status": "fallback"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "85 bug fixes",
+      "heading_zh": "85 项修复",
+      "items": [
+        {
+          "id": "2.1.337-fixes-36",
+          "en": "Fixed more cases of Claude and artifact publish prompts calling an artifact private when other people can open it",
+          "zh": "",
+          "hash": "aeb9bf5b64c7c76110321fcc16309a9c30f99ac2999f423c998e9c41a93baf11",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-37",
+          "en": "Fixed Claude losing the git branch and status after a compaction in folders where `git status` is slow",
+          "zh": "",
+          "hash": "697537b9cbe7db5899f39ff8532359b2a83a951f93fe24d414986868bcef899a",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-38",
+          "en": "Fixed multi-line commands copied from Claude's replies with their left margin not running correctly when pasted in shell mode",
+          "zh": "",
+          "hash": "c210d97a63c720372c39a91cbafdfc611137901bd0d88ade484b6d5ffdd9da68",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-39",
+          "en": "Fixed a long pasted `!` command running twice after pasting it again to expand it",
+          "zh": "",
+          "hash": "b3838d970c0a024bd3ac31ece36c9f6d7793496ef71d4ea4786e4704f64b8880",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-40",
+          "en": "Fixed a freeze when a long diff with tabs or thousands of small hunks was shown with syntax highlighting off",
+          "zh": "",
+          "hash": "1d0f94843176c480d50818ddf2f19592b810acf48010e13f6dc0376ebbc78dce",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-41",
+          "en": "Fixed background sessions being restarted with \"Session not responding\" when they were only slow to start",
+          "zh": "",
+          "hash": "1bd3b862f9fa411b3762d1048e691392d7c9f92135d6c1cf913adfb6c19b378d",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-42",
+          "en": "Fixed worktree sessions and subagents refusing commands that name a path or branch such as `tests/eval` or `x/source`",
+          "zh": "",
+          "hash": "6e67d135a4d7ddf322343ca83ac8439b517b61d242789a1ee07c8ae0e4b95db0",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-43",
+          "en": "Fixed `/loop` and other session-only scheduled tasks running twice after forking a session that is still open",
+          "zh": "",
+          "hash": "cf99f10841574c30b8e0aa1854f0c1a277f92c3211bda3d2933ff0a6687f3854",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-44",
+          "en": "Self-hosted runner: Fixed a resumed session getting no branch when git refuses its pushed branch under `--push-outcome-on-release`, unless the local branch has unpushed commits",
+          "zh": "",
+          "hash": "17fd67e2852f3e2f79d28277bb2c0b3e3b399ac1345585b5782bbe23d416f076",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-45",
+          "en": "Fixed empty Remote Control sessions staying in the session list after Claude Code was killed before the first prompt",
+          "zh": "",
+          "hash": "dd2e059501babd638f11e19b1cb52d338d5735a9cba6e1dede0ce18f939e3fd7",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-46",
+          "en": "Fixed session names splitting Persian, Urdu or Hindi words and joined emoji at a zero-width joiner or non-joiner",
+          "zh": "",
+          "hash": "d5660af0b9dc69ee505bebeb9e87376560012f6399eaa154d86d36a92533b837",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-47",
+          "en": "Fixed cloud and self-hosted sessions telling Claude a workflow was lost after a restart, when it could be resumed without rerunning its finished agents",
+          "zh": "",
+          "hash": "83fcc03ec024d78614356f196bdb2371d62d6d69c480db6a2ad8ac17381219c1",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-48",
+          "en": "Fixed an in-process teammate's spinner showing the lead's effort, and its compaction between turns running at the lead's effort, when the teammate has its own level",
+          "zh": "",
+          "hash": "a7360b03cb7203a73c07f1def8067a25580632702e4551a7a89fa663730241f6",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-49",
+          "en": "Fixed `/diff` showing \"No diff content\" instead of file changes when git's `color.ui` or `color.diff` is `always`",
+          "zh": "",
+          "hash": "fc43faaed8461516c741962283612d616a633b3e90965858b0d12398598ec58f",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-50",
+          "en": "Fixed voice dictation staying on while the external editor (Ctrl+G) was open or Claude Code was suspended (Ctrl+Z)",
+          "zh": "",
+          "hash": "ef70967c2679c822a0a8016de5ddc3df70aa4709df73d7b2083307fdf27034f1",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-51",
+          "en": "Fixed launches stopping when `--allowedTools` or `--tools` held an old tool name or a bare `*`, and the resume command printed at exit being refused for some lists (regression in 2.1.333)",
+          "zh": "",
+          "hash": "e45005b722a27e89323501fb08efd8e381353f907ea324308c966b8cbe49073f",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-52",
+          "en": "Fixed cloud sessions at a usage limit sending a refused request for every new notification",
+          "zh": "",
+          "hash": "ec8e993456dffa1b8325af6e11328650f6ba2d40ae0f6cf3f481ba1173ba1e80",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-53",
+          "en": "Fixed background sessions attached from Terminal.app triggering a macOS prompt to control Terminal when they send a notification",
+          "zh": "",
+          "hash": "ada5c6f925d8b96a325b80ca47e51149b443f11e4cd590db5aeca62dae06acd1",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-54",
+          "en": "Fixed messages being refused after `/login` to the Amazon Bedrock proxy of an organization managed in Anthropic's Enterprise Admin Console: Claude Code can now restart into the conversation",
+          "zh": "",
+          "hash": "01936a0be76f14fbe74f8e08387f0583e87a16ed808ffbb02135e2c01075604f",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-55",
+          "en": "Fixed a case of `claude auth login` losing the new sign-in after a slow token renewal",
+          "zh": "",
+          "hash": "d29451bd7023985a95ddda9480e5eb0ad76edd5c8c5b4bd1074c673b49f31fb1",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-56",
+          "en": "Fixed computer use on macOS failing to type multi-line text that ends in a newline",
+          "zh": "",
+          "hash": "0148d2c4a58eb096e2da96a604f4c21b5b177fbf00989020386a42adb3d4f8d7",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-57",
+          "en": "Fixed `/feedback`, `/bug` and `/share` staying on \"Submitting report…\" and losing what you typed when the report couldn't be built",
+          "zh": "",
+          "hash": "89f8645ec3d08b5794e58564aa4a282d4d713e4b2d8d391fd249099872f9fbb3",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-58",
+          "en": "Windows: Fixed long Bash commands being cut short in Git Bash, and improved error notes and `cd` into temp folders, on Bedrock, Vertex, Foundry, gateway sign-ins, and with telemetry off",
+          "zh": "",
+          "hash": "1d5eb709fd28ff0877a2ca63ae6824646ab2df252a099e451d5a383a5dc60b07",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-59",
+          "en": "Fixed background subagents that had stopped to wait on a Monitor watch not waking in the terminal when the watch ended",
+          "zh": "",
+          "hash": "5ee0c6a5810bac7979c4c24eee4d8a664775b421c5e5b6d104dca51e07febb3a",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-60",
+          "en": "Fixed signing in to an MCP server from VS Code, Claude Desktop or Remote Control deleting a still-working sign-in that another session had stored",
+          "zh": "",
+          "hash": "5a4ce63639709bfd4885adaaac07f1791200d3131bcb73a48617557b69b5bbab",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-61",
+          "en": "Fixed Claude Code refusing to send emails, messages and calendar invites through MCP tools when they included your email address and a link to the SEC's website",
+          "zh": "",
+          "hash": "91e5367c4c639f259fd1989a5838284417e1437a872aeb8b65d01e39338348a9",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-62",
+          "en": "Fixed Claude not recognizing attached files by name in cloud sessions when the name has non-English letters, such as 報告.txt",
+          "zh": "",
+          "hash": "c2efe0ca945bb44548bf43b0ca3f6ee312da21324bb84645c08eaeaedd16cb7f",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-63",
+          "en": "Fixed `/feedback` ignoring clicks on its answers, offering to send a transcript that is too large, and not saying when one you chose was left out",
+          "zh": "",
+          "hash": "026eb3f002315a694e5cba07117f75c3443d30f3096a18df60ea078844bd1c68",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-64",
+          "en": "Fixed read-only helper processes of the IDE extensions and the desktop app showing up as sessions in `/list-agents` and `claude agents` and accepting messages that nobody read",
+          "zh": "",
+          "hash": "3ad72b62e652e8f1043cc7cd6d85cdbad8f9de6b8a8d2f805b23d7447c38016b",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-65",
+          "en": "Fixed commands on Windows sometimes outliving Claude Code when it exits on a heavily loaded machine",
+          "zh": "",
+          "hash": "e5ed24b841b9d6051b6415b3d208bf8bcd2a20d4e329b828234bd37e4d61643d",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-66",
+          "en": "Fixed some menus, dialogs and surveys ignoring keys pressed just after they open",
+          "zh": "",
+          "hash": "0929e825543ab080ce8abe48ac39b04a8185f89b949a98b64a2017a9891c0321",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-67",
+          "en": "Fixed messages from before a compaction disappearing in fullscreen mode after returning from the agents view, using `/tui` or resuming a session",
+          "zh": "",
+          "hash": "c25c8b3e2f33a59a557cc74f2f14532a75ef1ae73fdc39b65a1bb4257a432b4b",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-68",
+          "en": "Fixed `/code-review` skipping some REVIEW\\.md rules: past 150,000 bytes, in folders with brackets or parentheses in their name, and sometimes in every folder of a large repository",
+          "zh": "",
+          "hash": "a46fd3c6e609621d6a5fed186ee5481d06a746ac21bca0cab2b2947cca3853b0",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-69",
+          "en": "Fixed `/plugin help` closing without leaving its list of commands on screen",
+          "zh": "",
+          "hash": "f0715aa5f91c41bee508b99bc10d2296633aab8d0170e4991ef7f698ac659645",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-70",
+          "en": "Fixed clicks in fullscreen mode being ignored just after a tab, link, suggestion or agent row appears, or after you press \"N more\" in a list",
+          "zh": "",
+          "hash": "ce4ac9cbc9e7a3c309127d7233e2350c5a5be8517db8f949ceda68b062a59cb4",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-71",
+          "en": "Fixed `/plugin tag` hanging on \"Preparing the tag…\" after an unexpected error, and drawing parts of its report as Markdown",
+          "zh": "",
+          "hash": "ef1bd46ffc28631b9bd79eaff54e620b1b667792052243111fb0894c08eb394a",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-72",
+          "en": "Fixed Enable, Disable and Clear authentication in `/mcp` and `/plugin` going wrong when the MCP server had changed since the screen was drawn",
+          "zh": "",
+          "hash": "2173a76e4d5c358ee6dd25cd2987aacd287d6b4c2626597c8b78ad9a56020dab",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-73",
+          "en": "Fixed `/desktop` exiting and losing the conversation when transcript saving is off; it also names the launch flags that Claude Desktop won't use",
+          "zh": "",
+          "hash": "33ec6e88f72d25f70ade8198844cbd259bdc9b092ba9f3b6fdd06aa7f06f3a77",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-74",
+          "en": "Fixed teleporting a Remote Control session opening an empty session instead of saying that there is nothing to copy",
+          "zh": "",
+          "hash": "434b4f3a7ad8d39f0325d8925ee6e8a693a6e2ca3d3b8a858be18374c16003f6",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-75",
+          "en": "Fixed conversations being lost at exit when `claude` ran in a terminal opened by another Claude Code session",
+          "zh": "",
+          "hash": "6f21ce39cfdc7f40207760f9635dfd56d56e3947451787215212b456e75dc173",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-76",
+          "en": "Fixed read-only side chats in the desktop app's Code tab telling Claude that CLAUDE.md and rules files were no longer present",
+          "zh": "",
+          "hash": "e1f5d855703cd6b1d7c0900a661f031541b901094af8e76009b8a55ad4795b62",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-77",
+          "en": "Fixed the `/plugin` usage page leaving out a plugin's skills: it now lists them and counts their context cost as the skill listing does",
+          "zh": "",
+          "hash": "05456429f777a1db4c738b3ef387b9052b61a91d2cd2e350be826520b70d3db4",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-78",
+          "en": "Fixed skills from MCP servers (beta) disappearing when the server rate-limited a second request for them at startup",
+          "zh": "",
+          "hash": "2acc20e7314afc7ee2d145e27c824a47eb67a43e988312a97cb0d8e68e22a0b8",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-79",
+          "en": "Fixed a background session running a turn again after a restart when the turn had been cancelled before Claude's reply began",
+          "zh": "",
+          "hash": "ee016378a1f2f6254e59825a7e890eaf826a582ba20cd762d4ea82f3a92185ed",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-80",
+          "en": "Fixed the Artifact tool's login error behind an LLM gateway telling people to unset the credential their session needs",
+          "zh": "",
+          "hash": "e0463752325f1e8586af0bdfa53313f3d7d577cd84536662c9ce4609762d2299",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-81",
+          "en": "Fixed computer use on a Mac selecting all the text instead of pasting, copying or saving when a Korean, Russian or similar keyboard is on",
+          "zh": "",
+          "hash": "d44b8c03174e3d0fad05f0e229007edb8f239f0f4921103c90130c5cb29ec410",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-82",
+          "en": "Fixed Ctrl+R starting a prompt history search behind an open slash-command screen while Claude is working, outside fullscreen mode",
+          "zh": "",
+          "hash": "58ff250a698a2f8b39efa3c115d7fdb113794b5c0b7397cb14b9f57434b43f81",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-83",
+          "en": "Fixed the \"Claude is waiting for your input\" notification firing while a background subagent waits on its own command or monitor (anthropics/claude-code#98373)",
+          "zh": "",
+          "hash": "a48c4623ec79db86e32d54e726c99da12cf1feb95c2e77c714c09b2ee8511e15",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-84",
+          "en": "Fixed cloud sessions losing the messages since the last compaction when an earlier message ran again after a restart",
+          "zh": "",
+          "hash": "42f4167120f9876f9a1c13171c85dd4b5f409e0a5736c7885e422078e365190e",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-85",
+          "en": "Fixed conversations failing on every message when the API rejected the advisor's model; the request now retries without the advisor",
+          "zh": "",
+          "hash": "e88dca220a9caff6d6b9a5d76659fa60722ad26c06d7ab81ab677d0bac60857a",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-86",
+          "en": "Fixed newly built artifact pages that log timed entries, such as doses or feeds, saving the time the page loaded instead of the time of the entry; pages built earlier still do",
+          "zh": "",
+          "hash": "edaeb2e25358ab4657f5ac0c01bf23fda827d9a1ee9520ab44723e6e4b7c330e",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-87",
+          "en": "Fixed `--model default` failing on Amazon Bedrock (Mantle) in headless runs when the newest Opus model is not enabled",
+          "zh": "",
+          "hash": "df5939cb55606caff34e2df09673bf625cadc163670fa448864c36e753f06fd3",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-88",
+          "en": "Fixed the diff of an edit in cloud and `claude remote-control` sessions showing another file's changes when the file name holds brackets or a star",
+          "zh": "",
+          "hash": "a435f28eb2769cb5c2cd6d60b4101d4b05ae832a039c97ecb2663100a5356065",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-89",
+          "en": "Fixed missing terminal titles with `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` set: each takes a model request, and `CLAUDE_CODE_DISABLE_TERMINAL_TITLE` stops them (anthropics/claude-code#106307)",
+          "zh": "",
+          "hash": "13aae834e67047413cee122cc819a0e53ef906ba8af4ac2cba5ee008e32d13e7",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-90",
+          "en": "Fixed Claude Code in a VS Code terminal staying disconnected from the editor after a window reload, and no longer hearing of new editor errors after a reload or `/clear`",
+          "zh": "",
+          "hash": "2ce18fefd457678df426b4f7c70b00f8ddcaea056378f1aeb66426cb89b9c552",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-91",
+          "en": "Fixed Ctrl+C twice exiting Claude Code from the thinking mode picker instead of closing the picker",
+          "zh": "",
+          "hash": "1b68586f6e64013ef7f201ab0f849caf02f6a377e81d82950205d938750c4bf5",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-92",
+          "en": "Fixed auto mode refusing actions in VS Code, the desktop app's Code tab and background agents when its safety check can't run: Claude now asks you to approve most of them",
+          "zh": "",
+          "hash": "f0e3956d54e3e8116ee511689043325cd55635bc8e137cb1988ce11c0439f7de",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-93",
+          "en": "Fixed missing spend limit warnings, and the missing limit in `/usage`, for people who sign in to the Claude apps gateway of an Enterprise Admin Console organization",
+          "zh": "",
+          "hash": "8b9a79e865ab9dbdc00b4592fb1864505e188d081d8ab36bd48187332adc8fee",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-94",
+          "en": "Fixed voice dictation falling back to English when the language setting includes a region, such as \"Português (Brasil)\" or \"Brazilian Portuguese\"",
+          "zh": "",
+          "hash": "08347ce6c427a46be58ae959f4f5d9c5a590c1fc35a14d68559d8bab1b7737dc",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-95",
+          "en": "Fixed `/plugin` not telling you when turning off computer use could not be saved",
+          "zh": "",
+          "hash": "d0e64770e69fc7f993457d0f77c40be5dc8039ef7777c04f12457e8b79ea5cf2",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-96",
+          "en": "Fixed removing a marketplace in `/plugin` turning off its plugins when the removal was refused, or uninstalling a plugin that the confirmation didn't list",
+          "zh": "",
+          "hash": "d4d3c27e2591e9d4a92eb2162b43a567b4a4c0c2ca720ce4223190eb592a4d2c",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-97",
+          "en": "Fixed a press, typed text or pick on a mod's button, link, field or list being lost when a hook was still running and the mod redrew",
+          "zh": "",
+          "hash": "91cb15259cc2d93f0f2edda8adf1cd6c83339deab6ea3e74ace1c596e22303d4",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-98",
+          "en": "Fixed clicking a file path in a reply showing \"File could not be read\" after Claude had changed folder",
+          "zh": "",
+          "hash": "1526cf64829990cd93309788588b7555c51550053ab32f3fa282815d6914a200",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-99",
+          "en": "Fixed many cases of later messages being blocked because an earlier one in the conversation was flagged",
+          "zh": "",
+          "hash": "e93588b18acbfaa75e3685bf7b68469a90f1737051e1a7d1e88a808a6b9ae968",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-100",
+          "en": "Fixed a crash when giving up a search in the transcript view (`ctrl+o`) that began deep in a long message",
+          "zh": "",
+          "hash": "cb2ad7a36fe66df89084076d1d9ee26c4bbb3c4d42dbe6638ba53405f2a712fc",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-101",
+          "en": "Fixed transcript search in fullscreen mode sometimes reporting a match without scrolling to it",
+          "zh": "",
+          "hash": "7078e3bed096d33c71eff96a0c3c7029f3174d6c0f92c377b5bdd74914c766e2",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-102",
+          "en": "\\[VSCode] Fixed the session survey losing a typed note, and thanking you for it, when sending fails",
+          "zh": "",
+          "hash": "df3e83b902f84b12d990e145c114c9523c5c19cbeaead5d4ca15574c9b1540bb",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-103",
+          "en": "\\[VSCode] Fixed many cases of permission cards, the message box, diff icons and dialogs such as MCP servers and Manage plugins ignoring a key or a click",
+          "zh": "",
+          "hash": "6cd0a28edb42a676ac4196a072358523e9c08aea3751d6e16ace9681ae2de708",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-104",
+          "en": "\\[VSCode] Fixed ordinary text showing as codes or marked as unusual in command output, diffs and permission cards: colors, `wsl.exe` text, line breaks and, in the new look, tabs and curly quotes",
+          "zh": "",
+          "hash": "d71bd7762bdc305358722423b0d963ada4493dacc6c49f2bf35d09f5dfaa1d32",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-105",
+          "en": "\\[VSCode] Fixed typing not reaching the message box after a tab switch in a remote window and, in the new look, after closing a menu while Claude works or a quick return from Open diff",
+          "zh": "",
+          "hash": "d720af3145cdecfe885effa681db3d8fe54d93c262b8ce9c14f18a443c2ec751",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-106",
+          "en": "\\[VSCode] Fixed saved sessions being hidden in folders you chose not to trust, and crash errors leaving out the end of the log",
+          "zh": "",
+          "hash": "79343931cc87cdaa26bdf660e1ab36dec59acdb65bb1ec47a45e34a0ba736c13",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-107",
+          "en": "\\[VSCode] Fixed \"Loading…\" staying for seconds in some sessions after moving or reloading a busy chat panel, and made the session list load sooner while VS Code starts on a busy machine",
+          "zh": "",
+          "hash": "8126da4fb4165be6f3c3a1a04503b6ddcb90687b32cdbd531df584a6fcdbd338",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-108",
+          "en": "\\[VSCode] Fixed parts of the panel missing in some sessions, mostly in the new look: tool rows, link tooltips, a stopped command's output and background agents' steps",
+          "zh": "",
+          "hash": "136eff51edafabbda5bdfb0f562a3de8703c8ef81dc376e71f80629c4d106218",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-109",
+          "en": "\\[VSCode] Fixed voice dictation leaving the microphone on after a quick stop and restart with SoX or arecord, and its button missing from the first window on some Macs",
+          "zh": "",
+          "hash": "1b8a488816076a672631f2fd9b65b1ee96b2b5dbc75538aaf47894c5c65ba7fe",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-110",
+          "en": "\\[VSCode] Fixed Escape doing nothing in a question's \"Other\" field, and edit cards not saying when you changed the edit in its diff tab",
+          "zh": "",
+          "hash": "7be86978adce3135a8455ee8ab698c7abe719c8ab9c24990b8663722b904293d",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-111",
+          "en": "\\[VSCode] Fixed errors about a missing sign-in to your organization's gateway suggesting `/login`, which doesn't start it in the panel, and added \"Try again\" when organization settings can't load",
+          "zh": "",
+          "hash": "baf58b74cfb9680b3ce1f239b9538edf00c4860829ef6fce43ab73b90bd3977b",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-112",
+          "en": "\\[VSCode] Fixed the cursor jumping to the start of an unsent message after replying to a permission prompt, clicking in the conversation, using Find or closing a dialog",
+          "zh": "",
+          "hash": "3ea15af51ed0880f8b17f569dc022e81a563b286bc8782f2e7d871674cf59e9d",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-113",
+          "en": "\\[VSCode] Fixed a chat in an editor tab sending old line numbers for a selection after an edit had moved the selected lines",
+          "zh": "",
+          "hash": "f875e1b32c546cd3dca019ef348cd44e55a13465417b6c699e704a9425ca0fb5",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-114",
+          "en": "\\[VSCode] Fixed most cases of being signed out on Windows after reloading or closing a window or tab while the login was being renewed",
+          "zh": "",
+          "hash": "56e945e787e2837ebdc1f3cb3203359dd69e89eab4269cb06524268f7cdf7b87",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-115",
+          "en": "\\[VSCode] Fixed screen readers missing a waiting prompt when you return to its session, or a reply sent while a saved session loads, and VoiceOver leaving the panel after some links are pressed",
+          "zh": "",
+          "hash": "aa87ff3d957b5f84b8a0dc89fb3b713ffe76fbfedf7f97aa619f7551a5421b58",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-116",
+          "en": "\\[VSCode] Fixed a blank chat showing while a cloud session opened from the side bar loads",
+          "zh": "",
+          "hash": "78c9ff9eaccdb0a7a2494e57466d4c63510d8738665f45fb3cfed3e972a11f10",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-117",
+          "en": "\\[VSCode] Fixed file searches piling up and keeping the CPU busy after typing in the @ menu when ripgrep is missing or times out",
+          "zh": "",
+          "hash": "515f8827961eea090873c668912773f09a6dd3593a7d42cbed150256b4f904cf",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-118",
+          "en": "\\[VSCode] Fixed diagrams with code, addresses or brackets in a label showing their source in the new look",
+          "zh": "",
+          "hash": "dd38a240020874f0cb5aca8937b353cecbd4f4075645353f6ef87dcf7903badb",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-119",
+          "en": "\\[VSCode] Fixed the last character of a message being lost on Windows when Enter follows a dead key, such as the quote on the US International keyboard",
+          "zh": "",
+          "hash": "162132f7f2ed0d51748500fbddb91632fa317a9e89cf4a7b62926c2b177d24d8",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.337-fixes-120",
+          "en": "\\[VSCode] Fixed sessions jumping to the top of the session list when you click them",
+          "zh": "",
+          "hash": "aea9c153ad4c3eab807e8741bf3d6d54238bee3ae39070bef1e79718040c0eef",
+          "status": "fallback"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "2.1.337 共 120 项更新",
+    "highlights": [
+      {
+        "title": "Added `overflowY=\"sc",
+        "category": "新功能",
+        "detail": "Added `overflowY=\"scroll\"` for a mod's pane, unbound chords in `ui.key`, a spinner for a running `Progress`, and clickab",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "overflowY=\"scroll\"",
+          "caption": null
+        },
+        "item_ids": [
+          "2.1.337-added-1"
+        ]
+      },
+      {
+        "title": "Added `/plugin insta",
+        "category": "新功能",
+        "detail": "Added `/plugin install <git address>` in the terminal: type or paste a `git@`, `https://` or `owner/repo` address to ins",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/plugin install <git address>",
+          "caption": null
+        },
+        "item_ids": [
+          "2.1.337-added-2"
+        ]
+      },
+      {
+        "title": "Added picture cards ",
+        "category": "新功能",
+        "detail": "Added picture cards for mods: in the terminal, a `Button` can hold `Box` and `Image` elements as one control",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "Button",
+          "caption": null
+        },
+        "item_ids": [
+          "2.1.337-added-3"
+        ]
+      },
+      {
+        "title": "Added `built_in` to ",
+        "category": "新功能",
+        "detail": "Added `built_in` to the MCP server details that hooks receive: Claude Desktop sets it on its own servers, some of which ",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "built_in",
+          "caption": null
+        },
+        "item_ids": [
+          "2.1.337-added-4"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}
