@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "version": "1.0.8",
+  "date": "2025-06-02",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "651c9a3826266b0ca64d50a5f0f7640581f8e5d94227cb381afa5f3353b61494",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:39:36+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "1.0.8-other-1",
+          "en": "Fixed Vertex AI region fallback when using CLOUD\\_ML\\_REGION",
+          "zh": "修复使用 CLOUD\\_ML\\_REGION 时 Vertex AI 区域回退的问题",
+          "hash": "569905d559d400f924840c34174139437071402747d28bee101fb7d1a62f24ff",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.8-other-2",
+          "en": "Increased default otel interval from 1s -> 5s",
+          "zh": "将默认 OTel 上报间隔从 1s 延长至 5s",
+          "hash": "d9ae18513be45986ec643caea4b78a080239f8fabcd2eaf515018372872288b4",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.8-other-3",
+          "en": "Fixed edge cases where MCP\\_TIMEOUT and MCP\\_TOOL\\_TIMEOUT weren't being respected",
+          "zh": "修复部分边界情况下 MCP\\_TIMEOUT 和 MCP\\_TOOL\\_TIMEOUT 未生效的问题",
+          "hash": "d54eef2d89f3a25c5684812194fc782df8642b51d5180905989c7ef5a8724bcd",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.8-other-4",
+          "en": "Fixed a regression where search tools unnecessarily asked for permissions",
+          "zh": "修复搜索工具不必要地请求权限的回归问题",
+          "hash": "e96a2a067471b0a0b12ab10b66c41a6525a9dfecba851ae65f934ecc926d7b06",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.8-other-5",
+          "en": "Added support for triggering thinking non-English languages",
+          "zh": "新增支持用非英语语言触发 thinking",
+          "hash": "b2f8dffd8d59f401b6a7ea819eff0aca6ff7140ea38defd298e87b4548c0b46c",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.8-other-6",
+          "en": "Improved compacting UI",
+          "zh": "改进上下文压缩 UI",
+          "hash": "7d9acb504c530960e50a5c284337b45351dd05d518a7e6258a69062272922c69",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "修复 Vertex AI 区域回退、MCP 超时与搜索权限回归，并新增非英语 thinking 支持。",
+    "highlights": [
+      {
+        "title": "修复 Vertex AI 区域回退",
+        "category": "修复",
+        "detail": "使用 CLOUD_ML_REGION 时区域回退逻辑有误，现已修正，避免请求落到错误区域。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.8-other-1"
+        ]
+      },
+      {
+        "title": "修复 MCP 超时未生效",
+        "category": "修复",
+        "detail": "部分边界情况下 MCP_TIMEOUT 与 MCP_TOOL_TIMEOUT 不生效，现已修复，超时配置可正常约束 MCP 调用。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.8-other-3"
+        ]
+      },
+      {
+        "title": "修复搜索工具权限回归",
+        "category": "修复",
+        "detail": "搜索工具此前会不必要地请求权限，回归已修复，减少多余授权弹窗。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.8-other-4"
+        ]
+      },
+      {
+        "title": "支持非英语触发 thinking",
+        "category": "新功能",
+        "detail": "现在可用非英语语言触发 thinking，多语言用户的推理触发更自然。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.8-other-5"
+        ]
+      },
+      {
+        "title": "OTel 上报间隔延长至 5s",
+        "category": "改进",
+        "detail": "默认 OTel 上报间隔由 1s 调整为 5s，降低遥测上报频率与开销。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.8-other-2"
+        ]
+      },
+      {
+        "title": "改进上下文压缩 UI",
+        "category": "改进",
+        "detail": "上下文压缩界面体验优化，压缩过程与结果展示更清晰。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.8-other-6"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

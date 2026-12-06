@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "version": "2.0.15",
+  "date": "2025-10-14",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "481b1031fa8c58ff35281afda7ccaee2f40271ddc5033e2b838a941a65786fd9",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:35:36+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.0.15-other-1",
+          "en": "Fixed bug with resuming where previously created files needed to be read again before writing",
+          "zh": "修复恢复会话时，之前创建的文件在写入前需要重新读取的问题",
+          "hash": "b8b35a93a35bac2a4eecf8659afd9d2f29352d2ad2df620cc29b02039d01faf5",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.15-other-2",
+          "en": "Fixed bug with `-p` mode where @-mentioned files needed to be read again before writing",
+          "zh": "修复 `-p` 模式下，通过 @ 提及的文件在写入前需要重新读取的问题",
+          "hash": "18e9f229c5897bbac1c0e233aef4485d714a145a2c39d0e3a191ba467edd58d6",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "修复恢复会话和 -p 模式下文件写入前需重新读取的问题。",
+    "highlights": [
+      {
+        "title": "恢复会话文件读取修复",
+        "category": "修复",
+        "detail": "恢复会话后，之前已创建的文件不再要求写入前重新读取，减少多余操作。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.15-other-1"
+        ]
+      },
+      {
+        "title": "-p 模式 @ 文件读取修复",
+        "category": "修复",
+        "detail": "在 -p 模式下，通过 @ 提及的文件写入前不再需要重新读取。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.15-other-2"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "date": "2025-08-22",
+  "versions": [
+    "1.0.88",
+    "1.0.86"
+  ],
+  "tldr": "8月22日发布 1.0.88 与 1.0.86：修复 OAuth 登录与 /cost 统计，新增模型别名环境变量、/context 命令及 SDK 消息 UUID 与用户消息回放；Bedrock 默认 Sonnet 升级为 Sonnet 4，行为可能变化。",
+  "highlights": [
+    {
+      "title": "修复 OAuth 认证报错",
+      "category": "修复",
+      "detail": "解决了提示“OAuth authentication is currently not supported”导致无法登录的问题。",
+      "action": null,
+      "example": null,
+      "version": "1.0.88",
+      "item_ids": [
+        "1.0.88-other-1"
+      ]
+    },
+    {
+      "title": "Bedrock 默认升级 Sonnet 4",
+      "category": "改进",
+      "detail": "Bedrock 上的默认 Sonnet 模型更新为 Sonnet 4，行为可能随之变化。",
+      "action": null,
+      "example": null,
+      "version": "1.0.88",
+      "item_ids": [
+        "1.0.88-other-5"
+      ]
+    },
+    {
+      "title": "新增模型别名环境变量",
+      "category": "新功能",
+      "detail": "可通过 ANTHROPIC_DEFAULT_SONNET_MODEL 和 ANTHROPIC_DEFAULT_OPUS_MODEL 控制 opusplan、opus、sonnet 别名指向的模型。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "ANTHROPIC_DEFAULT_SONNET_MODEL",
+        "caption": "相关环境变量"
+      },
+      "version": "1.0.88",
+      "item_ids": [
+        "1.0.88-other-4"
+      ]
+    },
+    {
+      "title": "修复 /cost 用量统计",
+      "category": "修复",
+      "detail": "修正了 /cost 命令中用量统计不准确的问题，费用数据更可靠。",
+      "action": null,
+      "example": null,
+      "version": "1.0.88",
+      "item_ids": [
+        "1.0.88-other-3"
+      ]
+    },
+    {
+      "title": "新增 /context 命令",
+      "category": "新功能",
+      "detail": "用户可自助排查上下文相关问题，减少对支持渠道的依赖。",
+      "action": null,
+      "example": null,
+      "version": "1.0.86",
+      "item_ids": [
+        "1.0.86-other-1"
+      ]
+    },
+    {
+      "title": "SDK 消息支持 UUID 与用户消息回放",
+      "category": "改进",
+      "detail": "所有 SDK 消息新增 UUID，便于在日志与事件流中追踪和关联单条消息；新增 --replay-user-messages，将用户消息回放到 stdout，便于调试与集成。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "--replay-user-messages",
+        "caption": "将用户消息回放到 stdout"
+      },
+      "version": "1.0.86",
+      "item_ids": [
+        "1.0.86-other-2",
+        "1.0.86-other-3"
+      ]
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "c33d2b8b39dacde4faac98c20e42e328c9d69be082218892318fbd46f8b90123"
+}

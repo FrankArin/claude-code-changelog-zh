@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "version": "0.2.36",
+  "date": "2025-04-02",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "8fe7fc7e6dc7e32ebe98615f198e19e71602a55245ef2184dc6a221ac2a6c509",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:41:07+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "0.2.36-other-1",
+          "en": "Import MCP servers from Claude Desktop with `claude mcp add-from-claude-desktop`",
+          "zh": "使用 `claude mcp add-from-claude-desktop` 从 Claude Desktop 导入 MCP 服务器",
+          "hash": "75cf1455c63c68060e77d8920b27038ffdf2b311056d6aeeda31368208261d2c",
+          "status": "translated"
+        },
+        {
+          "id": "0.2.36-other-2",
+          "en": "Add MCP servers as JSON strings with `claude mcp add-json <n> <json>`",
+          "zh": "使用 `claude mcp add-json <n> <json>` 以 JSON 字符串形式添加 MCP 服务器",
+          "hash": "f5c95c0be03f982ed2afd23799f6ae98ac6b5bf84aed572bf3bd89d77e2b926d",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增两个 MCP 服务器导入命令：可从 Claude Desktop 导入，也可用 JSON 字符串添加。",
+    "highlights": [
+      {
+        "title": "从 Claude Desktop 导入 MCP",
+        "category": "新功能",
+        "detail": "新增命令可直接读取 Claude Desktop 的 MCP 配置并导入，省去手动逐个重建服务器配置。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude mcp add-from-claude-desktop",
+          "caption": "从 Claude Desktop 导入 MCP 服务器"
+        },
+        "item_ids": [
+          "0.2.36-other-1"
+        ]
+      },
+      {
+        "title": "用 JSON 字符串添加 MCP",
+        "category": "新功能",
+        "detail": "支持以 JSON 字符串形式直接添加 MCP 服务器，便于脚本化或复制粘贴现成配置。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude mcp add-json <n> <json>",
+          "caption": "以 JSON 字符串添加 MCP 服务器"
+        },
+        "item_ids": [
+          "0.2.36-other-2"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

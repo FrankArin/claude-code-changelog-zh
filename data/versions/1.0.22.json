@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "version": "1.0.22",
+  "date": "2025-06-12",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "f7767737fd8950d57610abb2ae241e3db936543b731e3645212528dc912249f2",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:39:20+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "1.0.22-other-1",
+          "en": "SDK: Renamed `total_cost` to `total_cost_usd`",
+          "zh": "SDK：将 `total_cost` 重命名为 `total_cost_usd`",
+          "hash": "bacdcc9148c15956e550b63917a4eb32563b06c9fabfcf97a6d7f20d9221c1ae",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "SDK 字段 total_cost 重命名为 total_cost_usd，需同步更新代码。",
+    "highlights": [
+      {
+        "title": "SDK 费用字段重命名",
+        "category": "破坏性变更",
+        "detail": "SDK 返回的费用字段由 total_cost 改为 total_cost_usd，旧字段名不再可用，读取该字段的代码会失效。",
+        "action": "将代码中所有 total_cost 引用替换为 total_cost_usd",
+        "example": null,
+        "item_ids": [
+          "1.0.22-other-1"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "version": "1.0.53",
+  "date": "2025-07-18",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "aebc7b092f5d5290056923379539a34ed485d8fd243c367b17c8c51f3df680a2",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:38:12+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "1.0.53-other-1",
+          "en": "Updated @-mention file truncation from 100 lines to 2000 lines",
+          "zh": "将 @ 提及文件的截断上限从 100 行调整为 2000 行",
+          "hash": "a8d26841381e47c7b0a5818cbbfb6ffc77aea1ce1e554019d0bd5e35f442379b",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.53-other-2",
+          "en": "Add helper script settings for AWS token refresh: awsAuthRefresh (for foreground operations like aws sso login) and awsCredentialExport (for background operation with STS-like response).",
+          "zh": "新增用于 AWS token 刷新的辅助脚本设置：awsAuthRefresh（用于 aws sso login 等前台操作）和 awsCredentialExport（用于返回类似 STS 响应的后台操作）。",
+          "hash": "891fb4f75c75c79120c426f384562ba7528e9b08855bdb7230a6d2c4bc9eaa3b",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "@ 提及文件截断上限提至 2000 行，新增 AWS 凭证刷新辅助脚本设置。",
+    "highlights": [
+      {
+        "title": "@ 文件截断上限提升",
+        "category": "改进",
+        "detail": "@ 提及文件时读取的截断上限从 100 行提高到 2000 行，大文件上下文更完整，减少关键内容被截断。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.53-other-1"
+        ]
+      },
+      {
+        "title": "新增 AWS 凭证刷新脚本",
+        "category": "新功能",
+        "detail": "可配置 awsAuthRefresh 处理 aws sso login 等前台刷新，awsCredentialExport 返回 STS 风格凭证供后台使用，简化 AWS 认证接入。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.53-other-2"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

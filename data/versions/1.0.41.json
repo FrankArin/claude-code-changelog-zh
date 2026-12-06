@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "version": "1.0.41",
+  "date": "2025-07-03",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "20d10ad99d119040550ecd50fdbc87c38ffdf1eac7c7a18f5e23591791179047",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:38:37+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "1.0.41-other-1",
+          "en": "Hooks: Split Stop hook triggering into Stop and SubagentStop",
+          "zh": "Hooks：将 Stop hook 的触发拆分为 Stop 和 SubagentStop",
+          "hash": "faab475f03a23b394147ea96865fd00e553004d8d44e3613cf3775b6fdea3f82",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.41-other-2",
+          "en": "Hooks: Enabled optional timeout configuration for each command",
+          "zh": "Hooks：为每条命令新增可选超时配置",
+          "hash": "e3221f0b0043d78738d24996f6a15e89657482120cd40ab421bb9eb3f700705d",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.41-other-3",
+          "en": "Hooks: Added \"hook\\_event\\_name\" to hook input",
+          "zh": "Hooks：在 hook 输入中新增 \"hook\\_event\\_name\"",
+          "hash": "be5fb33654d8ffece71702c096f9c414f37a0bb5e25818899ad59b6d44a4f260",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.41-other-4",
+          "en": "Fixed a bug where MCP tools would display twice in tool list",
+          "zh": "修复 MCP 工具在工具列表中重复显示的问题",
+          "hash": "5a687bf8a47395c1d64465cd25d687a6077357b385d959371a13431e18eae972",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.41-other-5",
+          "en": "New tool parameters JSON for Bash tool in `tool_decision` event",
+          "zh": "`tool_decision` 事件中新增 Bash 工具的参数 JSON",
+          "hash": "e954aa2e43d825c795d80d289ec339e199750f686f072b93d3e40c1e0d3af62f",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "Hooks 支持 Stop/SubagentStop 拆分、超时配置与事件名，并修复 MCP 工具重复显示。",
+    "highlights": [
+      {
+        "title": "Stop hook 拆分为两类",
+        "category": "破坏性变更",
+        "detail": "Stop hook 触发拆分为 Stop 与 SubagentStop，依赖原 Stop 覆盖子代理结束的配置需相应调整。",
+        "action": "检查现有 Stop hook 配置，如需在子代理结束时触发，请改用 SubagentStop。",
+        "example": null,
+        "item_ids": [
+          "1.0.41-other-1"
+        ]
+      },
+      {
+        "title": "Hooks 支持命令超时",
+        "category": "新功能",
+        "detail": "每条 hook 命令可单独配置可选超时，避免个别命令长时间阻塞。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.41-other-2"
+        ]
+      },
+      {
+        "title": "hook 输入新增事件名",
+        "category": "新功能",
+        "detail": "hook 输入中新增 hook_event_name 字段，便于脚本区分不同事件来源。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.41-other-3"
+        ]
+      },
+      {
+        "title": "tool_decision 含 Bash 参数",
+        "category": "改进",
+        "detail": "tool_decision 事件新增 Bash 工具的参数 JSON，便于审计与策略判断。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.41-other-5"
+        ]
+      },
+      {
+        "title": "修复 MCP 工具重复显示",
+        "category": "修复",
+        "detail": "解决 MCP 工具在工具列表中重复出现的问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.41-other-4"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

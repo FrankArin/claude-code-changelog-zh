@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "date": "2025-06-24",
+  "versions": [
+    "1.0.34",
+    "1.0.33",
+    "1.0.32",
+    "1.0.31",
+    "1.0.30",
+    "1.0.29",
+    "1.0.28"
+  ],
+  "tldr": "今日发布 1.0.28–1.0.34 共 7 个版本，均为修复与改进，无破坏性变更；重点包括修复内存泄漏与配置重置、图片上传自动缩放、自定义斜杠命令增强及提示输入撤销。",
+  "highlights": [
+    {
+      "title": "修复内存泄漏警告",
+      "category": "修复",
+      "detail": "修复了导致出现 MaxListenersExceededWarning 消息的内存泄漏，减少警告噪音并提升长时间运行的稳定性。",
+      "action": null,
+      "example": null,
+      "version": "1.0.34",
+      "item_ids": [
+        "1.0.34-other-1"
+      ]
+    },
+    {
+      "title": "修复配置被重置问题",
+      "category": "修复",
+      "detail": "当 ~/.claude.json 包含无效 JSON 时，该文件不再被重置，避免用户配置意外丢失。",
+      "action": null,
+      "example": null,
+      "version": "1.0.31",
+      "item_ids": [
+        "1.0.31-other-1"
+      ]
+    },
+    {
+      "title": "图片上传前自动缩放",
+      "category": "修复",
+      "detail": "上传前调整图片尺寸，避免因图片过大触发 API 大小限制错误，减少上传失败。",
+      "action": null,
+      "example": null,
+      "version": "1.0.28",
+      "item_ids": [
+        "1.0.28-other-2"
+      ]
+    },
+    {
+      "title": "自定义斜杠命令增强",
+      "category": "新功能",
+      "detail": "自定义斜杠命令现可运行 bash 输出、用 @ 提及文件，并通过 thinking 关键词启用思考，扩展了命令的可编程能力。",
+      "action": null,
+      "example": null,
+      "version": "1.0.30",
+      "item_ids": [
+        "1.0.30-other-1"
+      ]
+    },
+    {
+      "title": "提示输入可撤销",
+      "category": "新功能",
+      "detail": "输入提示时可用 Ctrl+Z 或 vim 的 u 命令撤销，误删或改错内容更易恢复。",
+      "action": null,
+      "example": null,
+      "version": "1.0.33",
+      "item_ids": [
+        "1.0.33-other-2"
+      ]
+    },
+    {
+      "title": "支持 XDG_CONFIG_HOME",
+      "category": "新功能",
+      "detail": "配置目录现在遵循 XDG_CONFIG_HOME，便于在 Linux 等环境统一管理配置位置。",
+      "action": null,
+      "example": null,
+      "version": "1.0.28",
+      "item_ids": [
+        "1.0.28-other-3"
+      ]
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "e2769ca85181fb667cf7715324168b06705be8cd34e306b0065d8db633636ad5"
+}

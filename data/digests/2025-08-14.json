@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "date": "2025-08-14",
+  "versions": [
+    "1.0.81",
+    "1.0.80",
+    "1.0.77"
+  ],
+  "tldr": "8月14日共发布 1.0.81、1.0.80、1.0.77 三个版本：新增输出样式（Explanatory/Learning）与 Opus Plan Mode 设置，SDK 支持 session 与权限拒绝跟踪，并修复自定义 agent 加载、Bash 转义、摘要 token 上限及界面渲染问题。",
+  "highlights": [
+    {
+      "title": "新增输出样式功能",
+      "category": "新功能",
+      "detail": "引入输出样式机制，内置教育类样式 Explanatory 与 Learning，可改变 Claude 的回复风格。",
+      "action": null,
+      "example": null,
+      "version": "1.0.81",
+      "item_ids": [
+        "1.0.81-other-1"
+      ]
+    },
+    {
+      "title": "修复自定义 agent 加载",
+      "category": "修复",
+      "detail": "当 agent 文件解析失败时，自定义 agent 不再无法加载，提升配置容错性。",
+      "action": null,
+      "example": null,
+      "version": "1.0.81",
+      "item_ids": [
+        "1.0.81-other-2"
+      ]
+    },
+    {
+      "title": "subagent 颜色与动画修复",
+      "category": "修复",
+      "detail": "提升自定义 subagent 颜色的文本对比度，并修复加载动画的渲染问题，界面显示更清晰。",
+      "action": null,
+      "example": null,
+      "version": "1.0.80",
+      "item_ids": [
+        "1.0.80-other-1"
+      ]
+    },
+    {
+      "title": "Bash 转义与重定向修复",
+      "category": "修复",
+      "detail": "修复 heredoc 和多行字符串的转义问题，并改进 stderr 重定向处理，减少脚本执行时的意外错误。",
+      "action": null,
+      "example": null,
+      "version": "1.0.77",
+      "item_ids": [
+        "1.0.77-other-1"
+      ]
+    },
+    {
+      "title": "SDK 新增 session 支持",
+      "category": "新功能",
+      "detail": "SDK 现支持 session，并可跟踪权限拒绝情况，便于构建更细粒度的集成与审计。",
+      "action": null,
+      "example": null,
+      "version": "1.0.77",
+      "item_ids": [
+        "1.0.77-other-2"
+      ]
+    },
+    {
+      "title": "Opus Plan Mode 设置",
+      "category": "新功能",
+      "detail": "在 /model 中新增设置，仅在 plan 模式下使用 Opus，其他情况使用 Sonnet，可兼顾规划质量与成本。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/model",
+        "caption": "命令示例"
+      },
+      "version": "1.0.77",
+      "item_ids": [
+        "1.0.77-other-4"
+      ]
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "ebc6649717106afc55dae39372fe5fed3831a5597a00a77d4f76219d8c7ec096"
+}

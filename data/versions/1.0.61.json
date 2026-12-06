@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "version": "1.0.61",
+  "date": "2025-07-25",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "0f89862f6a893be062989a4b025e1e40114f51ef7d2aa3f07f1daf32e1250b57",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:37:49+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "1.0.61-other-1",
+          "en": "Transcript mode (Ctrl+R): Changed Esc to exit transcript mode rather than interrupt",
+          "zh": "转录模式（Ctrl+R）：将 Esc 改为退出转录模式，而非中断",
+          "hash": "3150496892fe8a11c44d7489a017513fbbc816198df268a962506b10a224fb64",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.61-other-2",
+          "en": "Settings: Added `--settings` flag to load settings from a JSON file",
+          "zh": "设置：新增 `--settings` 标志，可从 JSON 文件加载设置",
+          "hash": "3adfb14a6c1ef3021480c9d3d1ab3c402088144e95ba56bf250e6e382544d3eb",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.61-other-3",
+          "en": "Settings: Fixed resolution of settings files paths that are symlinks",
+          "zh": "设置：修复了符号链接形式的设置文件路径解析问题",
+          "hash": "b58c64dc62171383a78c6d2a8c12c2f6d72fbdfa2a1383fbd61142c5b1b635a5",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.61-other-4",
+          "en": "OTEL: Fixed reporting of wrong organization after authentication changes",
+          "zh": "OTEL：修复了认证变更后上报错误组织的问题",
+          "hash": "3bb0fb88b3d58d012c4ba88bb105bb3e877c2e67314337e13f28bba8740afe56",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.61-other-5",
+          "en": "Slash commands: Fixed permissions checking for allowed-tools with Bash",
+          "zh": "斜杠命令：修复了带 Bash 的 allowed-tools 的权限检查问题",
+          "hash": "08da73faf4f761e218868b60e1bf272f66128ef84878731228d38bd65d6e609a",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.61-other-6",
+          "en": "IDE: Added support for pasting images in VSCode MacOS using ⌘+V",
+          "zh": "IDE：新增在 VSCode MacOS 中使用 ⌘+V 粘贴图片的支持",
+          "hash": "129e7bcbbfab523e3d9a968665c918a43cad3b4fc3acd39cdeafd2e595f71c3c",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.61-other-7",
+          "en": "IDE: Added `CLAUDE_CODE_AUTO_CONNECT_IDE=false` for disabling IDE auto-connection",
+          "zh": "IDE：新增 `CLAUDE_CODE_AUTO_CONNECT_IDE=false`，用于禁用 IDE 自动连接",
+          "hash": "fdb41e39da12901e262cbd9804bf74c383fe7d82ef3c3d35684e98c8b7a49ea7",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.61-other-8",
+          "en": "Added `CLAUDE_CODE_SHELL_PREFIX` for wrapping Claude and user-provided shell commands run by Claude Code",
+          "zh": "新增 `CLAUDE_CODE_SHELL_PREFIX`，用于包装 Claude Code 运行的 Claude 及用户提供的 shell 命令",
+          "hash": "8f8a8cc84f2d01c5605a77c946db28e465586191814837174581bc817658e84a",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 --settings 标志与多个环境变量，修复设置、OTEL、权限及 IDE 相关问题。",
+    "highlights": [
+      {
+        "title": "新增 --settings 加载设置",
+        "category": "新功能",
+        "detail": "可通过 JSON 文件加载设置，便于在项目或脚本中集中管理配置。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.61-other-2"
+        ]
+      },
+      {
+        "title": "新增 shell 前缀环境变量",
+        "category": "新功能",
+        "detail": "CLAUDE_CODE_SHELL_PREFIX 可包装 Claude 及用户提供的 shell 命令，便于统一注入环境或审计。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_SHELL_PREFIX",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "1.0.61-other-8"
+        ]
+      },
+      {
+        "title": "可禁用 IDE 自动连接",
+        "category": "新功能",
+        "detail": "设置 CLAUDE_CODE_AUTO_CONNECT_IDE=false 可关闭 IDE 自动连接，适合多 IDE 或手动连接场景。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_AUTO_CONNECT_IDE=false",
+          "caption": "配置示例"
+        },
+        "item_ids": [
+          "1.0.61-other-7"
+        ]
+      },
+      {
+        "title": "VSCode 支持粘贴图片",
+        "category": "改进",
+        "detail": "macOS 下 VSCode 可用 ⌘+V 直接粘贴图片，提升多模态输入效率。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.61-other-6"
+        ]
+      },
+      {
+        "title": "修复设置与权限问题",
+        "category": "修复",
+        "detail": "修复符号链接设置路径解析、OTEL 认证变更后上报错误组织，以及斜杠命令 allowed-tools 的权限检查。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.61-other-3",
+          "1.0.61-other-4",
+          "1.0.61-other-5"
+        ]
+      },
+      {
+        "title": "转录模式 Esc 行为变更",
+        "category": "破坏性变更",
+        "detail": "转录模式（Ctrl+R）中 Esc 现在退出转录模式而非中断，习惯用 Esc 中断的用户需改用 Ctrl+C。",
+        "action": "在转录模式中如需中断，请改用 Ctrl+C 而非 Esc。",
+        "example": null,
+        "item_ids": [
+          "1.0.61-other-1"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

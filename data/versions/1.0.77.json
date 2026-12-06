@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "version": "1.0.77",
+  "date": "2025-08-14",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "ca000a4d09a3ee7f2a1032502eb7cfaca9bfe3459687660e5f17a26c2aa63e76",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:37:19+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "1.0.77-other-1",
+          "en": "Bash tool: Fix heredoc and multiline string escaping, improve stderr redirection handling",
+          "zh": "Bash 工具：修复 heredoc 和多行字符串转义，改进 stderr 重定向处理",
+          "hash": "88bfa7778682f8fd6a680e0917b669839a828315f2cee5ded92322c040caa81f",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.77-other-2",
+          "en": "SDK: Add session support and permission denial tracking",
+          "zh": "SDK：新增 session 支持和权限拒绝跟踪",
+          "hash": "3f388ba5a43d58f3b3bf748853c7bca847a5daa96e742fbeb978834ed224860e",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.77-other-3",
+          "en": "Fix token limit errors in conversation summarization",
+          "zh": "修复对话摘要中的 token 上限错误",
+          "hash": "6910464e12281212fe62d846e7cecc8068a86620bc456e3579af352602ff02b2",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.77-other-4",
+          "en": "Opus Plan Mode: New setting in `/model` to run Opus only in plan mode, Sonnet otherwise",
+          "zh": "Opus Plan Mode：在 `/model` 中新增设置，仅在 plan 模式下使用 Opus，其他情况使用 Sonnet",
+          "hash": "ebe7d5e78e29e822292aa182705ca7adfc1b6ac255da5470a5e830317ebbd343",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "修复 Bash 转义与摘要 token 上限，SDK 新增 session 支持，Opus Plan Mode 可配置。",
+    "highlights": [
+      {
+        "title": "Bash 转义与重定向修复",
+        "category": "修复",
+        "detail": "修复 heredoc 和多行字符串的转义问题，并改进 stderr 重定向处理，减少脚本执行时的意外错误。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.77-other-1"
+        ]
+      },
+      {
+        "title": "SDK 新增 session 支持",
+        "category": "新功能",
+        "detail": "SDK 现支持 session，并可跟踪权限拒绝情况，便于构建更细粒度的集成与审计。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.77-other-2"
+        ]
+      },
+      {
+        "title": "修复摘要 token 上限错误",
+        "category": "修复",
+        "detail": "修复对话摘要中触发的 token 上限错误，避免摘要生成失败或中断。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.77-other-3"
+        ]
+      },
+      {
+        "title": "Opus Plan Mode 设置",
+        "category": "新功能",
+        "detail": "在 /model 中新增设置，仅在 plan 模式下使用 Opus，其他情况使用 Sonnet，可兼顾规划质量与成本。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/model",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "1.0.77-other-4"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "version": "1.0.123",
+  "date": "2025-09-23",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "5bb33a3cfd2ec80cc1d0fe166a5d1bf81a9b15adba2c49de6f36eda103880f28",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:36:19+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "1.0.123-other-1",
+          "en": "Bash permission rules now support output redirections when matching (e.g., `Bash(python:*)` matches `python script.py > output.txt`)",
+          "zh": "Bash 权限规则在匹配时现已支持输出重定向（例如 `Bash(python:*)` 可匹配 `python script.py > output.txt`）",
+          "hash": "da7ea0f76948f4860ac4ff42a0604d5d6e4fe510d0f3a9fd6996baf315ccd878",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.123-other-2",
+          "en": "Fixed thinking mode triggering on negation phrases like \"don't think\"",
+          "zh": "修复了否定短语（如 \"don't think\"）会触发思考模式的问题",
+          "hash": "50d3628396b8edc5dbde56cb0535254e273194296e643d8f5885d7e7611a21bf",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.123-other-3",
+          "en": "Fixed rendering performance degradation during token streaming",
+          "zh": "修复了 token 流式传输期间渲染性能下降的问题",
+          "hash": "fec9759375c53b02e76fb37a16d79a8371155cf360fc7b5c25dec74cc3508308",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.123-other-4",
+          "en": "Added SlashCommand tool, which enables Claude to invoke your slash commands. [https://code.claude.com/docs/en/slash-commands#SlashCommand-tool](https://code.claude.com/docs/en/slash-commands.md#SlashCommand-tool)",
+          "zh": "新增 SlashCommand 工具，使 Claude 能够调用你的斜杠命令。[https://code.claude.com/docs/en/slash-commands#SlashCommand-tool](https://code.claude.com/docs/en/slash-commands.md#SlashCommand-tool)",
+          "hash": "37117bf6b8015da186dfca052b7414c20b9741d4d41afc316947ff6fee2128a7",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.123-other-5",
+          "en": "Enhanced BashTool environment snapshot logging",
+          "zh": "增强了 BashTool 环境快照日志记录",
+          "hash": "2db66268c365c85c6af778d99bbe1f660400123b019905f4c2dec1c4e713613c",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.123-other-6",
+          "en": "Fixed a bug where resuming a conversation in headless mode would sometimes enable thinking unnecessarily",
+          "zh": "修复了在无头模式下恢复对话时有时会不必要地启用思考的问题",
+          "hash": "c9c6ac09c18e593b78271e93c1da51ad63009313fd425b345e40f15d20470f5b",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.123-other-7",
+          "en": "Migrated --debug logging to a file, to enable easy tailing & filtering",
+          "zh": "将 --debug 日志迁移到文件，便于跟踪和过滤",
+          "hash": "845aee7c26e7c58aa81ef9e42409f3f284c33b947e72a5b1153a67342cb17cc6",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 SlashCommand 工具，Bash 权限支持输出重定向，并修复多项问题。",
+    "highlights": [
+      {
+        "title": "新增 SlashCommand 工具",
+        "category": "新功能",
+        "detail": "Claude 现在可以调用你定义的斜杠命令，便于把自定义命令接入自动化流程。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.123-other-4"
+        ]
+      },
+      {
+        "title": "Bash 权限支持重定向",
+        "category": "改进",
+        "detail": "权限规则匹配时会把输出重定向纳入考虑，带重定向的命令不再被误判为不匹配。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "Bash(python:*)",
+          "caption": "可匹配 python script.py > output.txt"
+        },
+        "item_ids": [
+          "1.0.123-other-1"
+        ]
+      },
+      {
+        "title": "--debug 日志写入文件",
+        "category": "改进",
+        "detail": "调试日志改为写入文件，便于长期跟踪和过滤，不再混入终端输出。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.123-other-7"
+        ]
+      },
+      {
+        "title": "修复否定短语触发思考",
+        "category": "修复",
+        "detail": "包含 don't think 等否定短语的输入不再错误触发思考模式。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.123-other-2"
+        ]
+      },
+      {
+        "title": "修复流式渲染性能下降",
+        "category": "修复",
+        "detail": "token 流式传输期间的渲染卡顿问题已解决，长回复更流畅。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.123-other-3"
+        ]
+      },
+      {
+        "title": "修复无头模式误启思考",
+        "category": "修复",
+        "detail": "无头模式恢复对话时不再不必要地启用思考，减少额外开销。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.123-other-6"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

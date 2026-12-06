@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "version": "1.0.45",
+  "date": "2025-07-10",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "8d6f0f96165dbcf24dd7df7e6b1928b8b742f046372dc03d9f2d6a5cb7223d2e",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:38:26+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "1.0.45-other-1",
+          "en": "Redesigned Search (Grep) tool with new tool input parameters and features",
+          "zh": "重新设计 Search (Grep) 工具，新增工具输入参数和功能",
+          "hash": "e9f41af052d339683d0637ea39c966c21ab0477a6dfd41556af6f83accb53351",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.45-other-2",
+          "en": "Disabled IDE diffs for notebook files, fixing \"Timeout waiting after 1000ms\" error",
+          "zh": "对 notebook 文件禁用 IDE diff，修复“Timeout waiting after 1000ms”错误",
+          "hash": "cfa303eea966a03bbb2f863ebcb4a232d8bb7b23ef0bb0d62e8c73afb22fbe13",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.45-other-3",
+          "en": "Fixed config file corruption issue by enforcing atomic writes",
+          "zh": "通过强制原子写入修复配置文件损坏问题",
+          "hash": "a0a410ce83005df9f153fffaadc0c7069061cf043d06b1d898b499037714e050",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.45-other-4",
+          "en": "Updated prompt input undo to Ctrl+\\_ to avoid breaking existing Ctrl+U behavior, matching zsh's undo shortcut",
+          "zh": "将 prompt 输入撤销改为 Ctrl+\\_，避免破坏现有的 Ctrl+U 行为，与 zsh 的撤销快捷键保持一致",
+          "hash": "b147ceb51fc66ff415c1c9b0fd189cb63204d5234960d7bb22a1f331cc64c179",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.45-other-5",
+          "en": "Stop Hooks: Fixed transcript path after /clear and fixed triggering when loop ends with tool call",
+          "zh": "Stop Hooks：修复 /clear 后的 transcript 路径，并修复循环以工具调用结束时未触发的问题",
+          "hash": "b81a8e259e79a2ba43f8f14d0177b4f2c5166a691ca35f41d85e714046a67c01",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.45-other-6",
+          "en": "Custom slash commands: Restored namespacing in command names based on subdirectories. For example, .claude/commands/frontend/component.md is now /frontend:component, not /component.",
+          "zh": "自定义斜杠命令：恢复基于子目录的命令名称命名空间。例如，.claude/commands/frontend/component.md 现在是 /frontend:component，而不是 /component。",
+          "hash": "93baff6ad4c27ac191eb9fc041f66c285cba9d595de250bf590c90bfe45cfdb5",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "重做 Grep 工具、修复配置损坏与撤销快捷键，并恢复子目录命令命名空间。",
+    "highlights": [
+      {
+        "title": "恢复子目录命令命名空间",
+        "category": "破坏性变更",
+        "detail": "自定义斜杠命令重新按子目录加前缀，原先直接调用的短名称将失效，需改用带命名空间的完整名称。",
+        "action": "检查并更新依赖旧短名称的脚本或习惯用法，改用 /子目录:命令 形式。",
+        "example": {
+          "lang": "bash",
+          "code": ".claude/commands/frontend/component.md 现在是 /frontend:component，而不是 /component。",
+          "caption": "命名空间示例"
+        },
+        "item_ids": [
+          "1.0.45-other-6"
+        ]
+      },
+      {
+        "title": "重做 Search(Grep) 工具",
+        "category": "新功能",
+        "detail": "Grep 工具重新设计，新增工具输入参数与功能，搜索调用方式更灵活。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.45-other-1"
+        ]
+      },
+      {
+        "title": "修复配置文件损坏",
+        "category": "修复",
+        "detail": "配置文件改为强制原子写入，避免写入中断导致配置损坏。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.45-other-3"
+        ]
+      },
+      {
+        "title": "撤销快捷键改为 Ctrl+\\_",
+        "category": "改进",
+        "detail": "prompt 输入撤销改用 Ctrl+\\_，保留原有 Ctrl+U 行为，并与 zsh 撤销快捷键一致。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.45-other-4"
+        ]
+      },
+      {
+        "title": "notebook 禁用 IDE diff",
+        "category": "修复",
+        "detail": "对 notebook 文件关闭 IDE diff，修复“Timeout waiting after 1000ms”错误。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.45-other-2"
+        ]
+      },
+      {
+        "title": "Stop Hooks 两处修复",
+        "category": "修复",
+        "detail": "修正 /clear 后的 transcript 路径，并修复工具调用结束时循环未触发的问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.45-other-5"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

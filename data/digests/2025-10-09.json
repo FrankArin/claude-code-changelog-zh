@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "date": "2025-10-09",
+  "versions": [
+    "2.0.13",
+    "2.0.12"
+  ],
+  "tldr": "发布 plugin 系统，支持通过 marketplace 扩展并管理插件，同时修复原生构建中 /plugin 命令不可用的问题。",
+  "highlights": [
+    {
+      "title": "plugin 系统发布",
+      "category": "新功能",
+      "detail": "可通过 marketplace 中的自定义命令、agent、hook 和 MCP server 扩展 Claude Code，团队可共享插件能力。",
+      "action": null,
+      "example": null,
+      "version": "2.0.12",
+      "item_ids": [
+        "2.0.12-changed-1",
+        "2.0.12-changed-5",
+        "2.0.12-changed-6"
+      ]
+    },
+    {
+      "title": "plugin 管理命令",
+      "category": "新功能",
+      "detail": "新增 /plugin install、/plugin enable/disable、/plugin marketplace 命令，用于安装、启停和浏览插件市场。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/plugin install",
+        "caption": "命令示例"
+      },
+      "version": "2.0.12",
+      "item_ids": [
+        "2.0.12-changed-2"
+      ]
+    },
+    {
+      "title": "仓库级 plugin 配置",
+      "category": "新功能",
+      "detail": "通过 extraKnownMarketplaces 在仓库中声明插件市场，便于团队统一协作配置。",
+      "action": null,
+      "example": null,
+      "version": "2.0.12",
+      "item_ids": [
+        "2.0.12-changed-3"
+      ]
+    },
+    {
+      "title": "plugin 校验命令",
+      "category": "新功能",
+      "detail": "新增 /plugin validate 命令，用于校验插件结构与配置是否正确。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/plugin validate",
+        "caption": "命令示例"
+      },
+      "version": "2.0.12",
+      "item_ids": [
+        "2.0.12-changed-4"
+      ]
+    },
+    {
+      "title": "诊断与命令体验改进",
+      "category": "改进",
+      "detail": "/doctor 提供更完善的错误信息与诊断；/model 选择器不再闪烁；/help 改进；/resume 摘要不再提及 hook；/config 的 verbose 设置跨 session 保留。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/doctor",
+        "caption": "命令示例"
+      },
+      "version": "2.0.12",
+      "item_ids": [
+        "2.0.12-changed-7",
+        "2.0.12-changed-8",
+        "2.0.12-changed-9",
+        "2.0.12-changed-10",
+        "2.0.12-changed-11"
+      ]
+    },
+    {
+      "title": "修复 /plugin 命令",
+      "category": "修复",
+      "detail": "原生构建版本中 /plugin 命令此前无法使用，现已恢复正常，插件管理功能可继续使用。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/plugin",
+        "caption": "命令示例"
+      },
+      "version": "2.0.13",
+      "item_ids": [
+        "2.0.13-other-1"
+      ]
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "e155aac8b58912167a1b57679386232a1386b2402f4e5d1560f767ca099222ae"
+}

@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "version": "0.2.125",
+  "date": "2025-05-21",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "4e61921ecdbd0df0cb067cf0ce41d93db81869cc12f58846e5d5bd2bda38d152",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:39:54+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "0.2.125-other-1",
+          "en": "Breaking change: Bedrock ARN passed to `ANTHROPIC_MODEL` or `ANTHROPIC_SMALL_FAST_MODEL` should no longer contain an escaped slash (specify `/` instead of `%2F`)",
+          "zh": "破坏性变更：传给 `ANTHROPIC_MODEL` 或 `ANTHROPIC_SMALL_FAST_MODEL` 的 Bedrock ARN 不应再包含转义斜杠（请使用 `/` 而非 `%2F`）",
+          "hash": "9e958c8e7f5d5456b17cfe56b4d07f873c7d1a40658a5f82cdda01662034c52f",
+          "status": "translated"
+        },
+        {
+          "id": "0.2.125-other-2",
+          "en": "Removed `DEBUG=true` in favor of `ANTHROPIC_LOG=debug`, to log all requests",
+          "zh": "移除 `DEBUG=true`，改用 `ANTHROPIC_LOG=debug` 记录所有请求",
+          "hash": "23f5faadfd963d6b5fa2474b33ff53932ad413433ede51501579fac4279aaed3",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "Bedrock ARN 斜杠格式变更，DEBUG=true 被移除，需改用 ANTHROPIC_LOG=debug。",
+    "highlights": [
+      {
+        "title": "Bedrock ARN 斜杠格式变更",
+        "category": "破坏性变更",
+        "detail": "传给 ANTHROPIC_MODEL 或 ANTHROPIC_SMALL_FAST_MODEL 的 Bedrock ARN 不能再包含转义斜杠，否则模型标识可能无法正确解析。",
+        "action": "将 ARN 中的 %2F 全部替换为 /",
+        "example": {
+          "lang": "bash",
+          "code": "ANTHROPIC_MODEL",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "0.2.125-other-1"
+        ]
+      },
+      {
+        "title": "移除 DEBUG=true 日志开关",
+        "category": "破坏性变更",
+        "detail": "DEBUG=true 不再生效，依赖它记录请求的调试流程会失效，需改用新的日志环境变量。",
+        "action": "改用 ANTHROPIC_LOG=debug 记录所有请求",
+        "example": {
+          "lang": "bash",
+          "code": "DEBUG=true",
+          "caption": "配置示例"
+        },
+        "item_ids": [
+          "0.2.125-other-2"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

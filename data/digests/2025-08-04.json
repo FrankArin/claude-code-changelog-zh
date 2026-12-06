@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "date": "2025-08-04",
+  "versions": [
+    "1.0.68"
+  ],
+  "tldr": "修复命令模型名错误，改进 Windows 权限与子进程，新增 SDK 回调与 disableAllHooks 设置。",
+  "highlights": [
+    {
+      "title": "修复命令模型名错误",
+      "category": "修复",
+      "detail": "修复 /pr-comments 等命令使用错误模型名称的问题，相关命令行为恢复正常。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/pr-comments",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "1.0.68-other-1"
+      ],
+      "version": "1.0.68"
+    },
+    {
+      "title": "Windows 权限检查改进",
+      "category": "改进",
+      "detail": "改进 Windows 上 allow/deny 工具与项目信任的权限检查，可能在 .claude.json 中生成新项目条目。",
+      "action": "如出现重复项目条目，可手动合并 .claude.json 中的 history 字段。",
+      "example": null,
+      "item_ids": [
+        "1.0.68-other-2"
+      ],
+      "version": "1.0.68"
+    },
+    {
+      "title": "Windows 子进程启动修复",
+      "category": "修复",
+      "detail": "改进 Windows 子进程启动，消除运行 pnpm 等命令时的“No such file or directory”错误。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "1.0.68-other-3"
+      ],
+      "version": "1.0.68"
+    },
+    {
+      "title": "/doctor 增强调试信息",
+      "category": "改进",
+      "detail": "/doctor 现包含 CLAUDE.md 与 MCP 工具上下文，便于自助排查配置问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "1.0.68-other-4"
+      ],
+      "version": "1.0.68"
+    },
+    {
+      "title": "SDK 新增 canUseTool 回调",
+      "category": "新功能",
+      "detail": "SDK 新增 canUseTool 回调，用于工具确认流程，便于自定义审批逻辑。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "1.0.68-other-5"
+      ],
+      "version": "1.0.68"
+    },
+    {
+      "title": "新增 disableAllHooks 设置",
+      "category": "新功能",
+      "detail": "新增 disableAllHooks 设置，可一次性禁用所有钩子；同时提升大型仓库文件建议性能。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "1.0.68-other-6",
+        "1.0.68-other-7"
+      ],
+      "version": "1.0.68"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "7c5e763779a4676661cbd511be2c29ee649733b31ac5230a8e1e17ea9a0fd19e"
+}

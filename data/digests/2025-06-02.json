@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "date": "2025-06-02",
+  "versions": [
+    "1.0.8",
+    "1.0.7",
+    "1.0.6"
+  ],
+  "tldr": "1.0.7 带来破坏性变更：/allowed-tools 更名为 /permissions，配置项迁移至 settings.json，claude config 命令弃用；1.0.8 修复 Vertex AI 区域回退、MCP 超时与搜索权限回归；1.0.6 提升编辑与工具可靠性。",
+  "highlights": [
+    {
+      "title": "/allowed-tools 更名为 /permissions",
+      "category": "破坏性变更",
+      "detail": "斜杠命令 /allowed-tools 已重命名为 /permissions，旧名称不再可用，习惯旧命令的用户需改用新名称。",
+      "action": "将脚本或习惯中的 /allowed-tools 替换为 /permissions",
+      "example": null,
+      "version": "1.0.7",
+      "item_ids": [
+        "1.0.7-other-1"
+      ]
+    },
+    {
+      "title": "配置项迁移至 settings.json",
+      "category": "破坏性变更",
+      "detail": "allowedTools 和 ignorePatterns 从 .claude.json 迁移到 settings.json，仍写在旧文件中的配置可能不再生效。",
+      "action": "把 allowedTools 和 ignorePatterns 从 .claude.json 移到 settings.json",
+      "example": null,
+      "version": "1.0.7",
+      "item_ids": [
+        "1.0.7-other-2"
+      ]
+    },
+    {
+      "title": "弃用 claude config 命令",
+      "category": "破坏性变更",
+      "detail": "claude config 命令已弃用，配置需直接编辑 settings.json，依赖该命令的自动化流程会受影响。",
+      "action": "改用直接编辑 settings.json 的方式管理配置",
+      "example": null,
+      "version": "1.0.7",
+      "item_ids": [
+        "1.0.7-other-3"
+      ]
+    },
+    {
+      "title": "修复 Vertex AI 区域回退",
+      "category": "修复",
+      "detail": "使用 CLOUD_ML_REGION 时区域回退逻辑有误，现已修正，避免请求落到错误区域。",
+      "action": null,
+      "example": null,
+      "version": "1.0.8",
+      "item_ids": [
+        "1.0.8-other-1"
+      ]
+    },
+    {
+      "title": "修复 MCP 超时未生效",
+      "category": "修复",
+      "detail": "部分边界情况下 MCP_TIMEOUT 与 MCP_TOOL_TIMEOUT 不生效，现已修复，超时配置可正常约束 MCP 调用。",
+      "action": null,
+      "example": null,
+      "version": "1.0.8",
+      "item_ids": [
+        "1.0.8-other-3"
+      ]
+    },
+    {
+      "title": "修复搜索工具权限回归",
+      "category": "修复",
+      "detail": "搜索工具此前会不必要地请求权限，回归已修复，减少多余授权弹窗。",
+      "action": null,
+      "example": null,
+      "version": "1.0.8",
+      "item_ids": [
+        "1.0.8-other-4"
+      ]
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "7be5d63190b2a221a71e1b144b8a396a0b773b729ecc2c4cc4600438897f1b72"
+}

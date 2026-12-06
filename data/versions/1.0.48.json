@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "version": "1.0.48",
+  "date": "2025-07-10",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "e55a476b8cca88067d0a5bb014716e9d4cd58f83f128ebe3c73e5705849d1fe1",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:38:22+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "1.0.48-other-1",
+          "en": "Fixed a bug in v1.0.45 where the app would sometimes freeze on launch",
+          "zh": "修复了 v1.0.45 中应用有时会在启动时卡死的问题",
+          "hash": "71a12801d68035761f8a731080e783f0319945a6b47f9895ecf0d2ad51f16c5d",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.48-other-2",
+          "en": "Added progress messages to Bash tool based on the last 5 lines of command output",
+          "zh": "为 Bash 工具新增进度消息，基于命令输出的最后 5 行",
+          "hash": "100e0adfd870bdcd044e9575dda82183e4278b3261299c0e7d834a01d45ace91",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.48-other-3",
+          "en": "Added expanding variables support for MCP server configuration",
+          "zh": "为 MCP 服务器配置新增变量展开支持",
+          "hash": "caec27bf8c616b5be0e9037911e3570e43c2da3446692ea7360896a028439dcc",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.48-other-4",
+          "en": "Moved shell snapshots from /tmp to \\~/.claude for more reliable Bash tool calls",
+          "zh": "将 shell 快照从 /tmp 移至 \\~/.claude，使 Bash 工具调用更可靠",
+          "hash": "6757c5c51c5fe982618ebb29dfbe6e41da870f8fe4c5dea303804b85945a59de",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.48-other-5",
+          "en": "Improved IDE extension path handling when Claude Code runs in WSL",
+          "zh": "改进了 Claude Code 在 WSL 中运行时 IDE 扩展的路径处理",
+          "hash": "c5548dd9254cb7fb75de97f78a5b791933cfbdd88ea96f8beb3f1ab871dd09fc",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.48-other-6",
+          "en": "Hooks: Added a PreCompact hook",
+          "zh": "Hooks：新增 PreCompact hook",
+          "hash": "f6879a499f7d0633c727b84f1670d87cc8ebf0c44bada2a4fe13b956d1c4ebca",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.48-other-7",
+          "en": "Vim mode: Added c, f/F, t/T",
+          "zh": "Vim 模式：新增 c、f/F、t/T",
+          "hash": "f417d695e39e9a5a6b5a10337997ef0485648b7a0bde05c76c2dcabac465800d",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "修复启动卡死，新增 PreCompact hook、Vim 操作与 MCP 变量展开等改进。",
+    "highlights": [
+      {
+        "title": "修复启动卡死",
+        "category": "修复",
+        "detail": "解决 v1.0.45 引入的启动时偶发卡死问题，升级后启动更稳定。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.48-other-1"
+        ]
+      },
+      {
+        "title": "新增 PreCompact hook",
+        "category": "新功能",
+        "detail": "Hooks 支持在上下文压缩前触发，便于在压缩前保存或处理状态。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.48-other-6"
+        ]
+      },
+      {
+        "title": "MCP 配置支持变量展开",
+        "category": "新功能",
+        "detail": "MCP 服务器配置中可使用变量，便于复用环境相关路径与值。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.48-other-3"
+        ]
+      },
+      {
+        "title": "Vim 模式新增操作",
+        "category": "新功能",
+        "detail": "Vim 模式补充 c、f/F、t/T 命令，编辑操作更接近原生 Vim。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.48-other-7"
+        ]
+      },
+      {
+        "title": "Bash 工具进度与快照改进",
+        "category": "改进",
+        "detail": "Bash 调用显示基于输出末 5 行的进度消息，shell 快照移至 ~/.claude 提升可靠性。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.48-other-2",
+          "1.0.48-other-4"
+        ]
+      },
+      {
+        "title": "WSL 下 IDE 路径处理",
+        "category": "改进",
+        "detail": "改进在 WSL 中运行时 IDE 扩展的路径处理，减少路径相关异常。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.48-other-5"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

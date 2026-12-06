@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "date": "2025-08-18",
+  "versions": [
+    "1.0.84",
+    "1.0.83"
+  ],
+  "tldr": "今日发布 1.0.84 与 1.0.83：修复工具调用 ID 不匹配、实时引导被忽略及 @ 提及空格路径问题；@ 提及支持 ~/.claude 文件，默认启用内置 ripgrep（可用 USE_BUILTIN_RIPGREP=0 关闭），并新增闪烁加载动画。",
+  "highlights": [
+    {
+      "title": "修复工具调用 ID 不匹配",
+      "category": "修复",
+      "detail": "网络不稳定时 tool_use/tool_result 的 id 不再错配，减少请求失败与重试。",
+      "action": null,
+      "example": null,
+      "version": "1.0.84",
+      "item_ids": [
+        "1.0.84-other-1"
+      ]
+    },
+    {
+      "title": "修复忽略实时引导",
+      "category": "修复",
+      "detail": "Claude 在任务收尾阶段不再遗漏用户中途给出的实时引导。",
+      "action": null,
+      "example": null,
+      "version": "1.0.84",
+      "item_ids": [
+        "1.0.84-other-2"
+      ]
+    },
+    {
+      "title": "默认使用内置 ripgrep",
+      "category": "改进",
+      "detail": "搜索默认走内置 ripgrep，无需依赖系统安装；如需恢复旧行为需手动关闭。",
+      "action": "若需关闭内置 ripgrep，设置环境变量 USE_BUILTIN_RIPGREP=0",
+      "example": null,
+      "version": "1.0.84",
+      "item_ids": [
+        "1.0.84-other-4"
+      ]
+    },
+    {
+      "title": "@ 提及支持 ~/.claude 文件",
+      "category": "改进",
+      "detail": "建议列表纳入 ~/.claude/* 文件，便于快速编辑 agent、输出样式和斜杠命令。",
+      "action": null,
+      "example": null,
+      "version": "1.0.84",
+      "item_ids": [
+        "1.0.84-other-3"
+      ]
+    },
+    {
+      "title": "@提及支持空格路径",
+      "category": "修复",
+      "detail": "此前 @ 提及无法识别路径中含空格的文件，现在可正常引用，方便处理带空格的项目文件。",
+      "action": null,
+      "example": null,
+      "version": "1.0.83",
+      "item_ids": [
+        "1.0.83-other-1"
+      ]
+    },
+    {
+      "title": "新增闪烁加载动画",
+      "category": "改进",
+      "detail": "界面新增闪烁加载动画，让等待过程有更明确的视觉反馈。",
+      "action": null,
+      "example": null,
+      "version": "1.0.83",
+      "item_ids": [
+        "1.0.83-other-2"
+      ]
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "8d4d2abd424888ca0c88bc8364fcf89f458100c5a9fe967826f0e262f4113cdb"
+}

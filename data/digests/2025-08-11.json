@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "date": "2025-08-11",
+  "versions": [
+    "1.0.73",
+    "1.0.72"
+  ],
+  "tldr": "今日发布 1.0.73 与 1.0.72：MCP 支持多配置文件并可取消 OAuth，新增 /permissions 工具确认，Bash 校验误报减少，Alpine/musl 需自行安装 ripgrep。",
+  "highlights": [
+    {
+      "title": "MCP 支持多配置文件",
+      "category": "新功能",
+      "detail": "可通过 --mcp-config 一次传入多个 JSON 配置文件，便于拆分管理不同 MCP 服务器配置。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "--mcp-config file1.json file2.json",
+        "caption": "同时加载多个 MCP 配置文件"
+      },
+      "version": "1.0.73",
+      "item_ids": [
+        "1.0.73-other-1"
+      ]
+    },
+    {
+      "title": "支持 Alpine 与 musl 发行版",
+      "category": "新功能",
+      "detail": "Linux 下新增对 Alpine 及基于 musl 的发行版支持，但需自行安装 ripgrep 才能正常使用。",
+      "action": "在 Alpine/musl 系统上单独安装 ripgrep",
+      "example": null,
+      "version": "1.0.73",
+      "item_ids": [
+        "1.0.73-other-5"
+      ]
+    },
+    {
+      "title": "新增 /permissions 权限确认",
+      "category": "新功能",
+      "detail": "通过 /permissions 可配置特定工具，使 Claude Code 每次使用这些工具前都请求确认，便于精细控制工具调用权限。",
+      "action": null,
+      "example": null,
+      "version": "1.0.72",
+      "item_ids": [
+        "1.0.72-other-1"
+      ]
+    },
+    {
+      "title": "MCP 可取消 OAuth 认证",
+      "category": "改进",
+      "detail": "OAuth 认证流程中按 Esc 即可中断，避免卡在无法退出的授权环节。",
+      "action": null,
+      "example": null,
+      "version": "1.0.73",
+      "item_ids": [
+        "1.0.73-other-2"
+      ]
+    },
+    {
+      "title": "Bash 校验减少误报",
+      "category": "改进",
+      "detail": "改进命令校验逻辑，降低安全警告误报，减少对正常命令的干扰。",
+      "action": null,
+      "example": null,
+      "version": "1.0.73",
+      "item_ids": [
+        "1.0.73-other-3"
+      ]
+    },
+    {
+      "title": "UI 加载动画与状态栏优化",
+      "category": "改进",
+      "detail": "增强加载动画并优化状态栏视觉层次，提升界面可读性。",
+      "action": null,
+      "example": null,
+      "version": "1.0.73",
+      "item_ids": [
+        "1.0.73-other-4"
+      ]
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "152d06993fc05c3858546526330aa0e57a0885972be92333e9652f6b65cb583f"
+}

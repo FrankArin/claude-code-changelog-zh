@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "version": "1.0.68",
+  "date": "2025-08-04",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "5e1a258693972bb6279aa3630a5ef9d9871ca02639d69c985ac640cf7cb9afba",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:37:34+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "1.0.68-other-1",
+          "en": "Fix incorrect model names being used for certain commands like `/pr-comments`",
+          "zh": "修复某些命令（如 `/pr-comments`）使用错误模型名称的问题",
+          "hash": "3e06ce65d946733ba28a4fb3e3eea8007f24930244151a904515fef20f532d4e",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.68-other-2",
+          "en": "Windows: improve permissions checks for allow / deny tools and project trust. This may create a new project entry in `.claude.json` - manually merge the history field if desired.",
+          "zh": "Windows：改进 allow / deny 工具和项目信任的权限检查。这可能会在 `.claude.json` 中创建新的项目条目——如有需要，可手动合并 history 字段。",
+          "hash": "ac46d55a8102121adc53b30f2d6fa698069ba003a1c16409a7b98f7f4ebd1ae7",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.68-other-3",
+          "en": "Windows: improve sub-process spawning to eliminate \"No such file or directory\" when running commands like pnpm",
+          "zh": "Windows：改进子进程启动，消除运行 pnpm 等命令时出现的“No such file or directory”",
+          "hash": "2fcc2d3c481ddbd3ca7468195da8ae9c8a29ed64d69d12179bfd584f9daa3f56",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.68-other-4",
+          "en": "Enhanced /doctor command with CLAUDE.md and MCP tool context for self-serve debugging",
+          "zh": "增强 `/doctor` 命令，加入 CLAUDE.md 和 MCP 工具上下文，便于自助调试",
+          "hash": "82dfe6b61927c62bcfca38df031bb683d1b0076dd37c7f9f9a5189dd287a3cbd",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.68-other-5",
+          "en": "SDK: Added canUseTool callback support for tool confirmation",
+          "zh": "SDK：新增 `canUseTool` 回调支持，用于工具确认",
+          "hash": "e610e6f47814c3955510b0a969975450d9dadecfda0296d8eda6616cf1572c3e",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.68-other-6",
+          "en": "Added `disableAllHooks` setting",
+          "zh": "新增 `disableAllHooks` 设置",
+          "hash": "bd6315ac03aa5da4f9d4eda7b8911aa64df9c38d10b0b2a6b9abe5dd56f07c6b",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.68-other-7",
+          "en": "Improved file suggestions performance in large repos",
+          "zh": "改进大型仓库中的文件建议性能",
+          "hash": "aedd23593c8dfec50e5ce675112d82fbb2c531e5764cdd2e3b63ec8013cb70a9",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "修复命令模型名错误，改进 Windows 权限与子进程，新增 SDK 回调与 disableAllHooks 设置。",
+    "highlights": [
+      {
+        "title": "修复命令模型名错误",
+        "category": "修复",
+        "detail": "修复 /pr-comments 等命令使用错误模型名称的问题，相关命令行为恢复正常。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/pr-comments",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "1.0.68-other-1"
+        ]
+      },
+      {
+        "title": "Windows 权限检查改进",
+        "category": "改进",
+        "detail": "改进 Windows 上 allow/deny 工具与项目信任的权限检查，可能在 .claude.json 中生成新项目条目。",
+        "action": "如出现重复项目条目，可手动合并 .claude.json 中的 history 字段。",
+        "example": null,
+        "item_ids": [
+          "1.0.68-other-2"
+        ]
+      },
+      {
+        "title": "Windows 子进程启动修复",
+        "category": "修复",
+        "detail": "改进 Windows 子进程启动，消除运行 pnpm 等命令时的“No such file or directory”错误。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.68-other-3"
+        ]
+      },
+      {
+        "title": "/doctor 增强调试信息",
+        "category": "改进",
+        "detail": "/doctor 现包含 CLAUDE.md 与 MCP 工具上下文，便于自助排查配置问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.68-other-4"
+        ]
+      },
+      {
+        "title": "SDK 新增 canUseTool 回调",
+        "category": "新功能",
+        "detail": "SDK 新增 canUseTool 回调，用于工具确认流程，便于自定义审批逻辑。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.68-other-5"
+        ]
+      },
+      {
+        "title": "新增 disableAllHooks 设置",
+        "category": "新功能",
+        "detail": "新增 disableAllHooks 设置，可一次性禁用所有钩子；同时提升大型仓库文件建议性能。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.68-other-6",
+          "1.0.68-other-7"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

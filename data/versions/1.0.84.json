@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "version": "1.0.84",
+  "date": "2025-08-18",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "fce314a024a6d01b314fb2f17ce4709f1e9128205e5dc9e70307dc2ad81695cc",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:37:06+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "1.0.84-other-1",
+          "en": "Fix tool\\_use/tool\\_result id mismatch error when network is unstable",
+          "zh": "修复网络不稳定时出现的 tool\\_use/tool\\_result id 不匹配错误",
+          "hash": "6a46e27e1bd3a4c50f831458a624c78c853c4ca3d61611004b6f30feed65fc92",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.84-other-2",
+          "en": "Fix Claude sometimes ignoring real-time steering when wrapping up a task",
+          "zh": "修复 Claude 在任务收尾时有时忽略实时引导的问题",
+          "hash": "93de43c86d626ce1bdfdab8365aa8860569a025d8b17a4543d8267f73fe74292",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.84-other-3",
+          "en": "@-mention: Add \\~/.claude/\\* files to suggestions for easier agent, output style, and slash command editing",
+          "zh": "@ 提及：将 \\~/.claude/\\* 文件加入建议列表，便于编辑 agent、输出样式和斜杠命令",
+          "hash": "3b794aa9feb4f96509ad10e2c8dd1569ee0b963bfa1c3261cfb161fe3826db14",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.84-other-4",
+          "en": "Use built-in ripgrep by default; to opt out of this behavior, set USE\\_BUILTIN\\_RIPGREP=0",
+          "zh": "默认使用内置 ripgrep；如需关闭此行为，请设置 USE\\_BUILTIN\\_RIPGREP=0",
+          "hash": "d5ae28df31bd3556c9596a196e66672d85b6cc7fa7b80698601e0e6d8693e8f8",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "修复工具调用 ID 不匹配与实时引导被忽略问题，@ 提及支持 ~/.claude 文件，默认启用内置 ripgrep。",
+    "highlights": [
+      {
+        "title": "修复工具调用 ID 不匹配",
+        "category": "修复",
+        "detail": "网络不稳定时 tool_use/tool_result 的 id 不再错配，减少请求失败与重试。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.84-other-1"
+        ]
+      },
+      {
+        "title": "修复忽略实时引导",
+        "category": "修复",
+        "detail": "Claude 在任务收尾阶段不再遗漏用户中途给出的实时引导。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.84-other-2"
+        ]
+      },
+      {
+        "title": "@ 提及支持 ~/.claude 文件",
+        "category": "改进",
+        "detail": "建议列表纳入 ~/.claude/* 文件，便于快速编辑 agent、输出样式和斜杠命令。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.84-other-3"
+        ]
+      },
+      {
+        "title": "默认使用内置 ripgrep",
+        "category": "改进",
+        "detail": "搜索默认走内置 ripgrep，无需依赖系统安装；如需恢复旧行为需手动关闭。",
+        "action": "若需关闭内置 ripgrep，设置环境变量 USE_BUILTIN_RIPGREP=0",
+        "example": null,
+        "item_ids": [
+          "1.0.84-other-4"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

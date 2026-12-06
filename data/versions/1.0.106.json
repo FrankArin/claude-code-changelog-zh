@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "version": "1.0.106",
+  "date": "2025-09-05",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "1c621af9ed2c0226690fb4700b1de5ec1a245d9c10b3f6f56ca83ab462ea86e0",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:36:46+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "1.0.106-other-1",
+          "en": "Windows: Fixed path permission matching to consistently use POSIX format (e.g., `Read(//c/Users/...)`)",
+          "zh": "Windows：修复路径权限匹配，统一使用 POSIX 格式（如 `Read(//c/Users/...)`）",
+          "hash": "e91e83ef703a46f288509cf2931b915ea7e47411a2b46d3d0b0e8a373998589a",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "Windows 路径权限匹配改用 POSIX 格式，修复权限规则失效问题。",
+    "highlights": [
+      {
+        "title": "Windows 权限路径格式修复",
+        "category": "修复",
+        "detail": "Windows 上权限规则的路径匹配统一为 POSIX 格式，此前按 Windows 路径书写的规则可能无法正确匹配。",
+        "action": "检查 Windows 上的权限规则，将路径改为 POSIX 格式，如 Read(//c/Users/...)。",
+        "example": {
+          "lang": "bash",
+          "code": "Read(//c/Users/...)",
+          "caption": "Windows 权限规则路径示例"
+        },
+        "item_ids": [
+          "1.0.106-other-1"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

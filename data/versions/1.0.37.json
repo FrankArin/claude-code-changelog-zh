@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "version": "1.0.37",
+  "date": "2025-06-30",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "aee138bf3fa268a3b7edee41c42e66123313f2f5cd0d9bfb28d297c056f39f20",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:38:47+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "1.0.37-other-1",
+          "en": "Remove ability to set `Proxy-Authorization` header via ANTHROPIC\\_AUTH\\_TOKEN or apiKeyHelper",
+          "zh": "移除通过 ANTHROPIC\\_AUTH\\_TOKEN 或 apiKeyHelper 设置 `Proxy-Authorization` 请求头的能力",
+          "hash": "69846901bcfb972afde817def2e885d8d13e01b9c398b7ad871906dda48e2dbd",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "移除通过 ANTHROPIC_AUTH_TOKEN 或 apiKeyHelper 设置 Proxy-Authorization 请求头的能力。",
+    "highlights": [
+      {
+        "title": "移除代理授权头设置",
+        "category": "破坏性变更",
+        "detail": "不再支持通过 ANTHROPIC_AUTH_TOKEN 或 apiKeyHelper 注入 Proxy-Authorization 请求头，依赖此方式为代理鉴权的用户需改用其他配置。",
+        "action": "检查是否依赖 ANTHROPIC_AUTH_TOKEN 或 apiKeyHelper 设置 Proxy-Authorization，并改用其他代理鉴权方式。",
+        "example": null,
+        "item_ids": [
+          "1.0.37-other-1"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

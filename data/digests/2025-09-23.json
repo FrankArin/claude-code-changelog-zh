@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "date": "2025-09-23",
+  "versions": [
+    "1.0.123"
+  ],
+  "tldr": "新增 SlashCommand 工具，Bash 权限支持输出重定向，并修复多项问题。",
+  "highlights": [
+    {
+      "title": "新增 SlashCommand 工具",
+      "category": "新功能",
+      "detail": "Claude 现在可以调用你定义的斜杠命令，便于把自定义命令接入自动化流程。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "1.0.123-other-4"
+      ],
+      "version": "1.0.123"
+    },
+    {
+      "title": "Bash 权限支持重定向",
+      "category": "改进",
+      "detail": "权限规则匹配时会把输出重定向纳入考虑，带重定向的命令不再被误判为不匹配。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "Bash(python:*)",
+        "caption": "可匹配 python script.py > output.txt"
+      },
+      "item_ids": [
+        "1.0.123-other-1"
+      ],
+      "version": "1.0.123"
+    },
+    {
+      "title": "--debug 日志写入文件",
+      "category": "改进",
+      "detail": "调试日志改为写入文件，便于长期跟踪和过滤，不再混入终端输出。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "1.0.123-other-7"
+      ],
+      "version": "1.0.123"
+    },
+    {
+      "title": "修复否定短语触发思考",
+      "category": "修复",
+      "detail": "包含 don't think 等否定短语的输入不再错误触发思考模式。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "1.0.123-other-2"
+      ],
+      "version": "1.0.123"
+    },
+    {
+      "title": "修复流式渲染性能下降",
+      "category": "修复",
+      "detail": "token 流式传输期间的渲染卡顿问题已解决，长回复更流畅。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "1.0.123-other-3"
+      ],
+      "version": "1.0.123"
+    },
+    {
+      "title": "修复无头模式误启思考",
+      "category": "修复",
+      "detail": "无头模式恢复对话时不再不必要地启用思考，减少额外开销。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "1.0.123-other-6"
+      ],
+      "version": "1.0.123"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "8c512ca76ac4a9be4fec6a64ecdd93a0120efca18c9371ad97098b508b7c97e4"
+}

@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "date": "2025-04-02",
+  "versions": [
+    "0.2.61",
+    "0.2.59",
+    "0.2.54",
+    "0.2.53",
+    "0.2.50",
+    "0.2.49",
+    "0.2.47",
+    "0.2.44",
+    "0.2.41",
+    "0.2.37",
+    "0.2.36",
+    "0.2.34",
+    "0.2.32",
+    "0.2.31",
+    "0.2.30",
+    "0.2.26",
+    "0.2.21"
+  ],
+  "tldr": "今日汇总 18 个版本：MCP 作用域重命名（project→local、global→user）为唯一破坏性变更，需更新配置；其余为图片粘贴、网页抓取、思考模式、Vim 键位、自定义斜杠命令等新功能与多项修复。",
+  "highlights": [
+    {
+      "title": "MCP 作用域重命名（破坏性）",
+      "category": "破坏性变更",
+      "detail": "原 project 作用域现为 local，原 global 作用域现为 user；使用旧作用域名称的配置或命令需相应更新。",
+      "action": "将配置与命令中的 project 改为 local、global 改为 user。",
+      "example": null,
+      "version": "0.2.49",
+      "item_ids": [
+        "0.2.49-other-1"
+      ]
+    },
+    {
+      "title": "MCP 新增 project 作用域",
+      "category": "新功能",
+      "detail": "MCP 服务器可添加到项目级 .mcp.json 文件并随仓库提交，便于团队共享同一套服务器配置。",
+      "action": null,
+      "example": null,
+      "version": "0.2.50",
+      "item_ids": [
+        "0.2.50-other-1"
+      ]
+    },
+    {
+      "title": "支持粘贴图片到 prompt",
+      "category": "新功能",
+      "detail": "可直接将图片复制粘贴进 prompt，便于用截图或设计稿作为上下文；同时改进图片检测逻辑，粘贴更可靠。",
+      "action": null,
+      "example": null,
+      "version": "0.2.59",
+      "item_ids": [
+        "0.2.59-other-1",
+        "0.2.61-other-2"
+      ]
+    },
+    {
+      "title": "新增网页抓取工具",
+      "category": "新功能",
+      "detail": "Claude 现在可以抓取并查看你粘贴的 URL 内容，便于直接基于网页信息协助处理任务。",
+      "action": null,
+      "example": null,
+      "version": "0.2.53",
+      "item_ids": [
+        "0.2.53-other-1"
+      ]
+    },
+    {
+      "title": "思考模式与 Vim 键位",
+      "category": "新功能",
+      "detail": "提示中加入 think、think harder 或 ultrathink 可让 Claude 以思考模式规划任务；文本输入支持 Vim 键位绑定，可通过 /vim 或 /config 启用。",
+      "action": null,
+      "example": null,
+      "version": "0.2.44",
+      "item_ids": [
+        "0.2.44-other-1",
+        "0.2.34-other-1"
+      ]
+    },
+    {
+      "title": "自定义斜杠命令与 MCP 调试",
+      "category": "新功能",
+      "detail": "`.claude/commands/` 下的 Markdown 文件会注册为斜杠命令，便于复用常用 prompt；新增 `--mcp-debug` 标志可输出更多 MCP 服务器错误信息。",
+      "action": null,
+      "example": null,
+      "version": "0.2.31",
+      "item_ids": [
+        "0.2.31-other-1",
+        "0.2.31-other-2"
+      ]
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "2966c408e266cba241b1435232cf487b2822acf7b64a551338c5aa0d382536ae"
+}

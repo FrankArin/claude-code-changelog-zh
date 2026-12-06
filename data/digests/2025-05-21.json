@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "date": "2025-05-21",
+  "versions": [
+    "0.2.125"
+  ],
+  "tldr": "Bedrock ARN 斜杠格式变更，DEBUG=true 被移除，需改用 ANTHROPIC_LOG=debug。",
+  "highlights": [
+    {
+      "title": "Bedrock ARN 斜杠格式变更",
+      "category": "破坏性变更",
+      "detail": "传给 ANTHROPIC_MODEL 或 ANTHROPIC_SMALL_FAST_MODEL 的 Bedrock ARN 不能再包含转义斜杠，否则模型标识可能无法正确解析。",
+      "action": "将 ARN 中的 %2F 全部替换为 /",
+      "example": {
+        "lang": "bash",
+        "code": "ANTHROPIC_MODEL",
+        "caption": "相关环境变量"
+      },
+      "item_ids": [
+        "0.2.125-other-1"
+      ],
+      "version": "0.2.125"
+    },
+    {
+      "title": "移除 DEBUG=true 日志开关",
+      "category": "破坏性变更",
+      "detail": "DEBUG=true 不再生效，依赖它记录请求的调试流程会失效，需改用新的日志环境变量。",
+      "action": "改用 ANTHROPIC_LOG=debug 记录所有请求",
+      "example": {
+        "lang": "bash",
+        "code": "DEBUG=true",
+        "caption": "配置示例"
+      },
+      "item_ids": [
+        "0.2.125-other-2"
+      ],
+      "version": "0.2.125"
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "bed5067fbd42e1e0b511bebc0ba3b333cd976b29020ac11e253b3d751b312dcb"
+}

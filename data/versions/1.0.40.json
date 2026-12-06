@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "version": "1.0.40",
+  "date": "2025-07-03",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "0f18486e7f7cf9959c7f02ded56beeabe66a57865c8f987e881ea654674313d8",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:38:40+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "1.0.40-other-1",
+          "en": "Fixed a bug causing API connection errors with UNABLE\\_TO\\_GET\\_ISSUER\\_CERT\\_LOCALLY if `NODE_EXTRA_CA_CERTS` was set",
+          "zh": "修复了设置 `NODE_EXTRA_CA_CERTS` 后导致 API 连接报 UNABLE\\_TO\\_GET\\_ISSUER\\_CERT\\_LOCALLY 错误的问题",
+          "hash": "f6f81b69712e107e7df9ca7cf23fe717d32371e88d397b6750f081775cc36513",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "修复设置 NODE_EXTRA_CA_CERTS 后 API 连接报证书错误的问题。",
+    "highlights": [
+      {
+        "title": "修复自定义 CA 证书连接报错",
+        "category": "修复",
+        "detail": "此前设置 NODE_EXTRA_CA_CERTS 后，API 连接会因无法在本地获取签发者证书而失败；现已恢复正常。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.40-other-1"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

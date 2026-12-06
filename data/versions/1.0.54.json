@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "version": "1.0.54",
+  "date": "2025-07-19",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "b49770d4ce5182ae8d2bb817f31dfd606f8e2472b555f38e2c3f355fdcea8eba",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:38:09+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "1.0.54-other-1",
+          "en": "Hooks: Added UserPromptSubmit hook and the current working directory to hook inputs",
+          "zh": "Hooks：新增 UserPromptSubmit hook，并将当前工作目录加入 hook 输入",
+          "hash": "06c6d449d367b3ee19161108b4c934b884e4b6fc120b26f25f95ff751affe01b",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.54-other-2",
+          "en": "Custom slash commands: Added argument-hint to frontmatter",
+          "zh": "自定义斜杠命令：在 frontmatter 中新增 argument-hint",
+          "hash": "b60fa0439cdbfc74efa6f42c870203b31f4d7c8105b5e7dc1c7c52a86ee9ad26",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.54-other-3",
+          "en": "Windows: OAuth uses port 45454 and properly constructs browser URL",
+          "zh": "Windows：OAuth 使用端口 45454，并正确构造浏览器 URL",
+          "hash": "11e8a5e309676c8ddf1b84ec5068276096a679321f23d060ef70b1ccec1f823d",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.54-other-4",
+          "en": "Windows: mode switching now uses alt + m, and plan mode renders properly",
+          "zh": "Windows：模式切换改用 alt + m，plan 模式渲染正常",
+          "hash": "8bf95ef90b29e954a1db738aaf522e786c58daa982c065c4700281ba1c97b680",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.54-other-5",
+          "en": "Shell: Switch to in-memory shell snapshot to fix file-related errors",
+          "zh": "Shell：改用内存中的 shell 快照，修复文件相关错误",
+          "hash": "fe30c45b3c16cb289c7cecc1d7ad33d3d6369f64f1fe1f271ab280d98242a650",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 UserPromptSubmit hook 与 argument-hint，修复 Windows OAuth 与模式切换问题。",
+    "highlights": [
+      {
+        "title": "新增 UserPromptSubmit hook",
+        "category": "新功能",
+        "detail": "可在用户提交提示词时触发 hook，hook 输入中附带当前工作目录，便于按目录执行自定义逻辑。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.54-other-1"
+        ]
+      },
+      {
+        "title": "斜杠命令支持 argument-hint",
+        "category": "新功能",
+        "detail": "自定义斜杠命令可在 frontmatter 中声明 argument-hint，用于提示参数用法。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.54-other-2"
+        ]
+      },
+      {
+        "title": "修复 Windows OAuth 登录",
+        "category": "修复",
+        "detail": "Windows 上 OAuth 改用端口 45454 并正确构造浏览器 URL，解决登录回调失败问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.54-other-3"
+        ]
+      },
+      {
+        "title": "修复 Windows 模式切换",
+        "category": "修复",
+        "detail": "Windows 上模式切换改为 alt + m，plan 模式渲染恢复正常。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.54-other-4"
+        ]
+      },
+      {
+        "title": "Shell 改用内存快照",
+        "category": "修复",
+        "detail": "shell 使用内存中的快照，修复文件相关错误。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.54-other-5"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

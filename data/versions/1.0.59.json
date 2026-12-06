@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "version": "1.0.59",
+  "date": "2025-07-23",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "724c6194f8a86f3d857fdafa942821e7d60682a7841e550a749b42fc51d3f2e2",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:37:55+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "1.0.59-other-1",
+          "en": "SDK: Added tool confirmation support with canUseTool callback",
+          "zh": "SDK：新增工具确认支持，可通过 canUseTool 回调实现",
+          "hash": "34bfad3b76db460d2f5a06d7b9635ac698b78b89e985cba24b470eca6be6e66f",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.59-other-2",
+          "en": "SDK: Allow specifying env for spawned process",
+          "zh": "SDK：允许为派生的进程指定 env",
+          "hash": "f7203c7fbaeb379270e47b64dd9aebee8aee2171a0221b70ccdaf0cf90462abd",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.59-other-3",
+          "en": "Hooks: Exposed PermissionDecision to hooks (including \"ask\")",
+          "zh": "Hooks：向 hooks 暴露 PermissionDecision（包括 \"ask\"）",
+          "hash": "8b23ce89116a4d178038dcad839b351b95947f0b47efccc1159dd3352b827606",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.59-other-4",
+          "en": "Hooks: UserPromptSubmit now supports additionalContext in advanced JSON output",
+          "zh": "Hooks：UserPromptSubmit 现在支持在高级 JSON 输出中使用 additionalContext",
+          "hash": "08d5913592b924ee487841c4a4d90623e3ef98e22d140460f17738370aa9cf07",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.59-other-5",
+          "en": "Fixed issue where some Max users that specified Opus would still see fallback to Sonnet",
+          "zh": "修复了部分指定 Opus 的 Max 用户仍会回退到 Sonnet 的问题",
+          "hash": "3b18fe0b826bec84a62bcc0ed3bd8022a176f30eb7a29e80cff04afb96953e56",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "SDK 新增工具确认与进程 env 支持，Hooks 暴露权限决策，修复 Max 用户回退 Sonnet 问题。",
+    "highlights": [
+      {
+        "title": "SDK 支持工具确认回调",
+        "category": "新功能",
+        "detail": "SDK 新增工具确认能力，可通过 canUseTool 回调在工具执行前进行拦截与确认。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.59-other-1"
+        ]
+      },
+      {
+        "title": "SDK 可指定派生进程 env",
+        "category": "新功能",
+        "detail": "SDK 允许为派生的子进程指定环境变量，便于控制运行环境。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.59-other-2"
+        ]
+      },
+      {
+        "title": "Hooks 暴露权限决策",
+        "category": "改进",
+        "detail": "Hooks 现在可获取 PermissionDecision，包括 \"ask\"，便于自定义权限处理逻辑。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.59-other-3"
+        ]
+      },
+      {
+        "title": "UserPromptSubmit 支持上下文",
+        "category": "改进",
+        "detail": "UserPromptSubmit 钩子在高级 JSON 输出中可使用 additionalContext 注入额外上下文。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.59-other-4"
+        ]
+      },
+      {
+        "title": "修复 Max 用户回退 Sonnet",
+        "category": "修复",
+        "detail": "修复部分指定 Opus 的 Max 用户仍会回退到 Sonnet 的问题，确保按选择使用模型。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.59-other-5"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

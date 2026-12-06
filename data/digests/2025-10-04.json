@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "date": "2025-10-04",
+  "versions": [
+    "2.0.8",
+    "2.0.5"
+  ],
+  "tldr": "2.0.8 移除 .claude.json 中多个弃用配置项（破坏性变更，需迁移到 settings.json），同时 Bedrock 默认模型升级；2.0.5 修复输入法误提交与 OAuth 过期 401，并新增终端登录入口和 SDK 重放标记。",
+  "highlights": [
+    {
+      "title": "移除 .claude.json 弃用配置",
+      "category": "破坏性变更",
+      "detail": "allowedTools、ignorePatterns、env、todoFeatureEnabled 不再从 .claude.json 读取，仍依赖这些配置的用户需迁移。",
+      "action": "将上述配置项迁移到 settings.json 中",
+      "example": null,
+      "version": "2.0.8",
+      "item_ids": [
+        "2.0.8-other-5"
+      ]
+    },
+    {
+      "title": "Bedrock 默认模型更新",
+      "category": "改进",
+      "detail": "Bedrock 默认 Sonnet 模型切换为 global.anthropic.claude-sonnet-4-5-20250929-v1:0，使用默认配置的 Bedrock 用户会自动获得新模型。",
+      "action": null,
+      "example": null,
+      "version": "2.0.8",
+      "item_ids": [
+        "2.0.8-other-1"
+      ]
+    },
+    {
+      "title": "IDE 聊天支持拖放文件",
+      "category": "新功能",
+      "detail": "可直接把文件和文件夹拖入 IDE 聊天窗口，省去手动输入路径。",
+      "action": null,
+      "example": null,
+      "version": "2.0.8",
+      "item_ids": [
+        "2.0.8-other-2"
+      ]
+    },
+    {
+      "title": "修复输入法误提交与 OAuth 过期 401",
+      "category": "修复",
+      "detail": "IDE 中在输入法组词状态下按 Enter 或 Tab 不再意外提交消息；未处理的 OAuth 令牌过期不再导致 API 返回 401 错误。",
+      "action": null,
+      "example": null,
+      "version": "2.0.5",
+      "item_ids": [
+        "2.0.5-other-1",
+        "2.0.5-other-3"
+      ]
+    },
+    {
+      "title": "登录页新增终端入口与 SDK 重放标记",
+      "category": "新功能",
+      "detail": "IDE 登录界面新增“Open in Terminal”链接可直接跳转终端完成登录；SDK 新增 SDKUserMessageReplay.isReplay 便于识别重放消息。",
+      "action": null,
+      "example": null,
+      "version": "2.0.5",
+      "item_ids": [
+        "2.0.5-other-2",
+        "2.0.5-other-4"
+      ]
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "878586acc1033e50925c6b00f17fc00ffbac7b01f2c36a99f0e392764e613bdc"
+}

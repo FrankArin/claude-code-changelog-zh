@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "version": "2.0.8",
+  "date": "2025-10-04",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "73e160be24777eab5804fa4cb6705166fefefd30b6da60f8e3bf6327ba0dddd9",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:35:58+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.0.8-other-1",
+          "en": "Update Bedrock default Sonnet model to `global.anthropic.claude-sonnet-4-5-20250929-v1:0`",
+          "zh": "将 Bedrock 默认 Sonnet 模型更新为 `global.anthropic.claude-sonnet-4-5-20250929-v1:0`",
+          "hash": "ad895a1f70eef12268f52d923803b55a3d801fe8661ad5693c73391849d7486e",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.8-other-2",
+          "en": "IDE: Add drag-and-drop support for files and folders in chat",
+          "zh": "IDE：新增在聊天中拖放文件和文件夹的支持",
+          "hash": "9af24dc8c95025ba43ac5d122fd5609def0f09885139b700628124afb8227a1d",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.8-other-3",
+          "en": "/context: Fix counting for thinking blocks",
+          "zh": "/context：修复思考块的计数问题",
+          "hash": "c1eaad8e7c73aa76caf6e342652b0fac867c61fdfc229183456107201190ec71",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.8-other-4",
+          "en": "Improve message rendering for users with light themes on dark terminals",
+          "zh": "改进在深色终端上使用浅色主题的用户的消​​息渲染",
+          "hash": "a4db15450ddbb31f1fd89d2670068218acfd2e2ff9ff0510f8b141dd27cd4afe",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.8-other-5",
+          "en": "Remove deprecated .claude.json allowedTools, ignorePatterns, env, and todoFeatureEnabled config options (instead, configure these in your settings.json)",
+          "zh": "移除已弃用的 .claude.json 配置项 allowedTools、ignorePatterns、env 和 todoFeatureEnabled（请改为在 settings.json 中配置这些项）",
+          "hash": "01f9b0e843a90e67238b81d40410c7a48e02df37840d6b4ed83166b825d5991b",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "Bedrock 默认模型升级，IDE 支持拖放文件，移除 .claude.json 弃用配置项。",
+    "highlights": [
+      {
+        "title": "移除 .claude.json 弃用配置",
+        "category": "破坏性变更",
+        "detail": "allowedTools、ignorePatterns、env、todoFeatureEnabled 不再从 .claude.json 读取，仍依赖这些配置的用户需迁移。",
+        "action": "将上述配置项迁移到 settings.json 中",
+        "example": null,
+        "item_ids": [
+          "2.0.8-other-5"
+        ]
+      },
+      {
+        "title": "Bedrock 默认模型更新",
+        "category": "改进",
+        "detail": "Bedrock 默认 Sonnet 模型切换为 global.anthropic.claude-sonnet-4-5-20250929-v1:0，使用默认配置的 Bedrock 用户会自动获得新模型。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.8-other-1"
+        ]
+      },
+      {
+        "title": "IDE 聊天支持拖放文件",
+        "category": "新功能",
+        "detail": "可直接把文件和文件夹拖入 IDE 聊天窗口，省去手动输入路径。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.8-other-2"
+        ]
+      },
+      {
+        "title": "修复 /context 思考块计数",
+        "category": "修复",
+        "detail": "/context 统计思考块数量不准确的问题已修正，上下文用量显示更可靠。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.8-other-3"
+        ]
+      },
+      {
+        "title": "优化浅色主题消息渲染",
+        "category": "改进",
+        "detail": "在深色终端中使用浅色主题时，消息渲染对比度与可读性得到改善。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.8-other-4"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

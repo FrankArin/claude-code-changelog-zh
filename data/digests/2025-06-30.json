@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "date": "2025-06-30",
+  "versions": [
+    "1.0.38",
+    "1.0.37",
+    "1.0.36"
+  ],
+  "tldr": "今日发布 1.0.36–1.0.38：新增 hooks 功能；1.0.37 移除通过 ANTHROPIC_AUTH_TOKEN 或 apiKeyHelper 设置 Proxy-Authorization 的能力（破坏性变更，需检查代理鉴权配置）；1.0.36 改进网页搜索并修复 MCP 服务器退出残留。",
+  "highlights": [
+    {
+      "title": "移除代理授权头设置",
+      "category": "破坏性变更",
+      "detail": "不再支持通过 ANTHROPIC_AUTH_TOKEN 或 apiKeyHelper 注入 Proxy-Authorization 请求头，依赖此方式为代理鉴权的用户需改用其他配置。",
+      "action": "检查是否依赖 ANTHROPIC_AUTH_TOKEN 或 apiKeyHelper 设置 Proxy-Authorization，并改用其他代理鉴权方式。",
+      "example": null,
+      "version": "1.0.37",
+      "item_ids": [
+        "1.0.37-other-1"
+      ]
+    },
+    {
+      "title": "发布 hooks 功能",
+      "category": "新功能",
+      "detail": "新增 hooks 机制，可在 Claude Code 生命周期事件中触发自定义命令，便于自动化与集成；文档见 code.claude.com/docs/en/hooks。",
+      "action": null,
+      "example": null,
+      "version": "1.0.38",
+      "item_ids": [
+        "1.0.38-other-1"
+      ]
+    },
+    {
+      "title": "网页搜索纳入当天日期",
+      "category": "改进",
+      "detail": "网页搜索现在会把当天日期作为上下文，让查询和结果更贴合当前时间。",
+      "action": null,
+      "example": null,
+      "version": "1.0.36",
+      "item_ids": [
+        "1.0.36-other-1"
+      ]
+    },
+    {
+      "title": "修复 MCP 服务器退出残留",
+      "category": "修复",
+      "detail": "stdio MCP 服务器在退出时未正常终止的问题已修复，避免残留进程。",
+      "action": null,
+      "example": null,
+      "version": "1.0.36",
+      "item_ids": [
+        "1.0.36-other-2"
+      ]
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "15f73be848d69c54657d4bc5cca8a9010728267bfa5ed763c0cf562985fd29be"
+}

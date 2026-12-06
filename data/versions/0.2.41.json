@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "version": "0.2.41",
+  "date": "2025-04-02",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "e6339f3362519930219ea5de072ce8e410922e888bda7b29d503af7605ceda10",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:41:03+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "0.2.41-other-1",
+          "en": "MCP server startup timeout can now be configured via MCP\\_TIMEOUT environment variable",
+          "zh": "现在可通过 MCP\\_TIMEOUT 环境变量配置 MCP 服务器启动超时",
+          "hash": "84029e63734b3ac7186bfc4f57884e1b1d3d6a23b9df7eac3f3ece70e88ebe73",
+          "status": "translated"
+        },
+        {
+          "id": "0.2.41-other-2",
+          "en": "MCP server startup no longer blocks the app from starting up",
+          "zh": "MCP 服务器启动不再阻塞应用启动",
+          "hash": "34234b2c3824481f178ca5cc18d34d14a3d86196ae3e19f30579ce8f45d08b69",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "MCP 服务器启动改为非阻塞，并支持用 MCP_TIMEOUT 环境变量配置启动超时。",
+    "highlights": [
+      {
+        "title": "MCP 启动不再阻塞应用",
+        "category": "改进",
+        "detail": "MCP 服务器启动改为异步进行，不再拖慢应用启动速度，启动体验更流畅。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "0.2.41-other-2"
+        ]
+      },
+      {
+        "title": "可配置 MCP 启动超时",
+        "category": "新功能",
+        "detail": "新增 MCP_TIMEOUT 环境变量，可自定义 MCP 服务器启动超时时间，便于适配启动较慢的服务器。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "0.2.41-other-1"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

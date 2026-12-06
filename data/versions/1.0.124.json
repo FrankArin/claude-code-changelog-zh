@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "version": "1.0.124",
+  "date": "2025-09-25",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "6b636f6d020ede4f4946d87f65d4cb8a789c9f8b53499749c81c84473f9189cd",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:36:15+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "1.0.124-other-1",
+          "en": "Set `CLAUDE_BASH_NO_LOGIN` environment variable to 1 or true to to skip login shell for BashTool",
+          "zh": "将 `CLAUDE_BASH_NO_LOGIN` 环境变量设为 1 或 true，可让 BashTool 跳过登录 shell",
+          "hash": "93bd8b7a819e664b71380827eb97e879345de3c84a9ddd85e44593f9e202dadd",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.124-other-2",
+          "en": "Fix Bedrock and Vertex environment variables evaluating all strings as truthy",
+          "zh": "修复 Bedrock 和 Vertex 环境变量将所有字符串都判定为真值的问题",
+          "hash": "52ecf75209a0a540f4fa3ad164662e6c7827db6cabbd5097d41429408b4b0f13",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.124-other-3",
+          "en": "No longer inform Claude of the list of allowed tools when permission is denied",
+          "zh": "权限被拒绝时不再向 Claude 告知允许的工具列表",
+          "hash": "1f211b424b94409117f175c6d45e2dfd4cbb7acf221e9bf39cc315a833b7b293",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.124-other-4",
+          "en": "Fixed security vulnerability in Bash tool permission checks",
+          "zh": "修复 Bash 工具权限检查中的安全漏洞",
+          "hash": "6e1e0fa847ebecba08687e3d5c41f8f6a450df5a963abff317dadd17a2d10ae7",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.124-other-5",
+          "en": "Improved VSCode extension performance for large files",
+          "zh": "改进 VSCode 扩展处理大文件的性能",
+          "hash": "72b557a248768dd521db9a1a5ad6742bea49d683991f15bc65d1b7064ff0f050",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "修复 Bash 权限检查安全漏洞与 Bedrock/Vertex 环境变量真值判断问题，新增跳过登录 shell 选项。",
+    "highlights": [
+      {
+        "title": "修复 Bash 权限检查漏洞",
+        "category": "安全",
+        "detail": "修补 Bash 工具权限检查中的安全漏洞，避免权限绕过风险，建议尽快升级。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.124-other-4"
+        ]
+      },
+      {
+        "title": "修复环境变量真值判断",
+        "category": "修复",
+        "detail": "Bedrock 和 Vertex 环境变量此前会把任意字符串都当作真值，现已修正，布尔配置行为恢复正常。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.124-other-2"
+        ]
+      },
+      {
+        "title": "新增跳过登录 shell 选项",
+        "category": "新功能",
+        "detail": "设置 CLAUDE_BASH_NO_LOGIN 为 1 或 true 后，BashTool 将跳过登录 shell，可加快命令执行。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_BASH_NO_LOGIN",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "1.0.124-other-1"
+        ]
+      },
+      {
+        "title": "权限拒绝不再泄露工具列表",
+        "category": "改进",
+        "detail": "权限被拒绝时不再向 Claude 告知允许的工具列表，减少不必要的信息暴露。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.124-other-3"
+        ]
+      },
+      {
+        "title": "VSCode 大文件性能提升",
+        "category": "改进",
+        "detail": "优化 VSCode 扩展处理大文件的性能，减少卡顿。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.124-other-5"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

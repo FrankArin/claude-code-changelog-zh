@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "date": "2025-10-14",
+  "versions": [
+    "2.0.15"
+  ],
+  "tldr": "修复恢复会话和 -p 模式下文件写入前需重新读取的问题。",
+  "highlights": [
+    {
+      "title": "恢复会话文件读取修复",
+      "category": "修复",
+      "detail": "恢复会话后，之前已创建的文件不再要求写入前重新读取，减少多余操作。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.0.15-other-1"
+      ],
+      "version": "2.0.15"
+    },
+    {
+      "title": "-p 模式 @ 文件读取修复",
+      "category": "修复",
+      "detail": "在 -p 模式下，通过 @ 提及的文件写入前不再需要重新读取。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.0.15-other-2"
+      ],
+      "version": "2.0.15"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "80bec22e13e848ef94170053c8d9546418bb2319321aee3814e099d18373a9d9"
+}

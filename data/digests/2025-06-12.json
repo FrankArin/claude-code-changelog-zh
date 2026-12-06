@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "date": "2025-06-12",
+  "versions": [
+    "1.0.22",
+    "1.0.21"
+  ],
+  "tldr": "1.0.22 存在破坏性变更：SDK 费用字段 total_cost 重命名为 total_cost_usd，需立即更新代码；1.0.21 改进制表符缩进文件编辑，并修复 tool_use 匹配错误与 MCP 进程残留。",
+  "highlights": [
+    {
+      "title": "SDK 费用字段重命名",
+      "category": "破坏性变更",
+      "detail": "SDK 返回的费用字段由 total_cost 改为 total_cost_usd，旧字段名不再可用，读取该字段的代码会失效。",
+      "action": "将代码中所有 total_cost 引用替换为 total_cost_usd",
+      "example": null,
+      "version": "1.0.22",
+      "item_ids": [
+        "1.0.22-other-1"
+      ]
+    },
+    {
+      "title": "改进制表符文件编辑",
+      "category": "改进",
+      "detail": "对使用制表符缩进的文件进行编辑时更准确，减少缩进错乱导致的编辑失败。",
+      "action": null,
+      "example": null,
+      "version": "1.0.21",
+      "item_ids": [
+        "1.0.21-other-1"
+      ]
+    },
+    {
+      "title": "修复 tool_use 匹配错误",
+      "category": "修复",
+      "detail": "解决 tool_use 缺少对应 tool_result 时触发的错误，提升工具调用流程的稳定性。",
+      "action": null,
+      "example": null,
+      "version": "1.0.21",
+      "item_ids": [
+        "1.0.21-other-2"
+      ]
+    },
+    {
+      "title": "修复 MCP 进程残留",
+      "category": "修复",
+      "detail": "退出 Claude Code 后不再遗留 stdio MCP server 进程，避免后台进程持续占用资源。",
+      "action": null,
+      "example": null,
+      "version": "1.0.21",
+      "item_ids": [
+        "1.0.21-other-3"
+      ]
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "cce37de9afa6c204dba69d12e224f2b0e576a90f3b409016bc697f8f2aab109c"
+}

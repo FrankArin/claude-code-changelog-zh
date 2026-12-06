@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "version": "1.0.88",
+  "date": "2025-08-22",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "9640411b3436704dfb8911e71bde0ebe1e0a8a544f721990b30a1a8664b472bf",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:36:58+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "1.0.88-other-1",
+          "en": "Fixed issue causing \"OAuth authentication is currently not supported\"",
+          "zh": "修复了导致“OAuth authentication is currently not supported”的问题",
+          "hash": "0d6d6b9b7357a54fbd8ab133c55ec7fedef60eb68cb211b77316a4ef4716dcf8",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.88-other-2",
+          "en": "Status line input now includes `exceeds_200k_tokens`",
+          "zh": "状态栏输入现在包含 `exceeds_200k_tokens`",
+          "hash": "0b3514a51c3ed0db7a0aa1951a93a7626d5b966281b050aa4835df37dd9121b1",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.88-other-3",
+          "en": "Fixed incorrect usage tracking in /cost.",
+          "zh": "修复了 /cost 中用量统计不正确的问题。",
+          "hash": "26f0469a6ecf4dcace654acffab456b0f538857e2822e7ca2cb9ef7ca4e3de9c",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.88-other-4",
+          "en": "Introduced `ANTHROPIC_DEFAULT_SONNET_MODEL` and `ANTHROPIC_DEFAULT_OPUS_MODEL` for controlling model aliases opusplan, opus, and sonnet.",
+          "zh": "新增 `ANTHROPIC_DEFAULT_SONNET_MODEL` 和 `ANTHROPIC_DEFAULT_OPUS_MODEL`，用于控制模型别名 opusplan、opus 和 sonnet。",
+          "hash": "ac837039045fee90423abf62ed7e474fd05c36c4adf94174745506960b09bcea",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.88-other-5",
+          "en": "Bedrock: Updated default Sonnet model to Sonnet 4",
+          "zh": "Bedrock：将默认 Sonnet 模型更新为 Sonnet 4",
+          "hash": "f31eeb3134312187070617c3c09d83e72e298346963ee4297bea177e9891e6d1",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "修复 OAuth 与 /cost 统计问题，新增模型别名环境变量，Bedrock 默认升级 Sonnet 4。",
+    "highlights": [
+      {
+        "title": "修复 OAuth 认证报错",
+        "category": "修复",
+        "detail": "解决了提示“OAuth authentication is currently not supported”导致无法登录的问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.88-other-1"
+        ]
+      },
+      {
+        "title": "修复 /cost 用量统计",
+        "category": "修复",
+        "detail": "修正了 /cost 命令中用量统计不准确的问题，费用数据更可靠。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.88-other-3"
+        ]
+      },
+      {
+        "title": "新增模型别名环境变量",
+        "category": "新功能",
+        "detail": "可通过 ANTHROPIC_DEFAULT_SONNET_MODEL 和 ANTHROPIC_DEFAULT_OPUS_MODEL 控制 opusplan、opus、sonnet 别名指向的模型。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "ANTHROPIC_DEFAULT_SONNET_MODEL",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "1.0.88-other-4"
+        ]
+      },
+      {
+        "title": "状态栏显示超长上下文",
+        "category": "改进",
+        "detail": "状态栏输入新增 exceeds_200k_tokens 字段，便于感知上下文是否超过 200k token。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.88-other-2"
+        ]
+      },
+      {
+        "title": "Bedrock 默认升级 Sonnet 4",
+        "category": "改进",
+        "detail": "Bedrock 上的默认 Sonnet 模型更新为 Sonnet 4，行为可能随之变化。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.88-other-5"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

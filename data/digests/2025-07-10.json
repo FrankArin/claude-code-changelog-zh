@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "date": "2025-07-10",
+  "versions": [
+    "1.0.48",
+    "1.0.45"
+  ],
+  "tldr": "今日发布 1.0.48 与 1.0.45：1.0.48 修复启动卡死并新增 PreCompact hook、MCP 变量展开与 Vim 操作；1.0.45 含破坏性变更，自定义斜杠命令恢复子目录命名空间，需更新旧短名称调用。",
+  "highlights": [
+    {
+      "title": "恢复子目录命令命名空间",
+      "category": "破坏性变更",
+      "detail": "自定义斜杠命令重新按子目录加前缀，原先直接调用的短名称将失效，需改用带命名空间的完整名称。",
+      "action": "检查并更新依赖旧短名称的脚本或习惯用法，改用 /子目录:命令 形式。",
+      "example": {
+        "lang": "bash",
+        "code": ".claude/commands/frontend/component.md 现在是 /frontend:component，而不是 /component。",
+        "caption": "命名空间示例"
+      },
+      "version": "1.0.45",
+      "item_ids": [
+        "1.0.45-other-6"
+      ]
+    },
+    {
+      "title": "修复启动卡死",
+      "category": "修复",
+      "detail": "解决 v1.0.45 引入的启动时偶发卡死问题，升级后启动更稳定。",
+      "action": null,
+      "example": null,
+      "version": "1.0.48",
+      "item_ids": [
+        "1.0.48-other-1"
+      ]
+    },
+    {
+      "title": "新增 PreCompact hook",
+      "category": "新功能",
+      "detail": "Hooks 支持在上下文压缩前触发，便于在压缩前保存或处理状态。",
+      "action": null,
+      "example": null,
+      "version": "1.0.48",
+      "item_ids": [
+        "1.0.48-other-6"
+      ]
+    },
+    {
+      "title": "MCP 配置支持变量展开",
+      "category": "新功能",
+      "detail": "MCP 服务器配置中可使用变量，便于复用环境相关路径与值。",
+      "action": null,
+      "example": null,
+      "version": "1.0.48",
+      "item_ids": [
+        "1.0.48-other-3"
+      ]
+    },
+    {
+      "title": "撤销快捷键改为 Ctrl+\\_",
+      "category": "改进",
+      "detail": "prompt 输入撤销改用 Ctrl+\\_，保留原有 Ctrl+U 行为，并与 zsh 撤销快捷键一致。",
+      "action": null,
+      "example": null,
+      "version": "1.0.45",
+      "item_ids": [
+        "1.0.45-other-4"
+      ]
+    },
+    {
+      "title": "重做 Search(Grep) 工具",
+      "category": "新功能",
+      "detail": "Grep 工具重新设计，新增工具输入参数与功能，搜索调用方式更灵活。",
+      "action": null,
+      "example": null,
+      "version": "1.0.45",
+      "item_ids": [
+        "1.0.45-other-1"
+      ]
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "37fcc09299d91501f35be067f3eccd611d37b0a477ad2a7e71c0cd8de7a0fbe9"
+}

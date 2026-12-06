@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "version": "0.2.82",
+  "date": "2025-04-25",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "b24cb31d85b5f9cdf4ff0b30aa9fe88494e8a932106ee17956826c90622b57be",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:40:22+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "0.2.82-other-1",
+          "en": "Added support for --disallowedTools",
+          "zh": "新增对 --disallowedTools 的支持",
+          "hash": "45f9ce811e927d9926cbe789f080e5b99413f71cadf8010b164f7f6afb177af5",
+          "status": "translated"
+        },
+        {
+          "id": "0.2.82-other-2",
+          "en": "Renamed tools for consistency: LSTool -> LS, View -> Read, etc.",
+          "zh": "为保持一致性重命名工具：LSTool -> LS、View -> Read 等",
+          "hash": "fe73222aa4d324a97071384169224d6b6a9b408df0e93719bbb5766c5fec2b7c",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 --disallowedTools 支持，并重命名多个工具以保持一致。",
+    "highlights": [
+      {
+        "title": "新增 --disallowedTools 支持",
+        "category": "新功能",
+        "detail": "可通过该参数禁用指定工具，便于限制 Claude Code 可调用的工具范围。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "0.2.82-other-1"
+        ]
+      },
+      {
+        "title": "工具名称重命名",
+        "category": "破坏性变更",
+        "detail": "LSTool 改为 LS、View 改为 Read 等，引用旧工具名的配置或脚本需同步更新。",
+        "action": "检查并更新配置、脚本或提示中引用的旧工具名（如 LSTool、View）。",
+        "example": null,
+        "item_ids": [
+          "0.2.82-other-2"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

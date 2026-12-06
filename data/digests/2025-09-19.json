@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "date": "2025-09-19",
+  "versions": [
+    "1.0.120",
+    "1.0.119",
+    "1.0.117"
+  ],
+  "tldr": "今日发布 1.0.120、1.0.119、1.0.117 三个版本：修复 Bash 权限绕过漏洞（建议尽快升级），修复 Windows 卡死与输入卡顿，新增 Ctrl-R 历史搜索与 MCP 动态请求头支持。",
+  "highlights": [
+    {
+      "title": "修复 Bash 权限绕过漏洞",
+      "category": "安全",
+      "detail": "此前 Bash 工具的权限检查可被前缀匹配绕过，存在越权执行风险，建议尽快升级。",
+      "action": "尽快升级至 1.0.120 以消除越权执行风险。",
+      "example": null,
+      "version": "1.0.120",
+      "item_ids": [
+        "1.0.120-other-5"
+      ]
+    },
+    {
+      "title": "修复 Windows 交互模式卡死",
+      "category": "修复",
+      "detail": "解决 Windows 上进入交互模式时进程看似卡死的问题，恢复正常使用。",
+      "action": null,
+      "example": null,
+      "version": "1.0.119",
+      "item_ids": [
+        "1.0.119-other-1"
+      ]
+    },
+    {
+      "title": "修复大 prompt 输入卡顿",
+      "category": "修复",
+      "detail": "输入时的卡顿已修复，prompt 较大时改善尤为明显；1.0.117 亦修复输入卡顿，Windows 上改善尤为明显。",
+      "action": null,
+      "example": null,
+      "version": "1.0.120",
+      "item_ids": [
+        "1.0.120-other-1",
+        "1.0.117-other-2"
+      ]
+    },
+    {
+      "title": "新增 Ctrl-R 历史搜索",
+      "category": "新功能",
+      "detail": "可像 bash/zsh 一样通过 Ctrl-R 调出并复用之前的命令，提升交互效率。",
+      "action": null,
+      "example": null,
+      "version": "1.0.117",
+      "item_ids": [
+        "1.0.117-other-1"
+      ]
+    },
+    {
+      "title": "MCP 支持动态请求头",
+      "category": "新功能",
+      "detail": "可通过 headersHelper 配置为 MCP 服务器设置动态请求头，便于鉴权与多环境切换。",
+      "action": null,
+      "example": null,
+      "version": "1.0.119",
+      "item_ids": [
+        "1.0.119-other-2"
+      ]
+    },
+    {
+      "title": "优化 VSCode 扩展与 IDE 兼容性",
+      "category": "改进",
+      "detail": "改进命令注册表与 sessions 对话框的交互，并提升其响应速度和视觉反馈；移除 worktree 支持检查，解决由此引发的 IDE 兼容性问题。",
+      "action": null,
+      "example": null,
+      "version": "1.0.120",
+      "item_ids": [
+        "1.0.120-other-2",
+        "1.0.120-other-3",
+        "1.0.120-other-4"
+      ]
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "7e6891f90a2110c17ce970a46f8f684240b33165114d0e8927b915147fd96b42"
+}

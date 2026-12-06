@@ -2,20 +2,59 @@
   "schema_version": 1,
   "date": "2025-10-15",
   "versions": [
-    "2.0.19"
+    "2.0.19",
+    "2.0.17"
   ],
-  "tldr": "长时 bash 命令改为自动转后台运行，并修复 print 模式多余调用 Haiku。",
+  "tldr": "今日发布 2.0.19 与 2.0.17：长时 bash 命令改为自动转后台运行，新增 Haiku 4.5 模型与 Explore 子代理；Bedrock/Vertex 环境需手动设置环境变量才能启用 Haiku 4.5。",
   "highlights": [
+    {
+      "title": "Bedrock/Vertex 需手动升级到 Haiku 4.5",
+      "category": "改进",
+      "detail": "3P 环境尚未自动升级到 Haiku 4.5，需通过环境变量手动指定默认 Haiku 模型。",
+      "action": "在 Bedrock 或 Vertex 环境设置 ANTHROPIC_DEFAULT_HAIKU_MODEL 以启用 Haiku 4.5",
+      "example": {
+        "lang": "bash",
+        "code": "ANTHROPIC_DEFAULT_HAIKU_MODEL",
+        "caption": "设置默认 Haiku 模型"
+      },
+      "version": "2.0.17",
+      "item_ids": [
+        "2.0.17-other-3"
+      ]
+    },
     {
       "title": "长命令自动转后台",
       "category": "改进",
       "detail": "超时的 bash 命令不再被终止，而是转入后台继续执行，避免长任务被中断；可用环境变量调整超时阈值。",
       "action": null,
       "example": null,
+      "version": "2.0.19",
       "item_ids": [
         "2.0.19-other-1"
-      ],
-      "version": "2.0.19"
+      ]
+    },
+    {
+      "title": "新增 Haiku 4.5 模型",
+      "category": "新功能",
+      "detail": "模型选择器中可直接选用 Haiku 4.5；计划模式自动用 Sonnet，执行阶段用 Haiku。",
+      "action": null,
+      "example": null,
+      "version": "2.0.17",
+      "item_ids": [
+        "2.0.17-other-1",
+        "2.0.17-other-2"
+      ]
+    },
+    {
+      "title": "新增 Explore 子代理",
+      "category": "新功能",
+      "detail": "由 Haiku 驱动的 Explore 子代理可高效搜索代码库，减少主上下文消耗。",
+      "action": null,
+      "example": null,
+      "version": "2.0.17",
+      "item_ids": [
+        "2.0.17-other-4"
+      ]
     },
     {
       "title": "修复 print 模式多余调用",
@@ -23,12 +62,23 @@
       "detail": "print 模式不再不必要地调用 Haiku，减少额外请求与延迟。",
       "action": null,
       "example": null,
+      "version": "2.0.19",
       "item_ids": [
         "2.0.19-other-2"
-      ],
-      "version": "2.0.19"
+      ]
+    },
+    {
+      "title": "OTEL 支持代理",
+      "category": "改进",
+      "detail": "OTEL 导出现在支持 HTTP_PROXY 和 HTTPS_PROXY 环境变量。",
+      "action": null,
+      "example": null,
+      "version": "2.0.17",
+      "item_ids": [
+        "2.0.17-other-5"
+      ]
     }
   ],
   "breaking": false,
-  "summary_hash": "d75f9cf441b50816d40856a8756936885416f8f0d08697036695ab187fadf353"
+  "summary_hash": "0034cea723b43cb2b40e25b465330d34d2ae0a77685ef91b2070bacc7af1603a"
 }

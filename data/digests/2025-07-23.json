@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "date": "2025-07-23",
+  "versions": [
+    "1.0.59",
+    "1.0.58",
+    "1.0.57",
+    "1.0.56",
+    "1.0.55"
+  ],
+  "tldr": "7月23日共发布 1.0.55–1.0.59 五个版本：新增 PDF 读取、SDK 工具确认回调与子进程 env、--system-prompt-file 等能力，并修复 Max 用户回退 Sonnet、Windows Ctrl+Z 崩溃、WSL IDE 检测等问题，无破坏性变更。",
+  "highlights": [
+    {
+      "title": "SDK 支持工具确认回调",
+      "category": "新功能",
+      "detail": "SDK 新增工具确认能力，可通过 canUseTool 回调在工具执行前进行拦截与确认。",
+      "action": null,
+      "example": null,
+      "version": "1.0.59",
+      "item_ids": [
+        "1.0.59-other-1"
+      ]
+    },
+    {
+      "title": "修复 Max 用户回退 Sonnet",
+      "category": "修复",
+      "detail": "修复部分指定 Opus 的 Max 用户仍会回退到 Sonnet 的问题，确保按选择使用模型。",
+      "action": null,
+      "example": null,
+      "version": "1.0.59",
+      "item_ids": [
+        "1.0.59-other-5"
+      ]
+    },
+    {
+      "title": "支持读取 PDF",
+      "category": "新功能",
+      "detail": "Claude Code 现在可以直接读取 PDF 文件内容，便于处理文档类任务。",
+      "action": null,
+      "example": null,
+      "version": "1.0.58",
+      "item_ids": [
+        "1.0.58-other-1"
+      ]
+    },
+    {
+      "title": "新增 system prompt 文件选项",
+      "category": "新功能",
+      "detail": "print 模式下可用 --system-prompt-file 指定文件覆盖默认 system prompt，便于批量或脚本化调用时定制提示词。",
+      "action": null,
+      "example": null,
+      "version": "1.0.55",
+      "item_ids": [
+        "1.0.55-other-4"
+      ]
+    },
+    {
+      "title": "修复 Windows Ctrl+Z 崩溃",
+      "category": "修复",
+      "detail": "Windows 平台按下 Ctrl+Z 不再导致程序崩溃，提升终端交互稳定性。",
+      "action": null,
+      "example": null,
+      "version": "1.0.55",
+      "item_ids": [
+        "1.0.55-other-2"
+      ]
+    },
+    {
+      "title": "修复 WSL IDE 检测",
+      "category": "修复",
+      "detail": "修复 WSL 环境下 IDE 检测失败的问题，使 WSL 用户能正常识别并使用 IDE 集成。",
+      "action": null,
+      "example": null,
+      "version": "1.0.56",
+      "item_ids": [
+        "1.0.56-other-2"
+      ]
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "0ab9ccdade585a74b69f92427af0c4eda3d74ce2ae8de07d277f63821b1e55e3"
+}

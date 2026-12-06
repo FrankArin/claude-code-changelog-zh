@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "date": "2025-05-17",
+  "versions": [
+    "0.2.117"
+  ],
+  "tldr": "--print 的 JSON 输出改为嵌套消息对象，并新增调试模式与两项配置。",
+  "highlights": [
+    {
+      "title": "--print JSON 输出结构变更",
+      "category": "破坏性变更",
+      "detail": "--print 的 JSON 输出改为嵌套消息对象，以便未来新增元数据字段时保持向前兼容；依赖旧扁平结构的脚本需调整解析逻辑。",
+      "action": "检查并更新解析 --print JSON 输出的脚本或工具，适配嵌套消息结构。",
+      "example": null,
+      "item_ids": [
+        "0.2.117-other-1"
+      ],
+      "version": "0.2.117"
+    },
+    {
+      "title": "新增 cleanupPeriodDays 设置",
+      "category": "新功能",
+      "detail": "可通过 settings.cleanupPeriodDays 配置清理周期天数，控制相关数据的保留时长。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "0.2.117-other-2"
+      ],
+      "version": "0.2.117"
+    },
+    {
+      "title": "新增 API Key Helper TTL 变量",
+      "category": "新功能",
+      "detail": "新增 CLAUDE_CODE_API_KEY_HELPER_TTL_MS 环境变量，用于控制 API Key helper 的缓存有效期。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "0.2.117-other-3"
+      ],
+      "version": "0.2.117"
+    },
+    {
+      "title": "新增 --debug 模式",
+      "category": "新功能",
+      "detail": "新增 --debug 模式，便于排查运行过程中的问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "0.2.117-other-4"
+      ],
+      "version": "0.2.117"
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "ccac3dae6b9406e06714d9672a9b4711ee07eb399a06f212476a1dd3fdc26e7a"
+}

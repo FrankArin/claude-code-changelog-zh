@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "version": "2.0.17",
+  "date": "2025-10-15",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "653616a73ee56aa598ade57cbc9329269cb2ab2260b18aa51081ced6901381fc",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:35:33+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.0.17-other-1",
+          "en": "Added Haiku 4.5 to model selector!",
+          "zh": "在模型选择器中新增 Haiku 4.5！",
+          "hash": "fb45f1d622b033361fd1efffe0aea7ecd77e6e58f5a891b91e347127cdfe5d54",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.17-other-2",
+          "en": "Haiku 4.5 automatically uses Sonnet in plan mode, and Haiku for execution (i.e. SonnetPlan by default)",
+          "zh": "Haiku 4.5 在计划模式下自动使用 Sonnet，执行时使用 Haiku（即默认 SonnetPlan）",
+          "hash": "20f1eff46ceda8d2c5bd3cae8535010a0ba8f5a94803528747622b4f15a748f8",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.17-other-3",
+          "en": "3P (Bedrock and Vertex) are not automatically upgraded yet. Manual upgrading can be done through setting `ANTHROPIC_DEFAULT_HAIKU_MODEL`",
+          "zh": "3P（Bedrock 和 Vertex）尚未自动升级。可通过设置 `ANTHROPIC_DEFAULT_HAIKU_MODEL` 手动升级",
+          "hash": "3eaf1cf5dd92e9b1bf078cb3e7ccf8b4a1d1445d87ba9edbc096c7b9cb298837",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.17-other-4",
+          "en": "Introducing the Explore subagent. Powered by Haiku it'll search through your codebase efficiently to save context!",
+          "zh": "推出 Explore subagent。由 Haiku 驱动，可高效搜索代码库以节省上下文！",
+          "hash": "21637eb533f2f8a496e7b59c97e04770cb8c6c1a3c367bb56971edbe74bb80b2",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.17-other-5",
+          "en": "OTEL: support HTTP\\_PROXY and HTTPS\\_PROXY",
+          "zh": "OTEL：支持 HTTP\\_PROXY 和 HTTPS\\_PROXY",
+          "hash": "13e78811fb3f7f2fb41ebcb179ae92c6bf78dddaff97e618189ec1fcdf4d4949",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.17-other-6",
+          "en": "`CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` now disables release notes fetching",
+          "zh": "`CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` 现在会禁用发布说明获取",
+          "hash": "b2d4a513c18f789bfc8572e9a84a9c5e0a62b8411c5fb937e2564474efa3f45e",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 Haiku 4.5 模型与 Explore 子代理，并改进 OTEL 代理支持。",
+    "highlights": [
+      {
+        "title": "新增 Haiku 4.5 模型",
+        "category": "新功能",
+        "detail": "模型选择器中可直接选用 Haiku 4.5；计划模式自动用 Sonnet，执行阶段用 Haiku。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.17-other-1",
+          "2.0.17-other-2"
+        ]
+      },
+      {
+        "title": "Bedrock/Vertex 需手动升级",
+        "category": "改进",
+        "detail": "3P 环境尚未自动升级到 Haiku 4.5，需通过环境变量手动指定默认 Haiku 模型。",
+        "action": "在 Bedrock 或 Vertex 环境设置 ANTHROPIC_DEFAULT_HAIKU_MODEL 以启用 Haiku 4.5",
+        "example": {
+          "lang": "bash",
+          "code": "ANTHROPIC_DEFAULT_HAIKU_MODEL",
+          "caption": "设置默认 Haiku 模型"
+        },
+        "item_ids": [
+          "2.0.17-other-3"
+        ]
+      },
+      {
+        "title": "新增 Explore 子代理",
+        "category": "新功能",
+        "detail": "由 Haiku 驱动的 Explore 子代理可高效搜索代码库，减少主上下文消耗。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.17-other-4"
+        ]
+      },
+      {
+        "title": "OTEL 支持代理",
+        "category": "改进",
+        "detail": "OTEL 导出现在支持 HTTP_PROXY 和 HTTPS_PROXY 环境变量。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.17-other-5"
+        ]
+      },
+      {
+        "title": "非必要流量开关扩展",
+        "category": "改进",
+        "detail": "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC 现在也会禁用发布说明获取。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.0.17-other-6"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

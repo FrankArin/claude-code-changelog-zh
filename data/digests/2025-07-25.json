@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "date": "2025-07-25",
+  "versions": [
+    "1.0.61"
+  ],
+  "tldr": "新增 --settings 标志与多个环境变量，修复设置、OTEL、权限及 IDE 相关问题。",
+  "highlights": [
+    {
+      "title": "新增 --settings 加载设置",
+      "category": "新功能",
+      "detail": "可通过 JSON 文件加载设置，便于在项目或脚本中集中管理配置。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "1.0.61-other-2"
+      ],
+      "version": "1.0.61"
+    },
+    {
+      "title": "新增 shell 前缀环境变量",
+      "category": "新功能",
+      "detail": "CLAUDE_CODE_SHELL_PREFIX 可包装 Claude 及用户提供的 shell 命令，便于统一注入环境或审计。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_SHELL_PREFIX",
+        "caption": "相关环境变量"
+      },
+      "item_ids": [
+        "1.0.61-other-8"
+      ],
+      "version": "1.0.61"
+    },
+    {
+      "title": "可禁用 IDE 自动连接",
+      "category": "新功能",
+      "detail": "设置 CLAUDE_CODE_AUTO_CONNECT_IDE=false 可关闭 IDE 自动连接，适合多 IDE 或手动连接场景。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_AUTO_CONNECT_IDE=false",
+        "caption": "配置示例"
+      },
+      "item_ids": [
+        "1.0.61-other-7"
+      ],
+      "version": "1.0.61"
+    },
+    {
+      "title": "VSCode 支持粘贴图片",
+      "category": "改进",
+      "detail": "macOS 下 VSCode 可用 ⌘+V 直接粘贴图片，提升多模态输入效率。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "1.0.61-other-6"
+      ],
+      "version": "1.0.61"
+    },
+    {
+      "title": "修复设置与权限问题",
+      "category": "修复",
+      "detail": "修复符号链接设置路径解析、OTEL 认证变更后上报错误组织，以及斜杠命令 allowed-tools 的权限检查。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "1.0.61-other-3",
+        "1.0.61-other-4",
+        "1.0.61-other-5"
+      ],
+      "version": "1.0.61"
+    },
+    {
+      "title": "转录模式 Esc 行为变更",
+      "category": "破坏性变更",
+      "detail": "转录模式（Ctrl+R）中 Esc 现在退出转录模式而非中断，习惯用 Esc 中断的用户需改用 Ctrl+C。",
+      "action": "在转录模式中如需中断，请改用 Ctrl+C 而非 Esc。",
+      "example": null,
+      "item_ids": [
+        "1.0.61-other-1"
+      ],
+      "version": "1.0.61"
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "25a8594e90acbd2262f4fd934a23b052f72dd125dcbc3139c5b22dc743f34d3c"
+}

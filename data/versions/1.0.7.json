@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "version": "1.0.7",
+  "date": "2025-06-02",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "a2b1ee07cfd0d29d206643867ef27043622aee1cb15ffd96fd45c55c63963338",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:39:40+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "1.0.7-other-1",
+          "en": "Renamed /allowed-tools -> /permissions",
+          "zh": "将 /allowed-tools 重命名为 /permissions",
+          "hash": "42a26afdc9e3476c3de0c920799fb5d25c7aa523b523222c73777cdd00b914e1",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.7-other-2",
+          "en": "Migrated allowedTools and ignorePatterns from .claude.json -> settings.json",
+          "zh": "将 allowedTools 和 ignorePatterns 从 .claude.json 迁移到 settings.json",
+          "hash": "ef8446fce8de40d2c0f6d42b6aded11c8b8070f1c7979d287740743564935ba6",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.7-other-3",
+          "en": "Deprecated claude config commands in favor of editing settings.json",
+          "zh": "弃用 claude config 命令，改为编辑 settings.json",
+          "hash": "c1989c63a93ed482d575103a4b855abee33227f71ce0261d99a9d869bd38e467",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.7-other-4",
+          "en": "Fixed a bug where --dangerously-skip-permissions sometimes didn't work in --print mode",
+          "zh": "修复 --dangerously-skip-permissions 在 --print 模式下有时不生效的问题",
+          "hash": "618d2ae79d715bf6d8195c1e2d4130443139fb6720f91b0d9b62c330f6d0d362",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.7-other-5",
+          "en": "Improved error handling for /install-github-app",
+          "zh": "改进 /install-github-app 的错误处理",
+          "hash": "7a5c213d22bd8c5779f320c2b62c3a78758a662178541a57cf5eb0f8e466d4ea",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.7-other-6",
+          "en": "Bugfixes, UI polish, and tool reliability improvements",
+          "zh": "修复缺陷、优化 UI，并提升工具可靠性",
+          "hash": "73d4175b67ffcb93aa1390bf089797d6ded91a6d80f70e2047996d11a9f48f82",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "将配置迁移到 settings.json，重命名命令并弃用 claude config。",
+    "highlights": [
+      {
+        "title": "/allowed-tools 更名为 /permissions",
+        "category": "破坏性变更",
+        "detail": "斜杠命令 /allowed-tools 已重命名为 /permissions，旧名称不再可用，习惯旧命令的用户需改用新名称。",
+        "action": "将脚本或习惯中的 /allowed-tools 替换为 /permissions",
+        "example": null,
+        "item_ids": [
+          "1.0.7-other-1"
+        ]
+      },
+      {
+        "title": "配置项迁移至 settings.json",
+        "category": "破坏性变更",
+        "detail": "allowedTools 和 ignorePatterns 从 .claude.json 迁移到 settings.json，仍写在旧文件中的配置可能不再生效。",
+        "action": "把 allowedTools 和 ignorePatterns 从 .claude.json 移到 settings.json",
+        "example": null,
+        "item_ids": [
+          "1.0.7-other-2"
+        ]
+      },
+      {
+        "title": "弃用 claude config 命令",
+        "category": "破坏性变更",
+        "detail": "claude config 命令已弃用，配置需直接编辑 settings.json，依赖该命令的自动化流程会受影响。",
+        "action": "改用直接编辑 settings.json 的方式管理配置",
+        "example": null,
+        "item_ids": [
+          "1.0.7-other-3"
+        ]
+      },
+      {
+        "title": "修复跳过权限标志失效",
+        "category": "修复",
+        "detail": "修复 --dangerously-skip-permissions 在 --print 模式下有时不生效的问题，非交互脚本运行更稳定。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.7-other-4"
+        ]
+      },
+      {
+        "title": "改进 GitHub App 安装错误处理",
+        "category": "改进",
+        "detail": "/install-github-app 的错误处理更完善，安装失败时能获得更清晰的提示。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.7-other-5"
+        ]
+      },
+      {
+        "title": "缺陷修复与 UI 优化",
+        "category": "修复",
+        "detail": "修复若干缺陷、优化界面并提升工具可靠性，整体使用体验更稳定。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.7-other-6"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

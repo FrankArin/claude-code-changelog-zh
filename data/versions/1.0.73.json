@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "version": "1.0.73",
+  "date": "2025-08-11",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "5ae3a741c767daa91a0e65c1b6d1a8d9f034213833d089c82d68dbf182436d98",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:37:22+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "1.0.73-other-1",
+          "en": "MCP: Support multiple config files with `--mcp-config file1.json file2.json`",
+          "zh": "MCP：支持通过 `--mcp-config file1.json file2.json` 使用多个配置文件",
+          "hash": "4cad1248b0ef9784b7ee6eed9ab4d577dfade4b5abba5382202ede21108dc369",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.73-other-2",
+          "en": "MCP: Press Esc to cancel OAuth authentication flows",
+          "zh": "MCP：按 Esc 可取消 OAuth 认证流程",
+          "hash": "cb6367105c100787c6f5ffc8b16d0b3cea0f88cc6f46a1439efd6a012309b77b",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.73-other-3",
+          "en": "Bash: Improved command validation and reduced false security warnings",
+          "zh": "Bash：改进命令校验，减少误报的安全警告",
+          "hash": "72ec31ef05922e4c09c715231904ea300ed58f84a53834f4ea8a41bd21ccdaed",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.73-other-4",
+          "en": "UI: Enhanced spinner animations and status line visual hierarchy",
+          "zh": "UI：增强加载动画，优化状态栏视觉层次",
+          "hash": "025a51e4e7fde06ef74d3d48a1e2fa2afc827accabb5e70c3bb7bd08d2262f8f",
+          "status": "translated"
+        },
+        {
+          "id": "1.0.73-other-5",
+          "en": "Linux: Added support for Alpine and musl-based distributions (requires separate ripgrep installation)",
+          "zh": "Linux：新增对 Alpine 及基于 musl 的发行版的支持（需单独安装 ripgrep）",
+          "hash": "b616fa380a5420656709d1ac5df372f7405f5b1c49bd72599d0e06eead9de1e1",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "MCP 支持多配置文件与取消 OAuth，Bash 校验更少误报，新增 Alpine/musl 支持。",
+    "highlights": [
+      {
+        "title": "MCP 支持多配置文件",
+        "category": "新功能",
+        "detail": "可通过 --mcp-config 一次传入多个 JSON 配置文件，便于拆分管理不同 MCP 服务器配置。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "--mcp-config file1.json file2.json",
+          "caption": "同时加载多个 MCP 配置文件"
+        },
+        "item_ids": [
+          "1.0.73-other-1"
+        ]
+      },
+      {
+        "title": "MCP 可取消 OAuth 认证",
+        "category": "改进",
+        "detail": "OAuth 认证流程中按 Esc 即可中断，避免卡在无法退出的授权环节。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.73-other-2"
+        ]
+      },
+      {
+        "title": "Bash 校验减少误报",
+        "category": "改进",
+        "detail": "改进命令校验逻辑，降低安全警告误报，减少对正常命令的干扰。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.73-other-3"
+        ]
+      },
+      {
+        "title": "UI 加载动画与状态栏优化",
+        "category": "改进",
+        "detail": "增强加载动画并优化状态栏视觉层次，提升界面可读性。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "1.0.73-other-4"
+        ]
+      },
+      {
+        "title": "支持 Alpine 与 musl 发行版",
+        "category": "新功能",
+        "detail": "Linux 下新增对 Alpine 及基于 musl 的发行版支持，但需自行安装 ripgrep 才能正常使用。",
+        "action": "在 Alpine/musl 系统上单独安装 ripgrep",
+        "example": null,
+        "item_ids": [
+          "1.0.73-other-5"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

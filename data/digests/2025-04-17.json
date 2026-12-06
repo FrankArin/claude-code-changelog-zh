@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "date": "2025-04-17",
+  "versions": [
+    "0.2.70",
+    "0.2.69",
+    "0.2.67",
+    "0.2.66",
+    "0.2.63"
+  ],
+  "tldr": "今日发布 0.2.63–0.2.70：Claude 可执行网络命令并并行查询，自动接受模式按一次 ESC 即可中断；打印模式支持 stream-json 流式输出；项目权限规则可写入 .claude/settings.json 共享；并修复 MCP 工具重复加载、粘贴误触发模式及 UI 故障。",
+  "highlights": [
+    {
+      "title": "支持网络命令与并行查询",
+      "category": "新功能",
+      "detail": "Claude 现在可以调用 curl 等网络命令，直接抓取网页或调用 API，并可同时发起多个网络查询，减少串行等待。",
+      "action": null,
+      "example": null,
+      "version": "0.2.70",
+      "item_ids": [
+        "0.2.70-other-1",
+        "0.2.70-other-2"
+      ]
+    },
+    {
+      "title": "ESC 单次中断",
+      "category": "改进",
+      "detail": "自动接受模式下按一次 ESC 即可立即中断 Claude，无需等待或多次按键。",
+      "action": null,
+      "example": null,
+      "version": "0.2.70",
+      "item_ids": [
+        "0.2.70-other-3"
+      ]
+    },
+    {
+      "title": "打印模式支持 stream-json 流式输出",
+      "category": "新功能",
+      "detail": "使用 -p 时可通过 --output-format=stream-json 获取流式 JSON 输出，便于脚本实时处理结果。",
+      "action": null,
+      "example": null,
+      "version": "0.2.66",
+      "item_ids": [
+        "0.2.66-other-1"
+      ]
+    },
+    {
+      "title": "项目权限规则可共享",
+      "category": "新功能",
+      "detail": "团队可将共享的项目权限规则写入 .claude/settings.json，便于统一管理并随仓库分发。",
+      "action": null,
+      "example": null,
+      "version": "0.2.67",
+      "item_ids": [
+        "0.2.67-other-1"
+      ]
+    },
+    {
+      "title": "修复 MCP 工具重复加载",
+      "category": "修复",
+      "detail": "此前 MCP 工具可能被重复加载，进而导致工具调用报错；本次修复后工具调用恢复正常。",
+      "action": null,
+      "example": null,
+      "version": "0.2.63",
+      "item_ids": [
+        "0.2.63-other-1"
+      ]
+    },
+    {
+      "title": "修复粘贴误触发模式与 UI 故障",
+      "category": "修复",
+      "detail": "粘贴内容时不再意外进入 memory 或 bash 模式；同时修复界面故障并改进 Select 组件与终端文本截断显示。",
+      "action": null,
+      "example": null,
+      "version": "0.2.69",
+      "item_ids": [
+        "0.2.66-other-2",
+        "0.2.69-other-1",
+        "0.2.69-other-2"
+      ]
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "a9ab819a2aa43126a7789236667dba5257a777a8f7312865641ab5db8b95e28e"
+}
