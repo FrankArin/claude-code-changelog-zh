@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "version": "2.1.51",
+  "date": "2026-02-24",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "f57a76e39876e51d94e513c722cefc83c11899f0acbdcdfa92d89175e1f808fa",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:16:36+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.51-added-1",
+          "en": "Added `claude remote-control` subcommand for external builds, enabling local environment serving for all users.",
+          "zh": "新增 `claude remote-control` 子命令（适用于外部构建），让所有用户都能在本地环境中提供服务。",
+          "hash": "9794ac9e99996f93ef29118413195d414c95ea1afeb2b2932b9bc8c09c463636",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.51-added-2",
+          "en": "Added support for custom npm registries and specific version pinning when installing plugins from npm sources",
+          "zh": "新增对自定义 npm 注册表的支持，并支持从 npm 源安装 plugin 时锁定具体版本",
+          "hash": "ac0d4fc33aea284202e73df5a2403c3473897ed38c89c5f281521a05c0eae919",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.51-added-3",
+          "en": "Added `CLAUDE_CODE_ACCOUNT_UUID`, `CLAUDE_CODE_USER_EMAIL`, and `CLAUDE_CODE_ORGANIZATION_UUID` environment variables for SDK callers to provide account info synchronously, eliminating a race condition where early telemetry events lacked account metadata.",
+          "zh": "新增 `CLAUDE_CODE_ACCOUNT_UUID`、`CLAUDE_CODE_USER_EMAIL` 和 `CLAUDE_CODE_ORGANIZATION_UUID` 环境变量，供 SDK 调用方同步提供账户信息，消除早期遥测事件缺少账户元数据导致的竞态条件。",
+          "hash": "96b65a78b0e17391ec2f5bd3b67c3ab11c6339c862b02f58c678712b08f5738c",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.51-changed-4",
+          "en": "Updated plugin marketplace default git timeout from 30s to 120s and added `CLAUDE_CODE_PLUGIN_GIT_TIMEOUT_MS` to configure.",
+          "zh": "plugin marketplace 的默认 git 超时从 30 秒调整为 120 秒，并新增 `CLAUDE_CODE_PLUGIN_GIT_TIMEOUT_MS` 用于配置。",
+          "hash": "18731d009a6e3e5b89b8c8653e810aac1d65a1822e1c73dd8f250ee5bc06a8f5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.51-changed-5",
+          "en": "BashTool now skips login shell (`-l` flag) by default when a shell snapshot is available, improving command execution performance. Previously this required setting `CLAUDE_BASH_NO_LOGIN=true`.",
+          "zh": "当有可用的 shell 快照时，BashTool 现在默认跳过登录 shell（`-l` 标志），提升命令执行性能。此前需要设置 `CLAUDE_BASH_NO_LOGIN=true` 才能实现。",
+          "hash": "2d2001d0a7119a0d949b1e953d0584fbaddebc0931c2505664d77b6c7baa3458",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.51-changed-6",
+          "en": "Tool results larger than 50K characters are now persisted to disk (previously 100K). This reduces context window usage and improves conversation longevity.",
+          "zh": "超过 50K 字符的工具结果现在会持久化到磁盘（此前为 100K）。这减少了上下文窗口占用，并延长了对话的可用时长。",
+          "hash": "62971a2a47db1cc54e315c294248d817d7cddaf4d8c39bfbdf118fa2f6706ce5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.51-changed-7",
+          "en": "The `/model` picker now shows human-readable labels (e.g., \"Sonnet 4.5\") instead of raw model IDs for pinned model versions, with an upgrade hint when a newer version is available.",
+          "zh": "`/model` 选择器现在对固定版本的模型显示可读标签（例如“Sonnet 4.5”），而非原始模型 ID，并在有更新版本可用时显示升级提示。",
+          "hash": "103f2c590fc8c69f551abbea7517a8abaa8d7feba364f663b4899ec5f3401a4d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.51-changed-8",
+          "en": "Managed settings can now be set via macOS plist or Windows Registry. Learn more at [https://code.claude.com/docs/en/settings#settings-files](https://code.claude.com/docs/en/settings.md#settings-files)",
+          "zh": "托管设置现在可通过 macOS plist 或 Windows 注册表设置。了解更多：[https://code.claude.com/docs/en/settings#settings-files](https://code.claude.com/docs/en/settings.md#settings-files)",
+          "hash": "26d7a83621c39a8a463f3467dc8d7187a3241564531fd80d133fedd5df6c1ff8",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "other",
+      "heading_en": "Fixed",
+      "heading_zh": "Fixed",
+      "items": [
+        {
+          "id": "2.1.51-other-9",
+          "en": "Fixed a security issue where `statusLine` and `fileSuggestion` hook commands could execute without workspace trust acceptance in interactive mode.",
+          "zh": "修复了一个安全问题：在交互模式下，`statusLine` 和 `fileSuggestion` hook 命令可能在未接受工作区信任的情况下执行。",
+          "hash": "ac483d9bdbdba2a3e33805c5a71bd433569ce82fe7fa0c46b08770780f2cd794",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.51-other-10",
+          "en": "Fixed a bug where duplicate `control_response` messages (e.g. from WebSocket reconnects) could cause API 400 errors by pushing duplicate assistant messages into the conversation.",
+          "zh": "修复了一个 bug：重复的 `control_response` 消息（例如来自 WebSocket 重连）会向对话中推入重复的 assistant 消息，从而导致 API 400 错误。",
+          "hash": "53390861a1ebb1bc7564059e922f4777d66a1edc309e933ac05ec9fbbc9ee443",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.51-other-11",
+          "en": "Fixed slash command autocomplete crashing when a plugin's SKILL.md description is a YAML array or other non-string type",
+          "zh": "修复了当 plugin 的 SKILL.md 描述为 YAML 数组或其他非字符串类型时，斜杠命令自动补全崩溃的问题",
+          "hash": "972300f62a5c934aecb12c52bb48ce5ae430ae362c106b2b2b1198aabe7a8c9d",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 remote-control 子命令与 npm 注册表支持，修复 hook 信任绕过安全问题。",
+    "highlights": [
+      {
+        "title": "修复 hook 信任绕过漏洞",
+        "category": "安全",
+        "detail": "交互模式下，statusLine 和 fileSuggestion hook 命令可能在未接受工作区信任时执行，现已修复。建议尽快升级。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.51-other-9"
+        ]
+      },
+      {
+        "title": "新增 remote-control 子命令",
+        "category": "新功能",
+        "detail": "外部构建可用 claude remote-control，让所有用户都能在本地环境中提供服务。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude remote-control",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.51-added-1"
+        ]
+      },
+      {
+        "title": "支持自定义 npm 注册表",
+        "category": "新功能",
+        "detail": "可从自定义 npm 源安装 plugin，并锁定具体版本，便于企业内网与版本管理。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.51-added-2"
+        ]
+      },
+      {
+        "title": "BashTool 默认跳过登录 shell",
+        "category": "改进",
+        "detail": "有 shell 快照时默认不再加 -l 标志，命令执行更快；此前需手动设置环境变量才能实现。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_BASH_NO_LOGIN=true",
+          "caption": "配置示例"
+        },
+        "item_ids": [
+          "2.1.51-changed-5"
+        ]
+      },
+      {
+        "title": "工具结果落盘阈值下调",
+        "category": "改进",
+        "detail": "超过 50K 字符的工具结果改为持久化到磁盘（原 100K），减少上下文占用、延长对话可用时长。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.51-changed-6"
+        ]
+      },
+      {
+        "title": "插件 git 超时延长",
+        "category": "改进",
+        "detail": "marketplace 默认 git 超时由 30 秒增至 120 秒，并可用 CLAUDE_CODE_PLUGIN_GIT_TIMEOUT_MS 配置。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_PLUGIN_GIT_TIMEOUT_MS",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.51-changed-4"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

@@ -4,65 +4,88 @@
   "versions": [
     "2.1.71"
   ],
-  "tldr": "2.1.71 共 28 项更新",
+  "tldr": "新增 /loop 定时命令与 cron 调度，修复 stdin 冻结、启动卡顿等多项问题。",
   "highlights": [
     {
-      "title": "Added `/loop` comman",
+      "title": "新增 /loop 定时命令",
       "category": "新功能",
-      "detail": "Added `/loop` command to run a prompt or slash command on a recurring interval (e.g. `/loop 5m check the deploy`)",
+      "detail": "可按固定间隔重复运行 prompt 或斜杠命令，配合新增的 cron 调度工具在 session 内定时触发任务。",
       "action": null,
       "example": {
         "lang": "bash",
-        "code": "/loop",
-        "caption": null
+        "code": "/loop 5m check the deploy",
+        "caption": "每 5 分钟检查一次部署"
       },
       "item_ids": [
-        "2.1.71-added-1"
-      ],
-      "version": "2.1.71"
-    },
-    {
-      "title": "Added cron schedulin",
-      "category": "新功能",
-      "detail": "Added cron scheduling tools for recurring prompts within a session",
-      "action": null,
-      "example": null,
-      "item_ids": [
+        "2.1.71-added-1",
         "2.1.71-added-2"
       ],
       "version": "2.1.71"
     },
     {
-      "title": "Added `voice:pushToT",
+      "title": "语音键位可自定义",
       "category": "新功能",
-      "detail": "Added `voice:pushToTalk` keybinding to make the voice activation key rebindable in `keybindings.json` (default: space) —",
+      "detail": "新增 voice:pushToTalk 绑定，可在 keybindings.json 中改语音激活键，修饰键组合不会干扰打字。",
       "action": null,
-      "example": {
-        "lang": "bash",
-        "code": "voice:pushToTalk",
-        "caption": null
-      },
+      "example": null,
       "item_ids": [
         "2.1.71-added-3"
       ],
       "version": "2.1.71"
     },
     {
-      "title": "Added `fmt`, `comm`,",
-      "category": "新功能",
-      "detail": "Added `fmt`, `comm`, `cmp`, `numfmt`, `expr`, `test`, `printf`, `getconf`, `seq`, `tsort`, and `pr` to the bash auto-app",
+      "title": "扩展 bash 自动批准",
+      "category": "改进",
+      "detail": "fmt、comm、cmp、numfmt、expr、test、printf、getconf、seq、tsort、pr 加入自动批准允许列表，减少权限提示。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.71-added-4"
+      ],
+      "version": "2.1.71"
+    },
+    {
+      "title": "修复 stdin 冻结",
+      "category": "修复",
+      "detail": "长时间运行的 session 中按键不再被处理但进程仍存活的问题已修复，输入恢复正常。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.71-fixes-11"
+      ],
+      "version": "2.1.71"
+    },
+    {
+      "title": "修复启动卡顿与重连",
+      "category": "修复",
+      "detail": "修复语音模式启动冻结 5–8 秒、OAuth 刷新导致 UI 冻结，以及睡眠唤醒后 bridge 重连需等待 10 分钟的问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.71-fixes-12",
+        "2.1.71-fixes-13",
+        "2.1.71-improvements-8"
+      ],
+      "version": "2.1.71"
+    },
+    {
+      "title": "插件与分叉修复",
+      "category": "修复",
+      "detail": "修复多实例下 plugin 安装丢失、/fork 共享 plan 文件互相覆盖、marketplace 固定 ref 更新失败等问题。",
       "action": null,
       "example": {
         "lang": "bash",
-        "code": "fmt",
-        "caption": null
+        "code": "/fork",
+        "caption": "命令示例"
       },
       "item_ids": [
-        "2.1.71-added-4"
+        "2.1.71-fixes-14",
+        "2.1.71-fixes-17",
+        "2.1.71-fixes-23"
       ],
       "version": "2.1.71"
     }
   ],
   "breaking": false,
-  "summary_hash": "7b2fcb89225b73edc90abfcef8b5fffe86cb234f895c0767e8f465f53222fae7"
+  "summary_hash": "627188179cf7ddacdddbfc673558b7699c71b1f476933367812476cf6f74ccfe"
 }

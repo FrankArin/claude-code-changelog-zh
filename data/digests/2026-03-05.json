@@ -4,65 +4,90 @@
   "versions": [
     "2.1.69"
   ],
-  "tldr": "2.1.69 共 103 项更新",
+  "tldr": "新增 /claude-api、/reload-plugins 等命令，修复多项安全与内存问题，并降低内存占用。",
   "highlights": [
     {
-      "title": "Added the `/claude-a",
+      "title": "修复 skill 发现安全问题",
+      "category": "安全",
+      "detail": "嵌套 skill 发现可能从 node_modules 等被 gitignore 的目录加载 skills，现已修复，避免加载非预期来源的 skill。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.69-fixes-46"
+      ],
+      "version": "2.1.69"
+    },
+    {
+      "title": "修复符号链接越权写入",
+      "category": "安全",
+      "detail": "acceptEdits 模式下，通过符号链接父目录写入新文件可能逃逸出工作目录，现已修复。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.69-fixes-73"
+      ],
+      "version": "2.1.69"
+    },
+    {
+      "title": "修复 MCP 信任对话框",
+      "category": "安全",
+      "detail": "首次运行时信任对话框曾静默启用所有 .mcp.json 服务器，现在会按预期逐服务器显示审批对话框。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.69-fixes-47"
+      ],
+      "version": "2.1.69"
+    },
+    {
+      "title": "新增 /claude-api 与 /reload-plugins",
       "category": "新功能",
-      "detail": "Added the `/claude-api` skill for building applications with the Claude API and Anthropic SDK",
+      "detail": "新增 /claude-api skill 用于构建 Claude API 应用；/reload-plugins 可在不重启的情况下激活待生效的 plugin 变更。",
       "action": null,
       "example": {
         "lang": "bash",
         "code": "/claude-api",
-        "caption": null
+        "caption": "命令示例"
       },
       "item_ids": [
-        "2.1.69-added-1"
+        "2.1.69-added-1",
+        "2.1.69-added-10"
       ],
       "version": "2.1.69"
     },
     {
-      "title": "Added Ctrl+U on an e",
+      "title": "新增多项设置与 hook",
       "category": "新功能",
-      "detail": "Added Ctrl+U on an empty bash prompt (`!`) to exit bash mode, matching `escape` and `backspace`",
+      "detail": "新增 includeGitInstructions 设置、sandbox.enableWeakerNetworkIsolation、InstructionsLoaded hook 事件及 agent_id/agent_type 字段等。",
       "action": null,
       "example": {
         "lang": "bash",
-        "code": "!",
-        "caption": null
+        "code": "CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS",
+        "caption": "相关环境变量"
       },
       "item_ids": [
-        "2.1.69-added-2"
+        "2.1.69-added-8",
+        "2.1.69-added-9",
+        "2.1.69-added-13",
+        "2.1.69-added-14"
       ],
       "version": "2.1.69"
     },
     {
-      "title": "Added numeric keypad",
-      "category": "新功能",
-      "detail": "Added numeric keypad support for selecting options in Claude's interview questions (previously only the number row above",
+      "title": "内存与性能优化",
+      "category": "改进",
+      "detail": "延迟 Yoga WASM 预加载降低基线内存约 16MB，并修复多处长 session 内存泄漏与渲染卡顿。",
       "action": null,
       "example": null,
       "item_ids": [
-        "2.1.69-added-3"
-      ],
-      "version": "2.1.69"
-    },
-    {
-      "title": "Added optional name ",
-      "category": "新功能",
-      "detail": "Added optional name argument to `/remote-control` and `claude remote-control` (`/remote-control My Project` or `--name \"",
-      "action": null,
-      "example": {
-        "lang": "bash",
-        "code": "/remote-control",
-        "caption": null
-      },
-      "item_ids": [
-        "2.1.69-added-4"
+        "2.1.69-changed-22",
+        "2.1.69-fixes-79",
+        "2.1.69-fixes-80",
+        "2.1.69-fixes-82"
       ],
       "version": "2.1.69"
     }
   ],
   "breaking": false,
-  "summary_hash": "a0bd26e1c5b0ec4b30443cc8a460a9a1a8310a1673915adfca11fd9d661d2a0c"
+  "summary_hash": "fb982aac64742cbe242794d9f452874df73c6f9a8b502b3dd9bc51f9d53a2fc0"
 }

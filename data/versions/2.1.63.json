@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "version": "2.1.63",
+  "date": "2026-02-28",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "9d31e795a7bd00d3a3c89396f9a13caa271413fadd731ad5bba57ec7d2dd7697",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:16:08+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.63-added-1",
+          "en": "Added `/simplify` and `/batch` bundled slash commands",
+          "zh": "新增内置斜杠命令 `/simplify` 和 `/batch`",
+          "hash": "12e40cc69803ff6a93730e24df4904771cfda98ba698bb88f8522f60d2d6a083",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.63-added-2",
+          "en": "Added `ENABLE_CLAUDEAI_MCP_SERVERS=false` env var to opt out from making claude.ai MCP servers available",
+          "zh": "新增环境变量 `ENABLE_CLAUDEAI_MCP_SERVERS=false`，用于选择不启用 claude.ai MCP 服务器",
+          "hash": "090ac0fedb9c842129c5aa6204da2d4edca14e4040f6587418f01f800e2f71d1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.63-added-3",
+          "en": "Added HTTP hooks, which can POST JSON to a URL and receive JSON instead of running a shell command",
+          "zh": "新增 HTTP hooks，可向 URL POST JSON 并接收 JSON，而无需运行 shell 命令",
+          "hash": "838b5a515c357acd62da61c97d05be22a35449f7d5e671c13f71c188578a3c4a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.63-added-4",
+          "en": "Added manual URL paste fallback during MCP OAuth authentication. If the automatic localhost redirect doesn't work, you can paste the callback URL to complete authentication.",
+          "zh": "MCP OAuth 认证过程中新增手动粘贴 URL 的回退方式。如果自动 localhost 重定向不生效，可以粘贴回调 URL 完成认证。",
+          "hash": "47cec6ee939a4dcfedd3004a1da626de68a369cb14aa78b78d7d19f39dabb0bc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.63-added-5",
+          "en": "Added \"Always copy full response\" option to the `/copy` picker. When selected, future `/copy` commands will skip the code block picker and copy the full response directly.",
+          "zh": "在 `/copy` 选择器中新增“始终复制完整响应”选项。选中后，后续 `/copy` 命令将跳过代码块选择器，直接复制完整响应。",
+          "hash": "2223a084af9560d34b9cc640afd7c0ef0c8032cf2fc37fd9bf4258cb730ce901",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.63-added-6",
+          "en": "VSCode: Added session rename and remove actions to the sessions list",
+          "zh": "VSCode：在 sessions 列表中新增 session 重命名和删除操作",
+          "hash": "07d13032c6ed1a423242f052c0ad9885afceb58a236463f5e02c940b8c6b704b",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.63-changed-7",
+          "en": "Project configs & auto memory now shared across git worktrees of the same repository",
+          "zh": "项目配置和自动记忆现在在同一仓库的多个 git worktree 之间共享",
+          "hash": "cd951419e0b71e1dab9fc14115ff8acc3cba6337acbe48902b73196f4cbc904e",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.63-improvements-8",
+          "en": "Improved `/model` command to show the currently active model in the slash command menu",
+          "zh": "改进 `/model` 命令，在斜杠命令菜单中显示当前活跃的模型",
+          "hash": "739edb5665166810e7a6a548d53e797349b20ecb662dc0eb4f7db0ea692dcf8e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.63-improvements-9",
+          "en": "Improved memory usage in long sessions with subagents by stripping heavy progress message payloads during context compaction",
+          "zh": "改进含 subagents 的长 session 的内存占用：在上下文压缩时剥离体积较大的进度消息负载",
+          "hash": "d3460c97f621fbd38085eace405fbc07cb96a90111e8e086115c1f0d69fdc3b6",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "17 bug fixes",
+      "heading_zh": "17 项修复",
+      "items": [
+        {
+          "id": "2.1.63-fixes-10",
+          "en": "Fixed local slash command output like /cost appearing as user-sent messages instead of system messages in the UI",
+          "zh": "修复本地斜杠命令输出（如 /cost）在 UI 中显示为用户发送的消息而非系统消息的问题",
+          "hash": "de07191d6f6b3b18a94cccf974b5d786ec05582103740529ee70923a566d0d38",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.63-fixes-11",
+          "en": "Fixed listener leak in bridge polling loop",
+          "zh": "修复 bridge 轮询循环中的监听器泄漏",
+          "hash": "e614550c6ec955ceab033e956f3af4bab1d586b08d6aaa103de5c3bddfa1c00f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.63-fixes-12",
+          "en": "Fixed listener leak in MCP OAuth flow cleanup",
+          "zh": "修复 MCP OAuth 流程清理中的监听器泄漏",
+          "hash": "868fb4a2f63baf8c921df53af5d3bc32a550600a97a007d8f78c9127744fe70b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.63-fixes-13",
+          "en": "Fixed memory leak when navigating hooks configuration menu",
+          "zh": "修复浏览 hooks 配置菜单时的内存泄漏",
+          "hash": "f4c391d6d26daaac9e10d23cd359063690d438b3302a810adb63ca5395d8728d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.63-fixes-14",
+          "en": "Fixed listener leak in interactive permission handler during auto-approvals",
+          "zh": "修复自动批准期间交互式权限处理器中的监听器泄漏",
+          "hash": "1d15f20e13ec740fa71ec8ec99b006e6231334e653cf86616fcbede4669e05e8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.63-fixes-15",
+          "en": "Fixed file count cache ignoring glob ignore patterns",
+          "zh": "修复文件计数缓存忽略 glob 忽略模式的问题",
+          "hash": "77782ec2151d898dab6b91cb41ea8ad100d64e504fae31e64678d6c3a4491179",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.63-fixes-16",
+          "en": "Fixed memory leak in bash command prefix cache",
+          "zh": "修复 bash 命令前缀缓存中的内存泄漏",
+          "hash": "c7582b08aece62a9a3bf247e9f3678c531b32adb06d3a84952a47f86992c6b35",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.63-fixes-17",
+          "en": "Fixed MCP tool/resource cache leak on server reconnect",
+          "zh": "修复服务器重连时 MCP 工具/资源缓存泄漏的问题",
+          "hash": "44e51da7060fce25a55467931a787f7f3901977a5c961de37922799ab8195bca",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.63-fixes-18",
+          "en": "Fixed IDE host IP detection cache incorrectly sharing results across ports",
+          "zh": "修复 IDE 主机 IP 检测缓存在不同端口间错误共享结果的问题",
+          "hash": "97b029975b58c0a2683e6b38c478726bf9edf65556a82a9587e5033b9f7879fd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.63-fixes-19",
+          "en": "Fixed WebSocket listener leak on transport reconnect",
+          "zh": "修复传输重连时 WebSocket 监听器泄漏",
+          "hash": "b258e81203234087aa995f8cb863c01b5dfa167168b78d22df70cee0544662b3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.63-fixes-20",
+          "en": "Fixed memory leak in git root detection cache that could cause unbounded growth in long-running sessions",
+          "zh": "修复 git 根目录检测缓存中的内存泄漏，该问题可能导致长时间运行的 session 中缓存无限增长",
+          "hash": "a7fd3a8891a17c189c257a1d84165e55e64ea00af7e043929fef9324f8cc94f4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.63-fixes-21",
+          "en": "Fixed memory leak in JSON parsing cache that grew unbounded over long sessions",
+          "zh": "修复 JSON 解析缓存中的内存泄漏，该缓存在长 session 中会无限增长",
+          "hash": "66971ded8a39d8df735df4612ee95e20bdfe6692de04946c2fa5fe25820f4f43",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.63-fixes-22",
+          "en": "VSCode: Fixed remote sessions not appearing in conversation history",
+          "zh": "VSCode：修复远程 session 未出现在对话历史中的问题",
+          "hash": "8c6b088605d5887f9261e70d5b69d2e9775d5d9b45f62cc4cdad10c7ebfb9263",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.63-fixes-23",
+          "en": "Fixed a race condition in the REPL bridge where new messages could arrive at the server interleaved with historical messages during the initial connection flush, causing message ordering issues.",
+          "zh": "修复 REPL 桥接中的竞态条件：初始连接刷新期间，新消息可能与会话历史消息交错到达服务器，导致消息顺序错乱。",
+          "hash": "0a96d7d59032cf289d9355882cec6d5b5857cb6344a1f9b40564ce5c3709dd16",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.63-fixes-24",
+          "en": "Fixed memory leak where long-running teammates retained all messages in AppState even after conversation compaction",
+          "zh": "修复内存泄漏：长时间运行的队友在对话上下文压缩后仍将所有消息保留在 AppState 中",
+          "hash": "c042eb665b381a1d0a8d38fcddab0aae2d867a79786e90d7facb53cb09bdf395",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.63-fixes-25",
+          "en": "Fixed a memory leak where MCP server fetch caches were not cleared on disconnect, causing growing memory usage with servers that reconnect frequently",
+          "zh": "修复内存泄漏：断开连接时未清除 MCP 服务器抓取缓存，导致频繁重连的服务器内存占用持续增长",
+          "hash": "3acf629c84fd0d711a8b54b453a71c52ae1cda63926495055e301b9e5d8d7857",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.63-fixes-26",
+          "en": "Fixed `/clear` not resetting cached skills, which could cause stale skill content to persist in the new conversation",
+          "zh": "修复 `/clear` 未重置缓存 skill 的问题，该问题可能导致旧 skill 内容残留在新对话中",
+          "hash": "465c8955e068a777faf9903ffd525dcc0cbcbff8c13834c1c1542ceeb4c7e731",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 /simplify、/batch 命令与 HTTP hooks，修复大量内存泄漏并优化长会话内存占用。",
+    "highlights": [
+      {
+        "title": "新增 /simplify 与 /batch 命令",
+        "category": "新功能",
+        "detail": "内置两个新斜杠命令，简化常用操作流程。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/simplify",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.63-added-1"
+        ]
+      },
+      {
+        "title": "新增 HTTP hooks 支持",
+        "category": "新功能",
+        "detail": "hooks 可直接向 URL POST JSON 并接收 JSON 响应，无需运行 shell 命令。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.63-added-3"
+        ]
+      },
+      {
+        "title": "可关闭 claude.ai MCP 服务器",
+        "category": "新功能",
+        "detail": "设置 ENABLE_CLAUDEAI_MCP_SERVERS=false 即可选择不启用 claude.ai MCP 服务器。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "ENABLE_CLAUDEAI_MCP_SERVERS=false",
+          "caption": "配置示例"
+        },
+        "item_ids": [
+          "2.1.63-added-2"
+        ]
+      },
+      {
+        "title": "MCP OAuth 支持手动粘贴回调 URL",
+        "category": "改进",
+        "detail": "自动 localhost 重定向失效时，可粘贴回调 URL 完成认证。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.63-added-4"
+        ]
+      },
+      {
+        "title": "修复多处内存与监听器泄漏",
+        "category": "修复",
+        "detail": "修复 git 根目录、JSON 解析、bash 前缀、MCP 缓存及 WebSocket 等泄漏，长会话内存不再无限增长。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.63-fixes-20",
+          "2.1.63-fixes-21",
+          "2.1.63-fixes-16",
+          "2.1.63-fixes-25",
+          "2.1.63-fixes-19"
+        ]
+      },
+      {
+        "title": "/clear 重置缓存 skill",
+        "category": "修复",
+        "detail": "修复 /clear 后旧 skill 内容残留到新对话的问题。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/clear",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.63-fixes-26"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

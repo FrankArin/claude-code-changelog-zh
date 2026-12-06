@@ -4,39 +4,29 @@
   "versions": [
     "2.1.70"
   ],
-  "tldr": "2.1.70 共 29 项更新",
+  "tldr": "VS Code 新增会话列表、计划文档视图与 MCP 管理；修复多项 API 与平台问题并优化性能。",
   "highlights": [
     {
-      "title": "\\[VSCode] Added spar",
+      "title": "VS Code 会话与计划视图",
       "category": "新功能",
-      "detail": "\\[VSCode] Added spark icon in VS Code activity bar that lists all Claude Code sessions, with sessions opening as full ed",
+      "detail": "活动栏新增 spark 图标，可列出全部 Claude Code session 并以完整编辑器打开；计划支持 markdown 文档视图与评论反馈。",
       "action": null,
       "example": null,
       "item_ids": [
-        "2.1.70-added-1"
-      ],
-      "version": "2.1.70"
-    },
-    {
-      "title": "\\[VSCode] Added full",
-      "category": "新功能",
-      "detail": "\\[VSCode] Added full markdown document view for plans in VS Code, with support for adding comments to provide feedback",
-      "action": null,
-      "example": null,
-      "item_ids": [
+        "2.1.70-added-1",
         "2.1.70-added-2"
       ],
       "version": "2.1.70"
     },
     {
-      "title": "\\[VSCode] Added nati",
+      "title": "VS Code 原生 MCP 管理",
       "category": "新功能",
-      "detail": "\\[VSCode] Added native MCP server management dialog — use `/mcp` in the chat panel to enable/disable servers, reconnect,",
+      "detail": "在聊天面板用 /mcp 即可启用或禁用服务器、重连及管理 OAuth 认证，无需切换到终端。",
       "action": null,
       "example": {
         "lang": "bash",
         "code": "/mcp",
-        "caption": null
+        "caption": "命令示例"
       },
       "item_ids": [
         "2.1.70-added-3"
@@ -44,17 +34,69 @@
       "version": "2.1.70"
     },
     {
-      "title": "Reduced prompt input",
+      "title": "性能与内存优化",
       "category": "改进",
-      "detail": "Reduced prompt input re-renders during turns by \\~74%",
+      "detail": "prompt 重渲染减少约 74%，未用自定义 CA 时启动内存减少约 426KB；Remote Control 轮询降至每 10 分钟一次，服务器负载大幅下降。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/poll",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.70-changed-4",
+        "2.1.70-changed-5",
+        "2.1.70-changed-6"
+      ],
+      "version": "2.1.70"
+    },
+    {
+      "title": "上下文压缩更快更省",
+      "category": "改进",
+      "detail": "摘要请求保留图像以复用 prompt 缓存，压缩更快、成本更低；/rename 在处理期间也能立即生效。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/rename",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.70-improvements-8",
+        "2.1.70-improvements-9"
+      ],
+      "version": "2.1.70"
+    },
+    {
+      "title": "网关与模型 400 错误修复",
+      "category": "修复",
+      "detail": "修复 ANTHROPIC_BASE_URL 搭配第三方网关、以及自定义 Bedrock 推理配置文件等非标准模型标识符导致的 API 400 错误。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "ANTHROPIC_BASE_URL",
+        "caption": "相关环境变量"
+      },
+      "item_ids": [
+        "2.1.70-fixes-10",
+        "2.1.70-fixes-11"
+      ],
+      "version": "2.1.70"
+    },
+    {
+      "title": "Windows/WSL 与输入修复",
+      "category": "修复",
+      "detail": "修复 Windows/WSL 剪贴板损坏 CJK 与 emoji、VS Code 终端额外开窗、语音模式加载失败，以及慢速 SSH 下 Enter 插入换行等问题。",
       "action": null,
       "example": null,
       "item_ids": [
-        "2.1.70-changed-4"
+        "2.1.70-fixes-15",
+        "2.1.70-fixes-16",
+        "2.1.70-fixes-17",
+        "2.1.70-fixes-14"
       ],
       "version": "2.1.70"
     }
   ],
   "breaking": false,
-  "summary_hash": "efcc9facd6fe1d2a679a2da6a33c193715cf701174298d3725a86cd746852a8c"
+  "summary_hash": "85bec18b600daa176d0fdad29ddd76bd5c3fed44f747106aaf66b064fd6a9bdd"
 }

@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "version": "2.1.53",
+  "date": "2026-02-25",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "7b3e7cdbd46bf037f98ae43fb3ab8febfca964857db8b877364d285c52393a3e",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:16:28+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.53-other-1",
+          "en": "Fixed a UI flicker where user input would briefly disappear after submission before the message rendered",
+          "zh": "修复了 UI 闪烁问题：用户输入提交后会短暂消失，之后消息才渲染出来",
+          "hash": "7e425627d51509974032dcc08db3930b0f9b28f2f1541a2dc6b3fb653b103459",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.53-other-2",
+          "en": "Fixed bulk agent kill (ctrl+f) to send a single aggregate notification instead of one per agent, and to properly clear the command queue",
+          "zh": "修复了批量终止 agent（ctrl+f）的问题：现在只发送一条汇总通知，而不是每个 agent 各发一条，并会正确清空命令队列",
+          "hash": "523f1ac5a15db10f86e8c69c962330bf3e1d5997eea002f4bf3c95514b38fcca",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.53-other-3",
+          "en": "Fixed graceful shutdown sometimes leaving stale sessions when using Remote Control by parallelizing teardown network calls",
+          "zh": "修复了使用远程控制时优雅关闭有时会残留失效 session 的问题，做法是并行执行清理阶段的网络调用",
+          "hash": "f7d8e3ec7978a1a53c97f87f4115987f68d1b4408deb6822f2c5c64470661941",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.53-other-4",
+          "en": "Fixed `--worktree` sometimes being ignored on first launch",
+          "zh": "修复了首次启动时 `--worktree` 有时被忽略的问题",
+          "hash": "e3cf979f1c19d70f98b149f52c6ec61e0f8f195985f8cbba3a58b8b180a739d7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.53-other-5",
+          "en": "Fixed a panic (\"switch on corrupted value\") on Windows",
+          "zh": "修复了 Windows 上的 panic（\"switch on corrupted value\"）",
+          "hash": "790db56f7e75fa4108f5324d8c90de89be21cfcf0882e21a44390a7be61bc60f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.53-other-6",
+          "en": "Fixed a crash that could occur when spawning many processes on Windows",
+          "zh": "修复了在 Windows 上创建大量进程时可能发生的崩溃",
+          "hash": "72ced0981739b618261367220cb9b8eb6fbd487c8acc99800eb6dc8e0669190b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.53-other-7",
+          "en": "Fixed a crash in the WebAssembly interpreter on Linux x64 & Windows x64",
+          "zh": "修复了 Linux x64 和 Windows x64 上 WebAssembly 解释器的崩溃",
+          "hash": "751054a1c829c4a608c1a487fae842def7fa4245105266ce9978dba8c660e8a6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.53-other-8",
+          "en": "Fixed a crash that sometimes occurred after 2 minutes on Windows ARM64",
+          "zh": "修复了 Windows ARM64 上有时在 2 分钟后发生的崩溃",
+          "hash": "7a0b3c33a0f9497b2c48049246bce02ad1d6f8e6f4fbd549390d5574af5f3d0e",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "修复输入闪烁、批量终止 agent、--worktree 及多平台崩溃问题。",
+    "highlights": [
+      {
+        "title": "修复输入提交后闪烁",
+        "category": "修复",
+        "detail": "用户提交输入后内容不再短暂消失，消息渲染更连贯，减少输入时的视觉干扰。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.53-other-1"
+        ]
+      },
+      {
+        "title": "批量终止 agent 通知合并",
+        "category": "修复",
+        "detail": "ctrl+f 批量终止 agent 时只发一条汇总通知，并正确清空命令队列，避免通知刷屏和残留命令。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.53-other-2"
+        ]
+      },
+      {
+        "title": "修复 --worktree 被忽略",
+        "category": "修复",
+        "detail": "首次启动时 --worktree 参数不再被忽略，工作树模式可正常生效。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.53-other-4"
+        ]
+      },
+      {
+        "title": "修复多平台崩溃",
+        "category": "修复",
+        "detail": "修复 Windows 上的 panic、大量进程创建崩溃、Linux/Windows x64 的 WebAssembly 解释器崩溃及 Windows ARM64 延迟崩溃。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.53-other-5",
+          "2.1.53-other-6",
+          "2.1.53-other-7",
+          "2.1.53-other-8"
+        ]
+      },
+      {
+        "title": "远程控制清理更彻底",
+        "category": "修复",
+        "detail": "优雅关闭时并行执行清理阶段的网络调用，减少残留失效 session 的情况。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.53-other-3"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

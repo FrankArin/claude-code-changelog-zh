@@ -4,17 +4,17 @@
   "versions": [
     "2.1.63"
   ],
-  "tldr": "2.1.63 共 26 项更新",
+  "tldr": "新增 /simplify、/batch 命令与 HTTP hooks，修复大量内存泄漏并优化长会话内存占用。",
   "highlights": [
     {
-      "title": "Added `/simplify` an",
+      "title": "新增 /simplify 与 /batch 命令",
       "category": "新功能",
-      "detail": "Added `/simplify` and `/batch` bundled slash commands",
+      "detail": "内置两个新斜杠命令，简化常用操作流程。",
       "action": null,
       "example": {
         "lang": "bash",
         "code": "/simplify",
-        "caption": null
+        "caption": "命令示例"
       },
       "item_ids": [
         "2.1.63-added-1"
@@ -22,24 +22,9 @@
       "version": "2.1.63"
     },
     {
-      "title": "Added `ENABLE_CLAUDE",
+      "title": "新增 HTTP hooks 支持",
       "category": "新功能",
-      "detail": "Added `ENABLE_CLAUDEAI_MCP_SERVERS=false` env var to opt out from making claude.ai MCP servers available",
-      "action": null,
-      "example": {
-        "lang": "bash",
-        "code": "ENABLE_CLAUDEAI_MCP_SERVERS=false",
-        "caption": null
-      },
-      "item_ids": [
-        "2.1.63-added-2"
-      ],
-      "version": "2.1.63"
-    },
-    {
-      "title": "Added HTTP hooks, wh",
-      "category": "新功能",
-      "detail": "Added HTTP hooks, which can POST JSON to a URL and receive JSON instead of running a shell command",
+      "detail": "hooks 可直接向 URL POST JSON 并接收 JSON 响应，无需运行 shell 命令。",
       "action": null,
       "example": null,
       "item_ids": [
@@ -48,17 +33,62 @@
       "version": "2.1.63"
     },
     {
-      "title": "Added manual URL pas",
+      "title": "可关闭 claude.ai MCP 服务器",
       "category": "新功能",
-      "detail": "Added manual URL paste fallback during MCP OAuth authentication. If the automatic localhost redirect doesn't work, you c",
+      "detail": "设置 ENABLE_CLAUDEAI_MCP_SERVERS=false 即可选择不启用 claude.ai MCP 服务器。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "ENABLE_CLAUDEAI_MCP_SERVERS=false",
+        "caption": "配置示例"
+      },
+      "item_ids": [
+        "2.1.63-added-2"
+      ],
+      "version": "2.1.63"
+    },
+    {
+      "title": "MCP OAuth 支持手动粘贴回调 URL",
+      "category": "改进",
+      "detail": "自动 localhost 重定向失效时，可粘贴回调 URL 完成认证。",
       "action": null,
       "example": null,
       "item_ids": [
         "2.1.63-added-4"
       ],
       "version": "2.1.63"
+    },
+    {
+      "title": "修复多处内存与监听器泄漏",
+      "category": "修复",
+      "detail": "修复 git 根目录、JSON 解析、bash 前缀、MCP 缓存及 WebSocket 等泄漏，长会话内存不再无限增长。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.63-fixes-20",
+        "2.1.63-fixes-21",
+        "2.1.63-fixes-16",
+        "2.1.63-fixes-25",
+        "2.1.63-fixes-19"
+      ],
+      "version": "2.1.63"
+    },
+    {
+      "title": "/clear 重置缓存 skill",
+      "category": "修复",
+      "detail": "修复 /clear 后旧 skill 内容残留到新对话的问题。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/clear",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.63-fixes-26"
+      ],
+      "version": "2.1.63"
     }
   ],
   "breaking": false,
-  "summary_hash": "e52b48b3c0b13f1c11adb82d5ed5c20541bc17e8f06772b88f1ab7adf62f52ff"
+  "summary_hash": "936c8939ce16e81d332556551c78871f29280604015d2ec4f3f42b73f90f32ba"
 }

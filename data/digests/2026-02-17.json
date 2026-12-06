@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "date": "2026-02-17",
+  "versions": [
+    "2.1.45"
+  ],
+  "tldr": "新增 Sonnet 4.6 支持与速率限制 SDK 类型，并修复多项稳定性问题。",
+  "highlights": [
+    {
+      "title": "支持 Claude Sonnet 4.6",
+      "category": "新功能",
+      "detail": "可直接使用新模型 Sonnet 4.6，无需额外配置。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.45-added-1"
+      ],
+      "version": "2.1.45"
+    },
+    {
+      "title": "自定义加载提示语",
+      "category": "新功能",
+      "detail": "新增 spinnerTipsOverride 设置，可自定义加载提示语，并用 excludeDefault 隐藏内置提示。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.45-added-3"
+      ],
+      "version": "2.1.45"
+    },
+    {
+      "title": "SDK 速率限制事件",
+      "category": "新功能",
+      "detail": "SDK 新增 SDKRateLimitInfo 与 SDKRateLimitEvent 类型，调用方可获取利用率、重置时间与超额信息。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.45-added-4"
+      ],
+      "version": "2.1.45"
+    },
+    {
+      "title": "插件配置与即时生效",
+      "category": "改进",
+      "detail": "支持从 --add-dir 目录读取插件配置；插件提供的命令、agent 和 hook 安装后无需重启即可使用。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.45-added-2",
+        "2.1.45-fixes-15"
+      ],
+      "version": "2.1.45"
+    },
+    {
+      "title": "性能与内存优化",
+      "category": "改进",
+      "detail": "启动不再预加载 session 历史；大量输出的 shell 命令内存占用不再无限增长。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.45-improvements-5",
+        "2.1.45-improvements-6"
+      ],
+      "version": "2.1.45"
+    },
+    {
+      "title": "多项崩溃与沙箱修复",
+      "category": "修复",
+      "detail": "修复 Agent Teams 在 Bedrock/Vertex/Foundry 失败、macOS 沙箱临时文件报错、后台 Task 工具崩溃等问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.45-fixes-9",
+        "2.1.45-fixes-10",
+        "2.1.45-fixes-11"
+      ],
+      "version": "2.1.45"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "3ec395573ff90dee84176d6d2d531d267a41c379cce8e2427ca4a8a9865f3864"
+}

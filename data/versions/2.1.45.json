@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "version": "2.1.45",
+  "date": "2026-02-17",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "a6a4f7d685cfb6b552ef5d4e1c9c3344a84f560168013c78c220ca4e694062cd",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:17:29+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.45-added-1",
+          "en": "Added support for Claude Sonnet 4.6",
+          "zh": "新增对 Claude Sonnet 4.6 的支持",
+          "hash": "afd52f6d7776793facbb03f5b944c71e159f653d9cd12458fd0319c9fafbe31d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.45-added-2",
+          "en": "Added support for reading `enabledPlugins` and `extraKnownMarketplaces` from `--add-dir` directories",
+          "zh": "新增从 `--add-dir` 目录读取 `enabledPlugins` 和 `extraKnownMarketplaces` 的支持",
+          "hash": "9053b28913bed1ae86a9476ed2f0ed06fd26c4ad1cfe2e9b35ef091bfc4be108",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.45-added-3",
+          "en": "Added `spinnerTipsOverride` setting to customize spinner tips — configure `tips` with an array of custom tip strings, and optionally set `excludeDefault: true` to show only your custom tips instead of the built-in ones",
+          "zh": "新增 `spinnerTipsOverride` 设置，用于自定义加载提示语——通过 `tips` 配置自定义提示语字符串数组，并可选择设置 `excludeDefault: true`，仅显示自定义提示语而不显示内置提示语",
+          "hash": "ba56e2af2f1c60d28f99981b871e809afc8a313484cec04e7a3c6ff9c9170bd1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.45-added-4",
+          "en": "Added `SDKRateLimitInfo` and `SDKRateLimitEvent` types to the SDK, enabling consumers to receive rate limit status updates including utilization, reset times, and overage information",
+          "zh": "在 SDK 中新增 `SDKRateLimitInfo` 和 `SDKRateLimitEvent` 类型，使调用方可接收速率限制状态更新，包括利用率、重置时间和超额信息",
+          "hash": "d305e4f432a8b70d733cfcf18e914d7cc1cc625c42bf80e8d519566b3695ac92",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.45-improvements-5",
+          "en": "Improved startup performance by removing eager loading of session history for stats caching",
+          "zh": "改进启动性能：不再为统计缓存而预先加载 session 历史记录",
+          "hash": "f9e0a7a69199f76a36250c5bee6b8e056a8ba3bd0b5b7ad2cc955c446c2fc93f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.45-improvements-6",
+          "en": "Improved memory usage for shell commands that produce large output — RSS no longer grows unboundedly with command output size",
+          "zh": "改进产生大量输出的 shell 命令的内存占用——RSS 不再随命令输出大小无限增长",
+          "hash": "92ea67827ee5b57f2ab6859406cb77fab5fe490e215a1d4c2501c84e2699b0ea",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.45-improvements-7",
+          "en": "Improved collapsed read/search groups to show the current file or search pattern being processed beneath the summary line while active",
+          "zh": "改进折叠的读取/搜索分组：处于活动状态时，摘要行下方会显示当前正在处理的文件或搜索模式",
+          "hash": "5775425df86c1699a51eac6a7005f1a19ac7143c270d874bdd0b66a92edbb10b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.45-improvements-8",
+          "en": "\\[VSCode] Improved permission destination choice (project/user/session) to persist across sessions",
+          "zh": "\\[VSCode] 改进权限目标选择（项目/用户/session），使其在 session 之间保持",
+          "hash": "f8b6b9662518f5cc116f0517f778058629c664f1d970ec4158532bc51e2e8978",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "7 bug fixes",
+      "heading_zh": "7 项修复",
+      "items": [
+        {
+          "id": "2.1.45-fixes-9",
+          "en": "Fixed Agent Teams teammates failing on Bedrock, Vertex, and Foundry by propagating API provider environment variables to tmux-spawned processes (anthropics/claude-code#23561)",
+          "zh": "修复 Agent Teams 队友在 Bedrock、Vertex 和 Foundry 上失败的问题：将 API 提供商环境变量传递给 tmux 启动的进程（anthropics/claude-code#23561）",
+          "hash": "f266bee483ba19131accf822cef74f0cd85346d21c82b7cac3d93725563409f4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.45-fixes-10",
+          "en": "Fixed sandbox \"operation not permitted\" errors when writing temporary files on macOS by using the correct per-user temp directory (anthropics/claude-code#21654)",
+          "zh": "修复 macOS 上写入临时文件时出现的沙箱“operation not permitted”错误：改用正确的按用户区分的临时目录（anthropics/claude-code#21654）",
+          "hash": "7a245f474122d8ede3c4c5978c4012fcd70028912e97b5aa1c36fdf6d1accb40",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.45-fixes-11",
+          "en": "Fixed Task tool (backgrounded agents) crashing with a `ReferenceError` on completion (anthropics/claude-code#22087)",
+          "zh": "修复 Task 工具（后台运行的 agent）在完成时因 `ReferenceError` 崩溃的问题（anthropics/claude-code#22087）",
+          "hash": "7f671b254572075db0643da7980277ae562243efdcd99bf71837c74462c855e7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.45-fixes-12",
+          "en": "Fixed autocomplete suggestions not being accepted on Enter when images are pasted in the input",
+          "zh": "修复在输入框中粘贴图片时，按 Enter 无法接受自动补全建议的问题",
+          "hash": "d26e807c1084fde2096c4ddde9e72cbd18ded0557cc5ee541be7b3b589f31c82",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.45-fixes-13",
+          "en": "Fixed skills invoked by subagents incorrectly appearing in main session context after compaction",
+          "zh": "修复由 subagent 调用的 skill 在上下文压缩后错误地出现在主 session 上下文中的问题",
+          "hash": "06db4b957b79ba60bf23858694a3b6b10f58224154b6a74aa03bb19d198ab01c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.45-fixes-14",
+          "en": "Fixed excessive `.claude.json.backup` files accumulating on every startup",
+          "zh": "修复每次启动都会累积过多 `.claude.json.backup` 文件的问题",
+          "hash": "49d93a61fbf6a04a31e4c904d9bc7e5ad6abd22b9fd0addf577cfca150ae9657",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.45-fixes-15",
+          "en": "Fixed plugin-provided commands, agents, and hooks not being available immediately after installation without requiring a restart",
+          "zh": "修复 plugin 提供的命令、agent 和 hook 在安装后无法立即使用、必须重启的问题",
+          "hash": "048d38cb91b415ee4b60def4567b306c0c05df35e0439e1e5762825c4ded14d2",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 Sonnet 4.6 支持与速率限制 SDK 类型，并修复多项稳定性问题。",
+    "highlights": [
+      {
+        "title": "支持 Claude Sonnet 4.6",
+        "category": "新功能",
+        "detail": "可直接使用新模型 Sonnet 4.6，无需额外配置。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.45-added-1"
+        ]
+      },
+      {
+        "title": "自定义加载提示语",
+        "category": "新功能",
+        "detail": "新增 spinnerTipsOverride 设置，可自定义加载提示语，并用 excludeDefault 隐藏内置提示。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.45-added-3"
+        ]
+      },
+      {
+        "title": "SDK 速率限制事件",
+        "category": "新功能",
+        "detail": "SDK 新增 SDKRateLimitInfo 与 SDKRateLimitEvent 类型，调用方可获取利用率、重置时间与超额信息。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.45-added-4"
+        ]
+      },
+      {
+        "title": "插件配置与即时生效",
+        "category": "改进",
+        "detail": "支持从 --add-dir 目录读取插件配置；插件提供的命令、agent 和 hook 安装后无需重启即可使用。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.45-added-2",
+          "2.1.45-fixes-15"
+        ]
+      },
+      {
+        "title": "性能与内存优化",
+        "category": "改进",
+        "detail": "启动不再预加载 session 历史；大量输出的 shell 命令内存占用不再无限增长。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.45-improvements-5",
+          "2.1.45-improvements-6"
+        ]
+      },
+      {
+        "title": "多项崩溃与沙箱修复",
+        "category": "修复",
+        "detail": "修复 Agent Teams 在 Bedrock/Vertex/Foundry 失败、macOS 沙箱临时文件报错、后台 Task 工具崩溃等问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.45-fixes-9",
+          "2.1.45-fixes-10",
+          "2.1.45-fixes-11"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

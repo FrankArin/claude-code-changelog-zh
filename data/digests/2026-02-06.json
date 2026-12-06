@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "date": "2026-02-06",
+  "versions": [
+    "2.1.34",
+    "2.1.33"
+  ],
+  "tldr": "2.1.34 修复 agent teams 设置变动崩溃与沙箱排除命令绕过 Bash 权限询问的安全问题；2.1.33 新增多 agent hook、agent 持久记忆与 VSCode 远程 session 支持，并改进错误提示。",
+  "highlights": [
+    {
+      "title": "修复沙箱命令权限绕过",
+      "category": "安全",
+      "detail": "启用 autoAllowBashIfSandboxed 时，被排除在沙箱外的命令此前可能绕过 Bash 询问权限规则，现已修复。",
+      "action": null,
+      "example": null,
+      "version": "2.1.34",
+      "item_ids": [
+        "2.1.34-other-2"
+      ]
+    },
+    {
+      "title": "修复设置变动崩溃",
+      "category": "修复",
+      "detail": "agent teams 设置在两次渲染之间发生变化时不再导致崩溃，提升界面稳定性。",
+      "action": null,
+      "example": null,
+      "version": "2.1.34",
+      "item_ids": [
+        "2.1.34-other-1"
+      ]
+    },
+    {
+      "title": "新增多 agent hook 事件",
+      "category": "新功能",
+      "detail": "新增 TeammateIdle 和 TaskCompleted 事件，便于在多 agent 工作流中监听队友空闲与任务完成时机。",
+      "action": null,
+      "example": null,
+      "version": "2.1.33",
+      "item_ids": [
+        "2.1.33-added-1"
+      ]
+    },
+    {
+      "title": "agent 支持持久记忆",
+      "category": "新功能",
+      "detail": "agent 的 memory frontmatter 字段可通过 user、project、local 作用域启用持久记忆，跨会话保留上下文。",
+      "action": null,
+      "example": null,
+      "version": "2.1.33",
+      "item_ids": [
+        "2.1.33-added-3"
+      ]
+    },
+    {
+      "title": "VSCode 远程 session 支持",
+      "category": "新功能",
+      "detail": "OAuth 用户可在 VSCode 中浏览并恢复来自 claude.ai 的 session，选择器还显示 git 分支与消息数并支持按分支搜索。",
+      "action": null,
+      "example": null,
+      "version": "2.1.33",
+      "item_ids": [
+        "2.1.33-added-5",
+        "2.1.33-added-6"
+      ]
+    },
+    {
+      "title": "修复代理与流式传输问题",
+      "category": "修复",
+      "detail": "修复 settings.json 环境变量代理未应用于 WebFetch 等 HTTP 请求、流式中途中止产生无效请求、以及代理 404 误触发非流式回退等问题。",
+      "action": null,
+      "example": null,
+      "version": "2.1.33",
+      "item_ids": [
+        "2.1.33-fixes-14",
+        "2.1.33-fixes-12",
+        "2.1.33-fixes-13"
+      ]
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "12992623a9280a03114649cc679583b265fc3d2a78451bd81f1eb88ed00d4691"
+}

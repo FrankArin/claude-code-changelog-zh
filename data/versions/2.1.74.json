@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "version": "2.1.74",
+  "date": "2026-03-12",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "fbbb30cf3c39b81eabf5d2509e661fcb4d8918c3f1d03c543e6ae5593a329acb",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:14:31+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.74-added-1",
+          "en": "Added actionable suggestions to `/context` command — identifies context-heavy tools, memory bloat, and capacity warnings with specific optimization tips",
+          "zh": "为 `/context` 命令新增可操作建议——识别占用上下文较多的工具、内存膨胀和容量警告，并给出具体优化提示",
+          "hash": "70510b7d17bbc083f35e52ef0d0e230eb7cae13e8cd5b2016cd3013d6800818c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.74-added-2",
+          "en": "Added `autoMemoryDirectory` setting to configure a custom directory for auto-memory storage",
+          "zh": "新增 `autoMemoryDirectory` 设置，用于为自动记忆存储配置自定义目录",
+          "hash": "ed6d99af237a6830a71aec22de5e2f83b7052735dcffbbf0f33df0fdfd8ef9a3",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.74-changed-3",
+          "en": "Changed `--plugin-dir` so local dev copies now override installed marketplace plugins with the same name (unless that plugin is force-enabled by managed settings)",
+          "zh": "变更 `--plugin-dir`：本地开发副本现在会覆盖已安装的同名 marketplace plugin（除非该 plugin 被托管设置强制启用）",
+          "hash": "701a499fbee67efbe518f604be401b1d354c86a61a914a575f664e511fd3b38f",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.74-improvements-4",
+          "en": "\\[VSCode] Improved scroll wheel responsiveness in the integrated terminal with terminal-aware acceleration",
+          "zh": "\\[VSCode] 改进集成终端中的滚轮响应速度，支持感知终端的加速",
+          "hash": "33d7104834ecc3a551dfc8b80028b3d4ea97f4828ab516025516f30c25d5ea2c",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "13 bug fixes",
+      "heading_zh": "13 项修复",
+      "items": [
+        {
+          "id": "2.1.74-fixes-5",
+          "en": "Fixed memory leak where streaming API response buffers were not released when the generator was terminated early, causing unbounded RSS growth on the Node.js/npm code path",
+          "zh": "修复内存泄漏：生成器提前终止时，流式 API 响应缓冲区未被释放，导致 Node.js/npm 代码路径上 RSS 无界增长",
+          "hash": "ad8ebcab9486dd36288caba2b7598185d254a6111dbf7300c5369d71c3c2bdab",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.74-fixes-6",
+          "en": "Fixed managed policy `ask` rules being bypassed by user `allow` rules or skill `allowed-tools`",
+          "zh": "修复托管策略中的 `ask` 规则被用户 `allow` 规则或 skill 的 `allowed-tools` 绕过的问题",
+          "hash": "bdc6f523b1e0d49e106a28ef691eec66f22f2ae0fd6ada729126edae31adaa33",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.74-fixes-7",
+          "en": "Fixed full model IDs (e.g., `claude-opus-4-5`) being silently ignored in agent frontmatter `model:` field and `--agents` JSON config — agents now accept the same model values as `--model`",
+          "zh": "修复完整模型 ID（如 `claude-opus-4-5`）在 agent frontmatter 的 `model:` 字段和 `--agents` JSON 配置中被静默忽略的问题——agent 现在接受与 `--model` 相同的模型值",
+          "hash": "30da84d17f7694893d5b33345067403c1dbc248fc3d1d0e9f58b773cd67e1d08",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.74-fixes-8",
+          "en": "Fixed MCP OAuth authentication hanging when the callback port is already in use",
+          "zh": "修复回调端口已被占用时 MCP OAuth 认证挂起的问题",
+          "hash": "bd5508cef0a5294391d3a12f5ae42900cc53678477b4dd12ba45917427a8c6d7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.74-fixes-9",
+          "en": "Fixed MCP OAuth refresh never prompting for re-auth after the refresh token expires, for OAuth servers that return errors with HTTP 200 (e.g. Slack)",
+          "zh": "修复对于以 HTTP 200 返回错误的 OAuth 服务器（如 Slack），刷新 token 过期后 MCP OAuth 刷新从不提示重新认证的问题",
+          "hash": "a90a3de8905736a53a17f997c3c3a772edc219e16fabc273f737b174ad81971c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.74-fixes-10",
+          "en": "Fixed voice mode silently failing on the macOS native binary for users whose terminal had never been granted microphone permission — the binary now includes the `audio-input` entitlement so macOS prompts correctly",
+          "zh": "修复在 macOS 原生二进制上，终端从未被授予麦克风权限的用户使用语音模式时静默失败的问题——该二进制现在包含 `audio-input` 权限，因此 macOS 能正确弹出提示",
+          "hash": "75f8b919f11803b2756bd8712e8969139a1d36be8975329e15dda629d18feac4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.74-fixes-11",
+          "en": "Fixed `SessionEnd` hooks being killed after 1.5 s on exit regardless of `hook.timeout` — now configurable via `CLAUDE_CODE_SESSIONEND_HOOKS_TIMEOUT_MS`",
+          "zh": "修复 `SessionEnd` hook 在退出时无论 `hook.timeout` 如何都会在 1.5 秒后被终止的问题——现在可通过 `CLAUDE_CODE_SESSIONEND_HOOKS_TIMEOUT_MS` 配置",
+          "hash": "226068bdb71c4751a065debc72b0e5995f50339f512683c800bf7ea61327beca",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.74-fixes-12",
+          "en": "Fixed `/plugin install` failing inside the REPL for marketplace plugins with local sources",
+          "zh": "修复在 REPL 内对具有本地源的 marketplace plugin 执行 `/plugin install` 失败的问题",
+          "hash": "c5587bc73be6f53823a8430caeb4865c06f7490d6a2e821e44e9703a6730f05f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.74-fixes-13",
+          "en": "Fixed marketplace update not syncing git submodules — plugin sources in submodules no longer break after update",
+          "zh": "修复 marketplace 更新不同步 git 子模块的问题——子模块中的 plugin 源在更新后不再损坏",
+          "hash": "d58a29749142521193d363ae213756101b4b86e79dddf91bded1335d9c007a6c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.74-fixes-14",
+          "en": "Fixed unknown slash commands with arguments silently dropping input — now shows your input as a warning",
+          "zh": "修复带参数的未知斜杠命令静默丢弃输入的问题——现在会以警告形式显示你的输入",
+          "hash": "18f899d532fde6dbcc2359ec32e00a02b07a6b0e69595f07f4c6f1eece08c23b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.74-fixes-15",
+          "en": "Fixed Hebrew, Arabic, and other RTL text not rendering correctly in Windows Terminal, conhost, and VS Code integrated terminal",
+          "zh": "修复希伯来语、阿拉伯语及其他 RTL 文本在 Windows Terminal、conhost 和 VS Code 集成终端中无法正确渲染的问题",
+          "hash": "d424870ca2b66575f5c71e502d73c979907803ae15f55ed1a1158450afca06b8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.74-fixes-16",
+          "en": "Fixed LSP servers not working on Windows due to malformed file URIs",
+          "zh": "修复因文件 URI 格式错误导致 LSP 服务器在 Windows 上无法工作的问题",
+          "hash": "21ad939e3360182c078dd32cfe4daec60d9b49c98751f60f7329bb42b07a9d36",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.74-fixes-17",
+          "en": "\\[VSCode] Fixed delete button not working for Untitled sessions",
+          "zh": "\\[VSCode] 修复未命名 session 的删除按钮无法使用的问题",
+          "hash": "6ac71ecc30761b5534c3d285476a30d60464e2bb2d4d7d4e36098fc0d312642f",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 /context 优化建议与 autoMemoryDirectory 设置，并修复多项内存、OAuth 与权限问题。",
+    "highlights": [
+      {
+        "title": "/context 新增优化建议",
+        "category": "新功能",
+        "detail": "/context 现在会识别占用上下文较多的工具、内存膨胀和容量警告，并给出具体优化提示，帮助控制上下文用量。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/context",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.74-added-1"
+        ]
+      },
+      {
+        "title": "新增 autoMemoryDirectory 设置",
+        "category": "新功能",
+        "detail": "可为自动记忆存储配置自定义目录，便于将记忆数据放到指定位置管理。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.74-added-2"
+        ]
+      },
+      {
+        "title": "--plugin-dir 覆盖同名插件",
+        "category": "破坏性变更",
+        "detail": "本地开发副本现在会覆盖已安装的同名 marketplace plugin（被托管设置强制启用的除外），依赖已安装版本的开发流程可能受影响。",
+        "action": "若依赖已安装的同名 marketplace plugin，请检查本地 --plugin-dir 开发副本是否意外覆盖了它。",
+        "example": null,
+        "item_ids": [
+          "2.1.74-changed-3"
+        ]
+      },
+      {
+        "title": "修复流式响应内存泄漏",
+        "category": "修复",
+        "detail": "生成器提前终止时流式 API 响应缓冲区未释放，导致 Node.js/npm 路径上 RSS 无界增长，现已修复。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.74-fixes-5"
+        ]
+      },
+      {
+        "title": "修复托管 ask 规则被绕过",
+        "category": "安全",
+        "detail": "托管策略中的 ask 规则此前可被用户 allow 规则或 skill 的 allowed-tools 绕过，现已修复，权限约束更可靠。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.74-fixes-6"
+        ]
+      },
+      {
+        "title": "修复 MCP OAuth 认证问题",
+        "category": "修复",
+        "detail": "修复回调端口被占用时 OAuth 挂起，以及以 HTTP 200 返回错误的服务器刷新 token 过期后不提示重新认证的问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.74-fixes-8",
+          "2.1.74-fixes-9"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

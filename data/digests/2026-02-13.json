@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "date": "2026-02-13",
+  "versions": [
+    "2.1.42",
+    "2.1.41"
+  ],
+  "tldr": "2.1.42 与 2.1.41 两个版本均无破坏性变更：启动更快、prompt 缓存命中率提升，并新增 auth 子命令与 Windows ARM64 支持，同时修复多项崩溃与显示问题。",
+  "highlights": [
+    {
+      "title": "启动性能优化",
+      "category": "改进",
+      "detail": "通过延迟构建 Zod schema 缩短启动耗时，日常启动更快。",
+      "action": null,
+      "example": null,
+      "version": "2.1.42",
+      "item_ids": [
+        "2.1.42-other-1"
+      ]
+    },
+    {
+      "title": "提升 prompt 缓存命中",
+      "category": "改进",
+      "detail": "将日期移出系统 prompt，减少缓存失效，降低重复请求开销。",
+      "action": null,
+      "example": null,
+      "version": "2.1.42",
+      "item_ids": [
+        "2.1.42-other-2"
+      ]
+    },
+    {
+      "title": "新增 auth CLI 子命令",
+      "category": "新功能",
+      "detail": "可用 claude auth login/status/logout 在命令行管理登录状态，无需进入交互界面。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude auth login",
+        "caption": "命令示例"
+      },
+      "version": "2.1.41",
+      "item_ids": [
+        "2.1.41-added-3"
+      ]
+    },
+    {
+      "title": "支持 Windows ARM64",
+      "category": "新功能",
+      "detail": "提供 win32-arm64 原生二进制，ARM 架构 Windows 设备可直接运行。",
+      "action": null,
+      "example": null,
+      "version": "2.1.41",
+      "item_ids": [
+        "2.1.41-added-4"
+      ]
+    },
+    {
+      "title": "修复 MCP 图像崩溃与文件读取阻塞",
+      "category": "修复",
+      "detail": "MCP 工具在流式传输中返回图像内容时不再导致进程崩溃；FileReadTool 读取 FIFO、/dev/stdin 和大文件时不再阻塞进程。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/dev/stdin",
+        "caption": "命令示例"
+      },
+      "version": "2.1.41",
+      "item_ids": [
+        "2.1.41-fixes-9",
+        "2.1.41-fixes-14"
+      ]
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "d2898bdc5441e22df5d8be8f676123e7c66ed4e286acdaf48a4d7c75a3d4f3e1"
+}

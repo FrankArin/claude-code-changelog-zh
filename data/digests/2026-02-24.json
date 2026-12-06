@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "date": "2026-02-24",
+  "versions": [
+    "2.1.52",
+    "2.1.51"
+  ],
+  "tldr": "2.1.51 修复 hook 信任绕过安全问题，建议尽快升级；新增 remote-control 子命令与自定义 npm 注册表支持，并优化 BashTool 与工具结果落盘。2.1.52 修复 VS Code 扩展在 Windows 上的崩溃。",
+  "highlights": [
+    {
+      "title": "修复 hook 信任绕过漏洞",
+      "category": "安全",
+      "detail": "交互模式下，statusLine 和 fileSuggestion hook 命令可能在未接受工作区信任时执行，现已修复。建议尽快升级。",
+      "action": "建议尽快升级至 2.1.51 或更高版本。",
+      "example": null,
+      "version": "2.1.51",
+      "item_ids": [
+        "2.1.51-other-9"
+      ]
+    },
+    {
+      "title": "新增 remote-control 子命令",
+      "category": "新功能",
+      "detail": "外部构建可用 claude remote-control，让所有用户都能在本地环境中提供服务。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude remote-control",
+        "caption": "命令示例"
+      },
+      "version": "2.1.51",
+      "item_ids": [
+        "2.1.51-added-1"
+      ]
+    },
+    {
+      "title": "支持自定义 npm 注册表",
+      "category": "新功能",
+      "detail": "可从自定义 npm 源安装 plugin，并锁定具体版本，便于企业内网与版本管理。",
+      "action": null,
+      "example": null,
+      "version": "2.1.51",
+      "item_ids": [
+        "2.1.51-added-2"
+      ]
+    },
+    {
+      "title": "BashTool 默认跳过登录 shell",
+      "category": "改进",
+      "detail": "有 shell 快照时默认不再加 -l 标志，命令执行更快；此前需手动设置环境变量才能实现。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_BASH_NO_LOGIN=true",
+        "caption": "配置示例"
+      },
+      "version": "2.1.51",
+      "item_ids": [
+        "2.1.51-changed-5"
+      ]
+    },
+    {
+      "title": "工具结果落盘阈值下调",
+      "category": "改进",
+      "detail": "超过 50K 字符的工具结果改为持久化到磁盘（原 100K），减少上下文占用、延长对话可用时长。",
+      "action": null,
+      "example": null,
+      "version": "2.1.51",
+      "item_ids": [
+        "2.1.51-changed-6"
+      ]
+    },
+    {
+      "title": "修复 Windows 扩展崩溃",
+      "category": "修复",
+      "detail": "VS Code 扩展在 Windows 上不再因找不到 claude-vscode.editor.openLast 命令而崩溃。",
+      "action": null,
+      "example": null,
+      "version": "2.1.52",
+      "item_ids": [
+        "2.1.52-other-1"
+      ]
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "28589ef23cfe47c88262ff00e782a540587e751c3f7359cd692c63998848b036"
+}

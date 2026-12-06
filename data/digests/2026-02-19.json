@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "date": "2026-02-19",
+  "versions": [
+    "2.1.49"
+  ],
+  "tldr": "新增 --worktree 隔离启动与 ConfigChange hook，Max 套餐 Sonnet 4.5 换为 4.6，多项性能与内存修复。",
+  "highlights": [
+    {
+      "title": "新增 --worktree 隔离启动",
+      "category": "新功能",
+      "detail": "可用 -w 在独立 git worktree 中启动 Claude，subagent 也支持 isolation: \"worktree\"，避免污染主工作区。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.49-added-1",
+        "2.1.49-changed-4"
+      ],
+      "version": "2.1.49"
+    },
+    {
+      "title": "新增 ConfigChange hook",
+      "category": "新功能",
+      "detail": "session 期间配置文件变更时触发，支持企业安全审计，并可选择阻止设置变更。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.49-added-3"
+      ],
+      "version": "2.1.49"
+    },
+    {
+      "title": "Max 套餐模型切换",
+      "category": "破坏性变更",
+      "detail": "Max 套餐移除带 1M 上下文的 Sonnet 4.5，改用支持 1M 上下文的 Sonnet 4.6，需手动切换模型。",
+      "action": "在 /model 中切换到 Sonnet 4.6",
+      "example": null,
+      "item_ids": [
+        "2.1.49-changed-9"
+      ],
+      "version": "2.1.49"
+    },
+    {
+      "title": "后台 agent 终止快捷键",
+      "category": "新功能",
+      "detail": "Ctrl+F 可终止后台 agent（需按两次确认）；主线程空闲时 3 秒内按两次 Ctrl+C 或 ESC 也会终止所有后台 agent。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.49-added-2",
+        "2.1.49-fixes-19"
+      ],
+      "version": "2.1.49"
+    },
+    {
+      "title": "启动与内存性能改进",
+      "category": "改进",
+      "detail": "非交互模式跳过冗余 API 调用，缓存 MCP 认证失败并合并 token 计数请求；修复长 session 中 WASM 内存无限增长。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.49-improvements-12",
+        "2.1.49-improvements-14",
+        "2.1.49-improvements-16",
+        "2.1.49-fixes-23",
+        "2.1.49-fixes-25"
+      ],
+      "version": "2.1.49"
+    },
+    {
+      "title": "托管 hook 策略修复",
+      "category": "安全",
+      "detail": "disableAllHooks 现遵循托管设置层级，非托管设置不能再禁用由策略设置的托管 hook。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.49-fixes-26"
+      ],
+      "version": "2.1.49"
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "76d55839e7bcad4358810e347cc1b620c92debb4ef6e0fd72cc9caf6627ec69e"
+}

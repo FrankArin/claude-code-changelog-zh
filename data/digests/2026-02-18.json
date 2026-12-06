@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "date": "2026-02-18",
+  "versions": [
+    "2.1.47",
+    "2.1.46"
+  ],
+  "tldr": "2.1.47 引入 hook 最终响应字段与多项性能优化，但含两处破坏性变更：后台 agent 终止改为 ctrl+f，配置备份移至 ~/.claude/backups/；同时修复大量 Windows、恢复与压缩问题。2.1.46 修复 macOS 残留进程并支持 claude.ai MCP connector。",
+  "highlights": [
+    {
+      "title": "后台 agent 终止方式变更",
+      "category": "破坏性变更",
+      "detail": "终止所有后台 agent 改为 ctrl+f，不再连按两次 ESC；ESC 取消主线程后后台 agent 会继续运行，需调整操作习惯。",
+      "action": "改用 ctrl+f 终止后台 agent，ESC 不再终止它们",
+      "example": null,
+      "version": "2.1.47",
+      "item_ids": [
+        "2.1.47-changed-5"
+      ]
+    },
+    {
+      "title": "配置备份移至新目录",
+      "category": "破坏性变更",
+      "detail": "配置备份文件从主目录根目录移到 ~/.claude/backups/，依赖旧路径的脚本需更新。",
+      "action": "如有脚本引用旧备份路径，请改为 ~/.claude/backups/",
+      "example": null,
+      "version": "2.1.47",
+      "item_ids": [
+        "2.1.47-changed-8"
+      ]
+    },
+    {
+      "title": "Hook 新增最终响应字段",
+      "category": "新功能",
+      "detail": "Stop 与 SubagentStop hook 输入新增 last_assistant_message，hook 可直接读取最终助手响应，无需解析转录文件。",
+      "action": null,
+      "example": null,
+      "version": "2.1.47",
+      "item_ids": [
+        "2.1.47-added-1"
+      ]
+    },
+    {
+      "title": "内存与启动性能优化",
+      "category": "改进",
+      "detail": "释放 API 流缓冲、agent 上下文与 skill 状态，裁剪任务历史并消除 O(n²) 累积；延迟 SessionStart hook 使可交互时间缩短约 500ms。",
+      "action": null,
+      "example": null,
+      "version": "2.1.47",
+      "item_ids": [
+        "2.1.47-improvements-11",
+        "2.1.47-improvements-12",
+        "2.1.47-improvements-14",
+        "2.1.47-improvements-15"
+      ]
+    },
+    {
+      "title": "Windows 渲染与 hook 修复",
+      "category": "修复",
+      "detail": "修复 \\r\\n 导致的行数、粗体与彩色文本错位，MSYS2/Cygwin 下 bash 输出丢失，以及 hooks 改用 Git Bash 执行。",
+      "action": null,
+      "example": null,
+      "version": "2.1.47",
+      "item_ids": [
+        "2.1.47-fixes-17",
+        "2.1.47-fixes-18",
+        "2.1.47-fixes-20",
+        "2.1.47-fixes-59"
+      ]
+    },
+    {
+      "title": "恢复与压缩相关修复",
+      "category": "修复",
+      "detail": "修复首条消息超 16KB 的 session 从 /resume 消失、压缩后 session 名称与计划模式丢失，以及大量 PDF 导致压缩失败。",
+      "action": null,
+      "example": null,
+      "version": "2.1.47",
+      "item_ids": [
+        "2.1.47-fixes-34",
+        "2.1.47-fixes-43",
+        "2.1.47-fixes-46",
+        "2.1.47-fixes-19"
+      ]
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "87b6b77fdc94ae42de53ec7e2542a4bfc4ed5eb708784b0894fc866e748daa67"
+}

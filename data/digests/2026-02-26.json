@@ -5,72 +5,80 @@
     "2.1.61",
     "2.1.59"
   ],
-  "tldr": "今日共 2 个版本更新",
+  "tldr": "2.1.61 修复 Windows 并发写入导致配置文件损坏；2.1.59 新增自动记忆与 /copy 命令，改进权限前缀与内存占用，并修复多实例认证与 OAuth 竞态问题。",
   "highlights": [
     {
-      "title": "Fixed concurrent wri",
-      "category": "改进",
-      "detail": "Fixed concurrent writes corrupting config file on Windows",
+      "title": "修复 Windows 配置损坏",
+      "category": "修复",
+      "detail": "Windows 上并发写入可能损坏配置文件，现已修复，可避免设置丢失或异常。",
       "action": null,
       "example": null,
+      "version": "2.1.61",
       "item_ids": [
         "2.1.61-other-1"
-      ],
-      "version": "2.1.61"
+      ]
     },
     {
-      "title": "Claude automatically",
-      "category": "改进",
-      "detail": "Claude automatically saves useful context to auto-memory. Manage with /memory",
+      "title": "修复多实例认证与 OAuth 竞态",
+      "category": "修复",
+      "detail": "修复多实例并发时配置文件损坏导致认证丢失，以及 MCP OAuth token 刷新的竞态条件。",
       "action": null,
       "example": null,
+      "version": "2.1.59",
       "item_ids": [
-        "2.1.59-other-1"
-      ],
-      "version": "2.1.59"
+        "2.1.59-other-6",
+        "2.1.59-other-8"
+      ]
     },
     {
-      "title": "Added `/copy` comman",
-      "category": "改进",
-      "detail": "Added `/copy` command to show an interactive picker when code blocks are present, allowing selection of individual code ",
+      "title": "自动保存上下文记忆",
+      "category": "新功能",
+      "detail": "Claude 会自动把有用的上下文存入 auto-memory，可用 /memory 查看和管理。",
+      "action": null,
+      "example": null,
+      "version": "2.1.59",
+      "item_ids": [
+        "2.1.59-other-1"
+      ]
+    },
+    {
+      "title": "新增 /copy 命令",
+      "category": "新功能",
+      "detail": "回复含代码块时弹出交互式选择器，可单独复制某个代码块或整条回复。",
       "action": null,
       "example": {
         "lang": "bash",
         "code": "/copy",
-        "caption": null
+        "caption": "命令示例"
       },
+      "version": "2.1.59",
       "item_ids": [
         "2.1.59-other-2"
-      ],
-      "version": "2.1.59"
+      ]
     },
     {
-      "title": "Improved \"always all",
+      "title": "复合命令前缀更智能",
       "category": "改进",
-      "detail": "Improved \"always allow\" prefix suggestions for compound bash commands (e.g. `cd /tmp && git fetch && git push`) to compu",
-      "action": null,
-      "example": {
-        "lang": "bash",
-        "code": "cd /tmp && git fetch && git push",
-        "caption": null
-      },
-      "item_ids": [
-        "2.1.59-other-3"
-      ],
-      "version": "2.1.59"
-    },
-    {
-      "title": "Improved ordering of",
-      "category": "改进",
-      "detail": "Improved ordering of short task lists",
+      "detail": "“始终允许”建议改为按子命令计算前缀，不再把整条复合命令当作一个整体。",
       "action": null,
       "example": null,
+      "version": "2.1.59",
       "item_ids": [
-        "2.1.59-other-4"
-      ],
-      "version": "2.1.59"
+        "2.1.59-other-3"
+      ]
+    },
+    {
+      "title": "多 agent 内存优化",
+      "category": "改进",
+      "detail": "释放已完成的 subagent 任务状态，降低多 agent 会话的内存占用。",
+      "action": null,
+      "example": null,
+      "version": "2.1.59",
+      "item_ids": [
+        "2.1.59-other-5"
+      ]
     }
   ],
   "breaking": false,
-  "summary_hash": "de715cde9d9088deb9362db66f304e1eaf3bbf10045d16d85aa9290502cdfa9b"
+  "summary_hash": "13bb6e33803b3c51b1225e9b22de2e7c3786468d844f6b3fa2ba88859ee06fd2"
 }

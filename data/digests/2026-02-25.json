@@ -4,44 +4,81 @@
   "versions": [
     "2.1.58",
     "2.1.56",
-    "2.1.55"
+    "2.1.55",
+    "2.1.53"
   ],
-  "tldr": "今日共 3 个版本更新",
+  "tldr": "今日发布 2.1.53 至 2.1.58 共四个版本，均为修复与功能扩展，无破坏性变更；重点修复 Windows BashTool 失败、VS Code 命令崩溃及多平台崩溃，并扩大远程控制开放范围。",
   "highlights": [
     {
-      "title": "Expand Remote Contro",
-      "category": "改进",
-      "detail": "Expand Remote Control to more users",
+      "title": "远程控制扩大开放",
+      "category": "新功能",
+      "detail": "远程控制功能扩展到更多用户，更多开发者可在自己的环境中使用该能力。",
       "action": null,
       "example": null,
+      "version": "2.1.58",
       "item_ids": [
         "2.1.58-other-1"
-      ],
-      "version": "2.1.58"
+      ]
     },
     {
-      "title": "VS Code: Fixed anoth",
-      "category": "改进",
-      "detail": "VS Code: Fixed another cause of \"command 'claude-vscode.editor.openLast' not found\" crashes",
+      "title": "修复 VS Code 命令崩溃",
+      "category": "修复",
+      "detail": "解决了 VS Code 扩展中另一处触发 \"command 'claude-vscode.editor.openLast' not found\" 报错崩溃的原因，提升编辑器内使用的稳定性。",
       "action": null,
       "example": null,
+      "version": "2.1.56",
       "item_ids": [
         "2.1.56-other-1"
-      ],
-      "version": "2.1.56"
+      ]
     },
     {
-      "title": "Fixed BashTool faili",
-      "category": "改进",
-      "detail": "Fixed BashTool failing on Windows with EINVAL error",
+      "title": "修复 Windows BashTool 失败",
+      "category": "修复",
+      "detail": "Windows 环境下 BashTool 因 EINVAL 错误无法正常执行，本次修复后 Windows 用户可正常使用 Bash 工具。",
       "action": null,
       "example": null,
+      "version": "2.1.55",
       "item_ids": [
         "2.1.55-other-1"
-      ],
-      "version": "2.1.55"
+      ]
+    },
+    {
+      "title": "修复多平台崩溃",
+      "category": "修复",
+      "detail": "修复 Windows 上的 panic、大量进程创建崩溃、Linux/Windows x64 的 WebAssembly 解释器崩溃及 Windows ARM64 延迟崩溃。",
+      "action": null,
+      "example": null,
+      "version": "2.1.53",
+      "item_ids": [
+        "2.1.53-other-5",
+        "2.1.53-other-6",
+        "2.1.53-other-7",
+        "2.1.53-other-8"
+      ]
+    },
+    {
+      "title": "修复 --worktree 被忽略",
+      "category": "修复",
+      "detail": "首次启动时 --worktree 参数不再被忽略，工作树模式可正常生效。",
+      "action": null,
+      "example": null,
+      "version": "2.1.53",
+      "item_ids": [
+        "2.1.53-other-4"
+      ]
+    },
+    {
+      "title": "批量终止 agent 通知合并",
+      "category": "修复",
+      "detail": "ctrl+f 批量终止 agent 时只发一条汇总通知，并正确清空命令队列，避免通知刷屏和残留命令。",
+      "action": null,
+      "example": null,
+      "version": "2.1.53",
+      "item_ids": [
+        "2.1.53-other-2"
+      ]
     }
   ],
   "breaking": false,
-  "summary_hash": "30792a4486b4e373257b2b3ce33f75a95dd626a1106cee9a96e03a6098534680"
+  "summary_hash": "a8d122454ccaae1da61c3722f241cc2ca1cf94de9fd45d5ebd37de5f7c6124da"
 }

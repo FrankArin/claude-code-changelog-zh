@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "date": "2026-02-20",
+  "versions": [
+    "2.1.50"
+  ],
+  "tldr": "新增 worktree 隔离与 agents 命令，修复多处内存泄漏并提升长会话稳定性。",
+  "highlights": [
+    {
+      "title": "Agent worktree 隔离支持",
+      "category": "新功能",
+      "detail": "agent 定义可声明 isolation: worktree，在独立 git worktree 中运行；新增 WorktreeCreate/WorktreeRemove hook 自定义 VCS 建立与清理。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.50-added-2",
+        "2.1.50-added-3"
+      ],
+      "version": "2.1.50"
+    },
+    {
+      "title": "新增 claude agents 命令",
+      "category": "新功能",
+      "detail": "可直接列出所有已配置的 agent，便于查看与管理 agent 定义。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude agents",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.50-added-4"
+      ],
+      "version": "2.1.50"
+    },
+    {
+      "title": "LSP 启动超时与 1M 上下文开关",
+      "category": "新功能",
+      "detail": "支持 LSP 服务器 startupTimeout 配置；新增 CLAUDE_CODE_DISABLE_1M_CONTEXT 环境变量可禁用 1M 上下文窗口。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_DISABLE_1M_CONTEXT",
+        "caption": "相关环境变量"
+      },
+      "item_ids": [
+        "2.1.50-added-1",
+        "2.1.50-added-5"
+      ],
+      "version": "2.1.50"
+    },
+    {
+      "title": "CLAUDE_CODE_SIMPLE 行为变更",
+      "category": "破坏性变更",
+      "detail": "该模式现在还会禁用 MCP 工具、附件、hook 和 CLAUDE.md 加载，依赖这些能力的精简模式用户会受影响。",
+      "action": "若依赖 CLAUDE_CODE_SIMPLE 下的 MCP 工具、hook 或 CLAUDE.md，请改用其他配置方式。",
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_SIMPLE",
+        "caption": "相关环境变量"
+      },
+      "item_ids": [
+        "2.1.50-changed-7",
+        "2.1.50-fixes-15"
+      ],
+      "version": "2.1.50"
+    },
+    {
+      "title": "修复多处内存泄漏",
+      "category": "修复",
+      "detail": "清理已完成任务状态、LSP 诊断、TaskOutput、CircularBuffer、子进程引用及文件历史快照，显著降低长会话内存占用。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.50-fixes-14",
+        "2.1.50-fixes-17",
+        "2.1.50-fixes-19",
+        "2.1.50-fixes-22",
+        "2.1.50-fixes-23",
+        "2.1.50-fixes-24",
+        "2.1.50-fixes-25"
+      ],
+      "version": "2.1.50"
+    },
+    {
+      "title": "会话恢复与 SSH 数据修复",
+      "category": "修复",
+      "detail": "修复符号链接工作目录下恢复会话不可见的问题，并在优雅关闭时于 hook 前刷新会话数据，避免 SSH 断开导致数据丢失。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.50-fixes-12"
+      ],
+      "version": "2.1.50"
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "3dec32ba449555d7cadbea87a7e7e1c61e7a7dff35987fefd92b8eb04e0c99da"
+}

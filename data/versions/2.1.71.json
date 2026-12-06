@@ -1,0 +1,319 @@
+{
+  "schema_version": 1,
+  "version": "2.1.71",
+  "date": "2026-03-07",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "f736e3976dac56611135d642335e104655d300c9cb4f7e4a46cda4526fa254b9",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:15:08+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.71-added-1",
+          "en": "Added `/loop` command to run a prompt or slash command on a recurring interval (e.g. `/loop 5m check the deploy`)",
+          "zh": "新增 `/loop` 命令，可按固定间隔运行 prompt 或斜杠命令（例如 `/loop 5m check the deploy`）",
+          "hash": "d30ccb64435d9b4b6cf80eb51052a327bd471106071ff639b4b27a7ef63e4627",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.71-added-2",
+          "en": "Added cron scheduling tools for recurring prompts within a session",
+          "zh": "新增 cron 调度工具，可在 session 内定时触发 prompt",
+          "hash": "4bb20eb583dbd985e0c26975391f2fcfbcf485b8faec0cfbc2571f293b77c12c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.71-added-3",
+          "en": "Added `voice:pushToTalk` keybinding to make the voice activation key rebindable in `keybindings.json` (default: space) — modifier+letter combos like `meta+k` have zero typing interference",
+          "zh": "新增 `voice:pushToTalk` 键位绑定，可在 `keybindings.json` 中重新绑定语音激活键（默认：空格）——`meta+k` 这类修饰键+字母组合不会干扰打字",
+          "hash": "62a6e9ada12592d516934b5605c042777978902db0fe799255fd4b84cc795907",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.71-added-4",
+          "en": "Added `fmt`, `comm`, `cmp`, `numfmt`, `expr`, `test`, `printf`, `getconf`, `seq`, `tsort`, and `pr` to the bash auto-approval allowlist",
+          "zh": "将 `fmt`、`comm`、`cmp`、`numfmt`、`expr`、`test`、`printf`、`getconf`、`seq`、`tsort` 和 `pr` 加入 bash 自动批准允许列表",
+          "hash": "34298adf9470d2867606843a9274a0bcd1cc53adec151fdd5e1415cc001cdd0c",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.71-changed-5",
+          "en": "Updated `/debug` to toggle debug logging on mid-session, since debug logs are no longer written by default",
+          "zh": "更新 `/debug`，可在 session 中途开启调试日志，因为调试日志不再默认写入",
+          "hash": "c5a224178dafcec0e60ccb4c74b693cdf6d8724671c86d0cb4bc190ca970f686",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.71-changed-6",
+          "en": "Removed startup notification noise for unauthenticated org-registered claude.ai connectors",
+          "zh": "移除未认证的、由组织注册的 claude.ai connector 的启动通知噪音",
+          "hash": "fd2af5be7a431674ed69ed51dd90faeb8f29dfc931badcf715c5c8818efd50cb",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.71-improvements-7",
+          "en": "Improved startup time by deferring native image processor loading to first use",
+          "zh": "改进启动时间：原生图像处理器延迟到首次使用时才加载",
+          "hash": "f7dfbe4d99af109e57ffa2c00676743f6b332ddb6827091bfe50453006c48609",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.71-improvements-8",
+          "en": "Improved bridge session reconnection to complete within seconds after laptop wake from sleep, instead of waiting up to 10 minutes",
+          "zh": "改进 bridge session 重连：笔记本从睡眠唤醒后可在数秒内完成重连，而不再需要等待最多 10 分钟",
+          "hash": "2d6703ab511a6134e2bd2e28d26d31bb85531bdb00c700ced547f2d3caaed4a5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.71-improvements-9",
+          "en": "Improved `/plugin uninstall` to disable project-scoped plugins in `.claude/settings.local.json` instead of modifying `.claude/settings.json`, so changes don't affect teammates",
+          "zh": "改进 `/plugin uninstall`：改为在 `.claude/settings.local.json` 中禁用项目级 plugin，而不再修改 `.claude/settings.json`，因此变更不会影响队友",
+          "hash": "ee134c00cff4c5e8ee779fc299e3569e8b2488d396a7e2501362e9090f8cd3bc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.71-improvements-10",
+          "en": "Improved plugin-provided MCP server deduplication — servers that duplicate a manually-configured server (same command/URL) are now skipped, preventing duplicate connections and tool sets. Suppressions are shown in the `/plugin` menu.",
+          "zh": "改进 plugin 提供的 MCP server 去重——与手动配置的 server 重复（命令/URL 相同）的 server 现在会被跳过，避免重复连接和重复工具集。被抑制的项会在 `/plugin` 菜单中显示。",
+          "hash": "319d34b0ed50b8ed5fa74e19c2181307c58cf9f465272b1aaa5138c25be63cdd",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "18 bug fixes",
+      "heading_zh": "18 项修复",
+      "items": [
+        {
+          "id": "2.1.71-fixes-11",
+          "en": "Fixed stdin freeze in long-running sessions where keystrokes stop being processed but the process stays alive",
+          "zh": "修复长时间运行的 session 中 stdin 冻结的问题：按键不再被处理，但进程仍然存活",
+          "hash": "555ac1a76c1cc7db1ab97396ef3234b48b920a5e4ee85b73d2ee6534edc120fa",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.71-fixes-12",
+          "en": "Fixed a 5–8 second startup freeze for users with voice mode enabled, caused by CoreAudio initialization blocking the main thread after system wake",
+          "zh": "修复启用语音模式的用户在启动时冻结 5–8 秒的问题，原因是系统唤醒后 CoreAudio 初始化阻塞了主线程",
+          "hash": "2bb417cfe1fc79ab4e8406283ec9d7bdc16a149e98bb37226f50ffae0bf6fe43",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.71-fixes-13",
+          "en": "Fixed startup UI freeze when many claude.ai proxy connectors refresh an expired OAuth token simultaneously",
+          "zh": "修复多个 claude.ai 代理 connector 同时刷新过期 OAuth token 时启动 UI 冻结的问题",
+          "hash": "bf96ceaa0bade67f1338301da4f2a0b59b54bb96d2b30e3ea2e49f0fbc340b4f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.71-fixes-14",
+          "en": "Fixed forked conversations (`/fork`) sharing the same plan file, which caused plan edits in one fork to overwrite the other",
+          "zh": "修复分叉对话（`/fork`）共享同一 plan 文件的问题，该问题会导致一个分叉中的 plan 编辑覆盖另一个分叉",
+          "hash": "cd9366d1477fdc24fb5161fd84255e9498a0fed5ef17c692743bf4e91e9be36b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.71-fixes-15",
+          "en": "Fixed the Read tool putting oversized images into context when image processing failed, breaking subsequent turns in long image-heavy sessions",
+          "zh": "修复图像处理失败时 Read 工具将超大图像放入上下文、导致大量图像的长 session 后续轮次中断的问题",
+          "hash": "3756afade88ea1c067ffca58bbeebc6d788489a44b5f0ecfcf56976568f7e247",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.71-fixes-16",
+          "en": "Fixed false-positive permission prompts for compound bash commands containing heredoc commit messages",
+          "zh": "修复包含 heredoc 提交信息的复合 bash 命令出现误报权限提示的问题",
+          "hash": "4485a83def0c2ecc4d8c8a08bdb3c209c0f8cb126bddfc73a4079618d6895a6e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.71-fixes-17",
+          "en": "Fixed plugin installations being lost when running multiple Claude Code instances",
+          "zh": "修复运行多个 Claude Code 实例时 plugin 安装丢失的问题",
+          "hash": "859d20a8840c412486a2184ccd689630d91162e0767283c427354cd7606116bf",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.71-fixes-18",
+          "en": "Fixed claude.ai connectors failing to reconnect after OAuth token refresh",
+          "zh": "修复 claude.ai connector 在 OAuth token 刷新后无法重连的问题",
+          "hash": "f71c429368b89eb7a630520398a3a62dcbcbb6e954f6ddc7d64bf9e063241c27",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.71-fixes-19",
+          "en": "Fixed claude.ai MCP connector startup notifications appearing for every org-configured connector instead of only previously connected ones",
+          "zh": "修复 claude.ai MCP connector 启动通知对每个组织配置的 connector 都显示、而非仅对之前已连接的 connector 显示的问题",
+          "hash": "ffdeb473e1eaa7ddc773ff5c39b088bd00b27c088433d7683df96eb324992bb8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.71-fixes-20",
+          "en": "Fixed background agent completion notifications missing the output file path, which made it difficult for parent agents to recover agent results after context compaction",
+          "zh": "修复后台 agent 完成通知缺少输出文件路径的问题，该问题导致父 agent 在上下文压缩后难以恢复 agent 结果",
+          "hash": "8a53c0be176ab88f10f9ca4b9b8992bfe876a5661073e524ec387d2fbd2590ae",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.71-fixes-21",
+          "en": "Fixed duplicate output in Bash tool error messages when commands exit with non-zero status",
+          "zh": "修复命令以非零状态退出时 Bash 工具错误消息中出现重复输出的问题",
+          "hash": "1a258512dcc743cb16693dcb55445e70a9f4e82e9427476aaa722a21aac49cc9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.71-fixes-22",
+          "en": "Fixed Chrome extension auto-detection getting permanently stuck on \"not installed\" after running on a machine without local Chrome",
+          "zh": "修复 Chrome 扩展自动检测在没有本地 Chrome 的机器上运行后永久卡在“未安装”状态的问题",
+          "hash": "922499ad896723def026a520d3be22facdf1bcb16094857a82b3436528c90a89",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.71-fixes-23",
+          "en": "Fixed `/plugin marketplace update` failing with merge conflicts when the marketplace is pinned to a branch/tag ref",
+          "zh": "修复 marketplace 固定到分支/标签 ref 时 `/plugin marketplace update` 因合并冲突而失败的问题",
+          "hash": "312e0f2bba6a968d3db8f075318c547f20ed5b3af9c45825d0a3256f4538d93d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.71-fixes-24",
+          "en": "Fixed `/plugin marketplace add owner/repo@ref` incorrectly parsing `@` — previously only `#` worked as a ref separator, causing undiagnosable errors with `strictKnownMarketplaces`",
+          "zh": "修复 `/plugin marketplace add owner/repo@ref` 错误解析 `@` 的问题——此前只有 `#` 能作为 ref 分隔符，导致使用 `strictKnownMarketplaces` 时出现无法诊断的错误",
+          "hash": "cf1b827f31ce6d6be4cef27d1c4e4e33f4a62dbaa0bac0b61f1b8bd7b58a3713",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.71-fixes-25",
+          "en": "Fixed duplicate entries in `/permissions` Workspace tab when the same directory is added with and without a trailing slash",
+          "zh": "修复同一目录分别带和不带末尾斜杠添加时，`/permissions` 的 Workspace 标签页中出现重复条目的问题",
+          "hash": "86f73df21f5ae8a16c9c5d463a44ed9fe267171dd4d0b0b0d81947b3c8ff606c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.71-fixes-26",
+          "en": "Fixed `--print` hanging forever when team agents are configured — the exit loop no longer waits on long-lived `in_process_teammate` tasks",
+          "zh": "修复配置了 team agents 时 `--print` 永久挂起的问题——退出循环不再等待长时间运行的 `in_process_teammate` 任务",
+          "hash": "bd7fa0139bc992b8281ca3ed8538bf7045ddafc678140ae134283139fd5fda5c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.71-fixes-27",
+          "en": "Fixed \"❯ Tool loaded.\" appearing in the REPL after every `ToolSearch` call",
+          "zh": "修复每次调用 `ToolSearch` 后 REPL 中出现“❯ Tool loaded.”的问题",
+          "hash": "ea801d8a35c2519b903a0b917f7a3a8443617bce33ec49fca613cfa4d77f731d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.71-fixes-28",
+          "en": "Fixed prompting for `cd <cwd> && git ...` on Windows when the model uses a mingw-style path",
+          "zh": "修复 Windows 上模型使用 mingw 风格路径时提示 `cd <cwd> && git ...` 的问题",
+          "hash": "4256baf66c11b2a2276549b865fca66c56990bdd27513a365e0391e1a43a831a",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 /loop 定时命令与 cron 调度，修复 stdin 冻结、启动卡顿等多项问题。",
+    "highlights": [
+      {
+        "title": "新增 /loop 定时命令",
+        "category": "新功能",
+        "detail": "可按固定间隔重复运行 prompt 或斜杠命令，配合新增的 cron 调度工具在 session 内定时触发任务。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/loop 5m check the deploy",
+          "caption": "每 5 分钟检查一次部署"
+        },
+        "item_ids": [
+          "2.1.71-added-1",
+          "2.1.71-added-2"
+        ]
+      },
+      {
+        "title": "语音键位可自定义",
+        "category": "新功能",
+        "detail": "新增 voice:pushToTalk 绑定，可在 keybindings.json 中改语音激活键，修饰键组合不会干扰打字。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.71-added-3"
+        ]
+      },
+      {
+        "title": "扩展 bash 自动批准",
+        "category": "改进",
+        "detail": "fmt、comm、cmp、numfmt、expr、test、printf、getconf、seq、tsort、pr 加入自动批准允许列表，减少权限提示。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.71-added-4"
+        ]
+      },
+      {
+        "title": "修复 stdin 冻结",
+        "category": "修复",
+        "detail": "长时间运行的 session 中按键不再被处理但进程仍存活的问题已修复，输入恢复正常。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.71-fixes-11"
+        ]
+      },
+      {
+        "title": "修复启动卡顿与重连",
+        "category": "修复",
+        "detail": "修复语音模式启动冻结 5–8 秒、OAuth 刷新导致 UI 冻结，以及睡眠唤醒后 bridge 重连需等待 10 分钟的问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.71-fixes-12",
+          "2.1.71-fixes-13",
+          "2.1.71-improvements-8"
+        ]
+      },
+      {
+        "title": "插件与分叉修复",
+        "category": "修复",
+        "detail": "修复多实例下 plugin 安装丢失、/fork 共享 plan 文件互相覆盖、marketplace 固定 ref 更新失败等问题。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/fork",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.71-fixes-14",
+          "2.1.71-fixes-17",
+          "2.1.71-fixes-23"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

@@ -1,0 +1,337 @@
+{
+  "schema_version": 1,
+  "version": "2.1.70",
+  "date": "2026-03-06",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "aca01616fac4d328c7af485e7b42c1f2f3f42bd2647478a593b3048c85b3ff53",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:15:19+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.70-added-1",
+          "en": "\\[VSCode] Added spark icon in VS Code activity bar that lists all Claude Code sessions, with sessions opening as full editors",
+          "zh": "\\[VSCode] 在 VS Code 活动栏新增 spark 图标，列出所有 Claude Code session，session 以完整编辑器形式打开",
+          "hash": "5bfa190672bc476141360f1698dadf0a3ee62f7fb865a09ca979fcb3d5372392",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.70-added-2",
+          "en": "\\[VSCode] Added full markdown document view for plans in VS Code, with support for adding comments to provide feedback",
+          "zh": "\\[VSCode] 在 VS Code 中新增计划的完整 markdown 文档视图，支持添加评论以提供反馈",
+          "hash": "83601c10557b892642b5e76834141be96dd2b8ee61ce2f7e31b17d0e9faf0246",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.70-added-3",
+          "en": "\\[VSCode] Added native MCP server management dialog — use `/mcp` in the chat panel to enable/disable servers, reconnect, and manage OAuth authentication without switching to the terminal",
+          "zh": "\\[VSCode] 新增原生 MCP 服务器管理对话框——在聊天面板中使用 `/mcp` 即可启用/禁用服务器、重新连接和管理 OAuth 认证，无需切换到终端",
+          "hash": "50327d4c58ad402a72a04cfbcd3851fd68aef10f958f2ed31c0b3edaf96b3e1f",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.70-changed-4",
+          "en": "Reduced prompt input re-renders during turns by \\~74%",
+          "zh": "将对话轮次中 prompt 输入的重新渲染减少约 74%",
+          "hash": "63ae320679d244704325de67b8df534afc51d204bcb72174277cfd2d85961ba5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.70-changed-5",
+          "en": "Reduced startup memory by \\~426KB for users without custom CA certificates",
+          "zh": "对于未使用自定义 CA 证书的用户，启动内存减少约 426KB",
+          "hash": "cb9e8b80fc79c6cf45b1ee5a5310968ea2571eda86171a407289f8f8617af190",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.70-changed-6",
+          "en": "Reduced Remote Control `/poll` rate to once per 10 minutes while connected (was 1–2s), cutting server load \\~300×. Reconnection is unaffected — transport loss immediately wakes fast polling.",
+          "zh": "将 Remote Control 的 `/poll` 频率降至连接期间每 10 分钟一次（原为 1–2 秒），服务器负载降低约 300 倍。重连不受影响——传输中断会立即唤醒快速轮询。",
+          "hash": "dbeaae5968a23b0f14d86cf904ff9dbdfaad2b4d35a54d69f506335bed08341a",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.70-improvements-7",
+          "en": "Improved error message when microphone captures silence to distinguish from \"no speech detected\"",
+          "zh": "改进麦克风捕获到静音时的错误消息，以区分“未检测到语音”",
+          "hash": "ce81abc675c4b6568536f4a45e2b0bdb59c0040ac51f36bbb743d09c39564039",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.70-improvements-8",
+          "en": "Improved compaction to preserve images in the summarizer request, allowing prompt cache reuse for faster and cheaper compaction",
+          "zh": "改进上下文压缩，在摘要请求中保留图像，从而复用 prompt 缓存，使上下文压缩更快、成本更低",
+          "hash": "b546b5830bdcbaba3b9b6d5deef32edf5e9201bdbeca7518765dc735b7145fb3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.70-improvements-9",
+          "en": "Improved `/rename` to work while Claude is processing, instead of being silently queued",
+          "zh": "改进 `/rename`，使其在 Claude 处理期间也能生效，而不是被静默排队",
+          "hash": "12af09ae054ce87390d514fcfa4a5c969a47e907e0af709ccbc6882971ea958f",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "20 bug fixes",
+      "heading_zh": "20 项修复",
+      "items": [
+        {
+          "id": "2.1.70-fixes-10",
+          "en": "Fixed API 400 errors when using `ANTHROPIC_BASE_URL` with a third-party gateway — tool search now correctly detects proxy endpoints and disables `tool_reference` blocks",
+          "zh": "修复使用 `ANTHROPIC_BASE_URL` 搭配第三方网关时的 API 400 错误——工具搜索现在能正确识别代理端点并禁用 `tool_reference` 块",
+          "hash": "9d60eaa2c0e4ed362734bb2bf3220d103fda33d44aca6df47db2e766605fee7a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.70-fixes-11",
+          "en": "Fixed `API Error: 400 This model does not support the effort parameter` when using custom Bedrock inference profiles or other model identifiers not matching standard Claude naming patterns",
+          "zh": "修复使用自定义 Bedrock 推理配置文件或其他不符合标准 Claude 命名模式的模型标识符时出现的 `API Error: 400 This model does not support the effort parameter`",
+          "hash": "b7d36129ceb99c02686ba35dc52338b88162d7d1f1463a2b5014744eaa8387e1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.70-fixes-12",
+          "en": "Fixed empty model responses immediately after `ToolSearch` — the server renders tool schemas with system-prompt-style tags at the prompt tail, which could confuse models into stopping early",
+          "zh": "修复 `ToolSearch` 之后立即出现的空模型响应——服务器在 prompt 末尾以系统 prompt 风格的标签渲染工具 schema，可能使模型误判而提前停止",
+          "hash": "01b638400e4fcdddd2ea7919f87d4b18be722ab6f6f2e89ebdda2da18604444e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.70-fixes-13",
+          "en": "Fixed prompt-cache bust when an MCP server with `instructions` connects after the first turn",
+          "zh": "修复带 `instructions` 的 MCP 服务器在首轮之后连接时导致 prompt 缓存失效的问题",
+          "hash": "6df6e8edaf8041b8614b56d26e16e6d759f2742db802bcf8e248a2aef2acde87",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.70-fixes-14",
+          "en": "Fixed Enter inserting a newline instead of submitting when typing over a slow SSH connection",
+          "zh": "修复在缓慢的 SSH 连接下输入时按 Enter 插入换行而非提交的问题",
+          "hash": "9ab39205257ed7ec2a01599ad26e2c038cd7f2f0d4aa0acfa645e93edf46cdd0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.70-fixes-15",
+          "en": "Fixed clipboard corrupting non-ASCII text (CJK, emoji) on Windows/WSL by using PowerShell `Set-Clipboard`",
+          "zh": "修复 Windows/WSL 上剪贴板损坏非 ASCII 文本（CJK、emoji）的问题，改用 PowerShell `Set-Clipboard`",
+          "hash": "18bba1ee7fa798016bc68cff7bdbfc1b74145c8d318d7be645d7a813ede5840d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.70-fixes-16",
+          "en": "Fixed extra VS Code windows opening at startup on Windows when running from the VS Code integrated terminal",
+          "zh": "修复在 Windows 上从 VS Code 集成终端运行时，启动时额外打开 VS Code 窗口的问题",
+          "hash": "c8a915db74a7d16a59cfcddd5bf4bb98b1dcea43327c805299ae726eec62a929",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.70-fixes-17",
+          "en": "Fixed voice mode failing on Windows native binary with \"native audio module could not be loaded\"",
+          "zh": "修复 Windows 原生二进制上语音模式因“native audio module could not be loaded”而失败的问题",
+          "hash": "52a8317f17da09ff9b097cbffaf01231fc8c8ef53e092034d70c7da22aaa377b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.70-fixes-18",
+          "en": "Fixed push-to-talk not activating on session start when `voiceEnabled: true` was set in settings",
+          "zh": "修复在设置中配置 `voiceEnabled: true` 时，session 启动时按住说话未激活的问题",
+          "hash": "d01e0632c05f495068471673bffaf3eddc80fbd5b050412b3389bbf802ba5d91",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.70-fixes-19",
+          "en": "Fixed markdown links containing `#NNN` references incorrectly pointing to the current repository instead of the linked URL",
+          "zh": "修复包含 `#NNN` 引用的 markdown 链接错误指向当前仓库而非所链接 URL 的问题",
+          "hash": "f4441cc393fb2171558715e0d86b3885db4d2321852e4d88581f337d0518af54",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.70-fixes-20",
+          "en": "Fixed repeated \"Model updated to Opus 4.6\" notification when a project's `.claude/settings.json` has a legacy Opus model string pinned",
+          "zh": "修复当项目的 `.claude/settings.json` 中固定了旧版 Opus 模型字符串时，重复出现“Model updated to Opus 4.6”通知的问题",
+          "hash": "05a89bb15515b2142cc6c83079db1a755ee9ed9bc2c51470470a51fb13a0e7a5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.70-fixes-21",
+          "en": "Fixed plugins showing as inaccurately installed in `/plugin`",
+          "zh": "修复 plugins 在 `/plugin` 中错误显示为已安装的问题",
+          "hash": "15e6d950ff658e311228e31eb15cabcef77eec3bc1b53170b55b36349b85188d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.70-fixes-22",
+          "en": "Fixed plugins showing \"not found in marketplace\" errors on fresh startup by auto-refreshing after marketplace installation",
+          "zh": "修复全新启动时 plugins 报“not found in marketplace”错误的问题，现在会在 marketplace 安装后自动刷新",
+          "hash": "1ec540446018b0fe75f5f9df19e0f39eee9e45ead73bc1a4ccb3682fe92e75d7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.70-fixes-23",
+          "en": "Fixed `/security-review` command failing with `unknown option merge-base` on older git versions",
+          "zh": "修复 `/security-review` 命令在旧版 git 上因 `unknown option merge-base` 而失败的问题",
+          "hash": "16438a4b8bd19b30574af80c871da2e7121431e3da43a34e787732a881099c4d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.70-fixes-24",
+          "en": "Fixed `/color` command having no way to reset back to the default color — `/color default`, `/color gray`, `/color reset`, and `/color none` now restore the default",
+          "zh": "修复 `/color` 命令无法重置回默认颜色的问题——`/color default`、`/color gray`、`/color reset` 和 `/color none` 现在可恢复默认颜色",
+          "hash": "a561e0ba8856be9dcc8235527f812a4a09400d0cb24fe9cc0649aff61eb2aa49",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.70-fixes-25",
+          "en": "Fixed a performance regression in the `AskUserQuestion` preview dialog that re-ran markdown rendering on every keystroke in the notes input",
+          "zh": "修复 `AskUserQuestion` 预览对话框的性能回退问题：此前在备注输入框中每次按键都会重新执行 markdown 渲染",
+          "hash": "ed9bc555098a422b3bba79430d016be6d2101c8e16078e7637df826158444974",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.70-fixes-26",
+          "en": "Fixed feature flags read during early startup never refreshing their disk cache, causing stale values to persist across sessions",
+          "zh": "修复启动早期读取的功能标志从不刷新其磁盘缓存，导致过期值跨 session 持续存在的问题",
+          "hash": "7079d65b6ca9ea036239de398ba49fd98ab00e80374c6573e3cfe599668afdc8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.70-fixes-27",
+          "en": "Fixed `permissions.defaultMode` settings values other than `acceptEdits` or `plan` being applied in Claude Code Remote environments — they are now ignored",
+          "zh": "修复 `permissions.defaultMode` 设置中除 `acceptEdits` 或 `plan` 以外的值在 Claude Code Remote 环境中被应用的问题——现在这些值会被忽略",
+          "hash": "48fad20e1a46821b6a6f05cb4cea8919c507e2a760a91982834bd84760f7cd78",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.70-fixes-28",
+          "en": "Fixed skill listing being re-injected on every `--resume` (\\~600 tokens saved per resume)",
+          "zh": "修复 skill 列表在每次 `--resume` 时被重新注入的问题（每次 resume 节省约 600 tokens）",
+          "hash": "a5a941c3d9ee343ed11b2c5f2ef9f4fbfcb11b68added111299471dd01409ed3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.70-fixes-29",
+          "en": "Fixed teleport marker not rendering in VS Code teleported sessions",
+          "zh": "修复 teleport 标记在 VS Code teleport 的 session 中不渲染的问题",
+          "hash": "299641f5257273aef1a307f15dfeb0b658ac811d9dd163be2b2815985fe79efb",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "VS Code 新增会话列表、计划文档视图与 MCP 管理；修复多项 API 与平台问题并优化性能。",
+    "highlights": [
+      {
+        "title": "VS Code 会话与计划视图",
+        "category": "新功能",
+        "detail": "活动栏新增 spark 图标，可列出全部 Claude Code session 并以完整编辑器打开；计划支持 markdown 文档视图与评论反馈。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.70-added-1",
+          "2.1.70-added-2"
+        ]
+      },
+      {
+        "title": "VS Code 原生 MCP 管理",
+        "category": "新功能",
+        "detail": "在聊天面板用 /mcp 即可启用或禁用服务器、重连及管理 OAuth 认证，无需切换到终端。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/mcp",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.70-added-3"
+        ]
+      },
+      {
+        "title": "性能与内存优化",
+        "category": "改进",
+        "detail": "prompt 重渲染减少约 74%，未用自定义 CA 时启动内存减少约 426KB；Remote Control 轮询降至每 10 分钟一次，服务器负载大幅下降。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/poll",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.70-changed-4",
+          "2.1.70-changed-5",
+          "2.1.70-changed-6"
+        ]
+      },
+      {
+        "title": "上下文压缩更快更省",
+        "category": "改进",
+        "detail": "摘要请求保留图像以复用 prompt 缓存，压缩更快、成本更低；/rename 在处理期间也能立即生效。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/rename",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.70-improvements-8",
+          "2.1.70-improvements-9"
+        ]
+      },
+      {
+        "title": "网关与模型 400 错误修复",
+        "category": "修复",
+        "detail": "修复 ANTHROPIC_BASE_URL 搭配第三方网关、以及自定义 Bedrock 推理配置文件等非标准模型标识符导致的 API 400 错误。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "ANTHROPIC_BASE_URL",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.70-fixes-10",
+          "2.1.70-fixes-11"
+        ]
+      },
+      {
+        "title": "Windows/WSL 与输入修复",
+        "category": "修复",
+        "detail": "修复 Windows/WSL 剪贴板损坏 CJK 与 emoji、VS Code 终端额外开窗、语音模式加载失败，以及慢速 SSH 下 Enter 插入换行等问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.70-fixes-15",
+          "2.1.70-fixes-16",
+          "2.1.70-fixes-17",
+          "2.1.70-fixes-14"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

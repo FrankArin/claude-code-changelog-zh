@@ -1,0 +1,427 @@
+{
+  "schema_version": 1,
+  "version": "2.1.77",
+  "date": "2026-03-17",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "cff7d0417ac2b595236557b0dcab64bbd5603e9073c038d03eb62df1ea52513d",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:14:05+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.77-added-1",
+          "en": "Added `allowRead` sandbox filesystem setting to re-allow read access within `denyRead` regions",
+          "zh": "新增 `allowRead` 沙箱文件系统设置，用于在 `denyRead` 区域内重新允许读取访问",
+          "hash": "490545b14692bb36dcf4ef7717f1c65308a5e4bab1057480dcac660a80dcb957",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.77-changed-2",
+          "en": "Increased default maximum output token limits for Claude Opus 4.6 to 64k tokens, and the upper bound for Opus 4.6 and Sonnet 4.6 models to 128k tokens",
+          "zh": "将 Claude Opus 4.6 的默认最大输出 token 上限提高到 64k tokens，并将 Opus 4.6 和 Sonnet 4.6 模型的上限提高到 128k tokens",
+          "hash": "5e1a6fa47cad760ee6b91953ff30275a45ac33cae40281ac0eb45a7668760ae6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.77-changed-3",
+          "en": "`/copy` now accepts an optional index: `/copy N` copies the Nth-latest assistant response",
+          "zh": "`/copy` 现在接受可选索引：`/copy N` 复制倒数第 N 条助手回复",
+          "hash": "bf98cbd1af8c4481727e17df0792bc192c766579371f3d5ea1648a6a900d091c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.77-changed-4",
+          "en": "Faster startup on macOS (\\~60ms) by reading keychain credentials in parallel with module loading",
+          "zh": "macOS 上启动更快（\\~60ms），因为读取钥匙串凭据与模块加载并行进行",
+          "hash": "980722316ab106caf43b2f635e65aeac9de4c8a0316db80ae63072bccb5a34a2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.77-changed-5",
+          "en": "Faster `--resume` on fork-heavy and very large sessions — up to 45% faster loading and \\~100-150MB less peak memory",
+          "zh": "在大量 fork 和超大 session 中，`--resume` 更快——加载速度提升最高 45%，峰值内存减少约 100-150MB",
+          "hash": "c64d91d3283620d9cab4e7257dd1521b735a8641e2380843c203df941e4c73b2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.77-changed-6",
+          "en": "Background bash tasks are now killed if output exceeds 5GB, preventing runaway processes from filling disk",
+          "zh": "后台 bash 任务现在会在输出超过 5GB 时被终止，防止失控进程填满磁盘",
+          "hash": "552b65553425ce38544d758749d25e616fa9e852442f808d9d138d13f9828cac",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.77-changed-7",
+          "en": "Sessions are now auto-named from plan content when you accept a plan",
+          "zh": "接受计划后，session 现在会根据计划内容自动命名",
+          "hash": "97182bea38ffaf4df7e05378676826b5e348cae6105aa97c4af06d98ca86b74a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.77-changed-8",
+          "en": "Show a notice when `apiKeyHelper` takes longer than 10s, preventing it from blocking the main loop",
+          "zh": "当 `apiKeyHelper` 耗时超过 10 秒时显示提示，避免其阻塞主循环",
+          "hash": "82cd6b90aba8d51b960ee3018e5e4ff2c5f8cdbc0493f62aacc8a289789d4d44",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.77-changed-9",
+          "en": "The Agent tool no longer accepts a `resume` parameter — use `SendMessage({to: agentId})` to continue a previously spawned agent",
+          "zh": "Agent 工具不再接受 `resume` 参数——请使用 `SendMessage({to: agentId})` 继续之前启动的 agent",
+          "hash": "2ed25d0a1e716d71096dad19fe2114aba13e5dd0c298d08b7a674d4c213e8380",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.77-changed-10",
+          "en": "`SendMessage` now auto-resumes stopped agents in the background instead of returning an error",
+          "zh": "`SendMessage` 现在会在后台自动恢复已停止的 agent，而不是返回错误",
+          "hash": "27ec93723e4934bf6f27e353b36f5ca59fc9663aa8f326a559297e07defe4d79",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.77-changed-11",
+          "en": "Renamed `/fork` to `/branch` (`/fork` still works as an alias)",
+          "zh": "将 `/fork` 重命名为 `/branch`（`/fork` 仍可作为别名使用）",
+          "hash": "5d99e49f8dffff27cc8a2fe291090f7228fb39e2dbae5cfae26e26f7043dc04e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.77-changed-12",
+          "en": "\\[VSCode] When option+click doesn't trigger native selection on macOS, the footer now points to the `macOptionClickForcesSelection` setting",
+          "zh": "\\[VSCode] 当 macOS 上 option+click 无法触发原生选择时，页脚现在会指向 `macOptionClickForcesSelection` 设置",
+          "hash": "c7c5973c383fdcdb4ac56fc067a5b9fe801f7ecba60e00fba882924d2703c9b6",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.77-improvements-13",
+          "en": "Improved Esc to abort in-flight non-streaming API requests",
+          "zh": "改进 Esc 中止进行中的非流式 API 请求",
+          "hash": "c9705122ec94caafec6e76be04e9f52dab8610ee6aca1bf04b8c6b98fafbcc38",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.77-improvements-14",
+          "en": "Improved `claude plugin validate` to check skill, agent, and command frontmatter plus `hooks/hooks.json`, catching YAML parse errors and schema violations",
+          "zh": "改进 `claude plugin validate`，检查 skill、agent 和命令的 frontmatter 以及 `hooks/hooks.json`，捕获 YAML 解析错误和 schema 违规",
+          "hash": "4cd7a2116a5c9103394f32ffa64484f970ec0b30b9c02db3f6559f3652ad8221",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.77-improvements-15",
+          "en": "Improved headless mode plugin installation to compose correctly with `CLAUDE_CODE_PLUGIN_SEED_DIR`",
+          "zh": "改进无头模式下的 plugin 安装，使其与 `CLAUDE_CODE_PLUGIN_SEED_DIR` 正确组合",
+          "hash": "49ac9f1948539fbee66f50bedd6e460349ff18dc4169bc2a642abe813fc0083a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.77-improvements-16",
+          "en": "\\[VSCode] Improved plan preview tab titles to use the plan's heading instead of \"Claude's Plan\"",
+          "zh": "\\[VSCode] 改进计划预览标签页标题，使用计划的标题而不是“Claude's Plan”",
+          "hash": "99ca639649baad01140a7a4ae5dd4ff2a4600c955b408189ff30de437adcb8cf",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "28 bug fixes",
+      "heading_zh": "28 项修复",
+      "items": [
+        {
+          "id": "2.1.77-fixes-17",
+          "en": "Fixed \"Always Allow\" on compound bash commands (e.g. `cd src && npm test`) saving a single rule for the full string instead of per-subcommand, leading to dead rules and repeated permission prompts",
+          "zh": "修复复合 bash 命令（例如 `cd src && npm test`）上的“始终允许”会为整个字符串保存单条规则而不是按子命令保存，导致规则失效并反复出现权限提示",
+          "hash": "9c02180c91a9342f93dc489071da5d464b6e2f35916be3fd021c271e0b662ac6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.77-fixes-18",
+          "en": "Fixed auto-updater starting overlapping binary downloads when the slash-command overlay repeatedly opened and closed, accumulating tens of gigabytes of memory",
+          "zh": "修复当斜杠命令浮层反复打开和关闭时，自动更新器启动重叠的二进制下载，累积数十 GB 内存",
+          "hash": "b11d9b0f1fb5109b109b76e642b2ba9de36dc4925a1e5f39c05afe6a846e16dc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.77-fixes-19",
+          "en": "Fixed `--resume` silently truncating recent conversation history due to a race between memory-extraction writes and the main transcript",
+          "zh": "修复由于内存提取写入与主转录之间的竞态，`--resume` 会静默截断最近的对话历史",
+          "hash": "9066d71e2d14e6b8085771e4397e4c581629e50eadc261b55a4144e5b51b3b4a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.77-fixes-20",
+          "en": "Fixed PreToolUse hooks returning `\"allow\"` bypassing `deny` permission rules, including enterprise managed settings",
+          "zh": "修复 PreToolUse hook 返回 `\"allow\"` 时绕过 `deny` 权限规则（包括企业托管设置）",
+          "hash": "12fdc047f3f1b4401b19e6f03421842421331584c8700e1bd31ec9866bfd35c5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.77-fixes-21",
+          "en": "Fixed Write tool silently converting line endings when overwriting CRLF files or creating files in CRLF directories",
+          "zh": "修复 Write 工具在覆盖 CRLF 文件或在 CRLF 目录中创建文件时静默转换行尾的问题",
+          "hash": "dfad14bc8bbf391d22882ed64ba0175f12a6422c01458fa31d2be4262473f299",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.77-fixes-22",
+          "en": "Fixed memory growth in long-running sessions from progress messages surviving compaction",
+          "zh": "修复长时间运行的 session 中，进度消息在上下文压缩后仍保留导致内存增长的问题",
+          "hash": "30a62bca0ed66b650b10065c231933c5d8c6b3d43f61c5c3808e23ad5120d12c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.77-fixes-23",
+          "en": "Fixed cost and token usage not being tracked when the API falls back to non-streaming mode",
+          "zh": "修复 API 回退到非流式模式时未跟踪成本和 token 用量的问题",
+          "hash": "4ee37c5f3647a9716915711f3ff6af27f17d9cecc56ee22a1472c366bddf240f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.77-fixes-24",
+          "en": "Fixed `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS` not stripping beta tool-schema fields, causing proxy gateways to reject requests",
+          "zh": "修复 `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS` 未剥离 beta 工具 schema 字段，导致代理网关拒绝请求的问题",
+          "hash": "7932598ff85c255d3e52625b177ef892a71f3f7dee46e67ab52264fa74d68cfa",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.77-fixes-25",
+          "en": "Fixed Bash tool reporting errors for successful commands when the system temp directory path contains spaces",
+          "zh": "修复系统临时目录路径包含空格时，Bash 工具对成功命令报告错误的问题",
+          "hash": "58d4f3b4c08015fb9cbbd1b86c3e7ca04dfb45193d22f2e209f8f2becfc881d7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.77-fixes-26",
+          "en": "Fixed paste being lost when typing immediately after pasting",
+          "zh": "修复粘贴后立即输入时粘贴内容丢失的问题",
+          "hash": "5224001f31845d750739fd4b5bd931899c80bcb637d971a0bb4845c1e54c620f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.77-fixes-27",
+          "en": "Fixed Ctrl+D in `/feedback` text input deleting forward instead of the second press exiting the session",
+          "zh": "修复 `/feedback` 文本输入中 Ctrl+D 执行向前删除而非在第二次按下时退出 session 的问题",
+          "hash": "8f7bde373a23a685f4ad8b0468b3e62c828b1bccac635af78fefa8aa56e86753",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.77-fixes-28",
+          "en": "Fixed API error when dragging a 0-byte image file into the prompt",
+          "zh": "修复将 0 字节图片文件拖入 prompt 时出现 API 错误的问题",
+          "hash": "614e03b00b1147afb504c5b5456c4b47ebff824347a22cd4536b975eb8e6becc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.77-fixes-29",
+          "en": "Fixed Claude Desktop sessions incorrectly using the terminal CLI's configured API key instead of OAuth",
+          "zh": "修复 Claude Desktop session 错误使用终端 CLI 配置的 API key 而非 OAuth 的问题",
+          "hash": "08c48b069d42d9f73dd6ef51491e4c25729e2ad33ce89a598f4438b969ea9afd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.77-fixes-30",
+          "en": "Fixed `git-subdir` plugins at different subdirectories of the same monorepo commit colliding in the plugin cache",
+          "zh": "修复同一 monorepo 提交下不同子目录的 `git-subdir` plugin 在 plugin 缓存中冲突的问题",
+          "hash": "5be9324f36c5b5d4d14e2fbcbf7c66ca14be784989fb7a34e94971bce3d15249",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.77-fixes-31",
+          "en": "Fixed ordered list numbers not rendering in terminal UI",
+          "zh": "修复有序列表编号在终端 UI 中不显示的问题",
+          "hash": "fe9139ed1164f7397eb885905323cc5fe93e9e525be99eada49403d3871fd6b9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.77-fixes-32",
+          "en": "Fixed a race condition where stale-worktree cleanup could delete an agent worktree just resumed from a previous crash",
+          "zh": "修复竞态条件：过期 worktree 清理可能删除刚从上次崩溃中恢复的 agent worktree",
+          "hash": "81f360425998d6088fc12b979a4c89e32d00f3ad731b76527f2d4b97e128e272",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.77-fixes-33",
+          "en": "Fixed input deadlock when opening `/mcp` or similar dialogs while the agent is running",
+          "zh": "修复 agent 运行期间打开 `/mcp` 或类似对话框时输入死锁的问题",
+          "hash": "ccd7f552b4222362e18feb55d7c440119ed7c08a3b643b20911f9bc8f72febfc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.77-fixes-34",
+          "en": "Fixed Backspace and Delete keys not working in vim NORMAL mode",
+          "zh": "修复 vim NORMAL 模式下 Backspace 和 Delete 键不生效的问题",
+          "hash": "9f4c9e281d441377b0853fec20ae100acaebdc7e72183685f2ba1791857c031f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.77-fixes-35",
+          "en": "Fixed status line not updating when vim mode is toggled on or off",
+          "zh": "修复开启或关闭 vim 模式时状态栏不更新的问题",
+          "hash": "15b9c602c449b86fcf78baf889178af0fa46aa06f0b97bf418f660fda4cd06c0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.77-fixes-36",
+          "en": "Fixed hyperlinks opening twice on Cmd+click in VS Code, Cursor, and other xterm.js-based terminals",
+          "zh": "修复在 VS Code、Cursor 及其他基于 xterm.js 的终端中 Cmd+click 超链接打开两次的问题",
+          "hash": "1aabe53a411aa700a644474b8f9c859a95a25227aba16a26c07ce0c16c0b8999",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.77-fixes-37",
+          "en": "Fixed background colors rendering as terminal-default inside tmux with default configuration",
+          "zh": "修复默认配置下 tmux 中背景色渲染为终端默认色的问题",
+          "hash": "04b23b9e12c6911b5106f782473e682a22879dcd61efb488a737ed5093e516e0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.77-fixes-38",
+          "en": "Fixed iTerm2 session crash when selecting text inside tmux over SSH",
+          "zh": "修复通过 SSH 在 tmux 中选择文本时 iTerm2 session 崩溃的问题",
+          "hash": "8a6fe3782ff3eb238cb84364d0f83f5084e64e78567711b903c92a0f84fe90e1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.77-fixes-39",
+          "en": "Fixed clipboard copy silently failing in tmux sessions; copy toast now indicates whether to paste with `⌘V` or tmux `prefix+]`",
+          "zh": "修复 tmux session 中剪贴板复制静默失败的问题；复制提示现在会说明使用 `⌘V` 还是 tmux `prefix+]` 粘贴",
+          "hash": "cc7c2fdc82e86ab4042fc1dfbaa5342637ca893b2c235e8c25c2a37529cff97a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.77-fixes-40",
+          "en": "Fixed `←`/`→` accidentally switching tabs in settings, permissions, and sandbox dialogs while navigating lists",
+          "zh": "修复在设置、权限和沙箱对话框中浏览列表时 `←`/`→` 意外切换标签页的问题",
+          "hash": "0e42cc813b8841d67f1f85cf206a28cc9a3d32ed8868da88d9ada57ce258a88f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.77-fixes-41",
+          "en": "Fixed IDE integration not auto-connecting when Claude Code is launched inside tmux or screen",
+          "zh": "修复在 tmux 或 screen 中启动 Claude Code 时 IDE 集成未自动连接的问题",
+          "hash": "6152b9393704bb6943caaae5e76657c0c2e586e860634f6f7df277ef612b4c78",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.77-fixes-42",
+          "en": "Fixed CJK characters visually bleeding into adjacent UI elements when clipped at the right edge",
+          "zh": "修复 CJK 字符在右边缘被裁剪时视觉上溢出到相邻 UI 元素的问题",
+          "hash": "775554544ced425379cb7587c76ffbec13257b07e851e91b45c196f22ccc2def",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.77-fixes-43",
+          "en": "Fixed teammate panes not closing when the leader exits",
+          "zh": "修复 leader 退出时 teammate 窗格未关闭的问题",
+          "hash": "f05dd2cf35bb4c0f4cee1a161679a5d7be17ff8b891394e38f7cb07a9aa00bcd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.77-fixes-44",
+          "en": "Fixed iTerm2 auto mode not detecting iTerm2 for native split-pane teammates",
+          "zh": "修复 iTerm2 自动模式无法为原生分屏 teammate 识别 iTerm2 的问题",
+          "hash": "8f8a82f267de9b45473894adf2a19fdd1dbb0a05004af1b2f28e8d74655b7313",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "提升输出上限与启动/恢复性能，修复权限绕过等多项问题",
+    "highlights": [
+      {
+        "title": "Opus 4.6 输出上限提升",
+        "category": "改进",
+        "detail": "Opus 4.6 默认最大输出 token 提升至 64k，Opus 4.6 与 Sonnet 4.6 上限可达 128k，长输出任务更少被截断。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.77-changed-2"
+        ]
+      },
+      {
+        "title": "新增 allowRead 沙箱设置",
+        "category": "新功能",
+        "detail": "可在 denyRead 区域内重新允许读取访问，便于在受限沙箱中精确放行特定路径。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.77-added-1"
+        ]
+      },
+      {
+        "title": "Agent 工具移除 resume 参数",
+        "category": "破坏性变更",
+        "detail": "Agent 工具不再接受 resume 参数，依赖该参数继续 agent 的调用会失效，需改用 SendMessage 按 agentId 继续。",
+        "action": "将 Agent 工具的 resume 参数改为 SendMessage({to: agentId}) 继续已启动的 agent",
+        "example": {
+          "lang": "bash",
+          "code": "SendMessage({to: agentId})",
+          "caption": "继续之前启动的 agent"
+        },
+        "item_ids": [
+          "2.1.77-changed-9"
+        ]
+      },
+      {
+        "title": "修复 hook 绕过 deny 规则",
+        "category": "安全",
+        "detail": "PreToolUse hook 返回 allow 时曾绕过 deny 权限规则（含企业托管设置），现已修复，权限边界恢复生效。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.77-fixes-20"
+        ]
+      },
+      {
+        "title": "修复 --resume 截断历史",
+        "category": "修复",
+        "detail": "内存提取写入与主转录的竞态曾导致 --resume 静默丢失最近对话，同时恢复速度最高提升 45%、峰值内存下降。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.77-fixes-19",
+          "2.1.77-changed-5"
+        ]
+      },
+      {
+        "title": "/fork 更名为 /branch",
+        "category": "改进",
+        "detail": "/fork 重命名为 /branch，旧名仍作为别名可用，现有习惯不受影响。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/fork",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.77-changed-11"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

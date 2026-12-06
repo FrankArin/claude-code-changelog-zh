@@ -5,59 +5,33 @@
     "2.1.78",
     "2.1.77"
   ],
-  "tldr": "今日共 2 个版本更新",
+  "tldr": "2.1.77 与 2.1.78 发布：Agent 工具移除 resume 参数属破坏性变更，需改用 SendMessage 继续 agent；同时修复 hook 绕过 deny 规则、受保护目录写入等安全问题，并新增 StopFailure hook、插件持久数据变量与自定义模型选项。",
   "highlights": [
     {
-      "title": "新增 StopFailure hook",
-      "category": "新功能",
-      "detail": "回合因 API 错误（速率限制、认证失败等）结束时触发，便于统一处理失败场景。",
-      "action": null,
-      "example": null,
-      "item_ids": [
-        "2.1.78-added-1"
-      ],
-      "version": "2.1.78"
-    },
-    {
-      "title": "插件持久数据变量",
-      "category": "新功能",
-      "detail": "新增 ${CLAUDE_PLUGIN_DATA} 存放插件更新后仍保留的状态；卸载前会先提示。",
-      "action": null,
+      "title": "Agent 工具移除 resume 参数",
+      "category": "破坏性变更",
+      "detail": "Agent 工具不再接受 resume 参数，依赖该参数继续 agent 的调用会失效，需改用 SendMessage 按 agentId 继续。",
+      "action": "将 Agent 工具的 resume 参数改为 SendMessage({to: agentId}) 继续已启动的 agent",
       "example": {
         "lang": "bash",
-        "code": "/plugin uninstall",
-        "caption": "命令示例"
+        "code": "SendMessage({to: agentId})",
+        "caption": "继续之前启动的 agent"
       },
+      "version": "2.1.77",
       "item_ids": [
-        "2.1.78-added-2"
-      ],
-      "version": "2.1.78"
+        "2.1.77-changed-9"
+      ]
     },
     {
-      "title": "自定义模型选项",
-      "category": "新功能",
-      "detail": "通过 ANTHROPIC_CUSTOM_MODEL_OPTION 向 /model 选择器添加条目，可用 _NAME 与 _DESCRIPTION 变量控制显示。",
-      "action": null,
-      "example": {
-        "lang": "bash",
-        "code": "ANTHROPIC_CUSTOM_MODEL_OPTION",
-        "caption": "相关环境变量"
-      },
-      "item_ids": [
-        "2.1.78-added-4"
-      ],
-      "version": "2.1.78"
-    },
-    {
-      "title": "沙箱缺失依赖不再静默禁用",
+      "title": "修复 hook 绕过 deny 规则",
       "category": "安全",
-      "detail": "设置 sandbox.enabled: true 但缺少依赖时，此前沙箱会被静默关闭；现在会显示可见的启动警告。",
+      "detail": "PreToolUse hook 返回 allow 时曾绕过 deny 权限规则（含企业托管设置），现已修复，权限边界恢复生效。",
       "action": null,
       "example": null,
+      "version": "2.1.77",
       "item_ids": [
-        "2.1.78-fixes-14"
-      ],
-      "version": "2.1.78"
+        "2.1.77-fixes-20"
+      ]
     },
     {
       "title": "受保护目录写入修复",
@@ -65,23 +39,45 @@
       "detail": "修复 bypassPermissions 模式下 .git、.claude 等受保护目录无需提示即可写入的问题。",
       "action": null,
       "example": null,
+      "version": "2.1.78",
       "item_ids": [
         "2.1.78-fixes-15"
-      ],
-      "version": "2.1.78"
+      ]
     },
     {
-      "title": "大 session 历史截断修复",
-      "category": "修复",
-      "detail": "修复 cc log 与 --resume 在含 subagent 的超 5 MB session 中静默截断对话历史的问题。",
+      "title": "沙箱缺失依赖不再静默禁用",
+      "category": "安全",
+      "detail": "设置 sandbox.enabled: true 但缺少依赖时，此前沙箱会被静默关闭；现在会显示可见的启动警告。",
       "action": null,
       "example": null,
+      "version": "2.1.78",
       "item_ids": [
-        "2.1.78-fixes-9"
-      ],
-      "version": "2.1.78"
+        "2.1.78-fixes-14"
+      ]
+    },
+    {
+      "title": "新增 StopFailure hook",
+      "category": "新功能",
+      "detail": "回合因 API 错误（速率限制、认证失败等）结束时触发，便于统一处理失败场景。",
+      "action": null,
+      "example": null,
+      "version": "2.1.78",
+      "item_ids": [
+        "2.1.78-added-1"
+      ]
+    },
+    {
+      "title": "Opus 4.6 输出上限提升",
+      "category": "改进",
+      "detail": "Opus 4.6 默认最大输出 token 提升至 64k，Opus 4.6 与 Sonnet 4.6 上限可达 128k，长输出任务更少被截断。",
+      "action": null,
+      "example": null,
+      "version": "2.1.77",
+      "item_ids": [
+        "2.1.77-changed-2"
+      ]
     }
   ],
-  "breaking": false,
-  "summary_hash": "a6672abe4e81e5329db0b5bd3c31873eb106a09f55d9fa91085c5114adab14cc"
+  "breaking": true,
+  "summary_hash": "073038e5ccff4a2ea948df53dfde84dd8fe33442e3d5d596db7feee299a3a7b1"
 }

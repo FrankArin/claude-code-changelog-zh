@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "version": "2.1.59",
+  "date": "2026-02-26",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "137cbfa8eb2f2955d23da84ce0be720094ff4c2783a4d8193eb7be04e9c9ef3e",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:16:17+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.59-other-1",
+          "en": "Claude automatically saves useful context to auto-memory. Manage with /memory",
+          "zh": "Claude 会自动将有用的上下文保存到 auto-memory。可通过 /memory 管理",
+          "hash": "343dc4e782803710bd5dfd1a7cd19429fe62a80f4c303669d06ce4aadc79f08b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.59-other-2",
+          "en": "Added `/copy` command to show an interactive picker when code blocks are present, allowing selection of individual code blocks or the full response.",
+          "zh": "新增 `/copy` 命令：存在代码块时显示交互式选择器，可单独选择某个代码块或完整回复。",
+          "hash": "e1eb42c09987dcb7e1bfcc439a76ba4c704ed459059e15e7cf821258f877da06",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.59-other-3",
+          "en": "Improved \"always allow\" prefix suggestions for compound bash commands (e.g. `cd /tmp && git fetch && git push`) to compute smarter per-subcommand prefixes instead of treating the whole command as one",
+          "zh": "改进复合 bash 命令（如 `cd /tmp && git fetch && git push`）的“始终允许”前缀建议，改为按子命令计算更智能的前缀，而不是把整条命令当作一个整体",
+          "hash": "3e890143eea5e7e60b513f9d11707939684a2bbd3cb3b07060abd345d399501f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.59-other-4",
+          "en": "Improved ordering of short task lists",
+          "zh": "改进短任务列表的排序",
+          "hash": "e99e734e858a55255177cf24d6a60812ef137cf0381a0277a5842453b856a26b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.59-other-5",
+          "en": "Improved memory usage in multi-agent sessions by releasing completed subagent task state",
+          "zh": "通过释放已完成的 subagent 任务状态，改进多 agent session 的内存占用",
+          "hash": "85055580316cbe9fe8178ea1cf9a9eeed382999d66b3886afa40af7c93b146b0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.59-other-6",
+          "en": "Fixed MCP OAuth token refresh race condition when running multiple Claude Code instances simultaneously",
+          "zh": "修复同时运行多个 Claude Code 实例时 MCP OAuth token 刷新的竞态条件",
+          "hash": "6b24280b3b2b998ac9cd8186890674271ea8c39fac999c4f07cff66b3a726369",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.59-other-7",
+          "en": "Fixed shell commands not showing a clear error message when the working directory has been deleted",
+          "zh": "修复工作目录已被删除时 shell 命令未显示明确错误信息的问题",
+          "hash": "afdf540e6400e488ace6dfc4a77a929fe30f8f6a3ac2c8f52617dee18e089d50",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.59-other-8",
+          "en": "Fixed config file corruption that could wipe authentication when multiple Claude Code instances ran simultaneously",
+          "zh": "修复同时运行多个 Claude Code 实例时可能导致认证信息丢失的配置文件损坏问题",
+          "hash": "861ce8f42289bf9a6faa5c215cafb8a4abdc318cd1e0d83808f3b34210eadcf0",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增自动记忆与 /copy 命令，改进权限前缀与内存占用，并修复多实例竞态问题。",
+    "highlights": [
+      {
+        "title": "自动保存上下文记忆",
+        "category": "新功能",
+        "detail": "Claude 会自动把有用的上下文存入 auto-memory，可用 /memory 查看和管理。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.59-other-1"
+        ]
+      },
+      {
+        "title": "新增 /copy 命令",
+        "category": "新功能",
+        "detail": "回复含代码块时弹出交互式选择器，可单独复制某个代码块或整条回复。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/copy",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.59-other-2"
+        ]
+      },
+      {
+        "title": "复合命令前缀更智能",
+        "category": "改进",
+        "detail": "“始终允许”建议改为按子命令计算前缀，不再把整条复合命令当作一个整体。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.59-other-3"
+        ]
+      },
+      {
+        "title": "多 agent 内存优化",
+        "category": "改进",
+        "detail": "释放已完成的 subagent 任务状态，降低多 agent 会话的内存占用。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.59-other-5"
+        ]
+      },
+      {
+        "title": "修复多实例认证与 OAuth 竞态",
+        "category": "修复",
+        "detail": "修复多实例并发时配置文件损坏导致认证丢失，以及 MCP OAuth token 刷新的竞态条件。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.59-other-6",
+          "2.1.59-other-8"
+        ]
+      },
+      {
+        "title": "修复工作目录删除报错",
+        "category": "修复",
+        "detail": "工作目录已被删除时，shell 命令现在会显示明确的错误信息。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.59-other-7"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

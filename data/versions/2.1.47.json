@@ -1,0 +1,595 @@
+{
+  "schema_version": 1,
+  "version": "2.1.47",
+  "date": "2026-02-18",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "cda7cda124d0316a129cb086edf2122e2dd277edfa22e1ef105d58c1aa349230",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:17:19+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.47-added-1",
+          "en": "Added `last_assistant_message` field to Stop and SubagentStop hook inputs, providing the final assistant response text so hooks can access it without parsing transcript files.",
+          "zh": "为 Stop 和 SubagentStop hook 输入新增 `last_assistant_message` 字段，提供最终的助手响应文本，使 hook 无需解析转录文件即可获取该内容。",
+          "hash": "b7bb73cc613d8df39866a03e805e5a125b7923ca8c981ff276838e46140ffec1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-added-2",
+          "en": "Added `chat:newline` keybinding action for configurable multi-line input (anthropics/claude-code#26075)",
+          "zh": "新增 `chat:newline` 键位绑定操作，支持可配置的多行输入（anthropics/claude-code#26075）",
+          "hash": "df977803b0c808f4fecb0f767771ec546c2635dfc156ca9fb93beeac8b460689",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-added-3",
+          "en": "Added `added_dirs` to the statusline JSON `workspace` section, exposing directories added via `/add-dir` to external scripts (anthropics/claude-code#26096)",
+          "zh": "在状态栏 JSON 的 `workspace` 部分新增 `added_dirs`，将经由 `/add-dir` 添加的目录暴露给外部脚本（anthropics/claude-code#26096）",
+          "hash": "b065366f481b41da7c4061704d26c579016f5a1d9ee26cdd967ce0bd0b5cb264",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.47-changed-4",
+          "en": "Search patterns in collapsed tool results are now displayed in quotes for clarity",
+          "zh": "折叠的工具结果中的搜索模式现在以引号显示，便于辨认",
+          "hash": "8bd2824eb6a8d239600e42e792d0a20fa8841b29d7eace2b010c9836a3f05a8c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-changed-5",
+          "en": "Use `ctrl+f` to kill all background agents instead of double-pressing ESC. Background agents now continue running when you press ESC to cancel the main thread, giving you more control over agent lifecycle.",
+          "zh": "改用 `ctrl+f` 终止所有后台 agent，不再需要连按两次 ESC。现在按 ESC 取消主线程时，后台 agent 会继续运行，让你对 agent 生命周期有更多控制。",
+          "hash": "a7c8dd14641966b4a9353a857ca8478c1a23ef3434cbd8465e07f1a0ea3733b4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-changed-6",
+          "en": "Simplified teammate navigation to use only Shift+Down (with wrapping) instead of both Shift+Up and Shift+Down.",
+          "zh": "简化队友导航，仅使用 Shift+Down（循环切换），不再同时使用 Shift+Up 和 Shift+Down。",
+          "hash": "4645211aa2c09cc9dff07aaa73dc1d69a15667aa51bf3ae9a978a65f8ee8345f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-changed-7",
+          "en": "Increased initial session count in resume picker from 10 to 50 for faster session discovery (anthropics/claude-code#26123)",
+          "zh": "将恢复选择器中初始 session 数量从 10 增加到 50，以便更快发现 session（anthropics/claude-code#26123）",
+          "hash": "11810dccbc649cd544254510a461fee2b436a4db6739e957ab74a6825badbbb9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-changed-8",
+          "en": "Moved config backup files from home directory root to `~/.claude/backups/` to reduce home directory clutter (anthropics/claude-code#26130)",
+          "zh": "将配置备份文件从主目录根目录移至 `~/.claude/backups/`，减少主目录杂乱（anthropics/claude-code#26130）",
+          "hash": "58d51915dca24f9c39b812d5fcd2941a4cdd09b17612565105ba36f6ee35365f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-changed-9",
+          "en": "The `/rename` command now updates the terminal tab title by default (anthropics/claude-code#25789)",
+          "zh": "`/rename` 命令现在默认更新终端标签页标题（anthropics/claude-code#25789）",
+          "hash": "bdfc282985de41002bb36473dffbc3c97c97a3aa2cf1ce4ac67bc6fbc48df83f",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "6 improvements",
+      "heading_zh": "6 项改进",
+      "items": [
+        {
+          "id": "2.1.47-improvements-10",
+          "en": "Improved VS Code plan preview: auto-updates as Claude iterates, enables commenting only when the plan is ready for review, and keeps the preview open when rejecting so Claude can revise.",
+          "zh": "改进 VS Code 计划预览：随 Claude 迭代自动更新，仅在计划可供审阅时启用评论，拒绝时保持预览打开，以便 Claude 修订。",
+          "hash": "f4f38d8c06eafa5f79c7d9708b017dd3d33429eb2c157516aa70ad1fc23aa6a0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-improvements-11",
+          "en": "Improved memory usage in long-running sessions by releasing API stream buffers, agent context, and skill state after use",
+          "zh": "通过在使用后释放 API 流缓冲区、agent 上下文和 skill 状态，改进长时间运行 session 的内存占用",
+          "hash": "0903f9408ab7cfbd6f518843e3c5ed6aaf22993a91b54c7208e374bb37f37458",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-improvements-12",
+          "en": "Improved startup performance by deferring SessionStart hook execution, reducing time-to-interactive by \\~500ms.",
+          "zh": "通过延迟执行 SessionStart hook 改进启动性能，将可交互时间缩短约 500ms。",
+          "hash": "8689754bf10000d13d8abf9fba967a33f2592227ba6277d7fe16f691c665b80f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-improvements-13",
+          "en": "Improved performance of `@` file mentions - file suggestions now appear faster by pre-warming the index on startup and using session-based caching with background refresh.",
+          "zh": "改进 `@` 文件提及的性能——通过在启动时预热索引并使用基于 session 的缓存与后台刷新，文件建议现在出现得更快。",
+          "hash": "83e98327ab98f136763bc175564abdaf6de2a185fbac089951ac6ab008d5bf96",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-improvements-14",
+          "en": "Improved memory usage by trimming agent task message history after tasks complete",
+          "zh": "通过在任务完成后裁剪 agent 任务消息历史，改进内存占用",
+          "hash": "5cbb94a8179bb4ede858a4627aece8b30a1a2f665c4792e426727a20613ef82f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-improvements-15",
+          "en": "Improved memory usage during long agent sessions by eliminating O(n²) message accumulation in progress updates",
+          "zh": "通过消除进度更新中 O(n²) 的消息累积，改进长时间 agent session 的内存占用",
+          "hash": "ee2d1c9e448f22d9a0275423eb61709e0c099b39b172a05c4eaaeb7a5998a5e4",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "53 bug fixes",
+      "heading_zh": "53 项修复",
+      "items": [
+        {
+          "id": "2.1.47-fixes-16",
+          "en": "Fixed FileWriteTool line counting to preserve intentional trailing blank lines instead of stripping them with `trimEnd()`.",
+          "zh": "修复 FileWriteTool 的行数统计，保留有意的末尾空行，不再用 `trimEnd()` 将其去除。",
+          "hash": "2957778acbe48b702c8193085c77348c3f2d62219188c0fd909ceed373f7b532",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-17",
+          "en": "Fixed Windows terminal rendering bugs caused by `os.EOL` (`\\r\\n`) in display code — line counts now show correct values instead of always showing 1 on Windows.",
+          "zh": "修复由显示代码中的 `os.EOL`（`\\r\\n`）导致的 Windows 终端渲染问题——行数现在显示正确值，不再在 Windows 上始终显示 1。",
+          "hash": "656858a6eefd5b3c86a0df1171d18212e6a17ddb207847ec460fe1acc0b1ea08",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-18",
+          "en": "Fixed a bug where bold and colored text in markdown output could shift to the wrong characters on Windows due to `\\r\\n` line endings.",
+          "zh": "修复因 `\\r\\n` 换行符导致 Windows 上 markdown 输出中的粗体和彩色文本错位到错误字符的问题。",
+          "hash": "055eb3d019ec94912acb6129e34d87a3ebaa9490e0f432fb0b81955afcc7128a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-19",
+          "en": "Fixed compaction failing when conversation contains many PDF documents by stripping document blocks alongside images before sending to the compaction API (anthropics/claude-code#26188)",
+          "zh": "修复当对话包含大量 PDF 文档时上下文压缩失败的问题：在发送到上下文压缩 API 前，将文档块与图像一并剥离（anthropics/claude-code#26188）",
+          "hash": "78891fa469a051b3ca752079bb1a003670aebf494563c6b44ac8714be5a5d17b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-20",
+          "en": "Fixed an issue where bash tool output was silently discarded on Windows when using MSYS2 or Cygwin shells.",
+          "zh": "修复在 Windows 上使用 MSYS2 或 Cygwin shell 时 bash 工具输出被静默丢弃的问题。",
+          "hash": "015c07e8509da4b90c2deef847c5f7caf1f5b749c30f2d476e2d599ea50f9151",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-21",
+          "en": "Fixed the bash permission classifier to validate that returned match descriptions correspond to actual input rules, preventing hallucinated descriptions from incorrectly granting permissions",
+          "zh": "修复 bash 权限分类器，使其校验返回的匹配描述是否对应实际输入规则，防止虚构的描述错误地授予权限",
+          "hash": "a18b4c375a1cc2c5e7b93e1e8cd0f9b5fd78fb9f8196c3d725b10ccf01bdb898",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-22",
+          "en": "Fixed user-defined agents only loading one file on NFS/FUSE filesystems that report zero inodes (anthropics/claude-code#26044)",
+          "zh": "修复在 inode 数为零的 NFS/FUSE 文件系统上，用户定义的 agent 只加载一个文件的问题（anthropics/claude-code#26044）",
+          "hash": "e49a76af72a4380ed7313dfb52c0d24c739c280e73324224fe1096ea32388266",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-23",
+          "en": "Fixed plugin agent skills silently failing to load when referenced by bare name instead of fully-qualified plugin name (anthropics/claude-code#25834)",
+          "zh": "修复当以裸名称而非完全限定的 plugin 名称引用时，plugin agent skill 静默加载失败的问题（anthropics/claude-code#25834）",
+          "hash": "0f5185eb1785c7fa52fea1d7712b0eb3b662a935d357e436be8cf8c2576d56f1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-24",
+          "en": "Windows: Fixed CWD tracking temp files never being cleaned up, causing them to accumulate indefinitely (anthropics/claude-code#17600)",
+          "zh": "Windows：修复 CWD 跟踪临时文件从未被清理、导致其无限累积的问题（anthropics/claude-code#17600）",
+          "hash": "7abeb179f0e47e8a823abbfe2581298918420016138b47ee0a52e23adfde4bbd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-25",
+          "en": "Fixed API 400 errors (\"thinking blocks cannot be modified\") that occurred in sessions with concurrent agents, caused by interleaved streaming content blocks preventing proper message merging.",
+          "zh": "修复在存在并发 agent 的 session 中出现的 API 400 错误（“thinking blocks cannot be modified”），该问题由交错的流式内容块导致消息无法正确合并引起。",
+          "hash": "6a8c28b23a4332b91446bbd1bee1297afa6d92c5484d778114e228dda8eb2466",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-26",
+          "en": "Fixed an issue where a single file write/edit error would abort all other parallel file write/edit operations. Independent file mutations now complete even when a sibling fails.",
+          "zh": "修复单个文件写入/编辑错误会中止其他所有并行文件写入/编辑操作的问题。现在即使某个同级操作失败，独立的文件变更也能完成。",
+          "hash": "c9a2ad569140c154d960775138ce7201990b3bab610e30b67c878ff121515045",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-27",
+          "en": "Fixed custom session titles set via `/rename` being lost after resuming a conversation (anthropics/claude-code#23610)",
+          "zh": "修复通过 `/rename` 设置的自定义 session 标题在恢复对话后丢失的问题（anthropics/claude-code#23610）",
+          "hash": "d172046a95d77564e181ea711635ac86bb48ba1a06cc73420914854e91100c72",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-28",
+          "en": "Fixed collapsed read/search hint text overflowing on narrow terminals by truncating from the start.",
+          "zh": "修复折叠的读取/搜索提示文本在窄终端上溢出的问题，改为从开头截断。",
+          "hash": "2a1aedcb8e83089508caf5d5ca3f64f90d600a158c46ea68e13ee133926f8142",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-29",
+          "en": "Fixed an issue where bash commands with backslash-newline continuation lines (e.g., long commands split across multiple lines with `\\`) would produce spurious empty arguments, potentially breaking command execution.",
+          "zh": "修复带反斜杠换行续行的 bash 命令（例如用 `\\` 拆分为多行的长命令）会产生多余空参数、可能破坏命令执行的问题。",
+          "hash": "d430a9333d2e466411bb599e1873191215114c710a783ed3202cd13e524518fb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-30",
+          "en": "Fixed built-in slash commands (`/help`, `/model`, `/compact`, etc.) being hidden from the autocomplete dropdown when many user skills are installed (anthropics/claude-code#22020)",
+          "zh": "修复安装了大量用户 skill 时，内置斜杠命令（`/help`、`/model`、`/compact` 等）从自动补全下拉列表中隐藏的问题（anthropics/claude-code#22020）",
+          "hash": "a25ba944d3ff242a5191c0689714665e29a761a8c47b96aeb754e7c2835db6ef",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-31",
+          "en": "Fixed MCP servers not appearing in the MCP Management Dialog after deferred loading",
+          "zh": "修复延迟加载后 MCP 服务器未出现在 MCP 管理对话框中的问题",
+          "hash": "904ffbbe2874e9f639eb31c6cfa0cf8c7eff274f98be8d0fef99acb872c97f88",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-32",
+          "en": "Fixed session name persisting in status bar after `/clear` command (anthropics/claude-code#26082)",
+          "zh": "修复执行 `/clear` 命令后 session 名称仍保留在状态栏的问题（anthropics/claude-code#26082）",
+          "hash": "dcc1d143cdac2ad976e0192258611a9252e0f0834fc4c90def36512a91921680",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-33",
+          "en": "Fixed crash when a skill's `name` or `description` in SKILL.md frontmatter is a bare number (e.g., `name: 3000`) — the value is now properly coerced to a string (anthropics/claude-code#25837)",
+          "zh": "修复当 SKILL.md frontmatter 中的 skill `name` 或 `description` 为纯数字（例如 `name: 3000`）时崩溃的问题——现在该值会被正确转换为字符串（anthropics/claude-code#25837）",
+          "hash": "35c65c9a3bf9f3ab7dc7b3732410263435135b6cfdcb4afc24b202528b1e2913",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-34",
+          "en": "Fixed /resume silently dropping sessions when the first message exceeds 16KB or uses array-format content (anthropics/claude-code#25721)",
+          "zh": "修复当首条消息超过 16KB 或使用数组格式内容时，/resume 静默丢弃 session 的问题（anthropics/claude-code#25721）",
+          "hash": "8d00c2111a16f2c6ee57b0cbc797faf7cdccf1813c767d655083daba615f770e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-35",
+          "en": "Fixed `claude doctor` misclassifying mise and asdf-managed installations as native installs (anthropics/claude-code#26033)",
+          "zh": "修复 `claude doctor` 将 mise 和 asdf 管理的安装误判为原生安装的问题（anthropics/claude-code#26033）",
+          "hash": "1864761b717f236ac4b1dbe347d2a036acb0f56f324fdfd2c5e44c9aa523d79d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-36",
+          "en": "Fixed zsh heredoc failing with \"read-only file system\" error in sandboxed commands (anthropics/claude-code#25990)",
+          "zh": "修复沙箱命令中 zsh heredoc 因“read-only file system”错误而失败的问题（anthropics/claude-code#25990）",
+          "hash": "8611a1207ea78389d51dc04fbb55d7e1de26eeb33f5f923f8cf3c0e26788f2be",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-37",
+          "en": "Fixed agent progress indicator showing inflated tool use count (anthropics/claude-code#26023)",
+          "zh": "修复 agent 进度指示器显示的工具使用次数虚高的问题（anthropics/claude-code#26023）",
+          "hash": "358b90d02f479fa1b5e918c95537d501501c127324f05f7e49f6caa35e83d6b0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-38",
+          "en": "Fixed image pasting not working on WSL2 systems where Windows copies images as BMP format (anthropics/claude-code#25935)",
+          "zh": "修复在 Windows 将图片复制为 BMP 格式的 WSL2 系统上图片粘贴无法工作的问题（anthropics/claude-code#25935）",
+          "hash": "a788725d8d1c5f5f41c3d69bac1bb39f5acb8d0d5446011836a3a10502b4f7c5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-39",
+          "en": "Fixed background agent results returning raw transcript data instead of the agent's final answer (anthropics/claude-code#26012)",
+          "zh": "修复后台 agent 返回原始转录数据而非 agent 最终答案的问题（anthropics/claude-code#26012）",
+          "hash": "f4d97e2e32967235ea8c18f83cf16aa3ccaa4fc27f16f25ce062973537ea6cf6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-40",
+          "en": "Fixed Warp terminal incorrectly prompting for Shift+Enter setup when it supports it natively (anthropics/claude-code#25957)",
+          "zh": "修复 Warp 终端在原生支持 Shift+Enter 的情况下仍错误提示进行设置的问题（anthropics/claude-code#25957）",
+          "hash": "833f659e7fda397cfade3675faa62def07bfb85dc4a9e7af0354ae106a64b24e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-41",
+          "en": "Fixed CJK wide characters causing misaligned timestamps and layout elements in the TUI (anthropics/claude-code#26084)",
+          "zh": "修复 CJK 宽字符导致 TUI 中时间戳和布局元素错位的问题（anthropics/claude-code#26084）",
+          "hash": "916d010b8d79eff3e01658e5c4e8decb603f36f8dac8ec7ea01d78c4ec6c11d3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-42",
+          "en": "Fixed custom agent `model` field in `.claude/agents/*.md` being ignored when spawning team teammates (anthropics/claude-code#26064)",
+          "zh": "修复生成团队队友时忽略 `.claude/agents/*.md` 中自定义 agent 的 `model` 字段的问题（anthropics/claude-code#26064）",
+          "hash": "ddb57a773110fee013c1f6f9d7d931f986e404a3798591037bf8c946eac2e1d1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-43",
+          "en": "Fixed plan mode being lost after context compaction, causing the model to switch from planning to implementation mode (anthropics/claude-code#26061)",
+          "zh": "修复上下文压缩后计划模式丢失、导致模型从规划模式切换到实现模式的问题（anthropics/claude-code#26061）",
+          "hash": "255bd3a9f62d7ec75ff86b42cb837f702807264e7461246cc7b6ff3a5e8906df",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-44",
+          "en": "Fixed `alwaysThinkingEnabled: true` in settings.json not enabling thinking mode on Bedrock and Vertex providers (anthropics/claude-code#26074)",
+          "zh": "修复 settings.json 中的 `alwaysThinkingEnabled: true` 在 Bedrock 和 Vertex 提供商上未启用思考模式的问题（anthropics/claude-code#26074）",
+          "hash": "d535b33b8fddf9707035dbe5c4f9fbec648206174823f4968bc63561a120c546",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-45",
+          "en": "Fixed `tool_decision` OTel telemetry event not being emitted in headless/SDK mode (anthropics/claude-code#26059)",
+          "zh": "修复在 headless/SDK 模式下未发出 `tool_decision` OTel 遥测事件的问题（anthropics/claude-code#26059）",
+          "hash": "57cc05f7ebfc03bd3fe50b34f6beec80c55133c420fb16c77f95515ecd1c5c49",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-46",
+          "en": "Fixed session name being lost after context compaction — renamed sessions now preserve their custom title through compaction (anthropics/claude-code#26121)",
+          "zh": "修复上下文压缩后 session 名称丢失的问题——重命名的 session 现在会在上下文压缩后保留其自定义标题（anthropics/claude-code#26121）",
+          "hash": "d0466882328bf0127895b2bb4d79d507879ac9a960075813ee5d7f49a2c53bdc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-47",
+          "en": "Windows: fixed worktree session matching when drive letter casing differs (anthropics/claude-code#26123)",
+          "zh": "Windows：修复驱动器号大小写不同时 worktree session 匹配失败的问题（anthropics/claude-code#26123）",
+          "hash": "389b6368e5fa209fe62cb0023e08b5975e20f1d000d9c27495197100c8f86806",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-48",
+          "en": "Fixed `/resume <session-id>` failing to find sessions whose first message exceeds 16KB (anthropics/claude-code#25920)",
+          "zh": "修复 `/resume <session-id>` 无法找到首条消息超过 16KB 的 session 的问题（anthropics/claude-code#25920）",
+          "hash": "0c3aa2d0234259ad942fcf4be9566470174575c6e2c36ab5cfc8c5b900b2319f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-49",
+          "en": "Fixed \"Always allow\" on multiline bash commands creating invalid permission patterns that corrupt settings (anthropics/claude-code#25909)",
+          "zh": "修复对多行 bash 命令选择“始终允许”时创建无效权限模式、导致设置损坏的问题（anthropics/claude-code#25909）",
+          "hash": "f7bf7370d0443d4d981b792734e845bb0b3ae71d3d52196061297b0eca2359c6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-50",
+          "en": "Fixed React crash (error #31) when a skill's `argument-hint` in SKILL.md frontmatter uses YAML sequence syntax (e.g., `[topic: foo | bar]`) — the value is now properly coerced to a string (anthropics/claude-code#25826)",
+          "zh": "修复 SKILL.md frontmatter 中 skill 的 `argument-hint` 使用 YAML 序列语法（如 `[topic: foo | bar]`）时引发的 React 崩溃（错误 #31）——该值现在会被正确转换为字符串（anthropics/claude-code#25826）",
+          "hash": "96d8913d647cdb9c2e6f74bd6741bd6c41281ee1714d17b777eab4d2134944c6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-51",
+          "en": "Fixed crash when using `/fork` on sessions that used web search — null entries in search results from transcript deserialization are now handled gracefully (anthropics/claude-code#25811)",
+          "zh": "修复对使用过网页搜索的 session 执行 `/fork` 时崩溃的问题——现在会妥善处理转录反序列化后搜索结果中的 null 条目（anthropics/claude-code#25811）",
+          "hash": "1e0fad97a16f89cbd6dc42b4dd7aff1e4b4ddd0b8518af8d5f99bcee25a946f9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-52",
+          "en": "Fixed read-only git commands triggering FSEvents file watcher loops on macOS by adding --no-optional-locks flag (anthropics/claude-code#25750)",
+          "zh": "修复只读 git 命令在 macOS 上触发 FSEvents 文件监视循环的问题，方法是添加 --no-optional-locks 标志（anthropics/claude-code#25750）",
+          "hash": "61a95a108f1f6e8a73c4a46a9da203f47216d0ae6e6d30a211e7015410266d46",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-53",
+          "en": "Fixed custom agents and skills not being discovered when running from a git worktree — project-level `.claude/agents/` and `.claude/skills/` from the main repository are now included (anthropics/claude-code#25816)",
+          "zh": "修复从 git worktree 运行时无法发现自定义 agent 和 skill 的问题——现在会包含主仓库中项目级的 `.claude/agents/` 和 `.claude/skills/`（anthropics/claude-code#25816）",
+          "hash": "8a77c26d7df12ae7f3e23fb1294d760f4c8d8f39ed04643658dd417dbebed8af",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-54",
+          "en": "Fixed non-interactive subcommands like `claude doctor` and `claude plugin validate` being blocked inside nested Claude sessions (anthropics/claude-code#25803)",
+          "zh": "修复 `claude doctor` 和 `claude plugin validate` 等非交互式子命令在嵌套 Claude session 中被阻止的问题（anthropics/claude-code#25803）",
+          "hash": "ceb3a687838ed54f2a4f3a4f221a601cc786b15d74ce145083d1cbc1d90868a6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-55",
+          "en": "Windows: Fixed the same CLAUDE.md file being loaded twice when drive letter casing differs between paths (anthropics/claude-code#25756)",
+          "zh": "Windows：修复路径间驱动器号大小写不同时同一 CLAUDE.md 文件被加载两次的问题（anthropics/claude-code#25756）",
+          "hash": "1aaf6482bfa74b88cdbb12e0d1bb3565d7f2cdb49edc4a26d9e36e7b3299e6f4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-56",
+          "en": "Fixed inline code spans in markdown being incorrectly parsed as bash commands (anthropics/claude-code#25792)",
+          "zh": "修复 markdown 中的行内代码片段被错误解析为 bash 命令的问题（anthropics/claude-code#25792）",
+          "hash": "fe80576ab06a5dadfcf793cfd9d54826913d8c1fcca9e08546c0e07edd54645c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-57",
+          "en": "Fixed teammate spinners not respecting custom spinnerVerbs from settings (anthropics/claude-code#25748)",
+          "zh": "修复队友加载动画未遵循设置中自定义 spinnerVerbs 的问题（anthropics/claude-code#25748）",
+          "hash": "6efc6ebb3930bf8d83d13852d0ef5a24bf088fd7f2b74e8b8ac9ce75d9ba4684",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-58",
+          "en": "Fixed shell commands permanently failing after a command deletes its own working directory (anthropics/claude-code#26136)",
+          "zh": "修复某条命令删除自身工作目录后 shell 命令永久失败的问题（anthropics/claude-code#26136）",
+          "hash": "30b270b63a39015a50492c7f4807fe8349f34795455e16856727df7ac957e124",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-59",
+          "en": "Fixed hooks (PreToolUse, PostToolUse) silently failing to execute on Windows by using Git Bash instead of cmd.exe (anthropics/claude-code#25981)",
+          "zh": "修复 hooks（PreToolUse、PostToolUse）在 Windows 上因使用 cmd.exe 而静默执行失败的问题，现改用 Git Bash（anthropics/claude-code#25981）",
+          "hash": "a57d0cbe3a24bf0c03567e06b3f499648098d08ed94f0750bf088bf2785ea052",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-60",
+          "en": "Fixed LSP `findReferences` and other location-based operations returning results from gitignored files (e.g., `node_modules/`, `venv/`) (anthropics/claude-code#26051)",
+          "zh": "修复 LSP `findReferences` 及其他基于位置的操作返回被 gitignore 的文件（如 `node_modules/`、`venv/`）中结果的问题（anthropics/claude-code#26051）",
+          "hash": "c7e4b30412eb3f4b8983e51e2b743802565a213463b3ad68860063a76b7dc393",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-61",
+          "en": "Fixed sessions with large first prompts (>16KB) disappearing from the /resume list (anthropics/claude-code#26140)",
+          "zh": "修复首个 prompt 较大（>16KB）的 session 从 /resume 列表中消失的问题（anthropics/claude-code#26140）",
+          "hash": "e4844be661bb939c199676195cb984a2dc140f382e356e461642ce913f1545cb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-62",
+          "en": "Fixed shell functions with double-underscore prefixes (e.g., `__git_ps1`) not being preserved across shell sessions (anthropics/claude-code#25824)",
+          "zh": "修复带双下划线前缀的 shell 函数（如 `__git_ps1`）无法在多个 shell session 之间保留的问题（anthropics/claude-code#25824）",
+          "hash": "553fe5a3b96808b3021e8826163559000a1e87d3fee579ae56f6db86fc488a1d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-63",
+          "en": "Fixed spinner showing \"0 tokens\" counter before any tokens have been received (anthropics/claude-code#26105)",
+          "zh": "修复尚未收到任何 token 时 spinner 就显示“0 tokens”计数器的问题（anthropics/claude-code#26105）",
+          "hash": "6529169753b63ff5f4a893db3fcaeb50b21786ea8c49705030ebb7653447b559",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-64",
+          "en": "VSCode: Fixed conversation messages appearing dimmed while the AskUserQuestion dialog is open (anthropics/claude-code#26078)",
+          "zh": "VSCode：修复 AskUserQuestion 对话框打开时对话消息显示为变暗的问题（anthropics/claude-code#26078）",
+          "hash": "96cd93189a76b348a6a0ee050f37e4e5857b862bf6de739a1f5b42675668ffa3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-65",
+          "en": "Fixed background tasks failing in git worktrees due to remote URL resolution reading from worktree-specific gitdir instead of the main repository config (anthropics/claude-code#26065)",
+          "zh": "修复 git worktree 中后台任务失败的问题：远程 URL 解析读取的是 worktree 专属的 gitdir，而非主仓库配置（anthropics/claude-code#26065）",
+          "hash": "9bc8b604f4d61f0597f29899c492cec5b979bd1924b49044aa5b24ff715c7617",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-66",
+          "en": "Fixed Right Alt key leaving visible `[25~` escape sequence residue in the input field on Windows/Git Bash terminals (anthropics/claude-code#25943)",
+          "zh": "修复在 Windows/Git Bash 终端中按右 Alt 键会在输入框留下可见的 `[25~` 转义序列残留的问题（anthropics/claude-code#25943）",
+          "hash": "2d45238896160818cfdeb649683d100b9cb885fe7bf8d57848a2976444d9d2e0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-67",
+          "en": "Fixed Edit tool silently corrupting Unicode curly quotes (\\u201c\\u201d \\u2018\\u2019) by replacing them with straight quotes when making edits (anthropics/claude-code#26141)",
+          "zh": "修复 Edit 工具在编辑时用直引号替换 Unicode 弯引号（\\u201c\\u201d \\u2018\\u2019），导致其被静默损坏的问题（anthropics/claude-code#26141）",
+          "hash": "064199f95e349622a36ec53938ab412d2deb5669b229d3d2d1f3af085e09cb09",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.47-fixes-68",
+          "en": "Fixed OSC 8 hyperlinks only being clickable on the first line when link text wraps across multiple terminal lines.",
+          "zh": "修复链接文本跨多行终端换行时，OSC 8 超链接仅在首行可点击的问题。",
+          "hash": "08df656b3d968750c0004f7ccc9bfcc02ddf17a23c9d27674fa3c86086a067a0",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 hook 字段与键位绑定，优化内存与启动性能，并修复大量 Windows、恢复与工具问题。",
+    "highlights": [
+      {
+        "title": "Hook 新增最终响应字段",
+        "category": "新功能",
+        "detail": "Stop 与 SubagentStop hook 输入新增 last_assistant_message，hook 可直接读取最终助手响应，无需解析转录文件。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.47-added-1"
+        ]
+      },
+      {
+        "title": "后台 agent 终止方式变更",
+        "category": "破坏性变更",
+        "detail": "终止所有后台 agent 改为 ctrl+f，不再连按两次 ESC；ESC 取消主线程后后台 agent 会继续运行，需调整操作习惯。",
+        "action": "改用 ctrl+f 终止后台 agent，ESC 不再终止它们",
+        "example": null,
+        "item_ids": [
+          "2.1.47-changed-5"
+        ]
+      },
+      {
+        "title": "配置备份移至新目录",
+        "category": "破坏性变更",
+        "detail": "配置备份文件从主目录根目录移到 ~/.claude/backups/，依赖旧路径的脚本需更新。",
+        "action": "如有脚本引用旧备份路径，请改为 ~/.claude/backups/",
+        "example": null,
+        "item_ids": [
+          "2.1.47-changed-8"
+        ]
+      },
+      {
+        "title": "内存与启动性能优化",
+        "category": "改进",
+        "detail": "释放 API 流缓冲、agent 上下文与 skill 状态，裁剪任务历史并消除 O(n²) 累积；延迟 SessionStart hook 使可交互时间缩短约 500ms。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.47-improvements-11",
+          "2.1.47-improvements-12",
+          "2.1.47-improvements-14",
+          "2.1.47-improvements-15"
+        ]
+      },
+      {
+        "title": "Windows 渲染与 hook 修复",
+        "category": "修复",
+        "detail": "修复 \\r\\n 导致的行数、粗体与彩色文本错位，MSYS2/Cygwin 下 bash 输出丢失，以及 hooks 改用 Git Bash 执行。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.47-fixes-17",
+          "2.1.47-fixes-18",
+          "2.1.47-fixes-20",
+          "2.1.47-fixes-59"
+        ]
+      },
+      {
+        "title": "恢复与压缩相关修复",
+        "category": "修复",
+        "detail": "修复首条消息超 16KB 的 session 从 /resume 消失、压缩后 session 名称与计划模式丢失，以及大量 PDF 导致压缩失败。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.47-fixes-34",
+          "2.1.47-fixes-43",
+          "2.1.47-fixes-46",
+          "2.1.47-fixes-19"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

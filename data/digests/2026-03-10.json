@@ -4,32 +4,32 @@
   "versions": [
     "2.1.72"
   ],
-  "tldr": "2.1.72 共 51 项更新",
+  "tldr": "新增 /plan 描述参数、ExitWorktree 工具与多项修复，effort 等级简化为三档。",
   "highlights": [
     {
-      "title": "Added `w` key in `/c",
-      "category": "新功能",
-      "detail": "Added `w` key in `/copy` to write the focused selection directly to a file, bypassing the clipboard (useful over SSH)",
-      "action": null,
+      "title": "effort 等级简化为三档",
+      "category": "破坏性变更",
+      "detail": "移除 max 等级，仅保留 low/medium/high，并改用 ○ ◐ ● 符号与简短通知。原先依赖 max 的用户需改用新等级。",
+      "action": "如需恢复默认，运行 /effort auto",
       "example": {
         "lang": "bash",
-        "code": "w",
-        "caption": null
+        "code": "/effort auto",
+        "caption": "重置 effort 为默认值"
       },
       "item_ids": [
-        "2.1.72-added-1"
+        "2.1.72-changed-10"
       ],
       "version": "2.1.72"
     },
     {
-      "title": "Added optional descr",
+      "title": "/plan 支持描述参数",
       "category": "新功能",
-      "detail": "Added optional description argument to `/plan` (e.g., `/plan fix the auth bug`) that enters plan mode and immediately st",
+      "detail": "可直接在命令后附带任务描述，进入计划模式并立即开始，省去二次输入。",
       "action": null,
       "example": {
         "lang": "bash",
-        "code": "/plan",
-        "caption": null
+        "code": "/plan fix the auth bug",
+        "caption": "带描述进入计划模式"
       },
       "item_ids": [
         "2.1.72-added-2"
@@ -37,36 +37,58 @@
       "version": "2.1.72"
     },
     {
-      "title": "Added `ExitWorktree`",
+      "title": "新增 ExitWorktree 工具",
       "category": "新功能",
-      "detail": "Added `ExitWorktree` tool to leave an `EnterWorktree` session",
+      "detail": "用于退出 EnterWorktree 创建的 session，完善 worktree 隔离流程。",
       "action": null,
-      "example": {
-        "lang": "bash",
-        "code": "ExitWorktree",
-        "caption": null
-      },
+      "example": null,
       "item_ids": [
         "2.1.72-added-3"
       ],
       "version": "2.1.72"
     },
     {
-      "title": "Added `CLAUDE_CODE_D",
+      "title": "新增禁用 cron 环境变量",
       "category": "新功能",
-      "detail": "Added `CLAUDE_CODE_DISABLE_CRON` environment variable to immediately stop scheduled cron jobs mid-session",
+      "detail": "设置 CLAUDE_CODE_DISABLE_CRON 可在 session 进行中立即停止已计划的 cron 任务。",
       "action": null,
       "example": {
         "lang": "bash",
         "code": "CLAUDE_CODE_DISABLE_CRON",
-        "caption": null
+        "caption": "相关环境变量"
       },
       "item_ids": [
         "2.1.72-added-4"
       ],
       "version": "2.1.72"
+    },
+    {
+      "title": "修复沙箱权限漏洞",
+      "category": "安全",
+      "detail": "此前部分文件写入未经提示即被允许，且对允许列表目录的输出重定向会误弹提示，现已修正。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/tmp/claude/",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.72-fixes-34"
+      ],
+      "version": "2.1.72"
+    },
+    {
+      "title": "修复 SDK 缓存失效降本",
+      "category": "修复",
+      "detail": "SDK query() 调用的 prompt 缓存不再失效，输入 token 成本最多降低 12 倍。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.72-fixes-35"
+      ],
+      "version": "2.1.72"
     }
   ],
-  "breaking": false,
-  "summary_hash": "5b9b23d3acf3dfd930ed478e3aca37adefe9c719b67fcd2efdaeb9d3e98157a0"
+  "breaking": true,
+  "summary_hash": "bc1af986eac022b61c46adc69cfc44d95bd52d0b2380c277670bd6922d4757f5"
 }

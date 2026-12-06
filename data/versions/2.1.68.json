@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "version": "2.1.68",
+  "date": "2026-03-04",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "32159619bd784cb763653fbce3c7101c7138dfd32fd0b2dd27a59a0fa22689c3",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:15:58+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.68-other-1",
+          "en": "Opus 4.6 now defaults to medium effort for Max and Team subscribers. Medium effort works well for most tasks — it's the sweet spot between speed and thoroughness. You can change this anytime with `/model`",
+          "zh": "Opus 4.6 现在对 Max 和 Team 订阅用户默认使用中等强度。中等强度适用于大多数任务——它在速度与彻底性之间取得平衡。你可以随时通过 `/model` 更改",
+          "hash": "76e38006e26f41e712a416f9146b7aa8ab20842f2fb7a711608f877f0842d917",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.68-other-2",
+          "en": "Re-introduced the \"ultrathink\" keyword to enable high effort for the next turn",
+          "zh": "重新引入 \"ultrathink\" 关键字，用于在下一轮启用高强度",
+          "hash": "accf1a07db1073359942ffe2014c329c55c41cc63cc9808d5573fba6e3d50cfc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.68-other-3",
+          "en": "Removed Opus 4 and 4.1 from Claude Code on the first-party API — users with these models pinned are automatically moved to Opus 4.6",
+          "zh": "从第一方 API 的 Claude Code 中移除 Opus 4 和 4.1——固定使用这些模型的用户会自动迁移到 Opus 4.6",
+          "hash": "b2118a81abb37d7a13ba5a7f6385e2796060648a26284e5f031de79a3a94711c",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "Opus 4.6 默认中等强度，恢复 ultrathink，移除 Opus 4/4.1。",
+    "highlights": [
+      {
+        "title": "Opus 4.6 默认中等强度",
+        "category": "改进",
+        "detail": "Max 和 Team 订阅用户默认使用中等强度，兼顾速度与彻底性，可通过 /model 调整。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/model",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.68-other-1"
+        ]
+      },
+      {
+        "title": "恢复 ultrathink 关键字",
+        "category": "新功能",
+        "detail": "重新引入 ultrathink 关键字，用于在下一轮启用高强度推理。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.68-other-2"
+        ]
+      },
+      {
+        "title": "移除 Opus 4 和 4.1",
+        "category": "破坏性变更",
+        "detail": "第一方 API 不再提供 Opus 4 和 4.1，固定使用这些模型的用户会被自动迁移到 Opus 4.6。",
+        "action": "检查并更新固定指定 Opus 4 或 4.1 的配置，确认迁移到 Opus 4.6 后的行为符合预期。",
+        "example": null,
+        "item_ids": [
+          "2.1.68-other-3"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

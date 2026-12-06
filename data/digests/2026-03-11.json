@@ -4,65 +4,94 @@
   "versions": [
     "2.1.73"
   ],
-  "tldr": "2.1.73 共 26 项更新",
+  "tldr": "新增 modelOverrides 设置，默认 Opus 升级至 4.6，弃用 /output-style，并修复多项卡死与崩溃问题。",
   "highlights": [
     {
-      "title": "Added `modelOverride",
+      "title": "新增 modelOverrides 设置",
       "category": "新功能",
-      "detail": "Added `modelOverrides` setting to map model picker entries to custom provider model IDs (e.g. Bedrock inference profile ",
+      "detail": "可将模型选择器条目映射到自定义提供商的模型 ID，例如 Bedrock 推理配置文件 ARN，便于在自定义环境中使用。",
       "action": null,
-      "example": {
-        "lang": "bash",
-        "code": "modelOverrides",
-        "caption": null
-      },
+      "example": null,
       "item_ids": [
         "2.1.73-added-1"
       ],
       "version": "2.1.73"
     },
     {
-      "title": "Added actionable gui",
-      "category": "新功能",
-      "detail": "Added actionable guidance when OAuth login or connectivity checks fail due to SSL certificate errors (corporate proxies,",
+      "title": "默认 Opus 升级至 4.6",
+      "category": "改进",
+      "detail": "Bedrock、Vertex 和 Microsoft Foundry 上的默认 Opus 模型由 4.1 改为 4.6，同时修复了 subagent 被静默降级为旧模型的问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.73-changed-3",
+        "2.1.73-fixes-14"
+      ],
+      "version": "2.1.73"
+    },
+    {
+      "title": "弃用 /output-style 命令",
+      "category": "破坏性变更",
+      "detail": "/output-style 命令已弃用，输出样式改为在 session 启动时固定以优化 prompt 缓存；需改用 /config 调整输出样式。",
+      "action": "改用 /config 设置输出样式，不再使用 /output-style",
+      "example": {
+        "lang": "bash",
+        "code": "/output-style",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.73-changed-4"
+      ],
+      "version": "2.1.73"
+    },
+    {
+      "title": "修复卡死与死锁",
+      "category": "修复",
+      "detail": "修复复杂 bash 命令权限提示导致的卡死与 CPU 100% 循环，以及大量 skill 文件同时变更（如 git pull）时可能引发的死锁。",
       "action": null,
       "example": {
         "lang": "bash",
-        "code": "NODE_EXTRA_CA_CERTS",
-        "caption": null
+        "code": "git pull",
+        "caption": "命令示例"
       },
+      "item_ids": [
+        "2.1.73-fixes-11",
+        "2.1.73-fixes-12"
+      ],
+      "version": "2.1.73"
+    },
+    {
+      "title": "SSL 错误新增排查指引",
+      "category": "改进",
+      "detail": "OAuth 登录或连接检查因 SSL 证书错误失败时，会提示企业代理与 NODE_EXTRA_CA_CERTS 等可操作指引。",
+      "action": null,
+      "example": null,
       "item_ids": [
         "2.1.73-added-2"
       ],
       "version": "2.1.73"
     },
     {
-      "title": "Changed default Opus",
-      "category": "改进",
-      "detail": "Changed default Opus model on Bedrock, Vertex, and Microsoft Foundry to Opus 4.6 (was Opus 4.1)",
-      "action": null,
-      "example": null,
-      "item_ids": [
-        "2.1.73-changed-3"
-      ],
-      "version": "2.1.73"
-    },
-    {
-      "title": "Deprecated `/output-",
-      "category": "改进",
-      "detail": "Deprecated `/output-style` command — use `/config` instead. Output style is now fixed at session start for better prompt",
+      "title": "多项平台与工具修复",
+      "category": "修复",
+      "detail": "修复多 session 下 Bash 输出丢失、/resume 显示当前 session、SessionStart hook 重复触发、Linux 沙箱与 glibc 兼容、VSCode HTTP 400 等问题。",
       "action": null,
       "example": {
         "lang": "bash",
-        "code": "/output-style",
-        "caption": null
+        "code": "/resume",
+        "caption": "命令示例"
       },
       "item_ids": [
-        "2.1.73-changed-4"
+        "2.1.73-fixes-13",
+        "2.1.73-fixes-16",
+        "2.1.73-fixes-19",
+        "2.1.73-fixes-22",
+        "2.1.73-fixes-23",
+        "2.1.73-fixes-26"
       ],
       "version": "2.1.73"
     }
   ],
-  "breaking": false,
-  "summary_hash": "5bf55902f48f200f9e73dfa4bbe383e74605fcf883153374919fd3a7cb35e84c"
+  "breaking": true,
+  "summary_hash": "085f9e0a1d418812a87f01bb96914243841cebbbf4a95573aafa9969ce36a466"
 }

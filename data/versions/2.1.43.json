@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "version": "2.1.43",
+  "date": "2026-02-16",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "88f18b6a6585082e558f944360e31c3272522abf5df63ac0618cc6cb9c31fda7",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:17:35+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.43-other-1",
+          "en": "Fixed AWS auth refresh hanging indefinitely by adding a 3-minute timeout",
+          "zh": "修复 AWS 认证刷新无限挂起的问题，新增 3 分钟超时",
+          "hash": "415fa1d5ad9df10940be218cf2a2b961f02185799300fa1ca88a876d8222dcc8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.43-other-2",
+          "en": "Fixed spurious warnings for non-agent markdown files in `.claude/agents/` directory",
+          "zh": "修复对 `.claude/agents/` 目录中非 agent 的 markdown 文件误报警告的问题",
+          "hash": "b60f7a0eccc6a2a973bf64f7aac50587d9d8d05f014af5a53a56105c9f038b9d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.43-other-3",
+          "en": "Fixed structured-outputs beta header being sent unconditionally on Vertex/Bedrock",
+          "zh": "修复在 Vertex/Bedrock 上无条件发送 structured-outputs beta 请求头的问题",
+          "hash": "98e76bc09b150249915431530ae649f0ce01f8b5a1cee2eeb124a9bed5d8eb39",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "修复 AWS 认证刷新挂起、agent 目录误报警告及 Vertex/Bedrock 请求头问题。",
+    "highlights": [
+      {
+        "title": "AWS 认证刷新不再挂起",
+        "category": "修复",
+        "detail": "AWS 认证刷新此前可能无限挂起，现新增 3 分钟超时，超时后失败返回而非卡死。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.43-other-1"
+        ]
+      },
+      {
+        "title": "agent 目录误报警告修复",
+        "category": "修复",
+        "detail": "`.claude/agents/` 中的普通 markdown 文件不再被误判为 agent 并触发警告。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.43-other-2"
+        ]
+      },
+      {
+        "title": "Vertex/Bedrock 请求头修复",
+        "category": "修复",
+        "detail": "在 Vertex 和 Bedrock 上不再无条件发送 structured-outputs beta 请求头，避免不必要的兼容问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.43-other-3"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

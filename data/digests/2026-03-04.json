@@ -5,57 +5,57 @@
     "2.1.68",
     "2.1.66"
   ],
-  "tldr": "今日共 2 个版本更新",
+  "tldr": "2.1.68 将 Opus 4.6 设为默认中等强度并恢复 ultrathink，同时移除 Opus 4/4.1（破坏性，需检查配置）；2.1.66 减少误报错误日志。",
   "highlights": [
     {
-      "title": "Opus 4.6 now default",
+      "title": "移除 Opus 4 和 4.1",
+      "category": "破坏性变更",
+      "detail": "第一方 API 不再提供 Opus 4 和 4.1，固定使用这些模型的用户会被自动迁移到 Opus 4.6。",
+      "action": "检查并更新固定指定 Opus 4 或 4.1 的配置，确认迁移到 Opus 4.6 后的行为符合预期。",
+      "example": null,
+      "version": "2.1.68",
+      "item_ids": [
+        "2.1.68-other-3"
+      ]
+    },
+    {
+      "title": "Opus 4.6 默认中等强度",
       "category": "改进",
-      "detail": "Opus 4.6 now defaults to medium effort for Max and Team subscribers. Medium effort works well for most tasks — it's the ",
+      "detail": "Max 和 Team 订阅用户默认使用中等强度，兼顾速度与彻底性，可通过 /model 调整。",
       "action": null,
       "example": {
         "lang": "bash",
         "code": "/model",
-        "caption": null
+        "caption": "命令示例"
       },
+      "version": "2.1.68",
       "item_ids": [
         "2.1.68-other-1"
-      ],
-      "version": "2.1.68"
+      ]
     },
     {
-      "title": "Re-introduced the \"u",
-      "category": "改进",
-      "detail": "Re-introduced the \"ultrathink\" keyword to enable high effort for the next turn",
+      "title": "恢复 ultrathink 关键字",
+      "category": "新功能",
+      "detail": "重新引入 ultrathink 关键字，用于在下一轮启用高强度推理。",
       "action": null,
       "example": null,
+      "version": "2.1.68",
       "item_ids": [
         "2.1.68-other-2"
-      ],
-      "version": "2.1.68"
+      ]
     },
     {
-      "title": "Removed Opus 4 and 4",
+      "title": "减少误报错误日志",
       "category": "改进",
-      "detail": "Removed Opus 4 and 4.1 from Claude Code on the first-party API — users with these models pinned are automatically moved ",
+      "detail": "降低误报错误日志的数量，减少日志噪音，排查真实问题时更易定位。",
       "action": null,
       "example": null,
-      "item_ids": [
-        "2.1.68-other-3"
-      ],
-      "version": "2.1.68"
-    },
-    {
-      "title": "Reduced spurious err",
-      "category": "改进",
-      "detail": "Reduced spurious error logging",
-      "action": null,
-      "example": null,
+      "version": "2.1.66",
       "item_ids": [
         "2.1.66-other-1"
-      ],
-      "version": "2.1.66"
+      ]
     }
   ],
-  "breaking": false,
-  "summary_hash": "fea8b60b753065e7933786e5d11de55fc06d1895c8334eb90e003ebe074cb168"
+  "breaking": true,
+  "summary_hash": "ab904e1568c1043f01556e303e1de4484df24e04da37039098fc29afc31cbf28"
 }

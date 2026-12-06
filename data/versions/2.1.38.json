@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "version": "2.1.38",
+  "date": "2026-02-10",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "980e8ea5c8f73df7665dbc02e20dc744b29f7f117517a434573c21600247532c",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:17:53+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.38-other-1",
+          "en": "Fixed VS Code terminal scroll-to-top regression introduced in 2.1.37",
+          "zh": "修复 2.1.37 引入的 VS Code 终端滚动到顶部的回归问题",
+          "hash": "5b1533be554228ff8c50c536ef7a938652b75228fde4bf33b23c0672c6342e9e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.38-other-2",
+          "en": "Fixed Tab key queueing slash commands instead of autocompleting",
+          "zh": "修复按 Tab 键时将斜杠命令加入队列而非自动补全的问题",
+          "hash": "0ec5144bfcd2eac521dc81bb7acbc88b33465f0e55e2a26b0c58a996c61c5c07",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.38-other-3",
+          "en": "Fixed bash permission matching for commands using environment variable wrappers",
+          "zh": "修复使用环境变量包装的命令的 bash 权限匹配问题",
+          "hash": "384bb2fcf3654ff0accd1b770f37cb44ab0c4f38bf78cef301defd40a6cc5b87",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.38-other-4",
+          "en": "Fixed text between tool uses disappearing when not using streaming",
+          "zh": "修复未使用流式传输时工具调用之间的文本消失的问题",
+          "hash": "bc7d97145cd8a53b776270d68146c79d2600a0d317db99fb417dab639c9e5946",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.38-other-5",
+          "en": "Fixed duplicate sessions when resuming in VS Code extension",
+          "zh": "修复在 VS Code 扩展中恢复时出现重复 session 的问题",
+          "hash": "58c83e9a5d7502a3a41e4ae52cb881a71ffee1a315dd11041185afe7f5275b65",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.38-other-6",
+          "en": "Improved heredoc delimiter parsing to prevent command smuggling",
+          "zh": "改进 heredoc 分隔符解析，防止命令夹带",
+          "hash": "995374e36dfa915533e5fa1497005d9b0f87ad4b9c0b3cbcc164675ab6407f15",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.38-other-7",
+          "en": "Blocked writes to `.claude/skills` directory in sandbox mode",
+          "zh": "在沙箱模式下阻止写入 `.claude/skills` 目录",
+          "hash": "dd29567576b9e3f2a7123af443b7853999f4f2381b511a0080e12160a834a5f5",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "修复 VS Code 滚动与重复会话等回归，并加强 heredoc 与沙箱安全。",
+    "highlights": [
+      {
+        "title": "修复 VS Code 滚动回归",
+        "category": "修复",
+        "detail": "修复 2.1.37 引入的 VS Code 终端自动滚动到顶部问题，恢复正常滚动体验。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.38-other-1"
+        ]
+      },
+      {
+        "title": "修复 Tab 补全斜杠命令",
+        "category": "修复",
+        "detail": "按 Tab 时斜杠命令现在正确自动补全，不再被误加入队列。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.38-other-2"
+        ]
+      },
+      {
+        "title": "修复恢复时重复会话",
+        "category": "修复",
+        "detail": "VS Code 扩展中恢复会话不再产生重复 session，避免上下文混乱。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.38-other-5"
+        ]
+      },
+      {
+        "title": "修复工具间文本消失",
+        "category": "修复",
+        "detail": "未启用流式传输时，工具调用之间的文本不再丢失。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.38-other-4"
+        ]
+      },
+      {
+        "title": "加强 heredoc 防命令夹带",
+        "category": "安全",
+        "detail": "改进 heredoc 分隔符解析，降低通过命令注入夹带恶意内容的风险。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.38-other-6"
+        ]
+      },
+      {
+        "title": "沙箱禁止写 skills 目录",
+        "category": "安全",
+        "detail": "沙箱模式下阻止写入 .claude/skills，防止技能配置被意外或恶意修改。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.38-other-7"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

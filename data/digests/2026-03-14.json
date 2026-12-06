@@ -4,65 +4,97 @@
   "versions": [
     "2.1.76"
   ],
-  "tldr": "2.1.76 共 35 项更新",
+  "tldr": "新增 MCP elicitation、多个 hook 与 CLI 标志，并修复大量稳定性问题。",
   "highlights": [
     {
-      "title": "Added MCP elicitatio",
+      "title": "MCP elicitation 支持",
       "category": "新功能",
-      "detail": "Added MCP elicitation support — MCP servers can now request structured input mid-task via an interactive dialog (form fi",
+      "detail": "MCP 服务器可在任务执行中通过表单或浏览器 URL 请求结构化输入，并可用新增 hook 拦截或覆盖响应。",
       "action": null,
       "example": null,
       "item_ids": [
-        "2.1.76-added-1"
-      ],
-      "version": "2.1.76"
-    },
-    {
-      "title": "Added new `Elicitati",
-      "category": "新功能",
-      "detail": "Added new `Elicitation` and `ElicitationResult` hooks to intercept and override responses before they're sent back",
-      "action": null,
-      "example": {
-        "lang": "bash",
-        "code": "Elicitation",
-        "caption": null
-      },
-      "item_ids": [
+        "2.1.76-added-1",
         "2.1.76-added-2"
       ],
       "version": "2.1.76"
     },
     {
-      "title": "Added `-n` / `--name",
+      "title": "新增会话命名与 effort 命令",
       "category": "新功能",
-      "detail": "Added `-n` / `--name <name>` CLI flag to set a display name for the session at startup",
+      "detail": "启动时可用 -n/--name 设置会话显示名称，并新增 /effort 斜杠命令调整模型 effort 级别。",
       "action": null,
       "example": {
         "lang": "bash",
-        "code": "-n",
-        "caption": null
+        "code": "/effort",
+        "caption": "命令示例"
       },
       "item_ids": [
-        "2.1.76-added-3"
+        "2.1.76-added-3",
+        "2.1.76-added-6"
       ],
       "version": "2.1.76"
     },
     {
-      "title": "Added `worktree.spar",
+      "title": "worktree 稀疏检出",
       "category": "新功能",
-      "detail": "Added `worktree.sparsePaths` setting for `claude --worktree` in large monorepos to check out only the directories you ne",
+      "detail": "新增 worktree.sparsePaths 设置，大型 monorepo 中仅检出所需目录，并提升 --worktree 启动性能。",
       "action": null,
       "example": {
         "lang": "bash",
-        "code": "worktree.sparsePaths",
-        "caption": null
+        "code": "claude --worktree",
+        "caption": "命令示例"
       },
       "item_ids": [
-        "2.1.76-added-4"
+        "2.1.76-added-4",
+        "2.1.76-improvements-9"
+      ],
+      "version": "2.1.76"
+    },
+    {
+      "title": "--plugin-dir 仅接受单路径",
+      "category": "破坏性变更",
+      "detail": "为支持子命令，--plugin-dir 现在只接受一个路径；指定多个目录需重复该标志。",
+      "action": "将多个 --plugin-dir 参数改为重复使用该标志",
+      "example": {
+        "lang": "bash",
+        "code": "--plugin-dir",
+        "caption": "需重复使用该标志指定多个目录"
+      },
+      "item_ids": [
+        "2.1.76-changed-8"
+      ],
+      "version": "2.1.76"
+    },
+    {
+      "title": "压缩与工具加载修复",
+      "category": "修复",
+      "detail": "修复延迟加载工具在上下文压缩后丢失 schema 导致参数被拒，以及自动压缩连续失败无限重试的问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.76-fixes-16",
+        "2.1.76-fixes-25"
+      ],
+      "version": "2.1.76"
+    },
+    {
+      "title": "语音与远程控制修复",
+      "category": "修复",
+      "detail": "修复语音模式吞按键、Windows 上 /voice 不可用，以及远程控制会话静默终止和重复投递等问题。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/voice",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.76-fixes-19",
+        "2.1.76-fixes-20",
+        "2.1.76-fixes-32"
       ],
       "version": "2.1.76"
     }
   ],
-  "breaking": false,
-  "summary_hash": "674a5f6e63bd7cdabcb89b7192c412af529904567d2155d4680b238235ad7b83"
+  "breaking": true,
+  "summary_hash": "5127eb79f18f973fb60faeb288a64602c420796b1d661cbf7ca3b799e9e37e20"
 }

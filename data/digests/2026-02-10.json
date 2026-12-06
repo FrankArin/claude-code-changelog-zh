@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "date": "2026-02-10",
+  "versions": [
+    "2.1.39",
+    "2.1.38"
+  ],
+  "tldr": "2.1.38 与 2.1.39 两个版本集中修复 VS Code 滚动、会话重复、进程挂起等回归问题，并加强 heredoc 与沙箱安全；无破坏性变更，无需用户操作。",
+  "highlights": [
+    {
+      "title": "修复 VS Code 滚动回归",
+      "category": "修复",
+      "detail": "修复 2.1.37 引入的 VS Code 终端自动滚动到顶部问题，恢复正常滚动体验。",
+      "action": null,
+      "example": null,
+      "version": "2.1.38",
+      "item_ids": [
+        "2.1.38-other-1"
+      ]
+    },
+    {
+      "title": "修复恢复时重复会话",
+      "category": "修复",
+      "detail": "VS Code 扩展中恢复会话不再产生重复 session，避免上下文混乱。",
+      "action": null,
+      "example": null,
+      "version": "2.1.38",
+      "item_ids": [
+        "2.1.38-other-5"
+      ]
+    },
+    {
+      "title": "加强 heredoc 防命令夹带",
+      "category": "安全",
+      "detail": "改进 heredoc 分隔符解析，降低通过命令注入夹带恶意内容的风险。",
+      "action": null,
+      "example": null,
+      "version": "2.1.38",
+      "item_ids": [
+        "2.1.38-other-6"
+      ]
+    },
+    {
+      "title": "沙箱禁止写 skills 目录",
+      "category": "安全",
+      "detail": "沙箱模式下阻止写入 .claude/skills，防止技能配置被意外或恶意修改。",
+      "action": null,
+      "example": null,
+      "version": "2.1.38",
+      "item_ids": [
+        "2.1.38-other-7"
+      ]
+    },
+    {
+      "title": "终端渲染性能提升",
+      "category": "改进",
+      "detail": "优化终端渲染性能，界面刷新更流畅，交互响应更及时。",
+      "action": null,
+      "example": null,
+      "version": "2.1.39",
+      "item_ids": [
+        "2.1.39-other-1"
+      ]
+    },
+    {
+      "title": "修复会话关闭后进程挂起",
+      "category": "修复",
+      "detail": "session 关闭后进程不再残留挂起，避免后台占用资源。",
+      "action": null,
+      "example": null,
+      "version": "2.1.39",
+      "item_ids": [
+        "2.1.39-other-3"
+      ]
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "bab9d536abd1d73fe514dc77188233ba91d4c8651d4c92e262c049b06b4ccd63"
+}

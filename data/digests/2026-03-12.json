@@ -4,17 +4,17 @@
   "versions": [
     "2.1.74"
   ],
-  "tldr": "2.1.74 共 17 项更新",
+  "tldr": "新增 /context 优化建议与 autoMemoryDirectory 设置，并修复多项内存、OAuth 与权限问题。",
   "highlights": [
     {
-      "title": "Added actionable sug",
+      "title": "/context 新增优化建议",
       "category": "新功能",
-      "detail": "Added actionable suggestions to `/context` command — identifies context-heavy tools, memory bloat, and capacity warnings",
+      "detail": "/context 现在会识别占用上下文较多的工具、内存膨胀和容量警告，并给出具体优化提示，帮助控制上下文用量。",
       "action": null,
       "example": {
         "lang": "bash",
         "code": "/context",
-        "caption": null
+        "caption": "命令示例"
       },
       "item_ids": [
         "2.1.74-added-1"
@@ -22,47 +22,62 @@
       "version": "2.1.74"
     },
     {
-      "title": "Added `autoMemoryDir",
+      "title": "新增 autoMemoryDirectory 设置",
       "category": "新功能",
-      "detail": "Added `autoMemoryDirectory` setting to configure a custom directory for auto-memory storage",
+      "detail": "可为自动记忆存储配置自定义目录，便于将记忆数据放到指定位置管理。",
       "action": null,
-      "example": {
-        "lang": "bash",
-        "code": "autoMemoryDirectory",
-        "caption": null
-      },
+      "example": null,
       "item_ids": [
         "2.1.74-added-2"
       ],
       "version": "2.1.74"
     },
     {
-      "title": "Changed `--plugin-di",
-      "category": "改进",
-      "detail": "Changed `--plugin-dir` so local dev copies now override installed marketplace plugins with the same name (unless that pl",
-      "action": null,
-      "example": {
-        "lang": "bash",
-        "code": "--plugin-dir",
-        "caption": null
-      },
+      "title": "--plugin-dir 覆盖同名插件",
+      "category": "破坏性变更",
+      "detail": "本地开发副本现在会覆盖已安装的同名 marketplace plugin（被托管设置强制启用的除外），依赖已安装版本的开发流程可能受影响。",
+      "action": "若依赖已安装的同名 marketplace plugin，请检查本地 --plugin-dir 开发副本是否意外覆盖了它。",
+      "example": null,
       "item_ids": [
         "2.1.74-changed-3"
       ],
       "version": "2.1.74"
     },
     {
-      "title": "\\[VSCode] Improved s",
-      "category": "改进",
-      "detail": "\\[VSCode] Improved scroll wheel responsiveness in the integrated terminal with terminal-aware acceleration",
+      "title": "修复流式响应内存泄漏",
+      "category": "修复",
+      "detail": "生成器提前终止时流式 API 响应缓冲区未释放，导致 Node.js/npm 路径上 RSS 无界增长，现已修复。",
       "action": null,
       "example": null,
       "item_ids": [
-        "2.1.74-improvements-4"
+        "2.1.74-fixes-5"
+      ],
+      "version": "2.1.74"
+    },
+    {
+      "title": "修复托管 ask 规则被绕过",
+      "category": "安全",
+      "detail": "托管策略中的 ask 规则此前可被用户 allow 规则或 skill 的 allowed-tools 绕过，现已修复，权限约束更可靠。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.74-fixes-6"
+      ],
+      "version": "2.1.74"
+    },
+    {
+      "title": "修复 MCP OAuth 认证问题",
+      "category": "修复",
+      "detail": "修复回调端口被占用时 OAuth 挂起，以及以 HTTP 200 返回错误的服务器刷新 token 过期后不提示重新认证的问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.74-fixes-8",
+        "2.1.74-fixes-9"
       ],
       "version": "2.1.74"
     }
   ],
-  "breaking": false,
-  "summary_hash": "0349b9476fb69e6d8670aaf2936d8f4794446d88bc4f92e27eebc214bf094e87"
+  "breaking": true,
+  "summary_hash": "a1837bfc8cca3627d44140eff31a976434a2a63e7a418a4a0a406d218e22abe7"
 }

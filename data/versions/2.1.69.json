@@ -1,0 +1,846 @@
+{
+  "schema_version": 1,
+  "version": "2.1.69",
+  "date": "2026-03-05",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "c03bdd30ca8a07b01ce17bb5061c2455f902ddef60c78afdee990fdb242ac953",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:15:51+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.69-added-1",
+          "en": "Added the `/claude-api` skill for building applications with the Claude API and Anthropic SDK",
+          "zh": "新增 `/claude-api` skill，用于通过 Claude API 和 Anthropic SDK 构建应用",
+          "hash": "e2d309688a4f6180117655b4618b0ce10b23ff8bd85acd4d26d3a4b9d9598ea0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-added-2",
+          "en": "Added Ctrl+U on an empty bash prompt (`!`) to exit bash mode, matching `escape` and `backspace`",
+          "zh": "新增：在空 bash 提示符（`!`）下按 Ctrl+U 可退出 bash 模式，与 `escape` 和 `backspace` 行为一致",
+          "hash": "a8ebb3125098ed59b0a439ae3e7cb4691db074ece3408cba542b1b12dc255a68",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-added-3",
+          "en": "Added numeric keypad support for selecting options in Claude's interview questions (previously only the number row above QWERTY worked)",
+          "zh": "新增数字小键盘支持，可在 Claude 的提问中选择选项（此前仅支持 QWERTY 键盘上方的数字行）",
+          "hash": "daa3ca9d2c17a22b69e50516cf2079f836e87cea2d190d56062c1a049b5dd199",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-added-4",
+          "en": "Added optional name argument to `/remote-control` and `claude remote-control` (`/remote-control My Project` or `--name \"My Project\"`) to set a custom session title visible in claude.ai/code",
+          "zh": "为 `/remote-control` 和 `claude remote-control` 新增可选 name 参数（`/remote-control My Project` 或 `--name \"My Project\"`），用于设置可在 claude.ai/code 中看到的自定义 session 标题",
+          "hash": "2571799ddcf6b37c500cd5781fd376e5ab97580d5ea5babd5ed1dc6366655882",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-added-5",
+          "en": "Added Voice STT support for 10 new languages (20 total) — Russian, Polish, Turkish, Dutch, Ukrainian, Greek, Czech, Danish, Swedish, Norwegian",
+          "zh": "新增对 10 种新语言的语音 STT 支持（共 20 种）——俄语、波兰语、土耳其语、荷兰语、乌克兰语、希腊语、捷克语、丹麦语、瑞典语、挪威语",
+          "hash": "82f18671c79da5956c1ab217cdcd849d151e1a4218b466cf7532616071969239",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-added-6",
+          "en": "Added effort level display (e.g., \"with low effort\") to the logo and spinner, making it easier to see which effort setting is active",
+          "zh": "在 logo 和 spinner 中新增 effort 级别显示（例如“with low effort”），便于查看当前生效的 effort 设置",
+          "hash": "60112b817251ad869ad3c1a1082bfdf23b8e67c54a9d68b64b9107e837c453ba",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-added-7",
+          "en": "Added agent name display in terminal title when using `claude --agent`",
+          "zh": "使用 `claude --agent` 时，在终端标题中显示 agent 名称",
+          "hash": "454ca80b82d95ea1f609261473d1465be618b650eb198a477336af1126d2c743",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-added-8",
+          "en": "Added `sandbox.enableWeakerNetworkIsolation` setting (macOS only) to allow Go programs like `gh`, `gcloud`, and `terraform` to verify TLS certificates when using a custom MITM proxy with `httpProxyPort`",
+          "zh": "新增 `sandbox.enableWeakerNetworkIsolation` 设置（仅 macOS），允许 `gh`、`gcloud`、`terraform` 等 Go 程序在使用 `httpProxyPort` 配置自定义 MITM 代理时验证 TLS 证书",
+          "hash": "33fd749ed35f202c01321ab42fb8c6dd1219f35230507a57ee645f632c060abb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-added-9",
+          "en": "Added `includeGitInstructions` setting (and `CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS` env var) to remove built-in commit and PR workflow instructions from Claude's system prompt",
+          "zh": "新增 `includeGitInstructions` 设置（以及 `CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS` 环境变量），用于从 Claude 的系统 prompt 中移除内置的提交和 PR 工作流说明",
+          "hash": "602c314bd005c3a23f5507a354cd58afc6a568c0c8d87073d9bb458a887feabd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-added-10",
+          "en": "Added `/reload-plugins` command to activate pending plugin changes without restarting",
+          "zh": "新增 `/reload-plugins` 命令，无需重启即可激活待生效的 plugin 变更",
+          "hash": "fd076fab0fcde3fb4ffd7b2bcddb73f84dde19c97b4131d5e6a1180d23094b91",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-added-11",
+          "en": "Added a one-time startup prompt suggesting Claude Code Desktop on macOS and Windows (max 3 showings, dismissible)",
+          "zh": "新增一次性启动提示，在 macOS 和 Windows 上推荐 Claude Code Desktop（最多显示 3 次，可关闭）",
+          "hash": "dcf61ab72ae5033a7d10875b4522dfc380037f443e2a7e92533bad34e17140e2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-added-12",
+          "en": "Added `${CLAUDE_SKILL_DIR}` variable for skills to reference their own directory in SKILL.md content",
+          "zh": "新增 `${CLAUDE_SKILL_DIR}` 变量，供 skills 在 SKILL.md 内容中引用自身目录",
+          "hash": "680479538146d739f230839b25bbd6cf6b5396cd22d9ca9dcbe8e71030fb7dce",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-added-13",
+          "en": "Added `InstructionsLoaded` hook event that fires when CLAUDE.md or `.claude/rules/*.md` files are loaded into context",
+          "zh": "新增 `InstructionsLoaded` hook 事件，在 CLAUDE.md 或 `.claude/rules/*.md` 文件加载到上下文时触发",
+          "hash": "59f537c763ed509db9474271e2ee084c1236860035faf072077dbcdae8f216a1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-added-14",
+          "en": "Added `agent_id` (for subagents) and `agent_type` (for subagents and `--agent`) to hook events",
+          "zh": "在 hook 事件中新增 `agent_id`（用于 subagents）和 `agent_type`（用于 subagents 和 `--agent`）",
+          "hash": "2f2c1f29e3e93def57529a79fa7f4d7f491120541fafdb25399689213bcb4d85",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-added-15",
+          "en": "Added `worktree` field to status line hook commands with name, path, branch, and original repo directory when running in a `--worktree` session",
+          "zh": "在 `--worktree` session 中运行时，为状态栏 hook 命令新增 `worktree` 字段，包含名称、路径、分支和原始仓库目录",
+          "hash": "dba2638d8bacbae8a3f6d0858ec220fb3553fe114e9c72dcab100f5c11670fda",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-added-16",
+          "en": "Added `pluginTrustMessage` in managed settings to append organization-specific context to the plugin trust warning shown before installation",
+          "zh": "在托管设置中新增 `pluginTrustMessage`，用于在安装前显示的 plugin 信任警告中追加组织特定的上下文",
+          "hash": "d60bfa2f3cae94ba0d5b4aaa19d095d8b497021c95de5ff0a972d45a493e7e36",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-added-17",
+          "en": "Added policy limit fetching (e.g., remote control restrictions) for Team plan OAuth users, not just Enterprise",
+          "zh": "新增对 Team 计划 OAuth 用户的策略限制获取（例如远程控制限制），此前仅支持 Enterprise",
+          "hash": "6a87c6550725201f84f0e1025777582cfc5dc1bea487368dfd6b6b065433aebc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-added-18",
+          "en": "Added `pathPattern` to `strictKnownMarketplaces` for regex-matching file/directory marketplace sources alongside `hostPattern` restrictions",
+          "zh": "在 `strictKnownMarketplaces` 中新增 `pathPattern`，用于在 `hostPattern` 限制之外，对文件/目录 marketplace 来源进行正则匹配",
+          "hash": "6409e29ef70de4322c77ac340c72428f177bf631ae3e11fa7cc7b6857a13f66e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-added-19",
+          "en": "Added plugin source type `git-subdir` to point to a subdirectory within a git repo",
+          "zh": "新增 plugin 来源类型 `git-subdir`，用于指向 git 仓库内的子目录",
+          "hash": "15bcb54e504e830b7da330502dbdb0281108171f1683a5af9992657ddf297cef",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-added-20",
+          "en": "Added `oauth.authServerMetadataUrl` config option for MCP servers to specify a custom OAuth metadata discovery URL when standard discovery fails",
+          "zh": "为 MCP servers 新增 `oauth.authServerMetadataUrl` 配置选项，用于在标准发现失败时指定自定义 OAuth 元数据发现 URL",
+          "hash": "448c7bb19596cec982e1533661802ee3f73b0525e7ea6a20ff154d812ab5b4d2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-added-21",
+          "en": "\\[VSCode] Added compaction display as a collapsible \"Compacted chat\" card with the summary inside",
+          "zh": "\\[VSCode] 新增上下文压缩展示，以可折叠的“已压缩对话”卡片呈现，摘要显示在卡片内",
+          "hash": "ef363598fef6d34f989a9d4d2ed1bff24a4fe2fecd25919c770af11409010330",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.69-changed-22",
+          "en": "Reduced baseline memory by \\~16MB by deferring Yoga WASM preloading",
+          "zh": "通过延迟 Yoga WASM 预加载，将基线内存降低约 16MB",
+          "hash": "e6e58ab211e1eed294e83ecff8e232ad271f4647fb9ad78b786770953ae82654",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-changed-23",
+          "en": "Reduced memory footprint for SDK and CCR sessions using stream-json output",
+          "zh": "降低使用 stream-json 输出的 SDK 和 CCR session 的内存占用",
+          "hash": "238cd908e7f2841b4a88e0b932d322595fa66f31e1f1f7f406c3f4a65698f0e0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-changed-24",
+          "en": "Reduced memory usage when resuming large sessions (including compacted history)",
+          "zh": "降低恢复大型 session（包括已压缩的历史记录）时的内存占用",
+          "hash": "2a99d6b6e832616dac6ff95707dab3471370d5a605602fb690d162ae7ada6aa5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-changed-25",
+          "en": "Reduced token usage on multi-agent tasks with more concise subagent final reports",
+          "zh": "通过更精简的 subagent 最终报告，降低多 agent 任务的 token 用量",
+          "hash": "d6b12993b58647c112f12292e1d047b6bdee49886c9848665e0d2720bedf5ed0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-changed-26",
+          "en": "Changed Sonnet 4.5 users on Pro/Max/Team Premium to be automatically migrated to Sonnet 4.6",
+          "zh": "变更：Pro/Max/Team Premium 上的 Sonnet 4.5 用户将自动迁移至 Sonnet 4.6",
+          "hash": "56466ca05f4edb69c652de0a40d585e9de12a4f56932a52ba4f24975c098dd04",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-changed-27",
+          "en": "Changed the `/resume` picker to show your most recent prompt instead of the first one. This also resolves some titles appearing as `(session)`.",
+          "zh": "变更 `/resume` 选择器，改为显示最近一次 prompt 而非第一条。这也解决了部分标题显示为 `(session)` 的问题。",
+          "hash": "2ece63c5c802c9ccd09de0de1105f1583b7fdcb18cb3ba6c5b69407bc975f80a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-changed-28",
+          "en": "Changed claude.ai MCP connector failures to show a notification instead of silently disappearing from the tool list",
+          "zh": "变更 claude.ai MCP connector 失败时的行为，改为显示通知，而不再从工具列表中静默消失",
+          "hash": "8e5dada6f323acc3ffdeb3b19ae9daa1670a2d051606751fc8e61232cdd3f149",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-changed-29",
+          "en": "Changed example command suggestions to be generated deterministically instead of calling Haiku",
+          "zh": "变更示例命令建议的生成方式，改为确定性生成，不再调用 Haiku",
+          "hash": "fcbaa7fd55c7c61ccc639b6645a1b2708b25df7cd2413ad195442d4bda943d17",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-changed-30",
+          "en": "Changed resuming after compaction to no longer produce a preamble recap before continuing",
+          "zh": "变更上下文压缩后的恢复行为，不再在继续之前生成前置回顾",
+          "hash": "91d531e99a7124d9f7f40a43b8c4ae1279af27e5b30d53c2f78ec77cf4f42a12",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-changed-31",
+          "en": "\\[SDK] Changed task creation to no longer require the `activeForm` field — the spinner falls back to the task subject",
+          "zh": "\\[SDK] 变更任务创建逻辑，不再要求 `activeForm` 字段——加载动画回退为显示任务主题",
+          "hash": "3dc033fef50d31d151793c20fddced17745bd38e123773fc48c60994eea3f9b6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-changed-32",
+          "en": "\\[VSCode] The permission mode picker now respects `permissions.disableBypassPermissionsMode` from your effective Claude Code settings (including managed/policy settings) — when set to `disable`, bypass permissions mode is hidden from the picker",
+          "zh": "\\[VSCode] 权限模式选择器现在遵循生效的 Claude Code 设置（包括托管/策略设置）中的 `permissions.disableBypassPermissionsMode`——设为 `disable` 时，绕过权限模式将从选择器中隐藏",
+          "hash": "cacf38a615d9360638d86141253d407b39331b7022919b6ea7c31faa21b2e365",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "13 improvements",
+      "heading_zh": "13 项改进",
+      "items": [
+        {
+          "id": "2.1.69-improvements-33",
+          "en": "Improved spinner performance by isolating the 50ms animation loop from the surrounding shell, reducing render and CPU overhead during turns",
+          "zh": "改进加载动画性能：将 50ms 动画循环与外围 shell 隔离，降低轮次期间的渲染和 CPU 开销",
+          "hash": "dd268c0976e28530d2a30b5fa590be286fa8bb3dc12f2e3a342c04378d79f164",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-improvements-34",
+          "en": "Improved UI rendering performance in native binaries with React Compiler",
+          "zh": "借助 React Compiler 改进原生二进制文件的 UI 渲染性能",
+          "hash": "0c2e5ed2dbd1f99a2eab09f2427123ee5963ac4bb504b5ba5abe32c37389c7e0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-improvements-35",
+          "en": "Improved `--worktree` startup by eliminating a git subprocess on the startup path",
+          "zh": "改进 `--worktree` 启动：在启动路径上消除一次 git 子进程调用",
+          "hash": "3a70b84fb345c1564b88e2d84d51c0b0779c18abb6df9776ddbc707480f372ef",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-improvements-36",
+          "en": "Improved macOS startup by eliminating redundant settings-file reloads when managed settings resolve",
+          "zh": "改进 macOS 启动：在托管设置解析时消除多余的设置文件重载",
+          "hash": "7fbb70ef07bd97a74b366a5740e88aaf625f35161fa8882e215c1dae74c6e070",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-improvements-37",
+          "en": "Improved macOS startup for Claude.ai enterprise/team users by skipping an unnecessary keychain lookup",
+          "zh": "改进 Claude.ai 企业/团队用户的 macOS 启动：跳过不必要的钥匙串查询",
+          "hash": "d4068aefe7ca272becf2ac5bb41de6d631aa88652705fde87205f0ba2a0bce36",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-improvements-38",
+          "en": "Improved MCP `-p` startup by pipelining claude.ai config fetch with local connections and using a concurrency pool instead of sequential batching",
+          "zh": "改进 MCP `-p` 启动：将 claude.ai 配置获取与本地连接流水线化，并使用并发池替代顺序批处理",
+          "hash": "4a83f7e8a7f47feb320e4e8a33fa4fce69657eacb0d4e59c57154ec1c2924cf9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-improvements-39",
+          "en": "Improved voice startup by removing imperceptible warmup pulse animations that were causing re-render stutter",
+          "zh": "改进语音启动：移除导致重渲染卡顿的不可感知预热脉冲动画",
+          "hash": "2fc06c391e5afed0d08fcfad0c65873f481d7b61dab3ba3d42e04aa25b822718",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-improvements-40",
+          "en": "Improved MCP binary content handling: tools returning PDFs, Office documents, or audio now save decoded bytes to disk with the correct file extension instead of dumping raw base64 into the conversation context. WebFetch also saves binary responses alongside its summary.",
+          "zh": "改进 MCP 二进制内容处理：返回 PDF、Office 文档或音频的工具现在会将解码后的字节以正确的文件扩展名保存到磁盘，而不再将原始 base64 倾倒入对话上下文。WebFetch 也会在保存摘要的同时保存二进制响应。",
+          "hash": "665c12f9957b881223df8eb89bc4c5f74c96aa83be3af5fefb18a82db7eaabbd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-improvements-41",
+          "en": "Improved memory usage in long sessions by stabilizing `onSubmit` across message updates",
+          "zh": "通过稳定消息更新过程中的 `onSubmit`，改进长 session 的内存占用",
+          "hash": "398642dcf5c87212aa891f9702182829c854e83e724f13659d6473d29548f496",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-improvements-42",
+          "en": "Improved LSP tool rendering and memory context building to no longer read entire files",
+          "zh": "改进 LSP 工具渲染和内存上下文构建，不再读取整个文件",
+          "hash": "2f0d7a6d4e38519c0b1d42b5c52bec7a36057fca3c2b71453156777f8b77e63f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-improvements-43",
+          "en": "Improved session upload and memory sync to avoid reading large files into memory before size/binary checks",
+          "zh": "改进 session 上传和内存同步，避免在大小/二进制检查前将大文件读入内存",
+          "hash": "69e3b3cd9f5a9f2f549331ce280fa71be954c9841330e08261e1f2a516234c29",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-improvements-44",
+          "en": "Improved file operation performance by avoiding reading file contents for existence checks (6 sites)",
+          "zh": "通过避免为存在性检查读取文件内容，改进文件操作性能（6 处）",
+          "hash": "68d1051be94d2fdeb14802b06e7a8d46278c68b855121aa7d042fb98a3086417",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-improvements-45",
+          "en": "Improved documentation to clarify that `--append-system-prompt-file` and `--system-prompt-file` work in interactive mode (the docs previously said print mode only)",
+          "zh": "改进文档，说明 `--append-system-prompt-file` 和 `--system-prompt-file` 可在交互模式下使用（此前文档称仅支持 print 模式）",
+          "hash": "489e827e68ee7c618b03875dae04f5fdb808de4ec5e57891f489a94bf7ab5e0d",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "58 bug fixes",
+      "heading_zh": "58 项修复",
+      "items": [
+        {
+          "id": "2.1.69-fixes-46",
+          "en": "Fixed a security issue where nested skill discovery could load skills from gitignored directories like `node_modules`",
+          "zh": "修复一个安全问题：嵌套 skill 发现可能从 `node_modules` 等被 gitignore 的目录加载 skills",
+          "hash": "d13f1e6d12e1edeff6effe2f210baa93ce3afb307da68b72c1f02db6cc7b0063",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-47",
+          "en": "Fixed trust dialog silently enabling all `.mcp.json` servers on first run. You'll now see the per-server approval dialog as expected",
+          "zh": "修复信任对话框在首次运行时静默启用所有 `.mcp.json` 服务器的问题。现在会按预期显示逐服务器审批对话框",
+          "hash": "60e15b2aab3abaff54209d52f81c14c83a5d95bfd3333b0229b6615948785b0a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-48",
+          "en": "Fixed `claude remote-control` crashing immediately on npm installs with \"bad option: --sdk-url\" (anthropics/claude-code#28334)",
+          "zh": "修复通过 npm 安装时 `claude remote-control` 立即崩溃并报 \"bad option: --sdk-url\" 的问题（anthropics/claude-code#28334）",
+          "hash": "9cb51194f3cfc7205d840b303df606181d2e23a09221954769ea2210518092c5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-49",
+          "en": "Fixed `--model claude-opus-4-0` and `--model claude-opus-4-1` resolving to deprecated Opus versions instead of current",
+          "zh": "修复 `--model claude-opus-4-0` 和 `--model claude-opus-4-1` 解析到已弃用的 Opus 版本而非当前版本的问题",
+          "hash": "16bbddbb492baf4f15648b13959206f9b41fc97c17940d0b339a27b1546b054c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-50",
+          "en": "Fixed macOS keychain corruption when using multiple OAuth MCP servers. Large OAuth metadata blobs could overflow the `security -i` stdin buffer, silently leaving stale credentials behind and causing repeated `/login` prompts.",
+          "zh": "修复使用多个 OAuth MCP 服务器时 macOS keychain 损坏的问题。较大的 OAuth 元数据块可能溢出 `security -i` 的 stdin 缓冲区，静默留下过期凭据并导致反复出现 `/login` 提示。",
+          "hash": "5863c28776be0498667df24263efe58b3b68f0b4c268e0a1ec983c618d675cf0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-51",
+          "en": "Fixed `.credentials.json` losing `subscriptionType` (showing \"Claude API\" instead of \"Claude Pro\"/\"Claude Max\") when the profile endpoint transiently fails during token refresh (anthropics/claude-code#30185)",
+          "zh": "修复 token 刷新期间 profile 端点短暂失败时 `.credentials.json` 丢失 `subscriptionType`（显示为 \"Claude API\" 而非 \"Claude Pro\"/\"Claude Max\"）的问题（anthropics/claude-code#30185）",
+          "hash": "5af4beedee82693482d06476d79199c1b717d665d91a937d8270dd5634fb25d5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-52",
+          "en": "Fixed ghost dotfiles (`.bashrc`, `HEAD`, etc.) appearing as untracked files in the working directory after sandboxed Bash commands on Linux",
+          "zh": "修复 Linux 上沙箱化 Bash 命令执行后，幽灵 dotfiles（`.bashrc`、`HEAD` 等）在工作目录中显示为未跟踪文件的问题",
+          "hash": "3aa1ec7b08914f958df8d0a00312feb6c864878b0fb2edd8b91801bb3ca7c3ae",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-53",
+          "en": "Fixed Shift+Enter printing `[27;2;13~` instead of inserting a newline in Ghostty over SSH",
+          "zh": "修复通过 SSH 使用 Ghostty 时 Shift+Enter 输出 `[27;2;13~` 而非插入换行的问题",
+          "hash": "870e08856a07bdb5ad4fccbd4c513935cbca1ba7d45d621832a146f391d604a6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-54",
+          "en": "Fixed stash (Ctrl+S) being cleared when submitting a message while Claude is working",
+          "zh": "修复 Claude 工作时提交消息会清除暂存内容（Ctrl+S）的问题",
+          "hash": "7d77a51d3a80a8bde2e58b5297551528850ebca25f0b966e1106641a3ed821c3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-55",
+          "en": "Fixed ctrl+o (transcript toggle) freezing for many seconds in long sessions with lots of file edits",
+          "zh": "修复在大量文件编辑的长 session 中 ctrl+o（transcript 切换）卡顿数秒的问题",
+          "hash": "274eef569c69cbdcc0f845bb141f16f451fff9bcb4d879df6924741beaa1e911",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-56",
+          "en": "Fixed plan mode feedback input not supporting multi-line text entry (backslash+Enter and Shift+Enter now insert newlines)",
+          "zh": "修复 plan 模式反馈输入不支持多行文本输入的问题（反斜杠+Enter 和 Shift+Enter 现在会插入换行）",
+          "hash": "0c618dd0560bf8178159c5903f8a100745117d22f49420442d7a9e823cfe159b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-57",
+          "en": "Fixed cursor not moving down into blank lines at the top of the input box",
+          "zh": "修复光标无法下移到输入框顶部空白行的问题",
+          "hash": "9b14b46d63b9ddff7e6a904d5a00451cb7448c0c41e35d6dd07d0e5db72e1156",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-58",
+          "en": "Fixed `/stats` crash when transcript files contain entries with missing or malformed timestamps",
+          "zh": "修复 transcript 文件包含缺失或格式错误时间戳条目时 `/stats` 崩溃的问题",
+          "hash": "eb2b73f91c1317258551e195afe51c18f4a9fdd66158e3d1a8622587317c88eb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-59",
+          "en": "Fixed a brief hang after a streaming error on long sessions (the transcript was being fully rewritten to drop one line; it is now truncated in place)",
+          "zh": "修复长 session 中流式错误后短暂卡顿的问题（此前会完整重写 transcript 以删除一行；现在改为原地截断）",
+          "hash": "d142b4928ccf4e73941c495ad4f3cf5617b21949bb0839c169358344eaf00d24",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-60",
+          "en": "Fixed `--setting-sources user` not blocking dynamically discovered project skills",
+          "zh": "修复 `--setting-sources user` 未阻止动态发现的项目 skills 的问题",
+          "hash": "28b68b091e9be7efa0fc197514d980120bf3a670a6794486df2e203e475228b8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-61",
+          "en": "Fixed duplicate CLAUDE.md, slash commands, agents, and rules when running from a worktree nested inside its main repo (e.g. `claude -w`)",
+          "zh": "修复了在嵌套于主仓库内的 worktree 中运行时（例如 `claude -w`），CLAUDE.md、斜杠命令、agents 和规则重复的问题",
+          "hash": "b7771c914f7efbd3eb4b777ac96427668a1a365dc370547b744d961ec4efc577",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-62",
+          "en": "Fixed plugin Stop/SessionEnd/etc hooks not firing after any `/plugin` operation",
+          "zh": "修复了执行任意 `/plugin` 操作后，plugin 的 Stop/SessionEnd 等 hooks 不触发的问题",
+          "hash": "16696b839633ebc8e655924e520af2ad6bedfbe88cd5b18ba5d0076168278278",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-63",
+          "en": "Fixed plugin hooks being silently dropped when two plugins use the same `${CLAUDE_PLUGIN_ROOT}/...` command template",
+          "zh": "修复了两个 plugin 使用相同的 `${CLAUDE_PLUGIN_ROOT}/...` 命令模板时，plugin hooks 被静默丢弃的问题",
+          "hash": "56cb148d23af9dfe8d4d731e35da7324c49101e54f85f4e46ab469fcbabd2e2f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-64",
+          "en": "Fixed memory leak in long-running SDK/CCR sessions where conversation messages were retained unnecessarily",
+          "zh": "修复了长时间运行的 SDK/CCR session 中对话消息被不必要地保留而导致的内存泄漏",
+          "hash": "62e121391c93ddcfd02e0f8f79bba323d398bb8c40519f630804b913e573eb19",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-65",
+          "en": "Fixed API 400 errors in forked agents (autocompact, summarization) when resuming sessions that were interrupted mid-tool-batch",
+          "zh": "修复了恢复在工具批次中途被中断的 session 时，forked agents（自动上下文压缩、摘要）出现 API 400 错误的问题",
+          "hash": "838be96ea85e7edff2f85be1d63acafd20303686f2f9b0fa02ca5da0d29f620b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-66",
+          "en": "Fixed \"unexpected tool\\_use\\_id found in tool\\_result blocks\" error when resuming conversations that start with an orphaned tool result",
+          "zh": "修复了恢复以孤立工具结果开头的对话时出现“unexpected tool\\_use\\_id found in tool\\_result blocks”错误的问题",
+          "hash": "699a47fb1bc37e3826c57c269e79a9136edb60535ef16d7b08cbf10927fdb1ee",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-67",
+          "en": "Fixed teammates accidentally spawning nested teammates via the Agent tool's `name` parameter",
+          "zh": "修复了队友通过 Agent 工具的 `name` 参数意外生成嵌套队友的问题",
+          "hash": "dca0989645a3b5405cebedd42f79e489733edb56de99c9792fa180901a62c8ff",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-68",
+          "en": "Fixed `CLAUDE_CODE_MAX_OUTPUT_TOKENS` being ignored during conversation compaction",
+          "zh": "修复了对话上下文压缩期间 `CLAUDE_CODE_MAX_OUTPUT_TOKENS` 被忽略的问题",
+          "hash": "66631787d90a0fc95e698427c19e459d9194f03511f03dedd6e3eeb6066d3dc8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-69",
+          "en": "Fixed `/compact` summary rendering as a user bubble in SDK consumers (Claude Code Remote web UI, VSCode extension)",
+          "zh": "修复了 `/compact` 摘要被 SDK 使用方（Claude Code Remote 网页版 UI、VSCode 扩展）渲染为用户气泡的问题",
+          "hash": "dd1b2a17d6b2592d9b3e19acad211e0ced8c6dbd2192c68c846881e12176981c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-70",
+          "en": "Fixed voice space bar getting stuck after a failed voice activation (module loading race, feature flags not yet fetched)",
+          "zh": "修复了语音激活失败后（模块加载竞态、feature flags 尚未获取）语音空格键卡住的问题",
+          "hash": "1a1c3b89495a615e364cbc4704c4d71fa632c9fa95002050a52f4358809a612a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-71",
+          "en": "Fixed worktree file copy on Windows",
+          "zh": "修复了 Windows 上的 worktree 文件复制问题",
+          "hash": "faa417882d1cbe4490d9fa7cbe74604f75cce625c64d65db957ea2ec3201e09f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-72",
+          "en": "Fixed global `.claude` folder detection on Windows",
+          "zh": "修复了 Windows 上全局 `.claude` 文件夹检测的问题",
+          "hash": "754e46479b6f696b117d569c28fe0c6757543df862c937ba77c3f41930ef42c0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-73",
+          "en": "Fixed symlink bypass where writing new files through a symlinked parent directory could escape the working directory in `acceptEdits` mode",
+          "zh": "修复了符号链接绕过问题：在 `acceptEdits` 模式下，通过符号链接的父目录写入新文件可能逃逸出工作目录",
+          "hash": "2d03979bc4f47033ce331cb54874360e6fe89a0a5f1b6b8d1b090dfcd475d59e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-74",
+          "en": "Fixed sandbox prompting users to approve non-allowed domains when `allowManagedDomainsOnly` is enabled in managed settings — non-allowed domains are now blocked automatically with no bypass",
+          "zh": "修复了在托管设置中启用 `allowManagedDomainsOnly` 时，sandbox 提示用户批准非允许域名的问题——非允许域名现在会被自动阻止，无法绕过",
+          "hash": "c2b01ac89b50333daff081be3f9606f49773011f5c8aba823bdc910a896d7617",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-75",
+          "en": "Fixed interactive tools (e.g., `AskUserQuestion`) being silently auto-allowed when listed in a skill's allowed-tools, bypassing the permission prompt and running with empty answers",
+          "zh": "修复了交互式工具（例如 `AskUserQuestion`）被列入 skill 的 allowed-tools 时被静默自动允许、绕过权限提示并以空答案运行的问题",
+          "hash": "902ca8e134cd880437481ca342f4c706b95954e27e78a1bb31f19c870b2301f8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-76",
+          "en": "Fixed multi-GB memory spike when committing with large untracked binary files in the working tree",
+          "zh": "修复了工作树中存在大型未跟踪二进制文件时提交导致数 GB 内存飙升的问题",
+          "hash": "ec859af371821014d237ee1f13bc084b19f2c0da3837e73a78a55a55e2dcef19",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-77",
+          "en": "Fixed Escape not interrupting a running turn when the input box has draft text. Use Up arrow to pull queued messages back for editing, or Ctrl+U to clear the input line.",
+          "zh": "修复了输入框中有草稿文本时 Escape 无法中断正在运行的轮次的问题。使用上箭头将排队的消息拉回以进行编辑，或使用 Ctrl+U 清空输入行。",
+          "hash": "2e3925ef3a494559fb71dc7623b92aaa128db3de7fbac79e143a7bcc19fee54c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-78",
+          "en": "Fixed Android app crash when running local slash commands (`/voice`, `/cost`) in Remote Control sessions",
+          "zh": "修复了在远程控制 session 中运行本地斜杠命令（`/voice`、`/cost`）时 Android 应用崩溃的问题",
+          "hash": "3d51f99d0e1bc978f5663cd555319df282c872bccb4aa212f547a3d358e90b18",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-79",
+          "en": "Fixed a memory leak where old message array versions accumulated in React Compiler `memoCache` over long sessions",
+          "zh": "修复了长时间 session 中旧消息数组版本在 React Compiler `memoCache` 中累积导致的内存泄漏",
+          "hash": "842ce8281ee7392c9cc6cf055379cf8c207af57b92c42997a65c45045113ed0f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-80",
+          "en": "Fixed a memory leak where REPL render scopes accumulated over long sessions (\\~35MB over 1000 turns)",
+          "zh": "修复了长时间 session 中 REPL 渲染作用域累积导致的内存泄漏（1000 轮约 35MB）",
+          "hash": "7268c45ace9162b05e34981b7135748f0fd501315817376a52c450d3f494da6e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-81",
+          "en": "Fixed memory retention in in-process teammates where the parent's full conversation history was pinned for the teammate's lifetime, preventing GC after `/clear` or auto-compact",
+          "zh": "修复进程内队友的内存滞留问题：父级的完整对话历史在队友整个生命周期内被固定，导致 `/clear` 或自动上下文压缩后无法被 GC 回收",
+          "hash": "36b557198cba7d29fab768c7b30e354a4ea3e3a9c7b4e007e80298b72774cac2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-82",
+          "en": "Fixed a memory leak in interactive mode where hook events could accumulate unboundedly during long sessions",
+          "zh": "修复交互模式下的内存泄漏：长时间 session 中 hook 事件可能无限累积",
+          "hash": "8588804c77600e323813308446645894fb5e5532869a937f88d9df3ce3e84e3b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-83",
+          "en": "Fixed hang when `--mcp-config` points to a corrupted file",
+          "zh": "修复 `--mcp-config` 指向损坏文件时卡死的问题",
+          "hash": "5745952e272b7a15e75e3a8444899e000d970017539c601bcb58af35e719782d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-84",
+          "en": "Fixed slow startup when many skills/plugins are installed",
+          "zh": "修复安装大量 skill/plugin 时启动缓慢的问题",
+          "hash": "483a82fb04c0c26ee195ff68eab0e759e3360720278c8a836b0b8fd0ae5be4ec",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-85",
+          "en": "Fixed `cd <outside-dir> && <cmd>` permission prompt to surface the chained command instead of only showing \"Yes, allow reading from `<dir>`/\"",
+          "zh": "修复 `cd <outside-dir> && <cmd>` 的权限提示只显示 \"Yes, allow reading from `<dir>`/\" 而不展示链式命令的问题",
+          "hash": "9746df9bf169848ca99221ec0878913418d218542c8914d01e259b22d0b12539",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-86",
+          "en": "Fixed conditional `.claude/rules/*.md` files (with `paths:` frontmatter) and nested CLAUDE.md files not loading in print mode (`claude -p`)",
+          "zh": "修复带 `paths:` frontmatter 的条件式 `.claude/rules/*.md` 文件及嵌套 CLAUDE.md 文件在打印模式（`claude -p`）下不加载的问题",
+          "hash": "8ba48bd8e1fea1a8f51bb672b6d05aeb987cb3c4e2fac9a3df9aac4d9868d72d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-87",
+          "en": "Fixed `/clear` not fully clearing all session caches, reducing memory retention in long sessions",
+          "zh": "修复 `/clear` 未完全清除所有 session 缓存、导致长时间 session 内存滞留的问题",
+          "hash": "c4593b57d1d6239085036e79f13e7e71df35435024fb2874fe4570f3f8d3ebc8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-88",
+          "en": "Fixed terminal flicker caused by animated elements at the scrollback boundary",
+          "zh": "修复滚动边界处动画元素导致的终端闪烁",
+          "hash": "5faf41888deb4c92ecf7ec30a9867315de056e7b5fb213e170de7b5df41826e8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-89",
+          "en": "Fixed UI frame drops on macOS when using MCP servers with OAuth (regression from 2.1.x)",
+          "zh": "修复 macOS 上使用带 OAuth 的 MCP server 时 UI 掉帧的问题（2.1.x 引入的回归）",
+          "hash": "bd97a6041e236f7b74e2f5e0aae397008870d70271a6104d4298983a74629fb4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-90",
+          "en": "Fixed occasional frame stalls during typing caused by synchronous debug log flushes",
+          "zh": "修复同步刷新调试日志导致的输入时偶发卡帧",
+          "hash": "381aea5d7704bb7dbe4a1848422f107d22ce669fb504aeedc5e9574009821608",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-91",
+          "en": "Fixed `TeammateIdle` and `TaskCompleted` hooks to support `{\"continue\": false, \"stopReason\": \"...\"}` to stop the teammate, matching `Stop` hook behavior",
+          "zh": "修复 `TeammateIdle` 和 `TaskCompleted` hook，使其支持 `{\"continue\": false, \"stopReason\": \"...\"}` 以停止队友，与 `Stop` hook 行为一致",
+          "hash": "6c1d8db7cac8d26a01cf235c8f745853b6326d3ae87691d7889b35194edc0c8b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-92",
+          "en": "Fixed `WorktreeCreate` and `WorktreeRemove` plugin hooks being silently ignored",
+          "zh": "修复 `WorktreeCreate` 和 `WorktreeRemove` plugin hook 被静默忽略的问题",
+          "hash": "5a30b71c4d8df5a24438d6d4767bfe3298a8d1ed1669f4c97151c67feb3eead1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-93",
+          "en": "Fixed skill descriptions with colons (e.g., \"Triggers include: X, Y, Z\") failing to load from SKILL.md frontmatter",
+          "zh": "修复含冒号的 skill 描述（如 \"Triggers include: X, Y, Z\"）无法从 SKILL.md frontmatter 加载的问题",
+          "hash": "74f7f115ff633db2d713ae433cbd0b9cf9a7c9727a6318042caba593d69f991b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-94",
+          "en": "Fixed project skills without a `description:` frontmatter field not appearing in Claude's available skills list",
+          "zh": "修复缺少 `description:` frontmatter 字段的项目 skill 不出现在 Claude 可用 skill 列表中的问题",
+          "hash": "092cd9d7299d813009744c0e9ee6c56dc046556ed31cf6ef98264f1e7076b53c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-95",
+          "en": "Fixed `/context` showing identical token counts for all MCP tools from a server",
+          "zh": "修复 `/context` 对同一 server 的所有 MCP 工具显示相同 token 数的问题",
+          "hash": "a5126f19287efdfc8361428a8111ebe785806368ee9a882362b99b1eb4fe2192",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-96",
+          "en": "Fixed literal `nul` file creation on Windows when the model uses CMD-style `2>nul` redirection in Git Bash",
+          "zh": "修复 Windows 上模型在 Git Bash 中使用 CMD 风格 `2>nul` 重定向时创建字面 `nul` 文件的问题",
+          "hash": "3b14e9c72d8947dcd4199ae0ff70d2c3fca38382aef5e3dda186e6e5f23c7a09",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-97",
+          "en": "Fixed extra blank lines appearing below each tool call in the expanded subagent transcript view (Ctrl+O)",
+          "zh": "修复展开的 subagent 记录视图（Ctrl+O）中每次工具调用下方出现多余空行的问题",
+          "hash": "4fa50dd302e28cf9b2e5d8be0547b39f64393636d0f82d74ffc5a6655e4928ee",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-98",
+          "en": "Fixed Tab/arrow keys not cycling Settings tabs when `/config` search box is focused but empty",
+          "zh": "修复 `/config` 搜索框获得焦点但为空时，Tab/方向键无法切换设置标签页的问题",
+          "hash": "cd633d60b99f9e6387e8df220ad9a4a3f9f185f58e8278570ae3e464baae474c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-99",
+          "en": "Fixed service key OAuth sessions (CCR containers) spamming `[ERROR]` logs with 403s from profile-scoped endpoints",
+          "zh": "修复 service key OAuth session（CCR 容器）因 profile 作用域端点返回 403 而刷屏 `[ERROR]` 日志的问题",
+          "hash": "fc06eef8a0cd82356379e5accb7aa26c66228551b4e213589118e61ca8a5ca8e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-100",
+          "en": "Fixed inconsistent color for \"Remote Control active\" status indicator",
+          "zh": "修复 \"Remote Control active\" 状态指示器颜色不一致的问题",
+          "hash": "bf8f9865d74c48153fb4f29eb40b616a4b03fc11f9661a861ff3ecaf1e966342",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-101",
+          "en": "Fixed Voice waveform cursor covering the first suffix letter when dictating mid-input",
+          "zh": "修复在输入中途使用语音听写时，语音波形光标遮挡第一个后缀字母的问题",
+          "hash": "1ed7e64ff13bfaf959db0b584264f387be7d27a1768f8064a6ed56bc1d35a5da",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-102",
+          "en": "Fixed Voice input showing all 5 spaces during warmup instead of capping at \\~2 (aligning with the \"keep holding…\" hint)",
+          "zh": "修复语音输入在预热阶段显示全部 5 个空格、而非最多显示 \\~2 个的问题（与“keep holding…”提示保持一致）",
+          "hash": "debb7774daae53821c29dee5bba5fab9edb7e0be41d347250ae2a475b3ed069c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.69-fixes-103",
+          "en": "\\[VSCode] Fixed RTL text (Arabic, Hebrew, Persian) rendering reversed in the chat panel (regression in v2.1.63)",
+          "zh": "\\[VSCode] 修复聊天面板中 RTL 文本（阿拉伯语、希伯来语、波斯语）反向渲染的问题（v2.1.63 引入的回归）",
+          "hash": "324766b4d0155e01941cefa2e6a57d0b1e4c8b76fa55558ca53fb62461284922",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 /claude-api、/reload-plugins 等命令，修复多项安全与内存问题，并降低内存占用。",
+    "highlights": [
+      {
+        "title": "修复 skill 发现安全问题",
+        "category": "安全",
+        "detail": "嵌套 skill 发现可能从 node_modules 等被 gitignore 的目录加载 skills，现已修复，避免加载非预期来源的 skill。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.69-fixes-46"
+        ]
+      },
+      {
+        "title": "修复符号链接越权写入",
+        "category": "安全",
+        "detail": "acceptEdits 模式下，通过符号链接父目录写入新文件可能逃逸出工作目录，现已修复。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.69-fixes-73"
+        ]
+      },
+      {
+        "title": "修复 MCP 信任对话框",
+        "category": "安全",
+        "detail": "首次运行时信任对话框曾静默启用所有 .mcp.json 服务器，现在会按预期逐服务器显示审批对话框。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.69-fixes-47"
+        ]
+      },
+      {
+        "title": "新增 /claude-api 与 /reload-plugins",
+        "category": "新功能",
+        "detail": "新增 /claude-api skill 用于构建 Claude API 应用；/reload-plugins 可在不重启的情况下激活待生效的 plugin 变更。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/claude-api",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.69-added-1",
+          "2.1.69-added-10"
+        ]
+      },
+      {
+        "title": "新增多项设置与 hook",
+        "category": "新功能",
+        "detail": "新增 includeGitInstructions 设置、sandbox.enableWeakerNetworkIsolation、InstructionsLoaded hook 事件及 agent_id/agent_type 字段等。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.69-added-8",
+          "2.1.69-added-9",
+          "2.1.69-added-13",
+          "2.1.69-added-14"
+        ]
+      },
+      {
+        "title": "内存与性能优化",
+        "category": "改进",
+        "detail": "延迟 Yoga WASM 预加载降低基线内存约 16MB，并修复多处长 session 内存泄漏与渲染卡顿。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.69-changed-22",
+          "2.1.69-fixes-79",
+          "2.1.69-fixes-80",
+          "2.1.69-fixes-82"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

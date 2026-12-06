@@ -1,0 +1,305 @@
+{
+  "schema_version": 1,
+  "version": "2.1.49",
+  "date": "2026-02-19",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "edae5669fd8b334207df0b52b60fa613e45bde86ac61ee35076ace8bda659cb5",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:16:55+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.49-added-1",
+          "en": "Added `--worktree` (`-w`) flag to start Claude in an isolated git worktree",
+          "zh": "新增 `--worktree`（`-w`）标志，用于在隔离的 git worktree 中启动 Claude",
+          "hash": "b45540442123a504f55d62b2020719d05132306ac9ad5a1b9292d868a3a874d0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.49-added-2",
+          "en": "Added Ctrl+F keybinding to kill background agents (two-press confirmation)",
+          "zh": "新增 Ctrl+F 快捷键，用于终止后台 agent（需按两次确认）",
+          "hash": "41b8db2abd75481c5e7d4664c9c896b5420390ea4e71557112a6ae503f588ba8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.49-added-3",
+          "en": "Added `ConfigChange` hook event that fires when configuration files change during a session, enabling enterprise security auditing and optional blocking of settings changes.",
+          "zh": "新增 `ConfigChange` hook 事件，在 session 期间配置文件发生变化时触发，支持企业安全审计，并可选择阻止设置变更。",
+          "hash": "10a35bb864aa2e9de9788f7da4687ffeed4ff349e51ad899658e78c17caffbd7",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.49-changed-4",
+          "en": "Subagents support `isolation: \"worktree\"` for working in a temporary git worktree",
+          "zh": "subagent 支持 `isolation: \"worktree\"`，可在临时 git worktree 中工作",
+          "hash": "ee289ca2e67ade93a993836cd862f087ff1aeb2d8a9c03f216ed796a6b5f3cf2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.49-changed-5",
+          "en": "Agent definitions support `background: true` to always run as a background task",
+          "zh": "agent 定义支持 `background: true`，始终作为后台任务运行",
+          "hash": "e5147ea9f786f8b1d1cc928d08647b5b630616a3b4e86142590473db7a54a4a3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.49-changed-6",
+          "en": "Plugins can ship `settings.json` for default configuration",
+          "zh": "plugin 可附带 `settings.json` 作为默认配置",
+          "hash": "fc8b77d71da5a6e673bdba1a394856884fa542700d69586b4b58c46e2b142eca",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.49-changed-7",
+          "en": "Simple mode (`CLAUDE_CODE_SIMPLE`) now includes the file edit tool in addition to the Bash tool, allowing direct file editing in simple mode.",
+          "zh": "简单模式（`CLAUDE_CODE_SIMPLE`）现在除 Bash 工具外还包含文件编辑工具，可在简单模式下直接编辑文件。",
+          "hash": "b9f21cfda8e1bc09be006309a7fc0e27b76c934ebb17f9a92919c7bf82e84493",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.49-changed-8",
+          "en": "Permission suggestions are now populated when safety checks trigger an ask response, enabling SDK consumers to display permission options",
+          "zh": "当安全检查触发询问响应时，现在会填充权限建议，使 SDK 使用方能够展示权限选项",
+          "hash": "31b4bb66a569ff45e258a8c3856f0985e54e0d418c9b16fd9cd19bf2a85af066",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.49-changed-9",
+          "en": "Sonnet 4.5 with 1M context is being removed from the Max plan in favor of our frontier Sonnet 4.6 model, which now has 1M context. Please switch in /model.",
+          "zh": "Max 套餐正在移除带 1M 上下文的 Sonnet 4.5，改用我们的前沿 Sonnet 4.6 模型，后者现已支持 1M 上下文。请在 /model 中切换。",
+          "hash": "75081bdc45c3212c1a6f529669e0ae6506054a750bd3f73f5c69bb918fdca531",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.49-changed-10",
+          "en": "SDK model info now includes `supportsEffort`, `supportedEffortLevels`, and `supportsAdaptiveThinking` fields so consumers can discover model capabilities.",
+          "zh": "SDK 模型信息现在包含 `supportsEffort`、`supportedEffortLevels` 和 `supportsAdaptiveThinking` 字段，使使用方能够发现模型能力。",
+          "hash": "7fdc8af5e1baacc487b21e8d1e09f23e9225a380cf58f57d714dd8d087bfb8b0",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "7 improvements",
+      "heading_zh": "7 项改进",
+      "items": [
+        {
+          "id": "2.1.49-improvements-11",
+          "en": "Improved MCP OAuth authentication with step-up auth support and discovery caching, reducing redundant network requests during server connections",
+          "zh": "改进 MCP OAuth 认证，支持 step-up 认证和发现缓存，减少服务器连接期间的冗余网络请求",
+          "hash": "8ec98f5eec071894215867a5054d800c2e2507ccc3b4ebff6149fc04df8c5fba",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.49-improvements-12",
+          "en": "Improved performance in non-interactive mode (`-p`) by skipping unnecessary API calls during startup",
+          "zh": "改进非交互模式（`-p`）下的性能，启动时跳过不必要的 API 调用",
+          "hash": "4a186f0a5a45a7cf2e3db823894d6ec19dbb3add1790c3f84bcf8abca736338c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.49-improvements-13",
+          "en": "Improved performance by caching authentication failures for HTTP and SSE MCP servers, avoiding repeated connection attempts to servers requiring auth",
+          "zh": "改进性能：缓存 HTTP 和 SSE MCP 服务器的认证失败，避免对需要认证的服务器重复发起连接尝试",
+          "hash": "bcd7f50e9e6c0afa7830c57de8295432c8a4858d4e07fa0393f69e2d271fe6e2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.49-improvements-14",
+          "en": "Improved startup performance by caching MCP auth failures to avoid redundant connection attempts",
+          "zh": "改进启动性能：缓存 MCP 认证失败，避免冗余连接尝试",
+          "hash": "a29ce2573f224febabb2141f47ae4ba52412fa0a64cdeda18482ddd5de3e6db0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.49-improvements-15",
+          "en": "Improved startup performance by reducing HTTP calls for analytics token counting",
+          "zh": "改进启动性能：减少用于分析 token 计数的 HTTP 调用",
+          "hash": "6f3894b79f5af17c1dc2867d662fb6898229ea8a13feac3b48cf50fcb09d4404",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.49-improvements-16",
+          "en": "Improved startup performance by batching MCP tool token counting into a single API call",
+          "zh": "改进启动性能：将 MCP 工具 token 计数合并为单次 API 调用",
+          "hash": "f8d48a8843ec1b8da047eb2b454e1075bf7c609ed3d5fb04dbe9720bbf3cef4a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.49-improvements-17",
+          "en": "Improved permission prompts for path safety and working directory blocks to show the reason for the restriction instead of a bare prompt with no context",
+          "zh": "改进路径安全和工作目录阻止相关的权限提示，显示限制原因，而不是没有上下文的裸提示",
+          "hash": "d51556b1cfba29bf55cd21ba3c163d296bf6c6a7b868f5dec6f6ee34202075c5",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "10 bug fixes",
+      "heading_zh": "10 项修复",
+      "items": [
+        {
+          "id": "2.1.49-fixes-18",
+          "en": "Fixed file-not-found errors to suggest corrected paths when the model drops the repo folder",
+          "zh": "修复文件未找到错误：当模型丢失仓库文件夹时，建议修正后的路径",
+          "hash": "b5ac1ae60141980b97cabddf6604fd47f35282f3bdf1ac9d845e1a9a703bef53",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.49-fixes-19",
+          "en": "Fixed Ctrl+C and ESC being silently ignored when background agents are running and the main thread is idle. Pressing twice within 3 seconds now kills all background agents.",
+          "zh": "修复后台 agent 运行且主线程空闲时 Ctrl+C 和 ESC 被静默忽略的问题。现在 3 秒内按两次会终止所有后台 agent。",
+          "hash": "102084a0d92307c71153705150c6fde755f83ff9aaa2083f1cd197e916ae8ad1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.49-fixes-20",
+          "en": "Fixed prompt suggestion cache regression that reduced cache hit rates.",
+          "zh": "修复 prompt 建议缓存回归导致缓存命中率下降的问题。",
+          "hash": "36afe8517f291ec1d85f4eddc161926fbc05a68c6f2c19f14e7f048ab36af229",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.49-fixes-21",
+          "en": "Fixed `plugin enable` and `plugin disable` to auto-detect the correct scope when `--scope` is not specified, instead of always defaulting to user scope",
+          "zh": "修复 `plugin enable` 和 `plugin disable` 在未指定 `--scope` 时未自动检测正确范围、而总是默认使用用户范围的问题",
+          "hash": "28419a55868dcb9988fa1a542887db330974f763ac267f55d40a7e853d5f43b9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.49-fixes-22",
+          "en": "Fixed verbose mode not updating thinking block display when toggled via `/config` — memo comparators now correctly detect verbose changes",
+          "zh": "修复通过 `/config` 切换详细模式时思考块显示未更新的问题——memo 比较器现在能正确检测详细模式的变化",
+          "hash": "207743fd99842c4ebcbca04757384f8e08b9225cdd065f44d393a4d6ec5346a8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.49-fixes-23",
+          "en": "Fixed unbounded WASM memory growth during long sessions by periodically resetting the tree-sitter parser",
+          "zh": "修复长时间 session 中 WASM 内存无限制增长的问题，方法是定期重置 tree-sitter 解析器",
+          "hash": "98322762f48594c0ae79b7df34a518d4a2f0379689af5396ec5756f0695704e4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.49-fixes-24",
+          "en": "Fixed potential rendering issues caused by stale yoga layout references",
+          "zh": "修复由过期的 yoga 布局引用导致的潜在渲染问题",
+          "hash": "9b443e7029c6f104e9cda240e5dce1c756e735a87817723b6ce9382a1b7bfa42",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.49-fixes-25",
+          "en": "Fixed unbounded memory growth during long-running sessions caused by Yoga WASM linear memory never shrinking",
+          "zh": "修复长时间运行的 session 中因 Yoga WASM 线性内存从不收缩而导致的内存无限制增长问题",
+          "hash": "d418c807558c76a73d5a4f0d700981d4461186ab5e265e267e8513cbfa7c9a00",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.49-fixes-26",
+          "en": "Fixed `disableAllHooks` setting to respect managed settings hierarchy — non-managed settings can no longer disable managed hooks set by policy (#26637)",
+          "zh": "修复 `disableAllHooks` 设置以遵循托管设置层级——非托管设置不能再禁用由策略设置的托管 hook（#26637）",
+          "hash": "93b44956ca77fcdfaa34b858d255c473fac6820b2b8c3203e8bc9f9ecef568bb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.49-fixes-27",
+          "en": "Fixed `--resume` session picker showing raw XML tags for sessions that start with commands like `/clear`. Now correctly falls through to the session ID fallback.",
+          "zh": "修复 `--resume` session 选择器对以 `/clear` 等命令开头的 session 显示原始 XML 标签的问题。现在会正确回退到 session ID 回退方案。",
+          "hash": "6db38c3598b476e9de8e601b18892c83a5e6a46314602c8fd007fd2618ad2e48",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 --worktree 隔离启动与 ConfigChange hook，Max 套餐 Sonnet 4.5 换为 4.6，多项性能与内存修复。",
+    "highlights": [
+      {
+        "title": "新增 --worktree 隔离启动",
+        "category": "新功能",
+        "detail": "可用 -w 在独立 git worktree 中启动 Claude，subagent 也支持 isolation: \"worktree\"，避免污染主工作区。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.49-added-1",
+          "2.1.49-changed-4"
+        ]
+      },
+      {
+        "title": "新增 ConfigChange hook",
+        "category": "新功能",
+        "detail": "session 期间配置文件变更时触发，支持企业安全审计，并可选择阻止设置变更。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.49-added-3"
+        ]
+      },
+      {
+        "title": "Max 套餐模型切换",
+        "category": "破坏性变更",
+        "detail": "Max 套餐移除带 1M 上下文的 Sonnet 4.5，改用支持 1M 上下文的 Sonnet 4.6，需手动切换模型。",
+        "action": "在 /model 中切换到 Sonnet 4.6",
+        "example": null,
+        "item_ids": [
+          "2.1.49-changed-9"
+        ]
+      },
+      {
+        "title": "后台 agent 终止快捷键",
+        "category": "新功能",
+        "detail": "Ctrl+F 可终止后台 agent（需按两次确认）；主线程空闲时 3 秒内按两次 Ctrl+C 或 ESC 也会终止所有后台 agent。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.49-added-2",
+          "2.1.49-fixes-19"
+        ]
+      },
+      {
+        "title": "启动与内存性能改进",
+        "category": "改进",
+        "detail": "非交互模式跳过冗余 API 调用，缓存 MCP 认证失败并合并 token 计数请求；修复长 session 中 WASM 内存无限增长。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.49-improvements-12",
+          "2.1.49-improvements-14",
+          "2.1.49-improvements-16",
+          "2.1.49-fixes-23",
+          "2.1.49-fixes-25"
+        ]
+      },
+      {
+        "title": "托管 hook 策略修复",
+        "category": "安全",
+        "detail": "disableAllHooks 现遵循托管设置层级，非托管设置不能再禁用由策略设置的托管 hook。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.49-fixes-26"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

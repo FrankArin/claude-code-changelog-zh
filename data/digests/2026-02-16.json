@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "date": "2026-02-16",
+  "versions": [
+    "2.1.44",
+    "2.1.43"
+  ],
+  "tldr": "2.1.43 与 2.1.44 均为修复版本，无破坏性变更；重点修复 AWS 认证刷新挂起、深层路径 ENAMETOOLONG 及认证刷新失败等问题。",
+  "highlights": [
+    {
+      "title": "AWS 认证刷新不再挂起",
+      "category": "修复",
+      "detail": "AWS 认证刷新此前可能无限挂起，现新增 3 分钟超时，超时后失败返回而非卡死。",
+      "action": null,
+      "example": null,
+      "version": "2.1.43",
+      "item_ids": [
+        "2.1.43-other-1"
+      ]
+    },
+    {
+      "title": "修复深层路径报错",
+      "category": "修复",
+      "detail": "深层嵌套目录路径不再触发 ENAMETOOLONG 错误，长路径项目可正常使用。",
+      "action": null,
+      "example": null,
+      "version": "2.1.44",
+      "item_ids": [
+        "2.1.44-other-1"
+      ]
+    },
+    {
+      "title": "修复认证刷新错误",
+      "category": "修复",
+      "detail": "修复认证令牌刷新失败的问题，减少登录状态异常导致的请求失败。",
+      "action": null,
+      "example": null,
+      "version": "2.1.44",
+      "item_ids": [
+        "2.1.44-other-2"
+      ]
+    },
+    {
+      "title": "agent 目录误报警告修复",
+      "category": "修复",
+      "detail": "`.claude/agents/` 中的普通 markdown 文件不再被误判为 agent 并触发警告。",
+      "action": null,
+      "example": null,
+      "version": "2.1.43",
+      "item_ids": [
+        "2.1.43-other-2"
+      ]
+    },
+    {
+      "title": "Vertex/Bedrock 请求头修复",
+      "category": "修复",
+      "detail": "在 Vertex 和 Bedrock 上不再无条件发送 structured-outputs beta 请求头，避免不必要的兼容问题。",
+      "action": null,
+      "example": null,
+      "version": "2.1.43",
+      "item_ids": [
+        "2.1.43-other-3"
+      ]
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "da94aa1b52bdfda24559fef7fb30eaa0178a4b127d1786be05472dead7dff5cc"
+}

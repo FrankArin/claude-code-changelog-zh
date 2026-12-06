@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "version": "2.1.34",
+  "date": "2026-02-06",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "141bcb2d43d3813123a3364b7ccec0e9244b20456a9846ffea07a0b60a8a030d",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:18:01+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.34-other-1",
+          "en": "Fixed a crash when agent teams setting changed between renders",
+          "zh": "修复了 agent teams 设置在两次渲染之间发生变化时导致的崩溃",
+          "hash": "3ffdcd58ea9c1008300d2eab0b2ab8ff8e2d0bf14a267bcec29f0a9fdd26ea10",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.34-other-2",
+          "en": "Fixed a bug where commands excluded from sandboxing (via `sandbox.excludedCommands` or `dangerouslyDisableSandbox`) could bypass the Bash ask permission rule when `autoAllowBashIfSandboxed` was enabled",
+          "zh": "修复了启用 `autoAllowBashIfSandboxed` 时，被排除在沙箱之外的命令（通过 `sandbox.excludedCommands` 或 `dangerouslyDisableSandbox`）可能绕过 Bash 询问权限规则的问题",
+          "hash": "99d07002e5a1adfabf2eb68625a814c6a4561603ec0e20c98f4457a1884b080a",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "修复 agent teams 设置变动崩溃，以及沙箱排除命令绕过 Bash 权限询问的问题。",
+    "highlights": [
+      {
+        "title": "修复设置变动崩溃",
+        "category": "修复",
+        "detail": "agent teams 设置在两次渲染之间发生变化时不再导致崩溃，提升界面稳定性。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.34-other-1"
+        ]
+      },
+      {
+        "title": "修复沙箱命令权限绕过",
+        "category": "安全",
+        "detail": "启用 autoAllowBashIfSandboxed 时，被排除在沙箱外的命令此前可能绕过 Bash 询问权限规则，现已修复。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.34-other-2"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}
