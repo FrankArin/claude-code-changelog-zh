@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "version": "2.0.35",
+  "date": "2025-11-06",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "5a51c7b9736a17a6ccacb01d343e8f78aeaea378be280c5dfeb511465bed124e",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:33:23+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.0.35-other-1",
+          "en": "Improve fuzzy search results when searching commands",
+          "zh": "改进命令搜索时的模糊搜索结果",
+          "hash": "f3e7be2e13860a5bcf934e55929f4e72372550b24445a0529bdb846aa397f0cb",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.35-other-2",
+          "en": "Improved VS Code extension to respect `chat.fontSize` and `chat.fontFamily` settings throughout the entire UI, and apply font changes immediately without requiring reload",
+          "zh": "改进 VS Code 扩展，使整个 UI 遵循 `chat.fontSize` 和 `chat.fontFamily` 设置，并立即应用字体更改，无需重新加载",
+          "hash": "23fb09b141c8a9f4b746ab5a819190b5680da7de9c875946e6c2e221368b749b",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.35-other-3",
+          "en": "Added `CLAUDE_CODE_EXIT_AFTER_STOP_DELAY` environment variable to automatically exit SDK mode after a specified idle duration, useful for automated workflows and scripts",
+          "zh": "新增 `CLAUDE_CODE_EXIT_AFTER_STOP_DELAY` 环境变量，可在指定的空闲时长后自动退出 SDK 模式，适用于自动化工作流和脚本",
+          "hash": "18686f21443e9fad2a9356ff9cbe8c97904a9d505ea3d82e8d242cb7c1918d68",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.35-other-4",
+          "en": "Migrated `ignorePatterns` from project config to deny permissions in the localSettings.",
+          "zh": "将 `ignorePatterns` 从项目配置迁移为 localSettings 中的拒绝权限。",
+          "hash": "84535179e29e4c43fc0bdc68eb8c0a9d386bc3afff784d724066855b44c2a80b",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.35-other-5",
+          "en": "Fixed menu navigation getting stuck on items with empty string or other falsy values (e.g., in the `/hooks` menu)",
+          "zh": "修复菜单导航在空字符串或其他假值项上卡住的问题（例如在 `/hooks` 菜单中）",
+          "hash": "fc73b7bacf91c737d226da57077eaa03f876ef2a256c1f59b8af30321b542f3d",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "改进搜索与 VS Code 字体设置，新增 SDK 自动退出变量，并迁移 ignorePatterns 配置。",
+    "highlights": [
+      {
+        "title": "ignorePatterns 迁移为拒绝权限",
+        "category": "破坏性变更",
+        "detail": "项目配置中的 ignorePatterns 不再生效，需改用 localSettings 中的拒绝权限规则，否则原有忽略规则会失效。",
+        "action": "将项目配置中的 ignorePatterns 迁移为 localSettings 中的拒绝权限配置。",
+        "example": null,
+        "item_ids": [
+          "2.0.35-other-4"
+        ]
+      },
+      {
+        "title": "新增 SDK 空闲自动退出变量",
+        "category": "新功能",
+        "detail": "设置 CLAUDE_CODE_EXIT_AFTER_STOP_DELAY 后，SDK 模式会在指定空闲时长后自动退出，便于自动化工作流和脚本收尾。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_EXIT_AFTER_STOP_DELAY",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.0.35-other-3"
+        ]
+      },
+      {
+        "title": "VS Code 字体设置全局生效",
+        "category": "改进",
+        "detail": "扩展整个 UI 现在遵循 chat.fontSize 和 chat.fontFamily，字体更改即时生效，无需重新加载窗口。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.35-other-2"
+        ]
+      },
+      {
+        "title": "改进命令模糊搜索",
+        "category": "改进",
+        "detail": "命令搜索的模糊匹配结果更准确，减少无关命中，提升查找命令的效率。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.35-other-1"
+        ]
+      },
+      {
+        "title": "修复菜单导航卡住",
+        "category": "修复",
+        "detail": "修复菜单在空字符串或其他假值项上卡住的问题，例如 /hooks 菜单中的导航不再中断。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/hooks",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.0.35-other-5"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "version": "2.0.68",
+  "date": "2025-12-12",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "6fce6ef74292cfa53254e3b897daa2ca09d72762d93b5ef6c469e055009801d3",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:31:55+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.0.68-other-1",
+          "en": "Fixed IME (Input Method Editor) support for languages like Chinese, Japanese, and Korean by correctly positioning the composition window at the cursor",
+          "zh": "修复中文、日文、韩文等语言的 IME（输入法编辑器）支持，将组合窗口正确定位到光标处",
+          "hash": "801140453f88b9b23ce301a9944d4ca31779935afbfa748b4876a7043918bf6b",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.68-other-2",
+          "en": "Fixed a bug where disallowed MCP tools were visible to the model",
+          "zh": "修复被禁用的 MCP 工具仍对模型可见的问题",
+          "hash": "58a6567f60ee749a4898cd639a44113f65899c3525a5add1b892d9030f0c9aa8",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.68-other-3",
+          "en": "Fixed an issue where steering messages could be lost while a subagent is working",
+          "zh": "修复 subagent 工作期间引导消息可能丢失的问题",
+          "hash": "e99556001c622596fb9884fee31f3f56e9ae6c704a71d88a93a6f4a204f39acc",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.68-other-4",
+          "en": "Fixed Option+Arrow word navigation treating entire CJK (Chinese, Japanese, Korean) text sequences as a single word instead of navigating by word boundaries",
+          "zh": "修复 Option+Arrow 按词导航将整段 CJK（中文、日文、韩文）文本视为单个词、而非按词边界导航的问题",
+          "hash": "5a16ea043a86b0daf06f4fb923c88f108ed37b2828de28dbc89f19d32a25f33b",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.68-other-5",
+          "en": "Improved plan mode exit UX: show simplified yes/no dialog when exiting with empty or missing plan instead of throwing an error",
+          "zh": "改进 plan mode 退出体验：plan 为空或缺失时退出，改为显示简化的是/否对话框，而不是抛出错误",
+          "hash": "ee23644ca0fb66f70a63aaacbbdff77cbc137c7cbe4c2a1dfdc6e4f27da14b67",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.68-other-6",
+          "en": "Add support for enterprise managed settings. Contact your Anthropic account team to enable this feature.",
+          "zh": "新增对企业托管设置的支持。请联系 Anthropic 客户团队以启用此功能。",
+          "hash": "3533a79f0a7522cb3310faeca4de36389d291c18d8c812dfe6e4dc6112b93b09",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "修复 CJK 输入法与 MCP 工具可见性等问题，并新增企业托管设置支持。",
+    "highlights": [
+      {
+        "title": "修复 CJK 输入法支持",
+        "category": "修复",
+        "detail": "修复中文、日文、韩文等语言的 IME 支持，组合窗口现在会正确定位到光标处，输入体验更顺畅。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.68-other-1"
+        ]
+      },
+      {
+        "title": "修复 CJK 按词导航",
+        "category": "修复",
+        "detail": "Option+Arrow 按词导航不再把整段 CJK 文本当作单个词，而是按词边界移动光标。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.68-other-4"
+        ]
+      },
+      {
+        "title": "禁用 MCP 工具不再可见",
+        "category": "修复",
+        "detail": "被禁用的 MCP 工具不会再暴露给模型，避免模型调用已停用的工具。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.68-other-2"
+        ]
+      },
+      {
+        "title": "修复引导消息丢失",
+        "category": "修复",
+        "detail": "修复 subagent 工作期间引导消息可能丢失的问题，确保消息可靠送达。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.68-other-3"
+        ]
+      },
+      {
+        "title": "改进 plan mode 退出",
+        "category": "改进",
+        "detail": "plan 为空或缺失时退出，改为显示简化的是/否对话框，不再抛出错误。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.68-other-5"
+        ]
+      },
+      {
+        "title": "新增企业托管设置",
+        "category": "新功能",
+        "detail": "支持企业托管设置，需联系 Anthropic 客户团队以启用此功能。",
+        "action": "联系 Anthropic 客户团队以启用企业托管设置",
+        "example": null,
+        "item_ids": [
+          "2.0.68-other-6"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

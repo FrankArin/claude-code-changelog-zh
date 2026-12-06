@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "date": "2025-12-19",
+  "versions": [
+    "2.0.74",
+    "2.0.73"
+  ],
+  "tldr": "2025-12-19 发布 2.0.74 与 2.0.73：新增 LSP 代码智能、多终端支持、图片链接与插件搜索等；无破坏性变更，无需强制操作。",
+  "highlights": [
+    {
+      "title": "新增 LSP 代码智能工具",
+      "category": "新功能",
+      "detail": "支持跳转到定义、查找引用和悬停文档，提升代码理解与导航能力。",
+      "action": null,
+      "example": null,
+      "version": "2.0.74",
+      "item_ids": [
+        "2.0.74-added-1"
+      ]
+    },
+    {
+      "title": "终端与主题体验增强",
+      "category": "新功能",
+      "detail": "/terminal-setup 支持 Kitty、Alacritty、Zed、Warp；/theme 可用 ctrl+t 开关语法高亮并显示相关信息。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/terminal-setup",
+        "caption": "命令示例"
+      },
+      "version": "2.0.74",
+      "item_ids": [
+        "2.0.74-added-2",
+        "2.0.74-added-3",
+        "2.0.74-added-4"
+      ]
+    },
+    {
+      "title": "/context 可视化改进",
+      "category": "改进",
+      "detail": "按来源分组 skill 与 agent、显示斜杠命令并按 token 数排序，便于分析上下文占用。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/context",
+        "caption": "命令示例"
+      },
+      "version": "2.0.74",
+      "item_ids": [
+        "2.0.74-improvements-7"
+      ]
+    },
+    {
+      "title": "修复 skill 工具权限与崩溃显示问题",
+      "category": "修复",
+      "detail": "skill 的 allowed-tools 现在会正确应用于该 skill 所调用的工具；同时修复语法高亮未初始化导致的崩溃、Opus 4.5 误提示、macOS 快捷键显示及 Windows 渲染异常等问题。",
+      "action": null,
+      "example": null,
+      "version": "2.0.74",
+      "item_ids": [
+        "2.0.74-fixes-8",
+        "2.0.74-fixes-9",
+        "2.0.74-fixes-10",
+        "2.0.74-fixes-12",
+        "2.0.74-fixes-13"
+      ]
+    },
+    {
+      "title": "图片链接、yank-pop、插件搜索与自定义会话 ID",
+      "category": "新功能",
+      "detail": "附加图片显示为可点击的 [Image #N] 链接；ctrl-y 粘贴后可用 alt-y 循环浏览 kill ring；插件发现界面支持关键字搜索；fork 会话时可指定自定义 session ID。",
+      "action": null,
+      "example": {
+        "lang": "json",
+        "code": "[Image #N]",
+        "caption": "配置示例"
+      },
+      "version": "2.0.73",
+      "item_ids": [
+        "2.0.73-other-1",
+        "2.0.73-other-2",
+        "2.0.73-other-3",
+        "2.0.73-other-4"
+      ]
+    },
+    {
+      "title": "修复输入历史并改进主题与搜索体验",
+      "category": "修复",
+      "detail": "解决输入历史循环缓慢及提交消息后可能覆盖已输入文本的竞态条件；/theme 直接打开主题选择器并优化 UI，resume、权限与插件界面统一使用 SearchBox。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/theme",
+        "caption": "命令示例"
+      },
+      "version": "2.0.73",
+      "item_ids": [
+        "2.0.73-other-5",
+        "2.0.73-other-6",
+        "2.0.73-other-7",
+        "2.0.73-other-8"
+      ]
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "b20879d7b253c004e78ea2a7b401cbce9eed902663a564fe74d41e6dbb0e2381"
+}

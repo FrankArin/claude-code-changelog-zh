@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "date": "2026-01-09",
+  "versions": [
+    "2.1.3",
+    "2.1.2"
+  ],
+  "tldr": "2.1.2 修复命令注入漏洞，并带来 Windows 托管设置路径迁移、SDK zod 依赖升至 v4 两项破坏性变更；2.1.3 新增发布频道切换、不可达权限规则检测，并合并斜杠命令与 skills。",
+  "highlights": [
+    {
+      "title": "修复命令注入漏洞",
+      "category": "安全",
+      "detail": "bash 命令处理中的注入漏洞已修复，此前畸形输入可能借此执行任意命令，建议尽快升级。",
+      "action": "尽快升级到 2.1.2 或更高版本",
+      "example": null,
+      "version": "2.1.2",
+      "item_ids": [
+        "2.1.2-fixes-15"
+      ]
+    },
+    {
+      "title": "Windows 托管设置路径迁移",
+      "category": "破坏性变更",
+      "detail": "旧路径 C:\\ProgramData\\ClaudeCode\\managed-settings.json 已弃用，管理员需将配置迁移到新路径才能继续生效。",
+      "action": "将托管设置文件从 C:\\ProgramData\\ClaudeCode\\ 迁移到 C:\\Program Files\\ClaudeCode\\",
+      "example": null,
+      "version": "2.1.2",
+      "item_ids": [
+        "2.1.2-changed-10"
+      ]
+    },
+    {
+      "title": "SDK zod 依赖升至 v4",
+      "category": "破坏性变更",
+      "detail": "SDK 最低 zod 对等依赖改为 ^4.0.0，使用旧版 zod 的集成方需升级依赖。",
+      "action": "将项目中的 zod 升级到 ^4.0.0",
+      "example": null,
+      "version": "2.1.2",
+      "item_ids": [
+        "2.1.2-changed-11"
+      ]
+    },
+    {
+      "title": "新增发布频道切换",
+      "category": "新功能",
+      "detail": "可在 /config 中选择 stable 或 latest 频道，控制版本更新节奏。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/config",
+        "caption": "命令示例"
+      },
+      "version": "2.1.3",
+      "item_ids": [
+        "2.1.3-added-1"
+      ]
+    },
+    {
+      "title": "检测不可达权限规则",
+      "category": "新功能",
+      "detail": "/doctor 及保存规则后会警告不可达的权限规则，并给出规则来源与修复指引。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/doctor",
+        "caption": "命令示例"
+      },
+      "version": "2.1.3",
+      "item_ids": [
+        "2.1.3-added-2"
+      ]
+    },
+    {
+      "title": "合并斜杠命令与 skills",
+      "category": "改进",
+      "detail": "两者合并以简化心智模型，现有行为保持不变。",
+      "action": null,
+      "example": null,
+      "version": "2.1.3",
+      "item_ids": [
+        "2.1.3-changed-4"
+      ]
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "be3abc3b5d8f48f2e4ff5438739e3f7c60f2806ff52321718ed3dfbd1ba83b62"
+}

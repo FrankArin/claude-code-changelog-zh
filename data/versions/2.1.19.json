@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "version": "2.1.19",
+  "date": "2026-01-23",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "da42f34510202e3e371212b787a8136134c1bf836c5d960608d55cd19ef6b5cb",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:29:44+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.19-added-1",
+          "en": "Added env var `CLAUDE_CODE_ENABLE_TASKS`, set to `false` to keep the old system temporarily",
+          "zh": "新增环境变量 `CLAUDE_CODE_ENABLE_TASKS`，设为 `false` 可暂时沿用旧系统",
+          "hash": "fd1affcd9f5ae704b46afb8bdcfdde3728771ed8a6c119561e524179be1c76b2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.19-added-2",
+          "en": "Added shorthand `$0`, `$1`, etc. for accessing individual arguments in custom commands",
+          "zh": "新增简写 `$0`、`$1` 等，用于在自定义命令中访问各个参数",
+          "hash": "14ea12a42e32466a02541fcb5fe065d9360563751a2f6f329cd48a5ac996447c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.19-added-3",
+          "en": "\\[SDK] Added replay of `queued_command` attachment messages as `SDKUserMessageReplay` events when `replayUserMessages` is enabled",
+          "zh": "\\[SDK] 新增：启用 `replayUserMessages` 时，将 `queued_command` 附件消息作为 `SDKUserMessageReplay` 事件重放",
+          "hash": "cf5d83d6be60c932b7fdf32a21af0333a08c6f4a8cf3c0ec6cb12eb4ea57143a",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.19-changed-4",
+          "en": "Changed skills without additional permissions or hooks to be allowed without requiring approval",
+          "zh": "变更：无需额外权限或 hook 的 skill 现在无需审批即可使用",
+          "hash": "57386d2bcc44d6118da6d2e2d4f68ec1bff4b0f7c12bee810d4223bdf46e554d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.19-changed-5",
+          "en": "Changed indexed argument syntax from `$ARGUMENTS.0` to `$ARGUMENTS[0]` (bracket syntax)",
+          "zh": "变更：索引参数语法从 `$ARGUMENTS.0` 改为 `$ARGUMENTS[0]`（方括号语法）",
+          "hash": "2a33006b3b22738a215eaaadcfeed1982dbc10a3c22b67337661d64a3725ed6b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.19-changed-6",
+          "en": "\\[VSCode] Enabled session forking and rewind functionality for all users",
+          "zh": "\\[VSCode] 为所有用户启用 session 分叉与回退功能",
+          "hash": "7f61204b6dff2bd682b7c3371fbf63f04ceeb94bbdbcc13e3077f21cae079a3f",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "8 bug fixes",
+      "heading_zh": "8 项修复",
+      "items": [
+        {
+          "id": "2.1.19-fixes-7",
+          "en": "Fixed crashes on processors without AVX instruction support",
+          "zh": "修复在不支持 AVX 指令的处理器上崩溃的问题",
+          "hash": "f8753aaa991181e5ea397c16491667f86e6be8b5d8e6fd4515c38e5eaa70f6a0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.19-fixes-8",
+          "en": "Fixed dangling Claude Code processes when terminal is closed by catching EIO errors from `process.exit()` and using SIGKILL as fallback",
+          "zh": "修复终端关闭时 Claude Code 进程残留的问题：捕获 `process.exit()` 的 EIO 错误，并以 SIGKILL 作为回退",
+          "hash": "006be8f2ef58aaefa910925d950e52c65d9431f2eba9175c2e6365402f06da4f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.19-fixes-9",
+          "en": "Fixed `/rename` and `/tag` not updating the correct session when resuming from a different directory (e.g., git worktrees)",
+          "zh": "修复从其他目录（如 git worktree）恢复 session 时，`/rename` 和 `/tag` 未更新正确 session 的问题",
+          "hash": "3c82670ed08681848dea55fbe36c4ae82cb474e10650f020738c8ece224e4c0c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.19-fixes-10",
+          "en": "Fixed resuming sessions by custom title not working when run from a different directory",
+          "zh": "修复从其他目录运行时，按自定义标题恢复 session 不生效的问题",
+          "hash": "a39ae5544004f2ccdfa35e460ce80a844ad8ea6ea085b1fe4edde9d5208a70b5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.19-fixes-11",
+          "en": "Fixed pasted text content being lost when using prompt stash (Ctrl+S) and restore",
+          "zh": "修复使用 prompt 暂存（Ctrl+S）并恢复时，粘贴的文本内容丢失的问题",
+          "hash": "048196d34ffda3ed27a22049765b1f8bd02550ec1c34f6244ab43ad5f23a5d34",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.19-fixes-12",
+          "en": "Fixed agent list displaying \"Sonnet (default)\" instead of \"Inherit (default)\" for agents without an explicit model setting",
+          "zh": "修复对于未显式设置模型的 agent，agent 列表显示“Sonnet (default)”而非“Inherit (default)”的问题",
+          "hash": "b6926a582d8f7de0b9cc7c8d6ab2ed38e85081b1b26661ff2e3a248af57ce9fd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.19-fixes-13",
+          "en": "Fixed backgrounded hook commands not returning early, potentially causing the session to wait on a process that was intentionally backgrounded",
+          "zh": "修复后台运行的 hook 命令未提前返回，可能导致 session 等待一个被有意置于后台的进程的问题",
+          "hash": "14d0ce9abbb164e0be203e15f2868112c1c6174827696039612753b8d685f71e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.19-fixes-14",
+          "en": "Fixed file write preview omitting empty lines",
+          "zh": "修复文件写入预览遗漏空行的问题",
+          "hash": "4dd0f0e8faa3e4fa787df89b19a8e26f882177390b431af76992d418d7f5ff1c",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增任务开关与命令参数简写，索引语法改为方括号，修复多项崩溃与 session 问题。",
+    "highlights": [
+      {
+        "title": "命令参数索引语法变更",
+        "category": "破坏性变更",
+        "detail": "自定义命令中的索引参数语法由 `$ARGUMENTS.0` 改为 `$ARGUMENTS[0]`，旧写法可能不再生效，需更新已有命令定义。",
+        "action": "将自定义命令中的 `$ARGUMENTS.N` 改为 `$ARGUMENTS[N]`",
+        "example": {
+          "lang": "bash",
+          "code": "$ARGUMENTS[0]",
+          "caption": "新的索引参数语法"
+        },
+        "item_ids": [
+          "2.1.19-changed-5"
+        ]
+      },
+      {
+        "title": "新增任务系统开关",
+        "category": "新功能",
+        "detail": "可通过环境变量暂时沿用旧任务系统，便于在迁移期间保持原有行为。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_ENABLE_TASKS",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.19-added-1"
+        ]
+      },
+      {
+        "title": "命令参数简写",
+        "category": "新功能",
+        "detail": "自定义命令中可用 `$0`、`$1` 等简写直接访问各个参数，书写更简洁。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.19-added-2"
+        ]
+      },
+      {
+        "title": "Skill 免审批使用",
+        "category": "改进",
+        "detail": "不需要额外权限或 hook 的 skill 现在无需审批即可直接使用，减少交互步骤。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.19-changed-4"
+        ]
+      },
+      {
+        "title": "修复崩溃与进程残留",
+        "category": "修复",
+        "detail": "修复不支持 AVX 的处理器上的崩溃，以及终端关闭后进程残留的问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.19-fixes-7",
+          "2.1.19-fixes-8"
+        ]
+      },
+      {
+        "title": "修复 session 与暂存问题",
+        "category": "修复",
+        "detail": "修复跨目录恢复 session 时重命名、标签和自定义标题失效，以及 prompt 暂存恢复后粘贴文本丢失的问题。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/rename",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.19-fixes-9",
+          "2.1.19-fixes-10",
+          "2.1.19-fixes-11"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

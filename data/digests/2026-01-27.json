@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "date": "2026-01-27",
+  "versions": [
+    "2.1.20"
+  ],
+  "tldr": "新增 PR 状态指示器与额外目录 CLAUDE.md 加载，并修复上下文压缩、消息忽略等多项问题。",
+  "highlights": [
+    {
+      "title": "PR 状态指示器",
+      "category": "新功能",
+      "detail": "prompt 页脚以彩色圆点加链接显示当前分支 PR 状态（已批准、已请求修改、待处理或草稿），便于直接查看审查进展。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.20-added-3"
+      ],
+      "version": "2.1.20"
+    },
+    {
+      "title": "额外目录加载 CLAUDE.md",
+      "category": "新功能",
+      "detail": "通过 --add-dir 指定的目录现在也能加载 CLAUDE.md，需设置环境变量 CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1 才会生效。",
+      "action": "如需从额外目录加载 CLAUDE.md，请设置 CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1",
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1",
+        "caption": "配置示例"
+      },
+      "item_ids": [
+        "2.1.20-added-4"
+      ],
+      "version": "2.1.20"
+    },
+    {
+      "title": "权限规则写法放宽",
+      "category": "改进",
+      "detail": "Bash(*) 等写法现可被接受并等同于 Bash，减少因规则写法不同导致的权限配置失效。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.20-changed-11"
+      ],
+      "version": "2.1.20"
+    },
+    {
+      "title": "配置备份轮换",
+      "category": "改进",
+      "detail": "配置备份改为带时间戳并保留最近 5 份，降低配置被覆盖导致数据丢失的风险。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.20-changed-12"
+      ],
+      "version": "2.1.20"
+    },
+    {
+      "title": "修复上下文压缩恢复",
+      "category": "修复",
+      "detail": "修复恢复 session 时可能加载完整历史而非压缩摘要的问题，减少上下文占用。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.20-fixes-17"
+      ],
+      "version": "2.1.20"
+    },
+    {
+      "title": "修复消息被忽略",
+      "category": "修复",
+      "detail": "修复 agent 在任务执行期间有时忽略用户新消息的问题，交互更可靠。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.20-fixes-18"
+      ],
+      "version": "2.1.20"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "d356dc9dc1ef64bcd360da95625f3b7fc817ea56523ae8647a3bb375465d3825"
+}

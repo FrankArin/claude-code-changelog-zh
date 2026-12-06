@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "version": "2.0.33",
+  "date": "2025-11-04",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "fdeb67f5026535f478e3bae63ee8ff8bfbb7cd678da87ef9e998bc8c822a68e3",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:33:29+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.0.33-other-1",
+          "en": "Native binary installs now launch quicker.",
+          "zh": "原生二进制安装的启动速度现已提升。",
+          "hash": "c28c084e631508809061a89ee4181f8bdb71c626807dab23c2c3a6b27e3dee3d",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.33-other-2",
+          "en": "Fixed `claude doctor` incorrectly detecting Homebrew vs npm-global installations by properly resolving symlinks",
+          "zh": "修复 `claude doctor` 因未正确解析符号链接而误判 Homebrew 与 npm-global 安装的问题",
+          "hash": "85bb6f87cb430f872708fe5c082c7d18455b4fc698310eceb69ff39b55761714",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.33-other-3",
+          "en": "Fixed `claude mcp serve` exposing tools with incompatible outputSchemas",
+          "zh": "修复 `claude mcp serve` 暴露 outputSchemas 不兼容的工具的问题",
+          "hash": "3c1a78d8570d2508a0d4d8036963769901d65bbc442c501d3b8936ffa5857fef",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "原生二进制启动更快，并修复 doctor 与 mcp serve 的两处问题。",
+    "highlights": [
+      {
+        "title": "原生二进制启动提速",
+        "category": "改进",
+        "detail": "使用原生二进制安装的用户可获得更快的启动速度，无需额外配置。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.33-other-1"
+        ]
+      },
+      {
+        "title": "修复 doctor 安装误判",
+        "category": "修复",
+        "detail": "claude doctor 之前未正确解析符号链接，会把 Homebrew 与 npm-global 安装误判为异常，现已修正。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude doctor",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.0.33-other-2"
+        ]
+      },
+      {
+        "title": "修复 mcp serve 工具暴露",
+        "category": "修复",
+        "detail": "claude mcp serve 不再暴露 outputSchemas 不兼容的工具，避免客户端调用出错。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude mcp serve",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.0.33-other-3"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

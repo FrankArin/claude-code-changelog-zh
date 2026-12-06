@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "date": "2025-11-19",
+  "versions": [
+    "2.0.47",
+    "2.0.46"
+  ],
+  "tldr": "今日发布 2.0.47 与 2.0.46：修复 Vertex AI 配置未生效、退出时历史记录丢失、图片媒体类型误报，并改进 teleport 与 /usage 的错误处理。",
+  "highlights": [
+    {
+      "title": "修复 Vertex AI 配置未生效",
+      "category": "修复",
+      "detail": "此前 settings.json 中的 Vertex AI 配置不会被应用，现在可正常读取并生效。",
+      "action": null,
+      "example": null,
+      "version": "2.0.47",
+      "item_ids": [
+        "2.0.47-other-4"
+      ]
+    },
+    {
+      "title": "修复退出时历史丢失",
+      "category": "修复",
+      "detail": "解决了退出时历史记录条目可能未被写入的竞态条件，避免会话记录缺失。",
+      "action": null,
+      "example": null,
+      "version": "2.0.47",
+      "item_ids": [
+        "2.0.47-other-3"
+      ]
+    },
+    {
+      "title": "改进 teleport 校验与报错",
+      "category": "改进",
+      "detail": "claude --teleport 的错误消息更清晰，参数校验更完善，便于排查失败原因。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude --teleport",
+        "caption": "命令示例"
+      },
+      "version": "2.0.47",
+      "item_ids": [
+        "2.0.47-other-1"
+      ]
+    },
+    {
+      "title": "改进 /usage 错误处理",
+      "category": "改进",
+      "detail": "/usage 命令在异常情况下给出更明确的错误提示，减少无反馈的失败。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/usage",
+        "caption": "命令示例"
+      },
+      "version": "2.0.47",
+      "item_ids": [
+        "2.0.47-other-2"
+      ]
+    },
+    {
+      "title": "修复图片媒体类型误报",
+      "category": "修复",
+      "detail": "当无法从元数据检测图片格式时，图片文件不再被错误报告为不支持的媒体类型，图片读取更可靠。",
+      "action": null,
+      "example": null,
+      "version": "2.0.46",
+      "item_ids": [
+        "2.0.46-other-1"
+      ]
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "2e215c9c8148db5db55c9c780c1c8de49114e58a61d91a83b0cc1402f7dc0401"
+}

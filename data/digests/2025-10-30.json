@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "date": "2025-10-30",
+  "versions": [
+    "2.0.30"
+  ],
+  "tldr": "新增沙箱策略与 agent 工具屏蔽配置，弃用输出样式，修复多项 MCP 与 hook 问题。",
+  "highlights": [
+    {
+      "title": "弃用输出样式",
+      "category": "破坏性变更",
+      "detail": "输出样式功能已弃用，依赖该功能的用户需迁移到其他提示注入方式。",
+      "action": "改用 --system-prompt-file、--system-prompt、--append-system-prompt、CLAUDE.md 或 plugin 替代输出样式",
+      "example": {
+        "lang": "bash",
+        "code": "/output-style",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.0.30-changed-7"
+      ],
+      "version": "2.0.30"
+    },
+    {
+      "title": "移除自定义 ripgrep 配置",
+      "category": "破坏性变更",
+      "detail": "不再支持自定义 ripgrep 配置，依赖该配置的用户需调整搜索设置。",
+      "action": "移除自定义 ripgrep 配置，改用默认搜索行为",
+      "example": null,
+      "item_ids": [
+        "2.0.30-changed-8"
+      ],
+      "version": "2.0.30"
+    },
+    {
+      "title": "新增沙箱策略设置",
+      "category": "新功能",
+      "detail": "新增 allowUnsandboxedCommands，可在策略层面禁用 dangerouslyDisableSandbox 逃生开关，加强沙箱管控。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.0.30-added-2"
+      ],
+      "version": "2.0.30"
+    },
+    {
+      "title": "agent 支持屏蔽工具",
+      "category": "新功能",
+      "detail": "自定义 agent 定义中可用 disallowedTools 字段显式屏蔽指定工具，并新增基于 prompt 的停止 hook。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.0.30-added-3",
+        "2.0.30-added-4"
+      ],
+      "version": "2.0.30"
+    },
+    {
+      "title": "修复 MCP 与 hook 问题",
+      "category": "修复",
+      "detail": "修复 --mcp-config 覆盖失效、subagent 无法使用 MCP 工具，以及 --dangerously-skip-permissions 下 hook 和 plugin 不执行的问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.0.30-fixes-12",
+        "2.0.30-fixes-14",
+        "2.0.30-fixes-15"
+      ],
+      "version": "2.0.30"
+    },
+    {
+      "title": "macOS 钥匙串提示",
+      "category": "改进",
+      "detail": "钥匙串锁定时遇到 API key 错误会提示解锁命令，VSCode 新增 respectGitIgnore 配置。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "security unlock-keychain",
+        "caption": "macOS 钥匙串锁定时解锁"
+      },
+      "item_ids": [
+        "2.0.30-added-1",
+        "2.0.30-added-5"
+      ],
+      "version": "2.0.30"
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "d913b4380be10bff7e3e9e01ad380b2ee437752cba49e7017fb35afbc4eb6abf"
+}

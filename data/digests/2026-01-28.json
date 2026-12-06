@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "date": "2026-01-28",
+  "versions": [
+    "2.1.22",
+    "2.1.21"
+  ],
+  "tldr": "今日发布 2.1.22 与 2.1.21：修复 -p 模式结构化输出，新增 VSCode Python 虚拟环境自动激活与日文 IME 全角数字输入，并修复多项问题，无破坏性变更。",
+  "highlights": [
+    {
+      "title": "修复 -p 模式结构化输出",
+      "category": "修复",
+      "detail": "非交互（-p）模式下的结构化输出恢复正常，脚本和自动化调用可正确解析结果。",
+      "action": null,
+      "example": null,
+      "version": "2.1.22",
+      "item_ids": [
+        "2.1.22-other-1"
+      ]
+    },
+    {
+      "title": "VSCode 自动激活 Python 虚拟环境",
+      "category": "新功能",
+      "detail": "VSCode 扩展会自动激活 Python 虚拟环境，让 python 和 pip 命令使用正确的解释器，可通过 claudeCode.usePythonEnvironment 设置控制。",
+      "action": null,
+      "example": null,
+      "version": "2.1.21",
+      "item_ids": [
+        "2.1.21-added-2"
+      ]
+    },
+    {
+      "title": "选项提示支持日文 IME 全角数字",
+      "category": "新功能",
+      "detail": "在选项选择提示中可直接输入日语 IME 的全角数字，改善日文输入法用户的选择体验。",
+      "action": null,
+      "example": null,
+      "version": "2.1.21",
+      "item_ids": [
+        "2.1.21-added-1"
+      ]
+    },
+    {
+      "title": "优先使用文件操作工具",
+      "category": "改进",
+      "detail": "Claude 现在优先使用 Read、Edit、Write 等文件工具，而非 cat、sed、awk 等等效 bash 命令，操作更可控。",
+      "action": null,
+      "example": null,
+      "version": "2.1.21",
+      "item_ids": [
+        "2.1.21-improvements-4"
+      ]
+    },
+    {
+      "title": "修复上下文压缩过早触发",
+      "category": "修复",
+      "detail": "修复在输出 token 上限较大的模型上自动上下文压缩过早触发的问题，减少不必要的压缩。",
+      "action": null,
+      "example": null,
+      "version": "2.1.21",
+      "item_ids": [
+        "2.1.21-fixes-7"
+      ]
+    },
+    {
+      "title": "修复 Windows 文件搜索与补全缓存",
+      "category": "修复",
+      "detail": "修复 Windows 上 VS Code 扩展文件搜索失效，以及 shell 补全缓存文件在退出时被截断的问题。",
+      "action": null,
+      "example": null,
+      "version": "2.1.21",
+      "item_ids": [
+        "2.1.21-fixes-9",
+        "2.1.21-fixes-5"
+      ]
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "2574026bc35b37622a9588f8c101c6f164bb62effdedc9fdd7edef5ae184f428"
+}

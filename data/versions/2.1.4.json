@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "version": "2.1.4",
+  "date": "2026-01-11",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "c106dcab8a587ae287a8b76da317041cce69a5b9329e143d3f502ad900adb4a9",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:30:37+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.4-other-1",
+          "en": "Added `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS` environment variable to disable all background task functionality including auto-backgrounding and the Ctrl+B shortcut",
+          "zh": "新增 `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS` 环境变量，用于禁用所有后台任务功能，包括自动转入后台和 Ctrl+B 快捷键",
+          "hash": "09c9103eb0767615c2da5889e6e58a01d8693553b86f8ade5d3268ecfb09c80f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.4-other-2",
+          "en": "Fixed \"Help improve Claude\" setting fetch to refresh OAuth and retry when it fails due to a stale OAuth token",
+          "zh": "修复“Help improve Claude”设置的获取逻辑，使其在因 OAuth token 过期而失败时刷新 OAuth 并重试",
+          "hash": "df921360238441a4c9a04182a1562ef233aca034c9bee97b04732dd8580bbb15",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增禁用后台任务的环境变量，并修复设置获取失败时的 OAuth 刷新重试。",
+    "highlights": [
+      {
+        "title": "可禁用后台任务",
+        "category": "新功能",
+        "detail": "新增环境变量，可关闭自动转入后台与 Ctrl+B 快捷键等全部后台任务功能。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_DISABLE_BACKGROUND_TASKS",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.1.4-other-1"
+        ]
+      },
+      {
+        "title": "修复设置获取重试",
+        "category": "修复",
+        "detail": "“Help improve Claude”设置在 OAuth token 过期导致获取失败时会刷新 token 并重试，减少设置加载失败。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.4-other-2"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

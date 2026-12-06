@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "date": "2026-01-30",
+  "versions": [
+    "2.1.27"
+  ],
+  "tldr": "新增 --from-pr 恢复 PR 关联会话，并修复 Windows、VSCode 及 /context 等多处问题。",
+  "highlights": [
+    {
+      "title": "新增 --from-pr 恢复会话",
+      "category": "新功能",
+      "detail": "可通过 PR 编号或 URL 恢复与该 GitHub PR 关联的 session，便于继续处理同一 PR 的工作。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.27-other-3"
+      ],
+      "version": "2.1.27"
+    },
+    {
+      "title": "gh pr create 自动关联",
+      "category": "改进",
+      "detail": "通过 gh pr create 创建的 session 会自动关联到对应 PR，无需手动指定。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.27-other-4"
+      ],
+      "version": "2.1.27"
+    },
+    {
+      "title": "记录工具调用失败日志",
+      "category": "改进",
+      "detail": "工具调用失败与拒绝现在会写入调试日志，便于排查问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.27-other-1"
+      ],
+      "version": "2.1.27"
+    },
+    {
+      "title": "修复网关上下文校验错误",
+      "category": "修复",
+      "detail": "网关用户的上下文管理校验报错已修复，设置 CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1 可规避该错误。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1",
+        "caption": "规避网关上下文校验错误"
+      },
+      "item_ids": [
+        "2.1.27-other-2"
+      ],
+      "version": "2.1.27"
+    },
+    {
+      "title": "修复 Windows 与 VSCode 问题",
+      "category": "修复",
+      "detail": "修复 Windows 下拥有 .bashrc 用户执行 bash 失败、子进程控制台闪烁，以及 VSCode 长会话 OAuth 过期导致 401。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.27-other-7",
+        "2.1.27-other-8",
+        "2.1.27-other-9"
+      ],
+      "version": "2.1.27"
+    },
+    {
+      "title": "修复 /context 与状态栏显示",
+      "category": "修复",
+      "detail": "/context 命令恢复彩色输出，状态栏不再重复显示后台任务指示器。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.27-other-5",
+        "2.1.27-other-6"
+      ],
+      "version": "2.1.27"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "e42e2234906a167a8d4dc075bdbcf3b9277eab49c59b809cd31b05a75408f770"
+}

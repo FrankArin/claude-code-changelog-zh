@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "date": "2025-10-15",
+  "versions": [
+    "2.0.19"
+  ],
+  "tldr": "长时 bash 命令改为自动转后台运行，并修复 print 模式多余调用 Haiku。",
+  "highlights": [
+    {
+      "title": "长命令自动转后台",
+      "category": "改进",
+      "detail": "超时的 bash 命令不再被终止，而是转入后台继续执行，避免长任务被中断；可用环境变量调整超时阈值。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.0.19-other-1"
+      ],
+      "version": "2.0.19"
+    },
+    {
+      "title": "修复 print 模式多余调用",
+      "category": "修复",
+      "detail": "print 模式不再不必要地调用 Haiku，减少额外请求与延迟。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.0.19-other-2"
+      ],
+      "version": "2.0.19"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "d75f9cf441b50816d40856a8756936885416f8f0d08697036695ab187fadf353"
+}

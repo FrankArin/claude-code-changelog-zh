@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "version": "2.0.19",
+  "date": "2025-10-15",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "88151560389e17f512d6828c062d24739c0666a0818063fe9a37f5ec7347ab78",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:34:07+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.0.19-other-1",
+          "en": "Auto-background long-running bash commands instead of killing them. Customize with BASH\\_DEFAULT\\_TIMEOUT\\_MS",
+          "zh": "长时间运行的 bash 命令自动转入后台运行，而不是将其终止。可通过 BASH\\_DEFAULT\\_TIMEOUT\\_MS 自定义",
+          "hash": "09a63891482d6319aea5185d8b2733849c8c3bc97b217bdd14f8f24de44255e9",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.19-other-2",
+          "en": "Fixed a bug where Haiku was unnecessarily called in print mode",
+          "zh": "修复了 print 模式下不必要地调用 Haiku 的问题",
+          "hash": "67735b1849cb5a08bf5eb74e2b3b3680c7efeaedaca77a10ad43bdea5c0c4190",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "长时 bash 命令改为自动转后台运行，并修复 print 模式多余调用 Haiku。",
+    "highlights": [
+      {
+        "title": "长命令自动转后台",
+        "category": "改进",
+        "detail": "超时的 bash 命令不再被终止，而是转入后台继续执行，避免长任务被中断；可用环境变量调整超时阈值。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.19-other-1"
+        ]
+      },
+      {
+        "title": "修复 print 模式多余调用",
+        "category": "修复",
+        "detail": "print 模式不再不必要地调用 Haiku，减少额外请求与延迟。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.19-other-2"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

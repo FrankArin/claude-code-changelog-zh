@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "date": "2025-12-10",
+  "versions": [
+    "2.0.64"
+  ],
+  "tldr": "新增命名 session 与 .claude/rules 支持，下线两个旧工具，并修复多项问题。",
+  "highlights": [
+    {
+      "title": "命名 session 与恢复",
+      "category": "新功能",
+      "detail": "可用 /rename 为 session 命名，之后在 REPL 用 /resume <name> 或终端用 claude --resume <name> 恢复，便于管理多个会话。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude --resume <name>",
+        "caption": "按名称恢复 session"
+      },
+      "item_ids": [
+        "2.0.64-added-1"
+      ],
+      "version": "2.0.64"
+    },
+    {
+      "title": "支持 .claude/rules 目录",
+      "category": "新功能",
+      "detail": "新增对 .claude/rules/ 的支持，可将规则文件集中存放，具体用法见官方 memory 文档。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.0.64-added-2"
+      ],
+      "version": "2.0.64"
+    },
+    {
+      "title": "下线旧输出工具",
+      "category": "破坏性变更",
+      "detail": "AgentOutputTool 和 BashOutputTool 被移除，统一改用 TaskOutputTool；依赖旧工具名的脚本或配置需相应调整。",
+      "action": "将引用 AgentOutputTool 或 BashOutputTool 的脚本、配置改为使用 TaskOutputTool。",
+      "example": null,
+      "item_ids": [
+        "2.0.64-changed-9"
+      ],
+      "version": "2.0.64"
+    },
+    {
+      "title": "异步 agent 与 bash",
+      "category": "改进",
+      "detail": "agent 和 bash 命令可异步运行，并通过消息唤醒主 agent，长任务不再阻塞主流程。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.0.64-changed-7"
+      ],
+      "version": "2.0.64"
+    },
+    {
+      "title": "/stats 展示使用统计",
+      "category": "改进",
+      "detail": "/stats 现在提供常用模型、使用量图表、连续使用天数等实用统计信息。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.0.64-changed-8"
+      ],
+      "version": "2.0.64"
+    },
+    {
+      "title": "修复 .env 与系统提示",
+      "category": "修复",
+      "detail": "修复原生安装程序下 .env 未自动加载，以及配合 --continue/--resume 时 --system-prompt 被忽略的问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.0.64-other-12",
+        "2.0.64-other-13"
+      ],
+      "version": "2.0.64"
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "085bcb8ec61f0000490ef29d08a7b803c4107b3b37cb35d71a725419a521c90b"
+}

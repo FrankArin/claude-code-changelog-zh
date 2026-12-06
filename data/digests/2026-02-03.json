@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "date": "2026-02-03",
+  "versions": [
+    "2.1.30"
+  ],
+  "tldr": "新增 PDF 分页读取、MCP OAuth 凭据与 /debug，并修复多项缓存与稳定性问题。",
+  "highlights": [
+    {
+      "title": "Read 支持 PDF 分页",
+      "category": "新功能",
+      "detail": "Read 工具新增 pages 参数，可按页码范围读取 PDF；超过 10 页的 PDF 通过 @ 提及时只返回轻量引用，不再整体内联进上下文，节省 token。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "pages: \"1-5\"",
+        "caption": "指定 PDF 页码范围"
+      },
+      "item_ids": [
+        "2.1.30-added-1"
+      ],
+      "version": "2.1.30"
+    },
+    {
+      "title": "MCP 支持预配置 OAuth 凭据",
+      "category": "新功能",
+      "detail": "对于不支持动态客户端注册的 MCP 服务器（如 Slack），可在添加时直接提供客户端凭据完成 OAuth 授权。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude mcp add",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.30-added-2"
+      ],
+      "version": "2.1.30"
+    },
+    {
+      "title": "新增 /debug 与只读 git 标志",
+      "category": "新功能",
+      "detail": "/debug 可让 Claude 协助排查当前 session 问题；只读模式新增支持 --topo-order、--cherry-pick、--format、--raw 等 git log/show 标志。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/debug",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.30-added-3",
+        "2.1.30-added-4"
+      ],
+      "version": "2.1.30"
+    },
+    {
+      "title": "--resume 内存占用大幅降低",
+      "category": "改进",
+      "detail": "改用基于 stat 的轻量加载与渐进式补充，session 较多的用户恢复时内存占用减少约 68%。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.30-improvements-9"
+      ],
+      "version": "2.1.30"
+    },
+    {
+      "title": "修复缓存失效与 400 错误",
+      "category": "修复",
+      "detail": "工具描述或输入 schema 变更时 prompt 缓存现在会正确失效；同时修复含 thinking 块时 /login 后可能出现的 400 错误，以及虚假“(no content)”文本块造成的 token 浪费。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/login",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.30-fixes-11",
+        "2.1.30-fixes-12",
+        "2.1.30-fixes-13"
+      ],
+      "version": "2.1.30"
+    },
+    {
+      "title": "修复 Windows bash 与 subagent MCP",
+      "category": "修复",
+      "detail": "修复拥有 .bashrc 的 Windows 用户无法运行 bash 命令的回归问题，以及 subagents 无法访问 SDK 提供的 MCP 工具的问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.30-fixes-17",
+        "2.1.30-fixes-18"
+      ],
+      "version": "2.1.30"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "1c2842e85a0cd78ca6c2b06cbe731587ed2456b22488720538af9fae3b7a1770"
+}

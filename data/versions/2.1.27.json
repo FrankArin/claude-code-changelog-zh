@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "version": "2.1.27",
+  "date": "2026-01-30",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "a4e19e0dc5117e135481d6a66509168d309d33f2d1bbb994f8d0fd410a630f98",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:29:14+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.27-other-1",
+          "en": "Added tool call failures and denials to debug logs",
+          "zh": "新增将工具调用失败和拒绝记录到调试日志",
+          "hash": "9c183e88e34ebbbcc73b9470a738cabb23c7989eb3ce120f2a2f83328f8a6157",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.27-other-2",
+          "en": "Fixed context management validation error for gateway users, ensuring `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1` avoids the error",
+          "zh": "修复网关用户的上下文管理校验错误，确保 `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1` 可避免该错误",
+          "hash": "90a9187cb695780ec87e51ad8cd449171ed471757ab3feeb9d2181ee594596f0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.27-other-3",
+          "en": "Added `--from-pr` flag to resume sessions linked to a specific GitHub PR number or URL",
+          "zh": "新增 `--from-pr` 标志，用于恢复与特定 GitHub PR 编号或 URL 关联的 session",
+          "hash": "d23962a8b7f10819a98a89952e0466de9a3e7b6a0ae23d3b4285ab71573ea0af",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.27-other-4",
+          "en": "Sessions are now automatically linked to PRs when created via `gh pr create`",
+          "zh": "通过 `gh pr create` 创建的 session 现在会自动关联到 PR",
+          "hash": "277fa9a72532bcf9b535a14b5456e771ff11763f20c072586de65f7bb0bc2aa7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.27-other-5",
+          "en": "Fixed /context command not displaying colored output",
+          "zh": "修复 /context 命令不显示彩色输出的问题",
+          "hash": "b24d426c9be2ca3eab3eeb2c7fbcf521be75d01fe3e2ac998a500c3e54de99c7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.27-other-6",
+          "en": "Fixed status bar duplicating background task indicator when PR status was shown",
+          "zh": "修复显示 PR 状态时状态栏重复显示后台任务指示器的问题",
+          "hash": "a59478dcbbe364fe15a8e5729d60a22ee435926d0c9fd5cfd70a94223417c7cf",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.27-other-7",
+          "en": "Windows: Fixed bash command execution failing for users with `.bashrc` files",
+          "zh": "Windows：修复拥有 `.bashrc` 文件的用户执行 bash 命令失败的问题",
+          "hash": "44f5a5fb3aec9a2a56edc4ed70e11c8a7cafeba0dc5e72c121bb3745c81a0199",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.27-other-8",
+          "en": "Windows: Fixed console windows flashing when spawning child processes",
+          "zh": "Windows：修复生成子进程时控制台窗口闪烁的问题",
+          "hash": "dd11074d25a642856ccd3c55b5980d0ae1a60f1c30fdd5efab01f97cfd0ec9e8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.27-other-9",
+          "en": "VSCode: Fixed OAuth token expiration causing 401 errors after extended sessions",
+          "zh": "VSCode：修复长时间 session 后 OAuth token 过期导致 401 错误的问题",
+          "hash": "201fc41e923a3808bda51c07a69d01af5adbaac712bca2ae4c078525a7cd1dcc",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 --from-pr 恢复 PR 关联会话，并修复 Windows、VSCode 及 /context 等多处问题。",
+    "highlights": [
+      {
+        "title": "新增 --from-pr 恢复会话",
+        "category": "新功能",
+        "detail": "可通过 PR 编号或 URL 恢复与该 GitHub PR 关联的 session，便于继续处理同一 PR 的工作。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.27-other-3"
+        ]
+      },
+      {
+        "title": "gh pr create 自动关联",
+        "category": "改进",
+        "detail": "通过 gh pr create 创建的 session 会自动关联到对应 PR，无需手动指定。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.27-other-4"
+        ]
+      },
+      {
+        "title": "记录工具调用失败日志",
+        "category": "改进",
+        "detail": "工具调用失败与拒绝现在会写入调试日志，便于排查问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.27-other-1"
+        ]
+      },
+      {
+        "title": "修复网关上下文校验错误",
+        "category": "修复",
+        "detail": "网关用户的上下文管理校验报错已修复，设置 CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1 可规避该错误。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1",
+          "caption": "规避网关上下文校验错误"
+        },
+        "item_ids": [
+          "2.1.27-other-2"
+        ]
+      },
+      {
+        "title": "修复 Windows 与 VSCode 问题",
+        "category": "修复",
+        "detail": "修复 Windows 下拥有 .bashrc 用户执行 bash 失败、子进程控制台闪烁，以及 VSCode 长会话 OAuth 过期导致 401。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.27-other-7",
+          "2.1.27-other-8",
+          "2.1.27-other-9"
+        ]
+      },
+      {
+        "title": "修复 /context 与状态栏显示",
+        "category": "修复",
+        "detail": "/context 命令恢复彩色输出，状态栏不再重复显示后台任务指示器。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.27-other-5",
+          "2.1.27-other-6"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

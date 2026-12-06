@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "version": "2.1.31",
+  "date": "2026-02-04",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "18e744c30d3a8bc6ecf85dec1df10b780ee067839ecd746286043570a0c02754",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:29:00+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.31-added-1",
+          "en": "Added session resume hint on exit, showing how to continue your conversation later",
+          "zh": "新增退出时显示 session 恢复提示，说明之后如何继续对话",
+          "hash": "48788776c17b30b653bec427be7adc8ac19d6e34bbdacf8f96bc1e456c50b0b9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.31-added-2",
+          "en": "Added support for full-width (zenkaku) space input from Japanese IME in checkbox selection",
+          "zh": "新增在复选框选择中支持日语 IME 输入的全角（zenkaku）空格",
+          "hash": "fda4120332f5606a58d82b4f002aeded3f3c3a044498022e04a183bd9d61fcdd",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.31-changed-3",
+          "en": "Reduced layout jitter in the terminal when the spinner appears and disappears during streaming",
+          "zh": "减少流式输出期间 spinner 出现和消失时终端的布局抖动",
+          "hash": "663a6454ae8017d7bdd934ba6761c253fa3ae719fba83bfe1e541f8b3225b758",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.31-changed-4",
+          "en": "Removed misleading Anthropic API pricing from model selector for third-party provider (Bedrock, Vertex, Foundry) users",
+          "zh": "对使用第三方提供商（Bedrock、Vertex、Foundry）的用户，移除模型选择器中具有误导性的 Anthropic API 定价",
+          "hash": "dd78393af075c8e1bf0930f77b73aaa381d11a9bbbbb61a5b9efc26678f3def2",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.31-improvements-5",
+          "en": "Improved system prompts to more clearly guide the model toward using dedicated tools (Read, Edit, Glob, Grep) instead of bash equivalents (`cat`, `sed`, `grep`, `find`), reducing unnecessary bash command usage",
+          "zh": "改进系统 prompt，更清晰地引导模型使用专用工具（Read、Edit、Glob、Grep）而非 bash 等价命令（`cat`、`sed`、`grep`、`find`），减少不必要的 bash 命令使用",
+          "hash": "9690752e04f0e036bad431f64552e6088806de6419a74c2602c6bc6176235d8c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.31-improvements-6",
+          "en": "Improved PDF and request size error messages to show actual limits (100 pages, 20MB)",
+          "zh": "改进 PDF 和请求大小错误信息，显示实际限制（100 页、20MB）",
+          "hash": "f82d5f16d5a9168b209559f7640d9d19aef0a784959ac05aa33ad7cfb882145a",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "5 bug fixes",
+      "heading_zh": "5 项修复",
+      "items": [
+        {
+          "id": "2.1.31-fixes-7",
+          "en": "Fixed PDF too large errors permanently locking up sessions, requiring users to start a new conversation",
+          "zh": "修复 PDF 过大错误会永久锁死 session、迫使用户开启新对话的问题",
+          "hash": "09138c54f0d520c6670b78c7c37cc88cf1c49277b18ae30ea754fec79d527e4e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.31-fixes-8",
+          "en": "Fixed bash commands incorrectly reporting failure with \"Read-only file system\" errors when sandbox mode was enabled",
+          "zh": "修复启用沙箱模式时 bash 命令因“Read-only file system”错误而误报失败的问题",
+          "hash": "7d639a8331de7d5eadaec93fd43da2afcfc6070d8837a1306313388f6529e589",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.31-fixes-9",
+          "en": "Fixed a crash that made sessions unusable after entering plan mode when project config in `~/.claude.json` was missing default fields",
+          "zh": "修复当 `~/.claude.json` 中的项目配置缺少默认字段时，进入计划模式后导致 session 不可用的崩溃",
+          "hash": "addf1d78831cf5f180159187b78096064c475fc8b3ab0f1544b206cae2e786bc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.31-fixes-10",
+          "en": "Fixed `temperatureOverride` being silently ignored in the streaming API path, causing all streaming requests to use the default temperature (1) regardless of the configured override",
+          "zh": "修复 `temperatureOverride` 在流式 API 路径中被静默忽略，导致所有流式请求无论配置的覆盖值如何都使用默认 temperature（1）的问题",
+          "hash": "005b0bade7db07e444fbaac5ddf33507592c45cf9aab5e8cf8498544d1110b3f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.31-fixes-11",
+          "en": "Fixed LSP shutdown/exit compatibility with strict language servers that reject null params",
+          "zh": "修复 LSP shutdown/exit 与拒绝 null 参数的严格语言服务器的兼容性",
+          "hash": "36c907892db53c00048bcfbfb1c2a03c0844ba0ab14a6dd8fe3ba8727cda2225",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "修复 PDF 锁死、沙箱误报等多项问题，并优化工具引导与提示信息。",
+    "highlights": [
+      {
+        "title": "退出时显示会话恢复提示",
+        "category": "新功能",
+        "detail": "退出时提示如何继续之前的对话，方便用户恢复 session。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.31-added-1"
+        ]
+      },
+      {
+        "title": "复选框支持全角空格",
+        "category": "新功能",
+        "detail": "日语 IME 输入的全角空格现在可用于复选框选择，改善日文输入体验。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.31-added-2"
+        ]
+      },
+      {
+        "title": "引导模型优先用专用工具",
+        "category": "改进",
+        "detail": "系统 prompt 更明确引导使用 Read/Edit/Glob/Grep 而非 cat/sed/grep/find，减少多余 bash 调用。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.31-improvements-5"
+        ]
+      },
+      {
+        "title": "修复 PDF 过大锁死会话",
+        "category": "修复",
+        "detail": "PDF 过大报错不再永久锁死 session，无需被迫新开对话；错误信息同时显示实际限制（100 页、20MB）。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.31-fixes-7",
+          "2.1.31-improvements-6"
+        ]
+      },
+      {
+        "title": "修复沙箱下 bash 误报失败",
+        "category": "修复",
+        "detail": "启用沙箱模式时，bash 命令不再因“Read-only file system”错误被误判为失败。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.31-fixes-8"
+        ]
+      },
+      {
+        "title": "修复 temperatureOverride 被忽略",
+        "category": "修复",
+        "detail": "流式 API 路径不再静默忽略 temperatureOverride，配置的覆盖值会正确生效。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.31-fixes-10"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

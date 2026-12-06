@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "date": "2025-12-12",
+  "versions": [
+    "2.0.68",
+    "2.0.67"
+  ],
+  "tldr": "今日发布 2.0.68 与 2.0.67：修复 CJK 输入法与按词导航、MCP 工具可见性及非交互模式卡住等问题；Opus 4.5 默认开启思考模式，/permissions 支持搜索，并新增企业托管设置（需联系 Anthropic 客户团队启用）。",
+  "highlights": [
+    {
+      "title": "新增企业托管设置",
+      "category": "新功能",
+      "detail": "支持企业托管设置，需联系 Anthropic 客户团队以启用此功能。",
+      "action": "联系 Anthropic 客户团队以启用企业托管设置",
+      "example": null,
+      "version": "2.0.68",
+      "item_ids": [
+        "2.0.68-other-6"
+      ]
+    },
+    {
+      "title": "Opus 4.5 默认启用思考",
+      "category": "改进",
+      "detail": "Opus 4.5 现在默认开启思考模式，无需手动配置即可获得更深推理；思考模式相关配置已迁移至 /config。",
+      "action": null,
+      "example": null,
+      "version": "2.0.67",
+      "item_ids": [
+        "2.0.67-changed-2",
+        "2.0.67-changed-3"
+      ]
+    },
+    {
+      "title": "修复 CJK 输入法支持",
+      "category": "修复",
+      "detail": "修复中文、日文、韩文等语言的 IME 支持，组合窗口现在会正确定位到光标处，输入体验更顺畅。",
+      "action": null,
+      "example": null,
+      "version": "2.0.68",
+      "item_ids": [
+        "2.0.68-other-1"
+      ]
+    },
+    {
+      "title": "禁用 MCP 工具不再可见",
+      "category": "修复",
+      "detail": "被禁用的 MCP 工具不会再暴露给模型，避免模型调用已停用的工具。",
+      "action": null,
+      "example": null,
+      "version": "2.0.68",
+      "item_ids": [
+        "2.0.68-other-2"
+      ]
+    },
+    {
+      "title": "/permissions 支持搜索",
+      "category": "新功能",
+      "detail": "在 /permissions 中按 / 即可按工具名称筛选权限规则，规则较多时查找更高效。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/permissions",
+        "caption": "命令示例"
+      },
+      "version": "2.0.67",
+      "item_ids": [
+        "2.0.67-added-1"
+      ]
+    },
+    {
+      "title": "修复非交互模式 MCP 卡住",
+      "category": "修复",
+      "detail": "使用 -p 标志或管道输入时，来自 .mcp.json 的 MCP 服务器不再卡在待处理状态。",
+      "action": null,
+      "example": null,
+      "version": "2.0.67",
+      "item_ids": [
+        "2.0.67-fixes-6"
+      ]
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "d60a9a20c8fa8f8d45fe2b1cf4b13ad5dd28a33c365d90e1415f1ce4191daeff"
+}

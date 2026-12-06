@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "version": "2.0.43",
+  "date": "2025-11-18",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "1e23cd0592adabb17fbc582af1e7362a7e0ceb1304a5ab48021c5d607de0871f",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:33:05+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.0.43-other-1",
+          "en": "Added `permissionMode` field for custom agents",
+          "zh": "新增自定义 agent 的 `permissionMode` 字段",
+          "hash": "8c06cd2f1afc7b013d68f2458124fce4415e974c8d067f4302101e7304754c9e",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.43-other-2",
+          "en": "Added `tool_use_id` field to `PreToolUseHookInput` and `PostToolUseHookInput` types",
+          "zh": "在 `PreToolUseHookInput` 和 `PostToolUseHookInput` 类型中新增 `tool_use_id` 字段",
+          "hash": "67d641594e4532cfe203cd2e36d0b54f80c430f5cd1870897e11771196c293e1",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.43-other-3",
+          "en": "Added skills frontmatter field to declare skills to auto-load for subagents",
+          "zh": "新增 skills frontmatter 字段，用于声明为 subagents 自动加载的 skills",
+          "hash": "487249d55ffd445f33874df5f5df830566ca35c405aa7157e80174cf7a87c25d",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.43-other-4",
+          "en": "Added the `SubagentStart` hook event",
+          "zh": "新增 `SubagentStart` hook 事件",
+          "hash": "f6daaa6ee6cfcc449be2deeab18a6dd3e8c7bd6e82054b79e1ab3374f392c12b",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.43-other-5",
+          "en": "Fixed nested `CLAUDE.md` files not loading when @-mentioning files",
+          "zh": "修复通过 @ 提及文件时嵌套的 `CLAUDE.md` 文件未加载的问题",
+          "hash": "f0edcc7e6a787e3fac24ee09988444b17b0baead78c42fcd6e3d5a88b62f8fd6",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.43-other-6",
+          "en": "Fixed duplicate rendering of some messages in the UI",
+          "zh": "修复 UI 中部分消息重复渲染的问题",
+          "hash": "e41a23a6321751ee0752430175f29c5aec03307b1c697e04611f444ef374a9a8",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.43-other-7",
+          "en": "Fixed some visual flickers",
+          "zh": "修复部分界面闪烁问题",
+          "hash": "d12db2252e6bb216bf64cdafe8428be0f30876045b05b748973e6a9d07e58320",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.43-other-8",
+          "en": "Fixed NotebookEdit tool inserting cells at incorrect positions when cell IDs matched the pattern `cell-N`",
+          "zh": "修复当单元格 ID 匹配 `cell-N` 模式时 NotebookEdit 工具在错误位置插入单元格的问题",
+          "hash": "c34fb0cc266619d99f07bfafd4307f430a02316ec088bc1fe8c54499d469684f",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 agent 权限模式、hook 字段与 SubagentStart 事件，并修复多项 UI 与加载问题。",
+    "highlights": [
+      {
+        "title": "自定义 agent 支持权限模式",
+        "category": "新功能",
+        "detail": "自定义 agent 可配置 permissionMode 字段，按需限定其工具权限范围。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.43-other-1"
+        ]
+      },
+      {
+        "title": "Hook 输入新增 tool_use_id",
+        "category": "新功能",
+        "detail": "PreToolUseHookInput 与 PostToolUseHookInput 类型增加 tool_use_id，便于 hook 关联具体工具调用。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.43-other-2"
+        ]
+      },
+      {
+        "title": "新增 SubagentStart 事件",
+        "category": "新功能",
+        "detail": "新增 SubagentStart hook 事件，可在子 agent 启动时触发自定义逻辑。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.43-other-4"
+        ]
+      },
+      {
+        "title": "skills 可自动加载到子 agent",
+        "category": "新功能",
+        "detail": "新增 skills frontmatter 字段，用于声明为 subagents 自动加载的 skills。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.43-other-3"
+        ]
+      },
+      {
+        "title": "修复嵌套 CLAUDE.md 未加载",
+        "category": "修复",
+        "detail": "通过 @ 提及文件时，嵌套的 CLAUDE.md 现在会正确加载。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.43-other-5"
+        ]
+      },
+      {
+        "title": "修复 UI 重复渲染与闪烁",
+        "category": "修复",
+        "detail": "修复部分消息重复渲染和界面闪烁问题，并修正 NotebookEdit 在 cell-N 模式下插入位置错误。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.43-other-6",
+          "2.0.43-other-7",
+          "2.0.43-other-8"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

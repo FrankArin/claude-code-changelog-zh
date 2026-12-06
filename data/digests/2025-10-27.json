@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "date": "2025-10-27",
+  "versions": [
+    "2.0.28"
+  ],
+  "tldr": "新增 Plan subagent、SDK 预算标志与插件分支支持，并修复多项问题。",
+  "highlights": [
+    {
+      "title": "新增 Plan subagent",
+      "category": "新功能",
+      "detail": "计划模式引入 Plan subagent，帮助在动手前先梳理方案。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.0.28-other-1"
+      ],
+      "version": "2.0.28"
+    },
+    {
+      "title": "Subagent 可恢复与选模型",
+      "category": "改进",
+      "detail": "claude 可恢复已运行的 subagents，并动态为其选择所用模型，提升灵活性与成本控制。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.0.28-other-2",
+        "2.0.28-other-3"
+      ],
+      "version": "2.0.28"
+    },
+    {
+      "title": "SDK 新增预算标志",
+      "category": "新功能",
+      "detail": "SDK 增加 --max-budget-usd 标志，可限制运行花费上限。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "--max-budget-usd",
+        "caption": "SDK 预算上限标志"
+      },
+      "item_ids": [
+        "2.0.28-other-4"
+      ],
+      "version": "2.0.28"
+    },
+    {
+      "title": "插件支持分支与标签",
+      "category": "新功能",
+      "detail": "基于 git 的 plugins 和 marketplaces 可用片段语法指定分支或标签。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "owner/repo#branch",
+        "caption": "指定分支的片段语法"
+      },
+      "item_ids": [
+        "2.0.28-other-7"
+      ],
+      "version": "2.0.28"
+    },
+    {
+      "title": "发现不再遵循 gitignore",
+      "category": "改进",
+      "detail": "自定义斜杠命令、subagents 和输出样式的发现不再受 .gitignore 限制，被忽略目录中的配置也会生效。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.0.28-other-5"
+      ],
+      "version": "2.0.28"
+    },
+    {
+      "title": "修复 macOS 权限提示",
+      "category": "修复",
+      "detail": "修复从主目录启动时，macOS 权限提示在初次启动出现的问题，并含其他各类修复。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/terminal-setup",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.0.28-other-8",
+        "2.0.28-other-9",
+        "2.0.28-other-6"
+      ],
+      "version": "2.0.28"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "8d9c291787a0ba62dabb3e7ccf4cda3c6472c617f49e59106356939b1373350b"
+}

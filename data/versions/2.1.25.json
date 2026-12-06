@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "version": "2.1.25",
+  "date": "2026-01-29",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "2b8422b3038081c9a67656a4d47b0376435893527536fd40252ba93005d8a403",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:29:18+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.25-other-1",
+          "en": "Fixed beta header validation error for gateway users on Bedrock and Vertex, ensuring `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1` avoids the error",
+          "zh": "修复 Bedrock 和 Vertex 上网关用户的 beta 请求头校验错误，设置 `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1` 即可避免该错误",
+          "hash": "9785dc71a566542144db5056b12f163c272e5507e21eb00a5e57b6ab33562024",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "修复 Bedrock 和 Vertex 网关用户的 beta 请求头校验错误。",
+    "highlights": [
+      {
+        "title": "修复网关 beta 头校验错误",
+        "category": "修复",
+        "detail": "Bedrock 和 Vertex 网关用户此前会因 beta 请求头校验失败而报错，现在可通过环境变量关闭实验性 beta 头来规避。",
+        "action": "若在 Bedrock 或 Vertex 网关下遇到 beta 请求头校验错误，请设置 CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1。",
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1",
+          "caption": "关闭实验性 beta 请求头"
+        },
+        "item_ids": [
+          "2.1.25-other-1"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

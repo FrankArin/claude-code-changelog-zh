@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "date": "2025-10-31",
+  "versions": [
+    "2.0.31"
+  ],
+  "tldr": "修复工具重名、compact 与插件卸载问题，并新增 Vertex 搜索和 VSCode 配置。",
+  "highlights": [
+    {
+      "title": "Windows 快捷键改为 shift+tab",
+      "category": "破坏性变更",
+      "detail": "Windows 原生安装的模式切换快捷键由 alt+m 改为 shift+tab，习惯旧键位的用户需重新适应。",
+      "action": "Windows 原生安装用户请改用 shift+tab 切换模式",
+      "example": null,
+      "item_ids": [
+        "2.0.31-other-1"
+      ],
+      "version": "2.0.31"
+    },
+    {
+      "title": "Vertex 支持 Web Search",
+      "category": "新功能",
+      "detail": "在 Vertex 上受支持的模型现在可以使用 Web Search 能力。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.0.31-other-2"
+      ],
+      "version": "2.0.31"
+    },
+    {
+      "title": "VSCode 新增 respectGitIgnore",
+      "category": "新功能",
+      "detail": "新增配置项控制文件搜索是否包含被 .gitignore 忽略的文件，默认值为 true。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.0.31-other-3"
+      ],
+      "version": "2.0.31"
+    },
+    {
+      "title": "修复工具名重复报错",
+      "category": "修复",
+      "detail": "解决 subagents 与 MCP servers 同时存在时触发的“Tool names must be unique”错误。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.0.31-other-4"
+      ],
+      "version": "2.0.31"
+    },
+    {
+      "title": "修复 compact 超长失败",
+      "category": "修复",
+      "detail": "/compact 不再因 prompt_too_long 失败，会遵循已有的 compact 边界处理。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/compact",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.0.31-other-5"
+      ],
+      "version": "2.0.31"
+    },
+    {
+      "title": "修复插件卸载残留",
+      "category": "修复",
+      "detail": "卸载 plugin 时会正确移除对应 plugins，不再残留。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.0.31-other-6"
+      ],
+      "version": "2.0.31"
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "42ff7cd47c3894c3f025d79baebfd75a9bbcd3739ab8535459884452671454e8"
+}

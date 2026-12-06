@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "date": "2026-01-23",
+  "versions": [
+    "2.1.19",
+    "2.1.18"
+  ],
+  "tldr": "2.1.19 引入破坏性变更：自定义命令索引语法改为 $ARGUMENTS[N]，需更新旧命令；同时新增任务系统开关、$0 参数简写，并修复崩溃与 session 问题。2.1.18 新增可自定义键盘快捷键。",
+  "highlights": [
+    {
+      "title": "命令参数索引语法变更",
+      "category": "破坏性变更",
+      "detail": "自定义命令中的索引参数语法由 `$ARGUMENTS.0` 改为 `$ARGUMENTS[0]`，旧写法可能不再生效，需更新已有命令定义。",
+      "action": "将自定义命令中的 `$ARGUMENTS.N` 改为 `$ARGUMENTS[N]`",
+      "example": {
+        "lang": "bash",
+        "code": "$ARGUMENTS[0]",
+        "caption": "新的索引参数语法"
+      },
+      "version": "2.1.19",
+      "item_ids": [
+        "2.1.19-changed-5"
+      ]
+    },
+    {
+      "title": "新增任务系统开关",
+      "category": "新功能",
+      "detail": "可通过环境变量暂时沿用旧任务系统，便于在迁移期间保持原有行为。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_ENABLE_TASKS",
+        "caption": "相关环境变量"
+      },
+      "version": "2.1.19",
+      "item_ids": [
+        "2.1.19-added-1"
+      ]
+    },
+    {
+      "title": "命令参数简写",
+      "category": "新功能",
+      "detail": "自定义命令中可用 `$0`、`$1` 等简写直接访问各个参数，书写更简洁。",
+      "action": null,
+      "example": null,
+      "version": "2.1.19",
+      "item_ids": [
+        "2.1.19-added-2"
+      ]
+    },
+    {
+      "title": "可自定义键盘快捷键",
+      "category": "新功能",
+      "detail": "可按上下文配置按键绑定、创建组合键序列，个性化工作流；运行 /keybindings 即可开始配置。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/keybindings",
+        "caption": "打开快捷键配置"
+      },
+      "version": "2.1.18",
+      "item_ids": [
+        "2.1.18-other-1"
+      ]
+    },
+    {
+      "title": "修复崩溃与 session 问题",
+      "category": "修复",
+      "detail": "修复不支持 AVX 的处理器上的崩溃、终端关闭后进程残留，以及跨目录恢复 session 时重命名/标签/自定义标题失效和 prompt 暂存恢复后粘贴文本丢失的问题。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/rename",
+        "caption": "命令示例"
+      },
+      "version": "2.1.19",
+      "item_ids": [
+        "2.1.19-fixes-7",
+        "2.1.19-fixes-8",
+        "2.1.19-fixes-9",
+        "2.1.19-fixes-10",
+        "2.1.19-fixes-11"
+      ]
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "67ebf367789819f3e08bbba9123a41da6c635f208b1e456d3757be1513548663"
+}

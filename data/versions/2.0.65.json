@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "version": "2.0.65",
+  "date": "2025-12-11",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "aae93a3f23faa5759c3b6ac3cac6cab9613a48f519ba8d23e80bd56f608fbc55",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:32:04+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.0.65-other-1",
+          "en": "Added ability to switch models while writing a prompt using alt+p (linux, windows), option+p (macos).",
+          "zh": "新增在编写 prompt 时使用 alt+p（linux、windows）、option+p（macos）切换模型的功能。",
+          "hash": "82ef10509e3c030a23e9b4c1a58e0b92f9b0190635c8759ce116a82edc640eae",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.65-other-2",
+          "en": "Added context window information to status line input",
+          "zh": "新增在状态栏输入中显示上下文窗口信息",
+          "hash": "9848052e54ec631d62891efb579bffb92e1c5f2ae540987a3b7ae9d7e0cc917d",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.65-other-3",
+          "en": "Added `fileSuggestion` setting for custom `@` file search commands",
+          "zh": "新增 `fileSuggestion` 设置，用于自定义 `@` 文件搜索命令",
+          "hash": "e3f49b38a4b577ffb27ee0fde9cb29ce5d7b51f32e8517ce3c07e7123ec05b8c",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.65-other-4",
+          "en": "Added `CLAUDE_CODE_SHELL` environment variable to override automatic shell detection (useful when login shell differs from actual working shell)",
+          "zh": "新增 `CLAUDE_CODE_SHELL` 环境变量，用于覆盖自动 shell 检测（当登录 shell 与实际工作 shell 不一致时很有用）",
+          "hash": "4268d8bbff131c181520f67fe2741c5a8b41f510183e615b427fe6a43b296fb8",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.65-other-5",
+          "en": "Fixed prompt not being saved to history when aborting a query with Escape",
+          "zh": "修复使用 Escape 中止查询时 prompt 未保存到历史记录的问题",
+          "hash": "f5d7d9ec1b0ec3538f8ce3d924ef26e26daa096d3374d74948378b010d8174bf",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.65-other-6",
+          "en": "Fixed Read tool image handling to identify format from bytes instead of file extension",
+          "zh": "修复 Read 工具的图片处理，改为根据字节而非文件扩展名识别格式",
+          "hash": "8cd4ce40384b4bb7462e4f576ba4b9f60ea81fd052ebf33b853d272f7e5fc211",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增模型切换快捷键、上下文窗口显示及多项配置项，并修复历史记录与图片识别问题。",
+    "highlights": [
+      {
+        "title": "新增模型切换快捷键",
+        "category": "新功能",
+        "detail": "编写 prompt 时可用 alt+p（Linux/Windows）或 option+p（macOS）快速切换模型，无需中断输入。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.65-other-1"
+        ]
+      },
+      {
+        "title": "状态栏显示上下文窗口",
+        "category": "新功能",
+        "detail": "状态栏输入区会显示上下文窗口信息，便于随时掌握剩余上下文容量。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.65-other-2"
+        ]
+      },
+      {
+        "title": "新增 fileSuggestion 设置",
+        "category": "新功能",
+        "detail": "可通过该设置自定义 @ 文件搜索命令，适配不同的文件检索工具。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.65-other-3"
+        ]
+      },
+      {
+        "title": "新增 CLAUDE_CODE_SHELL 变量",
+        "category": "新功能",
+        "detail": "可覆盖自动 shell 检测，适用于登录 shell 与实际工作 shell 不一致的场景。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_SHELL",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.0.65-other-4"
+        ]
+      },
+      {
+        "title": "修复中止后 prompt 丢失",
+        "category": "修复",
+        "detail": "使用 Escape 中止查询时，prompt 现在会正确保存到历史记录，方便重新调用。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.65-other-5"
+        ]
+      },
+      {
+        "title": "修复图片格式识别",
+        "category": "修复",
+        "detail": "Read 工具改为按字节而非文件扩展名识别图片格式，避免扩展名错误导致处理失败。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.65-other-6"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

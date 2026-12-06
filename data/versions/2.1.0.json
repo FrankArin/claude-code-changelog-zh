@@ -1,0 +1,877 @@
+{
+  "schema_version": 1,
+  "version": "2.1.0",
+  "date": "2026-01-07",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "b8dadcd60bd43eed8dfae61c0fdc840edd631c4cd30bebe25cd0a07712cd7622",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:31:21+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.0-added-1",
+          "en": "Added automatic skill hot-reload - skills created or modified in `~/.claude/skills` or `.claude/skills` are now immediately available without restarting the session",
+          "zh": "新增 skill 自动热重载——在 `~/.claude/skills` 或 `.claude/skills` 中创建或修改的 skill 现在无需重启 session 即可立即生效",
+          "hash": "ee600de528b612ea222743919da73dd8fa2d0055cf912c661a757a84b986a46d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-added-2",
+          "en": "Added support for running skills and slash commands in a forked sub-agent context using `context: fork` in skill frontmatter",
+          "zh": "新增在 fork 出的 subagent 上下文中运行 skill 和斜杠命令的支持，可在 skill frontmatter 中使用 `context: fork`",
+          "hash": "143482dbff4e9fc74122f8c364a33cff25eea5b751224ee3421542b7e7eb1254",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-added-3",
+          "en": "Added support for `agent` field in skills to specify agent type for execution",
+          "zh": "新增 skill 中的 `agent` 字段支持，用于指定执行时使用的 agent 类型",
+          "hash": "e921e14b9123b2cc3b07a5a858174167d58d4a3ee4648a4c410ef1fa7b24a771",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-added-4",
+          "en": "Added `language` setting to configure Claude's response language (e.g., language: \"japanese\")",
+          "zh": "新增 `language` 设置，用于配置 Claude 的回复语言（例如 language: \"japanese\"）",
+          "hash": "e7654e7568013a96ae010f1ee380b4d595afc10292879ae361e3459ed9e0aea2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-added-5",
+          "en": "Added `respectGitignore` support in `settings.json` for per-project control over @-mention file picker behavior",
+          "zh": "新增 `settings.json` 中的 `respectGitignore` 支持，可按项目控制 @ 提及文件选择器的行为",
+          "hash": "1fca101463011c4c40c77348e9def2e1e4d46e225752256ced99d7b241d94d0f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-added-6",
+          "en": "Added `IS_DEMO` environment variable to hide email and organization from the UI, useful for streaming or recording sessions",
+          "zh": "新增 `IS_DEMO` 环境变量，用于在 UI 中隐藏邮箱和组织信息，适合直播或录制 session 时使用",
+          "hash": "affd6ff05f0628a2750b008a0e2a22418e8f65b0bb814a8ea6417b2b9702a0f2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-added-7",
+          "en": "Added wildcard pattern matching for Bash tool permissions using `*` at any position in rules (e.g., `Bash(npm *)`, `Bash(* install)`, `Bash(git * main)`)",
+          "zh": "新增 Bash 工具权限的通配符匹配，可在规则任意位置使用 `*`（例如 `Bash(npm *)`、`Bash(* install)`、`Bash(git * main)`）",
+          "hash": "48d1554f4a8fcfc15984c12b663d5d3075bb24828652ace1b6be9925b2bff68b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-added-8",
+          "en": "Added unified Ctrl+B backgrounding for both bash commands and agents - pressing Ctrl+B now backgrounds all running foreground tasks simultaneously",
+          "zh": "新增统一的 Ctrl+B 后台化，同时适用于 bash 命令和 agent——按下 Ctrl+B 现在会同时将所有正在运行的前台任务转入后台",
+          "hash": "a93a02521bb96f6ec65f9709b45c8e1a829bb453a51f0056fede4c13c6c8b4fc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-added-9",
+          "en": "Added support for MCP `list_changed` notifications, allowing MCP servers to dynamically update their available tools, prompts, and resources without requiring reconnection",
+          "zh": "新增对 MCP `list_changed` 通知的支持，使 MCP 服务器无需重新连接即可动态更新其可用的工具、prompt 和资源",
+          "hash": "f6a5494516228d9cb2f85bac4cae4b7f3ad1f8b5d5c294f382abdf743c3e3df8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-added-10",
+          "en": "Added `/teleport` and `/remote-env` slash commands for claude.ai subscribers, allowing them to resume and configure remote sessions",
+          "zh": "新增 `/teleport` 和 `/remote-env` 斜杠命令，供 claude.ai 订阅用户恢复和配置远程 session",
+          "hash": "96b28e82409c1c15472f9cd898c624f62325a11e31fbb3ffd748ec3f8a3a602f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-added-11",
+          "en": "Added support for disabling specific agents using `Task(AgentName)` syntax in settings.json permissions or the `--disallowedTools` CLI flag",
+          "zh": "新增禁用特定 agent 的支持，可在 settings.json 权限中使用 `Task(AgentName)` 语法，或使用 `--disallowedTools` CLI 标志",
+          "hash": "fa6d4ea817d4507abdfecfaa8b31adfc483da0345a220c5979ea9c91f3694b4e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-added-12",
+          "en": "Added hooks support to agent frontmatter, allowing agents to define PreToolUse, PostToolUse, and Stop hooks scoped to the agent's lifecycle",
+          "zh": "新增 agent frontmatter 的 hook 支持，允许 agent 定义作用于其生命周期的 PreToolUse、PostToolUse 和 Stop hook",
+          "hash": "fabfa5a71a9c98c6cdacc7f4e43d58a4a629e67c4f82d4b4b9f234946916ee22",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-added-13",
+          "en": "Added hooks support for skill and slash command frontmatter",
+          "zh": "新增 skill 和斜杠命令 frontmatter 的 hook 支持",
+          "hash": "d6798fe825344464b3d7f5c845157ada076a716cc6924ded477a58326f027688",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-added-14",
+          "en": "Added new Vim motions: `;` and `,` to repeat f/F/t/T motions, `y` operator for yank with `yy`/`Y`, `p`/`P` for paste, text objects (`iw`, `aw`, `iW`, `aW`, `i\"`, `a\"`, `i'`, `a'`, `i(`, `a(`, `i[`, `a[`, `i{`, `a{`), `>>` and `<<` for indent/dedent, and `J` to join lines",
+          "zh": "新增 Vim 动作：`;` 和 `,` 用于重复 f/F/t/T 动作，`y` 操作符用于复制（配合 `yy`/`Y`），`p`/`P` 用于粘贴，文本对象（`iw`、`aw`、`iW`、`aW`、`i\"`、`a\"`、`i'`、`a'`、`i(`、`a(`、`i[`、`a[`、`i{`、`a{`），`>>` 和 `<<` 用于缩进/反缩进，`J` 用于合并行",
+          "hash": "41f07a2250695917385036c490f80674262e639b79a3fe6a05b5f96d77f1ed10",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-added-15",
+          "en": "Added `/plan` command shortcut to enable plan mode directly from the prompt",
+          "zh": "新增 `/plan` 命令快捷方式，可直接从 prompt 启用计划模式",
+          "hash": "0d3b71b3eae8b9481cacb100b2cf28ba8fe880bc40609608e708069b57de288a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-added-16",
+          "en": "Added slash command autocomplete support when `/` appears anywhere in input, not just at the beginning",
+          "zh": "新增斜杠命令自动补全支持：`/` 出现在输入中任意位置时均可触发，不再仅限于开头",
+          "hash": "61decaf4726a123ac4544a573c9d26337244c48a968c1801b1ab6283f504a80b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-added-17",
+          "en": "Added `--tools` flag support in interactive mode to restrict which built-in tools Claude can use during interactive sessions",
+          "zh": "新增交互模式下的 `--tools` 标志支持，用于限制 Claude 在交互式 session 中可使用的内置工具",
+          "hash": "d4a51afc049a7fdfa771202c4b47190d9b858e33031d847d40a7d62939682ec8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-added-18",
+          "en": "Added `CLAUDE_CODE_FILE_READ_MAX_OUTPUT_TOKENS` environment variable to override the default file read token limit",
+          "zh": "新增 `CLAUDE_CODE_FILE_READ_MAX_OUTPUT_TOKENS` 环境变量，用于覆盖默认的文件读取 token 上限",
+          "hash": "43aac0cd25e5f81eace7fb7435754179ee7ee3eb85543a7e8938b472ea92f5f2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-added-19",
+          "en": "Added support for `once: true` config for hooks",
+          "zh": "新增 hook 的 `once: true` 配置支持",
+          "hash": "5a89db3f3f01bd06e2d2a510accaae3f40b983e4b3ebc4ed4230dc316c5861e2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-added-20",
+          "en": "Added support for YAML-style lists in frontmatter `allowed-tools` field for cleaner skill declarations",
+          "zh": "新增 frontmatter `allowed-tools` 字段对 YAML 风格列表的支持，使 skill 声明更简洁",
+          "hash": "958b885c669c6ab59851947bb237a831d539b5d08b479863a91841bee2665a95",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-added-21",
+          "en": "Added support for prompt and agent hook types from plugins (previously only command hooks were supported)",
+          "zh": "新增对来自 plugin 的 prompt 和 agent hook 类型的支持（此前仅支持 command hook）",
+          "hash": "4749a5fcac77bd311981ee774be04f00efc03dbf310667b8ea1b59cf7a480f2c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-added-22",
+          "en": "Added Cmd+V support for image paste in iTerm2 (maps to Ctrl+V)",
+          "zh": "新增在 iTerm2 中通过 Cmd+V 粘贴图片的支持（映射为 Ctrl+V）",
+          "hash": "30b3833a7127c80454a5c5ad36358eec2c3fb49fc53594b0e15322b83e33952c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-added-23",
+          "en": "Added left/right arrow key navigation for cycling through tabs in dialogs",
+          "zh": "新增在对话框中用左右方向键切换标签页",
+          "hash": "9e9a572a6a578c9d73f841fe435177575b844fd0bd267e55f9bcdd76a77b5229",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-added-24",
+          "en": "Added real-time thinking block display in Ctrl+O transcript mode",
+          "zh": "新增在 Ctrl+O 转录模式下实时显示思考块",
+          "hash": "2dfbcc0a1fbf36638eb1e359630ffbc32562aa00390d207ec4288d89f1300f24",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-added-25",
+          "en": "Added filepath to full output in background bash task details dialog",
+          "zh": "新增在后台 bash 任务详情对话框中显示完整输出的文件路径",
+          "hash": "7c6f3180daad9dc07d0e960b7bf72b7330da52ce11f3ff7f473ff8e54efbcc8f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-added-26",
+          "en": "Added Skills as a separate category in the context visualization",
+          "zh": "新增在上下文可视化中将 skill 作为单独类别显示",
+          "hash": "7e9610e82ea3943492aabade1bd9eb7ac25db0fb1589ac4aafb5594566d5e0ac",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-added-27",
+          "en": "\\[VSCode] Added currently selected model name to the context menu",
+          "zh": "\\[VSCode] 新增在上下文菜单中显示当前选中的模型名称",
+          "hash": "3a5ae664a05cc5b61e538e9c743aee6f9880a049cb37606866a2bbf3015482e4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-added-28",
+          "en": "\\[VSCode] Added descriptive labels on auto-accept permission button (e.g., \"Yes, allow npm for this project\" instead of \"Yes, and don't ask again\")",
+          "zh": "\\[VSCode] 新增自动接受权限按钮的描述性标签（例如显示“Yes, allow npm for this project”而非“Yes, and don't ask again”）",
+          "hash": "4b71bbf09ae6a44a21c280b5309e00026b2f1872f71f45e9e3aac426d4912455",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.0-changed-29",
+          "en": "Changed Shift+Enter to work out of the box in iTerm2, WezTerm, Ghostty, and Kitty without modifying terminal configs",
+          "zh": "变更 Shift+Enter 在 iTerm2、WezTerm、Ghostty 和 Kitty 中开箱即用，无需修改终端配置",
+          "hash": "f57edcb2290c6797b74de775b4f7f2ca865803f9e6b9b0ccac8f7dfed333e6ba",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-changed-30",
+          "en": "Reduced permission prompts for complex bash commands",
+          "zh": "减少复杂 bash 命令的权限提示",
+          "hash": "692102014299219aa0ecf16f5ce44d7db456dafe07dc88d560f5c97ed20d0454",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-changed-31",
+          "en": "Multiple optimizations to improve startup performance",
+          "zh": "多项优化以提升启动性能",
+          "hash": "1267535c0da4428e217108000a97ae9d672da283f44e5fdce6abe1a86da39c49",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-changed-32",
+          "en": "Updated Atlassian MCP integration to use a more reliable default configuration (streamable HTTP)",
+          "zh": "更新 Atlassian MCP 集成，改用更可靠的默认配置（streamable HTTP）",
+          "hash": "c533e6c4582188adc876eec568c0c1a76bd1982558ba179c24b8a4f3da6cb0ae",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-changed-33",
+          "en": "Changed \"Interrupted\" message color from red to grey for a less alarming appearance",
+          "zh": "将“Interrupted”消息颜色从红色改为灰色，减少警示感",
+          "hash": "18c17db108e0df9ddcb8c5bf959b0bd7d899e3c4d4478054a61435a50546891f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-changed-34",
+          "en": "Removed permission prompt when entering plan mode - users can now enter plan mode without approval",
+          "zh": "移除进入计划模式时的权限提示——用户现在无需批准即可进入计划模式",
+          "hash": "8811ae858ead7903123dbfdbe173901eae343891b76d111bf80428d56e0d3457",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-changed-35",
+          "en": "Removed underline styling from image reference links",
+          "zh": "移除图片引用链接的下划线样式",
+          "hash": "c035294e658fbc9ceb55de4b144d552dae58622916405c03a524d7b66547b1e5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-changed-36",
+          "en": "\\[SDK] Changed minimum zod peer dependency to ^4.0.0",
+          "zh": "\\[SDK] 将最低 zod 对等依赖变更为 ^4.0.0",
+          "hash": "2efbea504fdf4a54d9ff23ff8bee8858852c28033de341273294507c1f3d4659",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "19 improvements",
+      "heading_zh": "19 项改进",
+      "items": [
+        {
+          "id": "2.1.0-improvements-37",
+          "en": "Improved CLI help output to display options and subcommands in alphabetical order for easier navigation",
+          "zh": "改进 CLI 帮助输出，按字母顺序显示选项和子命令，便于浏览",
+          "hash": "399b338bbd1d9f59eb93ce05c719bdc6d2885560155faced901d23facb2ec9f3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-improvements-38",
+          "en": "Improved terminal rendering performance when using native installer or Bun, especially for text with emoji, ANSI codes, and Unicode characters",
+          "zh": "改进使用原生安装器或 Bun 时的终端渲染性能，尤其是含 emoji、ANSI 码和 Unicode 字符的文本",
+          "hash": "1d397f40625af3df410906ba3634357cdcef259bcac6103442c66a1904e6b70b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-improvements-39",
+          "en": "Improved performance when reading Jupyter notebooks with many cells",
+          "zh": "改进读取包含大量单元格的 Jupyter notebook 时的性能",
+          "hash": "bacd890275bdc1e35439f818ce73f954590341807e9f186ce885bc4d0dd8d976",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-improvements-40",
+          "en": "Improved reliability for piped input like `cat refactor.md | claude`",
+          "zh": "改进管道输入（如 `cat refactor.md | claude`）的可靠性",
+          "hash": "2ab3ae4a271d376fa089134a7ba732812bacb222d9451b8bb0c6157e90c114ae",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-improvements-41",
+          "en": "Improved reliability for AskQuestion tool",
+          "zh": "改进 AskQuestion 工具的可靠性",
+          "hash": "6976f7680da986d55d108c8d2d83e9e92ca6df98fc3b423ccc4b9e09d4ae2b4f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-improvements-42",
+          "en": "Improved sed in-place edit commands to render as file edits with diff preview",
+          "zh": "改进 sed 原地编辑命令，使其以带 diff 预览的文件编辑形式呈现",
+          "hash": "d31a78879ed56a726783aa46149c9b25f00230aa77291be8ed4ff6f0ca0b9704",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-improvements-43",
+          "en": "Improved Claude to automatically continue when response is cut off due to output token limit, instead of showing an error message",
+          "zh": "改进 Claude：当响应因输出 token 上限被截断时自动继续，而不是显示错误信息",
+          "hash": "a529a7cea91e72a39eb1243058935ad0b1d3831af38f6605f9daf96f3adb96c7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-improvements-44",
+          "en": "Improved compaction reliability",
+          "zh": "改进上下文压缩的可靠性",
+          "hash": "92668ee1d781b2fe5371759021033d05ae5b97cde0fa4c49407e379e5b62e7ad",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-improvements-45",
+          "en": "Improved subagents (Task tool) to continue working after permission denial, allowing them to try alternative approaches",
+          "zh": "改进 subagents（Task 工具）：权限被拒绝后仍可继续工作，尝试其他方案",
+          "hash": "31a99b4c8e3887d8c5ed1993dd2f667d25b07d398690aa4b5d1b47116ce141b1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-improvements-46",
+          "en": "Improved skills to show progress while executing, displaying tool uses as they happen",
+          "zh": "改进 skills：执行时显示进度，并实时展示工具调用",
+          "hash": "60d3a0a2c049dae356a4c154faefebb7488c210996246485129cd5f0d7879e19",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-improvements-47",
+          "en": "Improved skills from `/skills/` directories to be visible in the slash command menu by default (opt-out with `user-invocable: false` in frontmatter)",
+          "zh": "改进 `/skills/` 目录中的 skills：默认在斜杠命令菜单中可见（可在 frontmatter 中用 `user-invocable: false` 关闭）",
+          "hash": "853ca9d50cf18329deb5089aeb8da1e15fe049cfe114a852b3082b3c64e98d0a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-improvements-48",
+          "en": "Improved skill suggestions to prioritize recently and frequently used skills",
+          "zh": "改进 skill 建议：优先推荐最近使用和频繁使用的 skills",
+          "hash": "97720f5c8b9eeaaa816ccc34989b5ad409803b20befc7bff58af94e9cc1c27c8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-improvements-49",
+          "en": "Improved spinner feedback when waiting for the first response token",
+          "zh": "改进等待首个响应 token 时的加载动画反馈",
+          "hash": "bd2c58015b19f20e29c62f4de9d08774bebc40b242a3d3201a5818d4a7a79e5d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-improvements-50",
+          "en": "Improved token count display in spinner to include tokens from background agents",
+          "zh": "改进加载动画中的 token 计数显示，纳入后台 agents 的 tokens",
+          "hash": "14eda0237f32911c796ac3fa76432f78bc66e54ea58c8f55dad39649c6f7cab9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-improvements-51",
+          "en": "Improved incremental output for async agents to give the main thread more control and visibility",
+          "zh": "改进异步 agents 的增量输出，让主线程拥有更多控制权和可见性",
+          "hash": "46405c79d9e4687fa85326f10eada9c38dc33ca25e27861bdd38315425da921c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-improvements-52",
+          "en": "Improved permission prompt UX with Tab hint moved to footer, cleaner Yes/No input labels with contextual placeholders",
+          "zh": "改进权限提示的交互体验：Tab 提示移至页脚，Yes/No 输入标签更简洁并带上下文占位符",
+          "hash": "bdb9a6fcae4f0f4056364baa9466ad28de9a94dc8ea40fca124f717a3ff2b83a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-improvements-53",
+          "en": "Improved the Claude in Chrome notification with shortened help text and persistent display until dismissed",
+          "zh": "改进 Claude in Chrome 通知：缩短帮助文本，并在关闭前持续显示",
+          "hash": "92e874f0e7a5b5edd40832ad0446e76010db3c7b5425cb386d046543dcd262c8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-improvements-54",
+          "en": "Improved macOS screenshot paste reliability with TIFF format support",
+          "zh": "改进 macOS 截图粘贴的可靠性，支持 TIFF 格式",
+          "hash": "119f12adebd35666ce171a6edcd4fe7ba1ef88562999dcf51d276b63e2648df5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-improvements-55",
+          "en": "Improved `/stats` output",
+          "zh": "改进 `/stats` 输出",
+          "hash": "5ff780877f7efbdb73e5704a0741be5aab3ea3eaf9b215569ab10161305e955e",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "54 bug fixes",
+      "heading_zh": "54 项修复",
+      "items": [
+        {
+          "id": "2.1.0-fixes-56",
+          "en": "Fixed security issue where sensitive data (OAuth tokens, API keys, passwords) could be exposed in debug logs",
+          "zh": "修复敏感数据（OAuth tokens、API keys、密码）可能在调试日志中泄露的安全问题",
+          "hash": "5d096662b1d5e59a7127f84572a13efdbeb7397ee5de312dff5469284cdee474",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-57",
+          "en": "Fixed files and skills not being properly discovered when resuming sessions with `-c` or `--resume`",
+          "zh": "修复使用 `-c` 或 `--resume` 恢复 sessions 时文件和 skills 无法被正确发现的问题",
+          "hash": "f8d15c8140187c36c21b5870edfe54096e2e1ed49531a6f9f6e20c8f74e78e4b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-58",
+          "en": "Fixed pasted content being lost when replaying prompts from history using up arrow or Ctrl+R search",
+          "zh": "修复通过上箭头或 Ctrl+R 搜索从历史记录重放 prompts 时粘贴内容丢失的问题",
+          "hash": "4c4a3164b169b2282cae23d409ede03d1344c5dda658d89a58bfd9739534d267",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-59",
+          "en": "Fixed Esc key with queued prompts to only move them to input without canceling the running task",
+          "zh": "修复在有排队 prompts 时按 Esc 键会将其移入输入框但同时取消正在运行任务的问题",
+          "hash": "522273631fc586bed081b97dfbb4a1cdd08d7260f9f88219b513d44bd428735c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-60",
+          "en": "Fixed command search to prioritize exact and prefix matches on command names over fuzzy matches in descriptions",
+          "zh": "修复命令搜索的排序问题，使命令名称的精确匹配和前缀匹配优先于描述中的模糊匹配",
+          "hash": "afb00c6f10804556bfaa00014d4e33c279955169b113df032e0f58b90bae0b00",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-61",
+          "en": "Fixed PreToolUse hooks to allow `updatedInput` when returning `ask` permission decision, enabling hooks to act as middleware while still requesting user consent",
+          "zh": "修复 PreToolUse hooks 在返回 `ask` 权限决策时不允许 `updatedInput` 的问题，使 hooks 可作为中间件同时仍请求用户同意",
+          "hash": "2c00838be1dd25128139c0c06850b01f5a7856a22f6b0cef33ab373b410fd5e0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-62",
+          "en": "Fixed plugin path resolution for file-based marketplace sources",
+          "zh": "修复了基于文件的 marketplace 来源的 plugin 路径解析问题",
+          "hash": "41e6036c62928261c636e7d99837f36ad27d49b596a1be5837f1c8ec77166219",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-63",
+          "en": "Fixed LSP tool being incorrectly enabled when no LSP servers were configured",
+          "zh": "修复了未配置任何 LSP 服务器时 LSP 工具被错误启用的问题",
+          "hash": "687043b7276a3d5bd067ecc18a470c4c144396f44aea82752699dbe68597026b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-64",
+          "en": "Fixed background tasks failing with \"git repository not found\" error for repositories with dots in their names",
+          "zh": "修复了名称中包含点号的仓库中后台任务失败并报“git repository not found”错误的问题",
+          "hash": "59fc0163f4e1cfa4b53671be2f789b91740a36b268fec7665293546e45f36a37",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-65",
+          "en": "Fixed Claude in Chrome support for WSL environments",
+          "zh": "修复了 WSL 环境下 Claude in Chrome 的支持问题",
+          "hash": "54d0db9776575600610606de5cabedbfac1bccd9be3a2dc0125481f26b2007f3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-66",
+          "en": "Fixed Windows native installer silently failing when executable creation fails",
+          "zh": "修复了 Windows 原生安装器在创建可执行文件失败时静默失败的问题",
+          "hash": "ec99e08f39a50d1338e5fac4cb65ceacb619b0caa90738baefe3bd06f69f2917",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-67",
+          "en": "Fixed OAuth token refresh not triggering when server reports token expired but local expiration check disagrees",
+          "zh": "修复了服务器报告 token 已过期但本地过期检查结果不一致时未触发 OAuth token 刷新的问题",
+          "hash": "3d585066c685cfad422570c4ee538ecc5a310e0b73c6024b1dd6d84709d37c35",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-68",
+          "en": "Fixed session persistence getting stuck after transient server errors by recovering from 409 conflicts when the entry was actually stored",
+          "zh": "修复了瞬时服务器错误后 session 持久化卡住的问题：当条目实际已存储时，从 409 冲突中恢复",
+          "hash": "d3f258dd6e8e6c1b32a7faf387e5e1761b4e6662b2956e6e9f254eb2d019bbb5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-69",
+          "en": "Fixed session resume failures caused by orphaned tool results during concurrent tool execution",
+          "zh": "修复了并发工具执行期间孤立工具结果导致的 session 恢复失败问题",
+          "hash": "49b6cc481332be6e36cb1c9a4f93471a66af5b9756316edadbff2b810cbf3019",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-70",
+          "en": "Fixed a race condition where stale OAuth tokens could be read from the keychain cache during concurrent token refresh attempts",
+          "zh": "修复了并发 token 刷新尝试期间可能从 keychain 缓存读取到过期 OAuth token 的竞态条件",
+          "hash": "d954f5b197f7d774199441d9df0566eee7ca27f392bdd5e52e40349de8145c7e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-71",
+          "en": "Fixed AWS Bedrock subagents not inheriting EU/APAC cross-region inference model configuration, causing 403 errors when IAM permissions are scoped to specific regions",
+          "zh": "修复了 AWS Bedrock subagents 未继承 EU/APAC 跨区域推理模型配置的问题，该问题在 IAM 权限限定到特定区域时会导致 403 错误",
+          "hash": "8f0a73a8876ef7898635dfebc299baf591d9ea9e671f880e2875270f22c5a53c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-72",
+          "en": "Fixed API context overflow when background tasks produce large output by truncating to 30K chars with file path reference",
+          "zh": "修复了后台任务产生大量输出时的 API 上下文溢出问题：将输出截断至 30K 字符并附带文件路径引用",
+          "hash": "7a0735a8f8c4ed3304d11af3b48d2aee92640cc0f91d694fb43d5fca559071b9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-73",
+          "en": "Fixed a hang when reading FIFO files by skipping symlink resolution for special file types",
+          "zh": "修复了读取 FIFO 文件时卡住的问题：对特殊文件类型跳过符号链接解析",
+          "hash": "dadabbb3ba223a7c833d947ccbf11067d948f25700e553c9717108e3746a74ce",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-74",
+          "en": "Fixed terminal keyboard mode not being reset on exit in Ghostty, iTerm2, Kitty, and WezTerm",
+          "zh": "修复了 Ghostty、iTerm2、Kitty 和 WezTerm 中退出时终端键盘模式未重置的问题",
+          "hash": "f268c5cab8cccb7bbc430e278613e83163d9439b185b6dbc7ed3a339b55f58c2",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-75",
+          "en": "Fixed Alt+B and Alt+F (word navigation) not working in iTerm2, Ghostty, Kitty, and WezTerm",
+          "zh": "修复了 iTerm2、Ghostty、Kitty 和 WezTerm 中 Alt+B 和 Alt+F（按词导航）无法使用的问题",
+          "hash": "813a3d3d4ec702909b55b2ab8297263bd5bb7473fa95326957b51ef8f38f6631",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-76",
+          "en": "Fixed `${CLAUDE_PLUGIN_ROOT}` not being substituted in plugin `allowed-tools` frontmatter, which caused tools to incorrectly require approval",
+          "zh": "修复了 plugin `allowed-tools` frontmatter 中 `${CLAUDE_PLUGIN_ROOT}` 未被替换的问题，该问题导致工具被错误地要求审批",
+          "hash": "adca0d83f2cf423827a536a788868fc90f7edc754501afd2df9c4fa6b728ec82",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-77",
+          "en": "Fixed files created by the Write tool using hardcoded 0o600 permissions instead of respecting the system umask",
+          "zh": "修复了 Write 工具创建的文件使用硬编码的 0o600 权限而不遵循系统 umask 的问题",
+          "hash": "88b8409d7622afafd00588bde61237623c6dc64bacb16517270294cd9c2c87fe",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-78",
+          "en": "Fixed commands with `$()` command substitution failing with parse errors",
+          "zh": "修复了包含 `$()` 命令替换的命令因解析错误而失败的问题",
+          "hash": "c0bb0d1eedb13b9a42f11fff75aff4d1bd674d8f106e46bb237505b3cbd3cd08",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-79",
+          "en": "Fixed multi-line bash commands with backslash continuations being incorrectly split and flagged for permissions",
+          "zh": "修复了带反斜杠续行的多行 bash 命令被错误拆分并触发权限提示的问题",
+          "hash": "db6bcfb23fd895381905bd92f33f6281639f53f6ea72dfbd24d43e798def48d5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-80",
+          "en": "Fixed bash command prefix extraction to correctly identify subcommands after global options (e.g., `git -C /path log` now correctly matches `Bash(git log:*)` rules)",
+          "zh": "修复了 bash 命令前缀提取问题，现在能正确识别全局选项之后的子命令（例如 `git -C /path log` 现在能正确匹配 `Bash(git log:*)` 规则）",
+          "hash": "e3ac96b904e3409501c8b003ac6ce577a4986aa8f7c5e011739050d1530465ae",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-81",
+          "en": "Fixed slash commands passed as CLI arguments (e.g., `claude /context`) not being executed properly",
+          "zh": "修复了作为 CLI 参数传入的斜杠命令（例如 `claude /context`）未正确执行的问题",
+          "hash": "a7aa0e5c285a48395f5bab16136352d4e09c1ac717e428fa56242c532f8547cb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-82",
+          "en": "Fixed pressing Enter after Tab-completing a slash command selecting a different command instead of submitting the completed one",
+          "zh": "修复了 Tab 补全斜杠命令后按 Enter 会选中其他命令、而非提交已补全命令的问题",
+          "hash": "92fa466f7ef74e6c0e2bbc796916d391a61241d511172a2ec7d4d084e9034b94",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-83",
+          "en": "Fixed slash command argument hint flickering and inconsistent display when typing commands with arguments",
+          "zh": "修复了输入带参数的斜杠命令时参数提示闪烁且显示不一致的问题",
+          "hash": "08255dc636b371d38ff2b58a943d78f46e802374f8a4494c0e7f913f1b92630f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-84",
+          "en": "Fixed Claude sometimes redundantly invoking the Skill tool when running slash commands directly",
+          "zh": "修复了直接运行斜杠命令时 Claude 有时会多余地调用 Skill 工具的问题",
+          "hash": "ca4941424c74a4946ae6840d9a26baa9ed91357a8405ab6eb602873de245c4a9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-85",
+          "en": "Fixed skill token estimates in `/context` to accurately reflect frontmatter-only loading",
+          "zh": "修复了 `/context` 中 skill token 估算，使其准确反映仅加载 frontmatter 的情况",
+          "hash": "aeafb59f72f060761b6f7b5e183c6d3e839395af235116099a9c6193d50b1c85",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-86",
+          "en": "Fixed subagents sometimes not inheriting the parent's model by default",
+          "zh": "修复了 subagents 有时默认不继承父级模型的问题",
+          "hash": "f3c2fdb9a9f6054e06daa5b25857c31e467c8a9db251e132327211be6c251ea5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-87",
+          "en": "Fixed model picker showing incorrect selection for Bedrock/Vertex users using `--model haiku`",
+          "zh": "修复了使用 `--model haiku` 的 Bedrock/Vertex 用户在模型选择器中显示错误选择的问题",
+          "hash": "46fe513d9bd7887dd0ac789573116844c4c79d1dfe98935b6bb0e5fe93003668",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-88",
+          "en": "Fixed duplicate Bash commands appearing in permission request option labels",
+          "zh": "修复了权限请求选项标签中出现重复 Bash 命令的问题",
+          "hash": "5c0df713d15d2bc5d2ca38801b9b432e00cbbb791e7a806a18e99a9532eee6f3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-89",
+          "en": "Fixed noisy output when background tasks complete - now shows clean completion message instead of raw output",
+          "zh": "修复了后台任务完成时输出杂乱的问题——现在显示简洁的完成消息，而非原始输出",
+          "hash": "899075b6c5f1367b87015585387415a4c4710652af6ef0e437462781ac5eee60",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-90",
+          "en": "Fixed background task completion notifications to appear proactively with bullet point",
+          "zh": "修复了后台任务完成通知，使其以项目符号形式主动显示",
+          "hash": "1263e1463eb27a6576f59e47260371c625dd07acabfadcd0b0a5019c574ec1dc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-91",
+          "en": "Fixed forked slash commands showing \"AbortError\" instead of \"Interrupted\" message when cancelled",
+          "zh": "修复了分叉的斜杠命令被取消时显示“AbortError”而非“Interrupted”消息的问题",
+          "hash": "4b4006fe757a7432612b49a11395fde78a49eb17d82a303909334d683dd96417",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-92",
+          "en": "Fixed cursor disappearing after dismissing permission dialogs",
+          "zh": "修复了关闭权限对话框后光标消失的问题",
+          "hash": "c2d5ca1ccf4a5c039626d429c1ede4b76411b63e103722a41efeb3547604f7de",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-93",
+          "en": "Fixed `/hooks` menu selecting wrong hook type when scrolling to a different option",
+          "zh": "修复了 `/hooks` 菜单滚动到其他选项时选中错误 hook 类型的问题",
+          "hash": "597d86c1d2981439f516570e36745c751b11c30e9ac9a240ac7a76469dfefab3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-94",
+          "en": "Fixed images in queued prompts showing as \"\\[object Object]\" when pressing Esc to cancel",
+          "zh": "修复了按 Esc 取消时，排队 prompts 中的图片显示为“\\[object Object]”的问题",
+          "hash": "eb310be386d42c76108bda619c386ef0fc0772934e249178da481c1d754a8c6a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-95",
+          "en": "Fixed images being silently dropped when queueing messages while backgrounding a task",
+          "zh": "修复了在任务转入后台时排队消息导致图片被静默丢弃的问题",
+          "hash": "4aa296bb04a823264f28c593f02b16138da9d63003d6d98154547c2ac83d9582",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-96",
+          "en": "Fixed large pasted images failing with \"Image was too large\" error",
+          "zh": "修复了粘贴大图片时因“Image was too large”错误而失败的问题",
+          "hash": "9d953e6de4ff9d6cdff923be7bcc08f5f24e5f4f0bec53e370b354305d50d0fb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-97",
+          "en": "Fixed extra blank lines in multiline prompts containing CJK characters (Japanese, Chinese, Korean)",
+          "zh": "修复了包含 CJK 字符（日文、中文、韩文）的多行 prompts 中出现多余空行的问题",
+          "hash": "2e49fd907e8455c8c430d83bd51ce61dfffa78abf201744283812a51185fc0f3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-98",
+          "en": "Fixed ultrathink keyword highlighting being applied to wrong characters when user prompt text wraps to multiple lines",
+          "zh": "修复了用户 prompt 文本换行到多行时 ultrathink 关键字高亮应用到错误字符的问题",
+          "hash": "7e79df97669aafd2337d7e30145b4acecb5c93718fabf641539ec39bb8f172f0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-99",
+          "en": "Fixed collapsed \"Reading X files…\" indicator incorrectly switching to past tense when thinking blocks appear mid-stream",
+          "zh": "修复了折叠的“Reading X files…”指示器在流式输出中途出现 thinking 块时错误切换为过去时的问题",
+          "hash": "89881ed5d9dc08c8292563d9925cda282e21a0d2ade12c9b215e25e2d74da2e4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-100",
+          "en": "Fixed Bash read commands (like `ls` and `cat`) not being counted in collapsed read/search groups, causing groups to incorrectly show \"Read 0 files\"",
+          "zh": "修复了 Bash 读取命令（如 `ls` 和 `cat`）未计入折叠的读取/搜索分组，导致分组错误显示“Read 0 files”的问题",
+          "hash": "28797103c6698d3710c950c9f5914023a393ebe98e65a228a76811e2260706e6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-101",
+          "en": "Fixed spinner token counter to properly accumulate tokens from subagents during execution",
+          "zh": "修复了加载指示器的 token 计数器，使其在执行期间正确累计来自 subagents 的 tokens",
+          "hash": "abb2b47250ddb0b7d9d43cdbc471a6f05663fcec38806060603bedad5c8c2b53",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-102",
+          "en": "Fixed memory leak in git diff parsing where sliced strings retained large parent strings",
+          "zh": "修复 git diff 解析中的内存泄漏：切片字符串会保留较大的父字符串",
+          "hash": "cbe04bab995755ec45229f075eb028b655cc8f52db7fd43f9351447c4bb5d611",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-103",
+          "en": "Fixed race condition where LSP tool could return \"no server available\" during startup",
+          "zh": "修复 LSP 工具在启动期间可能返回“no server available”的竞态条件",
+          "hash": "15ba6059ab42ebbda266598b67e426f31a7c01a0746e0d745aa4a8b7449909a9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-104",
+          "en": "Fixed feedback submission hanging indefinitely when network requests timeout",
+          "zh": "修复网络请求超时时反馈提交无限挂起的问题",
+          "hash": "8cc39dce27daea7b7bf59b267bd3963217301cb73f2f3520769f17aac8cff394",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-105",
+          "en": "Fixed search mode in plugin discovery and log selector views exiting when pressing up arrow",
+          "zh": "修复 plugin 发现和日志选择器视图中的搜索模式在按上箭头时退出的问题",
+          "hash": "774b15214debc853d80763160d2cf6d794e1f4a41d9f195b3756da25c28045f8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-106",
+          "en": "Fixed hook success message showing trailing colon when hook has no output",
+          "zh": "修复 hook 无输出时成功消息末尾多出冒号的问题",
+          "hash": "1ba1b513412891e6c3f7023ce2b3d701e62a8a8b631b20897cf47eb8e34c7581",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-107",
+          "en": "\\[VSCode] Fixed paragraph breaks not rendering in markdown content",
+          "zh": "\\[VSCode] 修复 markdown 内容中段落分隔不渲染的问题",
+          "hash": "83a3a79eeacfe52a1887a03ee53d09923e38f32dfdd214a8383fcd364a2f431c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-108",
+          "en": "\\[VSCode] Fixed scrolling in the extension inadvertently scrolling the parent iframe",
+          "zh": "\\[VSCode] 修复扩展中的滚动意外带动父 iframe 滚动的问题",
+          "hash": "cd720888ed565572e6a3e8f1adbd729cf0c7789cab524d2d8fc08ae428c2bf4a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.0-fixes-109",
+          "en": "\\[Windows] Fixed issue with improper rendering",
+          "zh": "\\[Windows] 修复渲染异常的问题",
+          "hash": "40026c851593673ae170d975022dab9863ecd1e0b5fa501439cffdec447d1074",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "大版本：skill 热重载、通配符权限、统一后台化与多项安全修复。",
+    "highlights": [
+      {
+        "title": "Skill 自动热重载",
+        "category": "新功能",
+        "detail": "在 ~/.claude/skills 或 .claude/skills 中新建或修改 skill 后立即生效，无需重启 session，显著加快 skill 迭代。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.0-added-1"
+        ]
+      },
+      {
+        "title": "Bash 权限通配符匹配",
+        "category": "新功能",
+        "detail": "权限规则任意位置可用 *，如 Bash(npm *)、Bash(* install)、Bash(git * main)，减少重复配置与权限提示。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "Bash(git * main)",
+          "caption": "在权限规则中使用通配符"
+        },
+        "item_ids": [
+          "2.1.0-added-7"
+        ]
+      },
+      {
+        "title": "Ctrl+B 统一后台化",
+        "category": "新功能",
+        "detail": "按下 Ctrl+B 会同时把所有正在运行的前台 bash 命令和 agent 转入后台，交互更一致。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.0-added-8"
+        ]
+      },
+      {
+        "title": "调试日志敏感数据泄露修复",
+        "category": "安全",
+        "detail": "修复 OAuth token、API key、密码可能写入调试日志的问题。若曾开启调试日志，建议检查并清理历史日志文件。",
+        "action": "检查并清理可能包含凭据的旧调试日志",
+        "example": null,
+        "item_ids": [
+          "2.1.0-fixes-56"
+        ]
+      },
+      {
+        "title": "SDK 最低 zod 升至 ^4",
+        "category": "破坏性变更",
+        "detail": "SDK 的 zod 对等依赖最低版本改为 ^4.0.0，仍使用 zod 3 的集成方需升级依赖。",
+        "action": "将项目中的 zod 升级到 4.x",
+        "example": null,
+        "item_ids": [
+          "2.1.0-changed-36"
+        ]
+      },
+      {
+        "title": "恢复 session 时文件与 skill 发现修复",
+        "category": "修复",
+        "detail": "使用 -c 或 --resume 恢复会话时，文件和 skills 现在能被正确发现，避免恢复后上下文缺失。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.0-fixes-57"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

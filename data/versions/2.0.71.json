@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "version": "2.0.71",
+  "date": "2025-12-16",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "d1d5ed82a0f2e7cd50659a527c5fb7064443d70fa353523a8947ba499b920de4",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:31:44+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.0.71-other-1",
+          "en": "Added /config toggle to enable/disable prompt suggestions",
+          "zh": "新增 /config 开关，用于启用或禁用 prompt 建议",
+          "hash": "2b233bbeec20ba463af1a7bca05b58d1adba4443c57faf554d70ac53237cb8e0",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.71-other-2",
+          "en": "Added `/settings` as an alias for the `/config` command",
+          "zh": "新增 `/settings` 作为 `/config` 命令的别名",
+          "hash": "25cd7961d405113a660902e258b5b907822b0c5ab07c32c5395301627a9ff30a",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.71-other-3",
+          "en": "Fixed @ file reference suggestions incorrectly triggering when cursor is in the middle of a path",
+          "zh": "修复光标位于路径中间时 @ 文件引用建议被错误触发的问题",
+          "hash": "99df830e25bab49977bfc2469b53dbff1ef240852e833be3194ac9d64371d4cb",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.71-other-4",
+          "en": "Fixed MCP servers from `.mcp.json` not loading when using `--dangerously-skip-permissions`",
+          "zh": "修复使用 `--dangerously-skip-permissions` 时 `.mcp.json` 中的 MCP 服务器未加载的问题",
+          "hash": "1b890a72126b8d61d254d32ac099ac45efcbfaeca22e4f454e1365ab3a44a016",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.71-other-5",
+          "en": "Fixed permission rules incorrectly rejecting valid bash commands containing shell glob patterns (e.g., `ls *.txt`, `for f in *.png`)",
+          "zh": "修复权限规则错误拒绝包含 shell 通配符模式的有效 bash 命令的问题（例如 `ls *.txt`、`for f in *.png`）",
+          "hash": "ede82ae4776de9f7bf08e8b671566bb32ab500edc2611dee8555ec85d58a6070",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.71-other-6",
+          "en": "Bedrock: Environment variable `ANTHROPIC_BEDROCK_BASE_URL` is now respected for token counting and inference profile listing",
+          "zh": "Bedrock：token 计数和推理配置文件列表现在会遵循环境变量 `ANTHROPIC_BEDROCK_BASE_URL`",
+          "hash": "19ad23e365ed493a43ef745d0eee14bac1024eef4568c1f51a9588e16c5e0ccc",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.71-other-7",
+          "en": "New syntax highlighting engine for native build",
+          "zh": "原生构建新增语法高亮引擎",
+          "hash": "949ea4d78aa1bc8e7debc5d479e550ef625fe55eddfb3fb8ee5cf42e18edf181",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 prompt 建议开关与 /settings 别名，修复 @ 引用、MCP 加载和通配符权限问题。",
+    "highlights": [
+      {
+        "title": "新增 prompt 建议开关",
+        "category": "新功能",
+        "detail": "/config 中可启用或禁用 prompt 建议，方便按需控制提示行为。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.71-other-1"
+        ]
+      },
+      {
+        "title": "新增 /settings 别名",
+        "category": "新功能",
+        "detail": "/settings 现可作为 /config 的别名使用，习惯该名称的用户可直接调用。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/settings",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.0.71-other-2"
+        ]
+      },
+      {
+        "title": "修复 @ 引用误触发",
+        "category": "修复",
+        "detail": "光标位于路径中间时不再错误弹出 @ 文件引用建议，减少输入干扰。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.71-other-3"
+        ]
+      },
+      {
+        "title": "修复 MCP 服务器未加载",
+        "category": "修复",
+        "detail": "使用 --dangerously-skip-permissions 时 .mcp.json 中的 MCP 服务器现在能正常加载。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.71-other-4"
+        ]
+      },
+      {
+        "title": "修复通配符命令被拒",
+        "category": "修复",
+        "detail": "权限规则不再错误拒绝含 shell 通配符的有效 bash 命令，如 ls *.txt、for f in *.png。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.71-other-5"
+        ]
+      },
+      {
+        "title": "Bedrock 遵循自定义地址",
+        "category": "改进",
+        "detail": "token 计数和推理配置文件列表现在会遵循 ANTHROPIC_BEDROCK_BASE_URL 环境变量。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "ANTHROPIC_BEDROCK_BASE_URL",
+          "caption": "相关环境变量"
+        },
+        "item_ids": [
+          "2.0.71-other-6"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "version": "2.0.28",
+  "date": "2025-10-27",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "1e159fb7ef05f5da62b0fe276bc93a77d9bfb477b37317d8e5e55b477a760037",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:33:46+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.0.28-other-1",
+          "en": "Plan mode: introduced new Plan subagent",
+          "zh": "计划模式：新增 Plan subagent",
+          "hash": "7b0c6e51d6092116311c8a9a5dcdaa61389953cc6bfe5059b26c37a602a85a0b",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.28-other-2",
+          "en": "Subagents: claude can now choose to resume subagents",
+          "zh": "Subagents：claude 现在可以选择恢复 subagents",
+          "hash": "41c46ece8db2c4fe826f43e7cc63cfcb75fd0e35fd07d312d6b9616192208afa",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.28-other-3",
+          "en": "Subagents: claude can dynamically choose the model used by its subagents",
+          "zh": "Subagents：claude 可以动态选择其 subagents 使用的模型",
+          "hash": "3f5eebf41513f26868b1cf88b3e8ddfd83d03af0c704003e2bcd42a4538fd750",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.28-other-4",
+          "en": "SDK: added --max-budget-usd flag",
+          "zh": "SDK：新增 `--max-budget-usd` 标志",
+          "hash": "903b656d80a2346b4132f62d809390a4709281e4b2dd51ddb3152652b0398a02",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.28-other-5",
+          "en": "Discovery of custom slash commands, subagents, and output styles no longer respects .gitignore",
+          "zh": "自定义斜杠命令、subagents 和输出样式的发现不再遵循 `.gitignore`",
+          "hash": "19425dc4c52a89422c595097b028f748047256ebe69f1cb671de6a464937bb79",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.28-other-6",
+          "en": "Stop `/terminal-setup` from adding backslash to `Shift + Enter` in VS Code",
+          "zh": "`/terminal-setup` 不再在 VS Code 中为 `Shift + Enter` 添加反斜杠",
+          "hash": "a736d4f3f36f98dcc223ba8320b0e6ddf9d11472ccacd2a1f495b711749c0aaa",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.28-other-7",
+          "en": "Add branch and tag support for git-based plugins and marketplaces using fragment syntax (e.g., `owner/repo#branch`)",
+          "zh": "为基于 git 的 plugins 和 marketplaces 新增分支和标签支持，使用片段语法（例如 `owner/repo#branch`）",
+          "hash": "9c2638f657405ec769ad5f3a5616503dd9b1a3dd00327a9d8b979f979950cd36",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.28-other-8",
+          "en": "Fixed a bug where macOS permission prompts would show up upon initial launch when launching from home directory",
+          "zh": "修复了从主目录启动时，macOS 权限提示会在初次启动时出现的问题",
+          "hash": "71c80f7ef48abcdd2cef78c5ea4df6cfda399cfe5873ee39139ecd6b51be0021",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.28-other-9",
+          "en": "Various other bug fixes",
+          "zh": "其他各类修复",
+          "hash": "1c61dbdd52e1120b8696a450319690c119341d8bc4ac6d091345e0eb35d47af8",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 Plan subagent、SDK 预算标志与插件分支支持，并修复多项问题。",
+    "highlights": [
+      {
+        "title": "新增 Plan subagent",
+        "category": "新功能",
+        "detail": "计划模式引入 Plan subagent，帮助在动手前先梳理方案。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.28-other-1"
+        ]
+      },
+      {
+        "title": "Subagent 可恢复与选模型",
+        "category": "改进",
+        "detail": "claude 可恢复已运行的 subagents，并动态为其选择所用模型，提升灵活性与成本控制。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.28-other-2",
+          "2.0.28-other-3"
+        ]
+      },
+      {
+        "title": "SDK 新增预算标志",
+        "category": "新功能",
+        "detail": "SDK 增加 --max-budget-usd 标志，可限制运行花费上限。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "--max-budget-usd",
+          "caption": "SDK 预算上限标志"
+        },
+        "item_ids": [
+          "2.0.28-other-4"
+        ]
+      },
+      {
+        "title": "插件支持分支与标签",
+        "category": "新功能",
+        "detail": "基于 git 的 plugins 和 marketplaces 可用片段语法指定分支或标签。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "owner/repo#branch",
+          "caption": "指定分支的片段语法"
+        },
+        "item_ids": [
+          "2.0.28-other-7"
+        ]
+      },
+      {
+        "title": "发现不再遵循 gitignore",
+        "category": "改进",
+        "detail": "自定义斜杠命令、subagents 和输出样式的发现不再受 .gitignore 限制，被忽略目录中的配置也会生效。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.28-other-5"
+        ]
+      },
+      {
+        "title": "修复 macOS 权限提示",
+        "category": "修复",
+        "detail": "修复从主目录启动时，macOS 权限提示在初次启动出现的问题，并含其他各类修复。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/terminal-setup",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.0.28-other-8",
+          "2.0.28-other-9",
+          "2.0.28-other-6"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

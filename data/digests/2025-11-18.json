@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "date": "2025-11-18",
+  "versions": [
+    "2.0.45",
+    "2.0.43"
+  ],
+  "tldr": "2025-11-18 发布 2.0.45 与 2.0.43：新增 Microsoft Foundry 支持、PermissionRequest hook、后台任务发送到网页版，以及 agent 权限模式、SubagentStart 事件等；无破坏性变更。",
+  "highlights": [
+    {
+      "title": "支持 Microsoft Foundry",
+      "category": "新功能",
+      "detail": "Claude Code 现可接入 Microsoft Foundry，方便 Azure 用户使用现有云资源。",
+      "action": null,
+      "example": null,
+      "version": "2.0.45",
+      "item_ids": [
+        "2.0.45-other-1"
+      ]
+    },
+    {
+      "title": "新增 PermissionRequest hook",
+      "category": "新功能",
+      "detail": "可用自定义逻辑自动批准或拒绝工具权限请求，减少交互中断。",
+      "action": null,
+      "example": null,
+      "version": "2.0.45",
+      "item_ids": [
+        "2.0.45-other-2"
+      ]
+    },
+    {
+      "title": "后台任务发送到网页版",
+      "category": "新功能",
+      "detail": "消息以 & 开头即可把后台任务发送到网页版 Claude Code。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "&",
+        "caption": "以 & 开头编写消息"
+      },
+      "version": "2.0.45",
+      "item_ids": [
+        "2.0.45-other-3"
+      ]
+    },
+    {
+      "title": "自定义 agent 支持权限模式",
+      "category": "新功能",
+      "detail": "自定义 agent 可配置 permissionMode 字段，按需限定其工具权限范围。",
+      "action": null,
+      "example": null,
+      "version": "2.0.43",
+      "item_ids": [
+        "2.0.43-other-1"
+      ]
+    },
+    {
+      "title": "Hook 输入新增 tool_use_id 与 SubagentStart 事件",
+      "category": "新功能",
+      "detail": "PreToolUseHookInput 与 PostToolUseHookInput 类型增加 tool_use_id，便于 hook 关联具体工具调用；新增 SubagentStart hook 事件，可在子 agent 启动时触发自定义逻辑。",
+      "action": null,
+      "example": null,
+      "version": "2.0.43",
+      "item_ids": [
+        "2.0.43-other-2",
+        "2.0.43-other-4"
+      ]
+    },
+    {
+      "title": "修复嵌套 CLAUDE.md 未加载与 UI 问题",
+      "category": "修复",
+      "detail": "通过 @ 提及文件时嵌套的 CLAUDE.md 现在会正确加载；修复部分消息重复渲染和界面闪烁问题，并修正 NotebookEdit 在 cell-N 模式下插入位置错误。",
+      "action": null,
+      "example": null,
+      "version": "2.0.43",
+      "item_ids": [
+        "2.0.43-other-5",
+        "2.0.43-other-6",
+        "2.0.43-other-7",
+        "2.0.43-other-8"
+      ]
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "f9739201fde0a63a01f66319a52f34c9c7626e4852d96128db95c6036500a5ed"
+}

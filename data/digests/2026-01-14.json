@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "date": "2026-01-14",
+  "versions": [
+    "2.1.7"
+  ],
+  "tldr": "默认启用 MCP 工具搜索自动模式，修复通配符权限安全漏洞及多项问题。",
+  "highlights": [
+    {
+      "title": "MCP 工具搜索默认启用",
+      "category": "改进",
+      "detail": "当 MCP 工具描述超过上下文窗口 10% 时自动延迟加载，改由 MCPSearch 发现，减少上下文占用。",
+      "action": "如需禁用，可在设置中将 MCPSearch 加入 disallowedTools。",
+      "example": null,
+      "item_ids": [
+        "2.1.7-changed-4"
+      ],
+      "version": "2.1.7"
+    },
+    {
+      "title": "修复通配符权限安全漏洞",
+      "category": "安全",
+      "detail": "此前通配符权限规则可能匹配包含 shell 操作符的复合命令，存在越权执行风险，现已修复。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.7-fixes-7"
+      ],
+      "version": "2.1.7"
+    },
+    {
+      "title": "新增隐藏轮次耗时设置",
+      "category": "新功能",
+      "detail": "新增 showTurnDuration 设置，可隐藏“Cooked for 1m 6s”这类轮次耗时提示。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.7-added-1"
+      ],
+      "version": "2.1.7"
+    },
+    {
+      "title": "任务通知内联显示结果",
+      "category": "新功能",
+      "detail": "任务通知中直接展示 agent 最终响应，无需打开完整记录文件即可查看结果。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.7-added-3"
+      ],
+      "version": "2.1.7"
+    },
+    {
+      "title": "OAuth 与 API 控制台迁移",
+      "category": "改进",
+      "detail": "OAuth 和 API Console 地址由 console.anthropic.com 改为 platform.claude.com。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.7-changed-5"
+      ],
+      "version": "2.1.7"
+    },
+    {
+      "title": "多项稳定性修复",
+      "category": "修复",
+      "detail": "修复 Windows 文件时间戳误报、孤立 tool_result、上下文窗口阻塞计算、插件子模块初始化及 VSCode 包装器路径等问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.7-fixes-8",
+        "2.1.7-fixes-9",
+        "2.1.7-fixes-10",
+        "2.1.7-fixes-13",
+        "2.1.7-fixes-15"
+      ],
+      "version": "2.1.7"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "cc3e42814bd972b7b629bd4a3ed1355b3e508b4aeaf9600831f417a794957b0b"
+}

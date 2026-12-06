@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "version": "2.1.3",
+  "date": "2026-01-09",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "ef0188798cad05b4fa2f7d5fefb950d2973b24c412b6604ee336cf229ee8df8f",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:30:42+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.3-added-1",
+          "en": "Added release channel (`stable` or `latest`) toggle to `/config`",
+          "zh": "在 `/config` 中新增发布频道（`stable` 或 `latest`）切换",
+          "hash": "a37d5b4ea39915de69bcb3b8ca96c1daf6f3933a496508fb6951f43d75bf640d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.3-added-2",
+          "en": "Added detection and warnings for unreachable permission rules, with warnings in `/doctor` and after saving rules that include the source of each rule and actionable fix guidance",
+          "zh": "新增对不可达权限规则的检测与警告，在 `/doctor` 中以及保存规则后给出警告，包含每条规则的来源和可操作的修复指引",
+          "hash": "00da2807b7b538afdbbac0281b60bf8cf3cc8a002c833395364d8c28482da2f6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.3-added-3",
+          "en": "\\[VSCode] Added clickable destination selector for permission requests, allowing you to choose where settings are saved (this project, all projects, shared with team, or session only)",
+          "zh": "\\[VSCode] 为权限请求新增可点击的目标选择器，可选择设置的保存位置（当前项目、所有项目、与团队共享或仅当前 session）",
+          "hash": "446725d1a26c1f91aef8faff4743414c90206d7ad2d3395258b0b80bf2095160",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.3-changed-4",
+          "en": "Merged slash commands and skills, simplifying the mental model with no change in behavior",
+          "zh": "合并斜杠命令与 skills，简化心智模型，行为不变",
+          "hash": "011a2a15322daf96ea76ef409c84164eb629f8af446307ac6a2a7ba13a9e42ee",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.3-changed-5",
+          "en": "Changed tool hook execution timeout from 60 seconds to 10 minutes",
+          "zh": "将工具 hook 执行超时从 60 秒改为 10 分钟",
+          "hash": "ee7a8438c5d521c433c12660ace94e0fff46b8fc0227bdb2785c8d153d4c52d5",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.3-improvements-6",
+          "en": "Improved terminal rendering stability by preventing uncontrolled writes from corrupting cursor state",
+          "zh": "改进终端渲染稳定性，防止不受控写入破坏光标状态",
+          "hash": "0441b01d7994557e1173798a9849899320caa6fc5218e13dbc2cdc5f209d5775",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.3-improvements-7",
+          "en": "Improved slash command suggestion readability by truncating long descriptions to 2 lines",
+          "zh": "改进斜杠命令建议的可读性，将过长描述截断为 2 行",
+          "hash": "c3c87580044bcf5ed2bea3c805fe60cd468b8bbf0ed831489520e870f1de4bed",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "6 bug fixes",
+      "heading_zh": "6 项修复",
+      "items": [
+        {
+          "id": "2.1.3-fixes-8",
+          "en": "Fixed plan files persisting across `/clear` commands, now ensuring a fresh plan file is used after clearing a conversation",
+          "zh": "修复计划文件在 `/clear` 命令后仍保留的问题，现在清除对话后会确保使用新的计划文件",
+          "hash": "a280ad36fc09c89631f5c3707afc13aae02e4b52ff01fe6893398b3dc88a2625",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.3-fixes-9",
+          "en": "Fixed false skill duplicate detection on filesystems with large inodes (e.g., ExFAT) by using 64-bit precision for inode values",
+          "zh": "修复在 inode 值较大的文件系统（如 ExFAT）上误报 skill 重复的问题，改用 64 位精度处理 inode 值",
+          "hash": "fc758d11b4d9055f181a03cd3f7e24fdafa7ba1659f08be15c5e65dd2228d22e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.3-fixes-10",
+          "en": "Fixed mismatch between background task count in status bar and items shown in tasks dialog",
+          "zh": "修复状态栏中后台任务数量与任务对话框中显示条目不一致的问题",
+          "hash": "efb676c548197148fc84cb0a5e811a3823e1a3609dbdfff4e037ce0c21d519fe",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.3-fixes-11",
+          "en": "Fixed sub-agents using the wrong model during conversation compaction",
+          "zh": "修复 subagents 在对话上下文压缩期间使用错误模型的问题",
+          "hash": "4efdc7e39300bc3c242ee25e1077efc697f2d4574b4cfeb46c71cda66a4c4a4e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.3-fixes-12",
+          "en": "Fixed web search in sub-agents using incorrect model",
+          "zh": "修复 subagents 中网页搜索使用错误模型的问题",
+          "hash": "3599ddcd8f9a255e50bfe877da000253911f9083d5da0d82555056b79fb83cbf",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.3-fixes-13",
+          "en": "Fixed trust dialog acceptance when running from the home directory not enabling trust-requiring features like hooks during the session",
+          "zh": "修复从主目录运行时接受信任对话框后，在 session 期间未启用 hooks 等需要信任的功能的问题",
+          "hash": "25c70dfd6c2127fa498d016a79335418ad998ed8001706f36d409707287edaaf",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增发布频道切换与权限规则检测，合并斜杠命令与 skills，并修复多项问题。",
+    "highlights": [
+      {
+        "title": "新增发布频道切换",
+        "category": "新功能",
+        "detail": "可在 /config 中选择 stable 或 latest 频道，控制版本更新节奏。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/config",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.3-added-1"
+        ]
+      },
+      {
+        "title": "检测不可达权限规则",
+        "category": "新功能",
+        "detail": "/doctor 及保存规则后会警告不可达的权限规则，并给出规则来源与修复指引。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/doctor",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.3-added-2"
+        ]
+      },
+      {
+        "title": "VSCode 权限保存位置选择",
+        "category": "新功能",
+        "detail": "权限请求新增可点击目标选择器，可指定保存到当前项目、所有项目、团队共享或仅当前 session。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.3-added-3"
+        ]
+      },
+      {
+        "title": "合并斜杠命令与 skills",
+        "category": "改进",
+        "detail": "两者合并以简化心智模型，现有行为保持不变。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.3-changed-4"
+        ]
+      },
+      {
+        "title": "hook 超时延长至 10 分钟",
+        "category": "改进",
+        "detail": "工具 hook 执行超时由 60 秒改为 10 分钟，长时间 hook 不再被提前中断。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.3-changed-5"
+        ]
+      },
+      {
+        "title": "修复多项子代理与状态问题",
+        "category": "修复",
+        "detail": "修复上下文压缩及网页搜索时 subagents 使用错误模型、/clear 后计划文件残留、ExFAT 上 skill 误报重复等问题。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/clear",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.3-fixes-8",
+          "2.1.3-fixes-9",
+          "2.1.3-fixes-11",
+          "2.1.3-fixes-12"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

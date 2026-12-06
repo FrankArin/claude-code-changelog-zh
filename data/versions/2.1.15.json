@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "version": "2.1.15",
+  "date": "2026-01-21",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "d44c4d6b7a6a9fa56f5db1715d74a1a25cf7a6cae1a55a7e5b89dbb414c57af4",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:29:55+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.15-other-1",
+          "en": "Added deprecation notification for npm installations - run `claude install` or see [https://code.claude.com/docs/en/setup](https://code.claude.com/docs/en/setup.md) for more options",
+          "zh": "新增 npm 安装方式的弃用通知——运行 `claude install`，或查看 [https://code.claude.com/docs/en/setup](https://code.claude.com/docs/en/setup.md) 了解其他选项",
+          "hash": "0d6f00b8b55ac1ef1e0910d2634f03e728632d2fc695c2b09c71273f87734052",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.15-other-2",
+          "en": "Improved UI rendering performance with React Compiler",
+          "zh": "借助 React Compiler 提升 UI 渲染性能",
+          "hash": "5b0d0fde6cc6cca65b351bb259386cd0748d09442f095e52985cc8e894fe78ef",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.15-other-3",
+          "en": "Fixed the \"Context left until auto-compact\" warning not disappearing after running `/compact`",
+          "zh": "修复运行 `/compact` 后“Context left until auto-compact”警告不消失的问题",
+          "hash": "aebd597b3cd72ba67ae65a9bc75bffd0ac0c11928aff0c51faad68a4f5c87197",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.15-other-4",
+          "en": "Fixed MCP stdio server timeout not killing child process, which could cause UI freezes",
+          "zh": "修复 MCP stdio 服务器超时后未终止子进程、可能导致 UI 卡死的问题",
+          "hash": "fe5786bca7cf192810021a99195c121ee07cb3e24115fed88db4158d8e0a0d7a",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "npm 安装方式开始弃用，并修复 compact 警告与 MCP 子进程问题。",
+    "highlights": [
+      {
+        "title": "npm 安装方式弃用",
+        "category": "破坏性变更",
+        "detail": "通过 npm 安装的方式已标记弃用，后续需改用官方安装脚本或其他方式，否则可能无法获得更新。",
+        "action": "运行 claude install 迁移，或查看 https://code.claude.com/docs/en/setup 了解其他安装选项",
+        "example": {
+          "lang": "bash",
+          "code": "claude install",
+          "caption": "迁移到官方安装方式"
+        },
+        "item_ids": [
+          "2.1.15-other-1"
+        ]
+      },
+      {
+        "title": "UI 渲染性能提升",
+        "category": "改进",
+        "detail": "引入 React Compiler 优化界面渲染，交互响应更流畅。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.15-other-2"
+        ]
+      },
+      {
+        "title": "修复 compact 警告残留",
+        "category": "修复",
+        "detail": "运行 /compact 后“Context left until auto-compact”警告现在会正确消失，不再误导上下文状态。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/compact",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.15-other-3"
+        ]
+      },
+      {
+        "title": "修复 MCP 子进程残留",
+        "category": "修复",
+        "detail": "MCP stdio 服务器超时后会终止子进程，避免进程堆积导致界面卡死。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.15-other-4"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

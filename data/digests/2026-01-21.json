@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "date": "2026-01-21",
+  "versions": [
+    "2.1.15"
+  ],
+  "tldr": "npm 安装方式开始弃用，并修复 compact 警告与 MCP 子进程问题。",
+  "highlights": [
+    {
+      "title": "npm 安装方式弃用",
+      "category": "破坏性变更",
+      "detail": "通过 npm 安装的方式已标记弃用，后续需改用官方安装脚本或其他方式，否则可能无法获得更新。",
+      "action": "运行 claude install 迁移，或查看 https://code.claude.com/docs/en/setup 了解其他安装选项",
+      "example": {
+        "lang": "bash",
+        "code": "claude install",
+        "caption": "迁移到官方安装方式"
+      },
+      "item_ids": [
+        "2.1.15-other-1"
+      ],
+      "version": "2.1.15"
+    },
+    {
+      "title": "UI 渲染性能提升",
+      "category": "改进",
+      "detail": "引入 React Compiler 优化界面渲染，交互响应更流畅。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.15-other-2"
+      ],
+      "version": "2.1.15"
+    },
+    {
+      "title": "修复 compact 警告残留",
+      "category": "修复",
+      "detail": "运行 /compact 后“Context left until auto-compact”警告现在会正确消失，不再误导上下文状态。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/compact",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.15-other-3"
+      ],
+      "version": "2.1.15"
+    },
+    {
+      "title": "修复 MCP 子进程残留",
+      "category": "修复",
+      "detail": "MCP stdio 服务器超时后会终止子进程，避免进程堆积导致界面卡死。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.15-other-4"
+      ],
+      "version": "2.1.15"
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "8864d54e847391da5d791af7b4e67304a5d4dda944fd2b58e62b5939b3f552a5"
+}

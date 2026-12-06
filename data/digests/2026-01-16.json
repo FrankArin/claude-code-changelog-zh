@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "date": "2026-01-16",
+  "versions": [
+    "2.1.9"
+  ],
+  "tldr": "新增 MCP 自动搜索阈值、plansDirectory 等配置，并修复并行工具调用与 MCP 重连问题。",
+  "highlights": [
+    {
+      "title": "MCP 自动搜索阈值",
+      "category": "新功能",
+      "detail": "新增 auto:N 语法，按上下文窗口百分比（0-100）设定 MCP 工具搜索自动启用的阈值。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.9-other-1"
+      ],
+      "version": "2.1.9"
+    },
+    {
+      "title": "自定义计划文件目录",
+      "category": "新功能",
+      "detail": "新增 plansDirectory 设置，可将计划文件存放到自定义位置，便于集中管理。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.9-other-2"
+      ],
+      "version": "2.1.9"
+    },
+    {
+      "title": "Hook 与 Skill 扩展",
+      "category": "新功能",
+      "detail": "PreToolUse hook 可向模型返回 additionalContext；skill 可用 ${CLAUDE_SESSION_ID} 获取当前 session ID。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.9-other-5",
+        "2.1.9-other-6"
+      ],
+      "version": "2.1.9"
+    },
+    {
+      "title": "修复并行工具调用报错",
+      "category": "修复",
+      "detail": "解决长时间 session 中孤立 tool_result 块导致并行工具调用触发 API 错误的问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.9-other-7"
+      ],
+      "version": "2.1.9"
+    },
+    {
+      "title": "修复 MCP 重连卡住",
+      "category": "修复",
+      "detail": "缓存的连接 promise 永不 resolve 时，MCP 服务器重连不再卡死。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.9-other-8"
+      ],
+      "version": "2.1.9"
+    },
+    {
+      "title": "修复 Ctrl+Z 挂起",
+      "category": "修复",
+      "detail": "在使用 Kitty 键盘协议的终端（Ghostty、iTerm2、kitty、WezTerm）中 Ctrl+Z 挂起恢复生效。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.9-other-9"
+      ],
+      "version": "2.1.9"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "f93df767da884652dbb31fd7f227358af55d3b1678e23de27ab0112ffa61bf09"
+}

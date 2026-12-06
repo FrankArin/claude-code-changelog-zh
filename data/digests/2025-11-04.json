@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "date": "2025-11-04",
+  "versions": [
+    "2.0.33",
+    "2.0.32"
+  ],
+  "tldr": "今日发布 2.0.32 与 2.0.33：原生二进制启动更快，撤销输出样式弃用，新增 companyAnnouncements 启动公告设置，并修复 doctor、mcp serve 与 hook 进度消息问题。",
+  "highlights": [
+    {
+      "title": "原生二进制启动提速",
+      "category": "改进",
+      "detail": "使用原生二进制安装的用户可获得更快的启动速度，无需额外配置。",
+      "action": null,
+      "example": null,
+      "version": "2.0.33",
+      "item_ids": [
+        "2.0.33-other-1"
+      ]
+    },
+    {
+      "title": "修复 doctor 安装误判",
+      "category": "修复",
+      "detail": "claude doctor 之前未正确解析符号链接，会把 Homebrew 与 npm-global 安装误判为异常，现已修正。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude doctor",
+        "caption": "命令示例"
+      },
+      "version": "2.0.33",
+      "item_ids": [
+        "2.0.33-other-2"
+      ]
+    },
+    {
+      "title": "修复 mcp serve 工具暴露",
+      "category": "修复",
+      "detail": "claude mcp serve 不再暴露 outputSchemas 不兼容的工具，避免客户端调用出错。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude mcp serve",
+        "caption": "命令示例"
+      },
+      "version": "2.0.33",
+      "item_ids": [
+        "2.0.33-other-3"
+      ]
+    },
+    {
+      "title": "取消输出样式弃用",
+      "category": "改进",
+      "detail": "根据社区反馈，撤销了此前对输出样式的弃用决定，现有输出样式配置继续有效，无需迁移。",
+      "action": null,
+      "example": null,
+      "version": "2.0.32",
+      "item_ids": [
+        "2.0.32-other-1"
+      ]
+    },
+    {
+      "title": "新增启动公告设置",
+      "category": "新功能",
+      "detail": "新增 companyAnnouncements 设置，可在启动时向用户展示公告内容，便于团队统一传达信息。",
+      "action": null,
+      "example": null,
+      "version": "2.0.32",
+      "item_ids": [
+        "2.0.32-other-2"
+      ]
+    },
+    {
+      "title": "修复 hook 进度消息",
+      "category": "修复",
+      "detail": "修复 PostToolUse hook 执行期间进度消息未正确刷新的问题，现在能实时反映 hook 运行状态。",
+      "action": null,
+      "example": null,
+      "version": "2.0.32",
+      "item_ids": [
+        "2.0.32-other-3"
+      ]
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "7d6f97e6039ea36e446020a7ccf86d84313f52c5f21e69d7b18283a7625dd5ab"
+}

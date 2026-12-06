@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "date": "2026-01-29",
+  "versions": [
+    "2.1.25",
+    "2.1.23"
+  ],
+  "tldr": "2026-01-29 发布 2.1.25 与 2.1.23：修复 Bedrock/Vertex 网关 beta 头校验错误（需按需设置环境变量），新增 spinnerVerbs 自定义，并修复 mTLS/代理连接、临时目录隔离与搜索超时静默失败等问题。",
+  "highlights": [
+    {
+      "title": "修复网关 beta 头校验错误",
+      "category": "修复",
+      "detail": "Bedrock 和 Vertex 网关用户此前会因 beta 请求头校验失败而报错，现在可通过环境变量关闭实验性 beta 头来规避。",
+      "action": "若在 Bedrock 或 Vertex 网关下遇到 beta 请求头校验错误，请设置 CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1。",
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1",
+        "caption": "关闭实验性 beta 请求头"
+      },
+      "version": "2.1.25",
+      "item_ids": [
+        "2.1.25-other-1"
+      ]
+    },
+    {
+      "title": "修复 mTLS 与代理连接",
+      "category": "修复",
+      "detail": "解决企业代理后或使用客户端证书用户的连接失败问题，恢复此类环境的正常使用。",
+      "action": null,
+      "example": null,
+      "version": "2.1.23",
+      "item_ids": [
+        "2.1.23-fixes-5"
+      ]
+    },
+    {
+      "title": "修复临时目录隔离",
+      "category": "修复",
+      "detail": "按用户隔离临时目录，避免共享系统上的权限冲突。",
+      "action": null,
+      "example": null,
+      "version": "2.1.23",
+      "item_ids": [
+        "2.1.23-fixes-6"
+      ]
+    },
+    {
+      "title": "修复搜索超时静默失败",
+      "category": "修复",
+      "detail": "ripgrep 搜索超时后不再静默返回空结果，避免误判为无匹配。",
+      "action": null,
+      "example": null,
+      "version": "2.1.23",
+      "item_ids": [
+        "2.1.23-fixes-10"
+      ]
+    },
+    {
+      "title": "新增 spinner 动词自定义",
+      "category": "新功能",
+      "detail": "可通过 spinnerVerbs 设置自定义加载动画动词，个性化终端交互体验。",
+      "action": null,
+      "example": null,
+      "version": "2.1.23",
+      "item_ids": [
+        "2.1.23-added-1"
+      ]
+    },
+    {
+      "title": "终端渲染与交互改进",
+      "category": "改进",
+      "detail": "优化屏幕数据布局提升渲染性能，并修复 Tab 补全未更新输入框、prompt 缓存竞态导致 400 错误等问题。",
+      "action": null,
+      "example": null,
+      "version": "2.1.23",
+      "item_ids": [
+        "2.1.23-improvements-4",
+        "2.1.23-fixes-9",
+        "2.1.23-fixes-7"
+      ]
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "aa242c4a47e0577411a63225d476791f42e3b37a04bc6a142e3ae11eea7c8965"
+}

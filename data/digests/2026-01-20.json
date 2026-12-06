@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "date": "2026-01-20",
+  "versions": [
+    "2.1.14"
+  ],
+  "tldr": "新增 bash 历史补全、插件搜索与固定 SHA，并修复上下文阈值误阻断等多项问题。",
+  "highlights": [
+    {
+      "title": "上下文阻断阈值回归修复",
+      "category": "修复",
+      "detail": "此前上下文用量约 65% 就被阻断，现已恢复到预期的约 98%，长会话不再被过早打断。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.14-fixes-6"
+      ],
+      "version": "2.1.14"
+    },
+    {
+      "title": "bash 模式历史自动补全",
+      "category": "新功能",
+      "detail": "在 `!` 模式输入部分命令后按 Tab，可从 bash 命令历史中补全，减少重复输入。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.14-added-1"
+      ],
+      "version": "2.1.14"
+    },
+    {
+      "title": "插件固定到 git commit",
+      "category": "新功能",
+      "detail": "marketplace 条目可固定到特定 commit SHA，从而安装精确版本，避免上游变动带来的不确定性。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.14-added-3"
+      ],
+      "version": "2.1.14"
+    },
+    {
+      "title": "插件列表搜索与 VSCode 用量",
+      "category": "新功能",
+      "detail": "已安装插件列表支持按名称或描述筛选；VSCode 新增 `/usage` 命令查看当前套餐用量。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/usage",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.14-added-2",
+        "2.1.14-added-4"
+      ],
+      "version": "2.1.14"
+    },
+    {
+      "title": "内存与崩溃问题修复",
+      "category": "修复",
+      "detail": "修复并行 subagents 崩溃的内存问题，以及长会话中 shell 命令流资源未清理导致的内存泄漏。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.14-fixes-7",
+        "2.1.14-fixes-8"
+      ],
+      "version": "2.1.14"
+    },
+    {
+      "title": "交互与命令修复",
+      "category": "改进",
+      "detail": "粘贴文本按整体删除；修复 `@` 补全误触发、文件夹点击、斜杠命令补全选错及浮层意外关闭等问题。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/context",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.14-improvements-5",
+        "2.1.14-fixes-9",
+        "2.1.14-fixes-10",
+        "2.1.14-fixes-14",
+        "2.1.14-fixes-13"
+      ],
+      "version": "2.1.14"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "89304c52f8ce59e60da51deb58071229df29b8821961e4ae5ddd15166064d237"
+}

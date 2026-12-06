@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "version": "2.0.31",
+  "date": "2025-10-31",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "5606cc85f945880f626942515cbf409d32cd6d4a30362883c2809e8b8c9845b3",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:33:35+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.0.31-other-1",
+          "en": "Windows: native installation uses shift+tab as shortcut for mode switching, instead of alt+m",
+          "zh": "Windows：原生安装使用 shift+tab 作为模式切换快捷键，不再使用 alt+m",
+          "hash": "f2aca92cf800d888ea97d660289ccde9dce28880eb9209e3af8e4535b969119e",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.31-other-2",
+          "en": "Vertex: add support for Web Search on supported models",
+          "zh": "Vertex：在支持的模型上新增 Web Search 支持",
+          "hash": "07650348cbb6e4c4a5909954c703e6834172d9e7077eda0ebcf1dc30a146849a",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.31-other-3",
+          "en": "VSCode: Adding the respectGitIgnore configuration to include .gitignored files in file searches (defaults to true)",
+          "zh": "VSCode：新增 respectGitIgnore 配置，用于在文件搜索中包含被 .gitignore 忽略的文件（默认为 true）",
+          "hash": "5ff299ca4a8c5e434098fb7d1f0d81b9f90cf524721807a189b8a7760f6ce617",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.31-other-4",
+          "en": "Fixed a bug with subagents and MCP servers related to \"Tool names must be unique\" error",
+          "zh": "修复了 subagents 与 MCP servers 相关的“Tool names must be unique”错误",
+          "hash": "c20cc9e14f25956f72451043cd3c833444c9fe3dac8eb0c856535cd9df7a6c5d",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.31-other-5",
+          "en": "Fixed issue causing `/compact` to fail with `prompt_too_long` by making it respect existing compact boundaries",
+          "zh": "修复了 `/compact` 因 `prompt_too_long` 而失败的问题，使其遵循已有的 compact 边界",
+          "hash": "0b233767c4b33fbc3b2ff6726e41499ca234dc7df52b7344f8ea205fbd9fbf19",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.31-other-6",
+          "en": "Fixed plugin uninstall not removing plugins",
+          "zh": "修复了卸载 plugin 时未移除 plugins 的问题",
+          "hash": "35dcb693a624ecc0cbbdd952dac3819cc838f71db594ddb5c1ee8f563a7a5b68",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "修复工具重名、compact 与插件卸载问题，并新增 Vertex 搜索和 VSCode 配置。",
+    "highlights": [
+      {
+        "title": "Windows 快捷键改为 shift+tab",
+        "category": "破坏性变更",
+        "detail": "Windows 原生安装的模式切换快捷键由 alt+m 改为 shift+tab，习惯旧键位的用户需重新适应。",
+        "action": "Windows 原生安装用户请改用 shift+tab 切换模式",
+        "example": null,
+        "item_ids": [
+          "2.0.31-other-1"
+        ]
+      },
+      {
+        "title": "Vertex 支持 Web Search",
+        "category": "新功能",
+        "detail": "在 Vertex 上受支持的模型现在可以使用 Web Search 能力。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.31-other-2"
+        ]
+      },
+      {
+        "title": "VSCode 新增 respectGitIgnore",
+        "category": "新功能",
+        "detail": "新增配置项控制文件搜索是否包含被 .gitignore 忽略的文件，默认值为 true。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.31-other-3"
+        ]
+      },
+      {
+        "title": "修复工具名重复报错",
+        "category": "修复",
+        "detail": "解决 subagents 与 MCP servers 同时存在时触发的“Tool names must be unique”错误。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.31-other-4"
+        ]
+      },
+      {
+        "title": "修复 compact 超长失败",
+        "category": "修复",
+        "detail": "/compact 不再因 prompt_too_long 失败，会遵循已有的 compact 边界处理。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/compact",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.0.31-other-5"
+        ]
+      },
+      {
+        "title": "修复插件卸载残留",
+        "category": "修复",
+        "detail": "卸载 plugin 时会正确移除对应 plugins，不再残留。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.31-other-6"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

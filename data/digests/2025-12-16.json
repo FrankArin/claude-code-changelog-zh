@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "date": "2025-12-16",
+  "versions": [
+    "2.0.71"
+  ],
+  "tldr": "新增 prompt 建议开关与 /settings 别名，修复 @ 引用、MCP 加载和通配符权限问题。",
+  "highlights": [
+    {
+      "title": "新增 prompt 建议开关",
+      "category": "新功能",
+      "detail": "/config 中可启用或禁用 prompt 建议，方便按需控制提示行为。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.0.71-other-1"
+      ],
+      "version": "2.0.71"
+    },
+    {
+      "title": "新增 /settings 别名",
+      "category": "新功能",
+      "detail": "/settings 现可作为 /config 的别名使用，习惯该名称的用户可直接调用。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/settings",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.0.71-other-2"
+      ],
+      "version": "2.0.71"
+    },
+    {
+      "title": "修复 @ 引用误触发",
+      "category": "修复",
+      "detail": "光标位于路径中间时不再错误弹出 @ 文件引用建议，减少输入干扰。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.0.71-other-3"
+      ],
+      "version": "2.0.71"
+    },
+    {
+      "title": "修复 MCP 服务器未加载",
+      "category": "修复",
+      "detail": "使用 --dangerously-skip-permissions 时 .mcp.json 中的 MCP 服务器现在能正常加载。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.0.71-other-4"
+      ],
+      "version": "2.0.71"
+    },
+    {
+      "title": "修复通配符命令被拒",
+      "category": "修复",
+      "detail": "权限规则不再错误拒绝含 shell 通配符的有效 bash 命令，如 ls *.txt、for f in *.png。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.0.71-other-5"
+      ],
+      "version": "2.0.71"
+    },
+    {
+      "title": "Bedrock 遵循自定义地址",
+      "category": "改进",
+      "detail": "token 计数和推理配置文件列表现在会遵循 ANTHROPIC_BEDROCK_BASE_URL 环境变量。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "ANTHROPIC_BEDROCK_BASE_URL",
+        "caption": "相关环境变量"
+      },
+      "item_ids": [
+        "2.0.71-other-6"
+      ],
+      "version": "2.0.71"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "c8c5e027de27d5d72f041e3bc0e853a33003e05b47116bd84815d217d4c896b4"
+}

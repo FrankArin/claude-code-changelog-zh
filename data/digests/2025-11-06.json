@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "date": "2025-11-06",
+  "versions": [
+    "2.0.35"
+  ],
+  "tldr": "改进搜索与 VS Code 字体设置，新增 SDK 自动退出变量，并迁移 ignorePatterns 配置。",
+  "highlights": [
+    {
+      "title": "ignorePatterns 迁移为拒绝权限",
+      "category": "破坏性变更",
+      "detail": "项目配置中的 ignorePatterns 不再生效，需改用 localSettings 中的拒绝权限规则，否则原有忽略规则会失效。",
+      "action": "将项目配置中的 ignorePatterns 迁移为 localSettings 中的拒绝权限配置。",
+      "example": null,
+      "item_ids": [
+        "2.0.35-other-4"
+      ],
+      "version": "2.0.35"
+    },
+    {
+      "title": "新增 SDK 空闲自动退出变量",
+      "category": "新功能",
+      "detail": "设置 CLAUDE_CODE_EXIT_AFTER_STOP_DELAY 后，SDK 模式会在指定空闲时长后自动退出，便于自动化工作流和脚本收尾。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_EXIT_AFTER_STOP_DELAY",
+        "caption": "相关环境变量"
+      },
+      "item_ids": [
+        "2.0.35-other-3"
+      ],
+      "version": "2.0.35"
+    },
+    {
+      "title": "VS Code 字体设置全局生效",
+      "category": "改进",
+      "detail": "扩展整个 UI 现在遵循 chat.fontSize 和 chat.fontFamily，字体更改即时生效，无需重新加载窗口。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.0.35-other-2"
+      ],
+      "version": "2.0.35"
+    },
+    {
+      "title": "改进命令模糊搜索",
+      "category": "改进",
+      "detail": "命令搜索的模糊匹配结果更准确，减少无关命中，提升查找命令的效率。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.0.35-other-1"
+      ],
+      "version": "2.0.35"
+    },
+    {
+      "title": "修复菜单导航卡住",
+      "category": "修复",
+      "detail": "修复菜单在空字符串或其他假值项上卡住的问题，例如 /hooks 菜单中的导航不再中断。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/hooks",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.0.35-other-5"
+      ],
+      "version": "2.0.35"
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "93f6b7c72d2c9b8a5b2ac42fe237836e69a9899949b3b1115963a2df7068141d"
+}

@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "version": "2.1.7",
+  "date": "2026-01-14",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "5e91628d3612f911a3826d7aeff2481fa837bcb255b265ed0b100ae32e11714d",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:30:21+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.7-added-1",
+          "en": "Added `showTurnDuration` setting to hide turn duration messages (e.g., \"Cooked for 1m 6s\")",
+          "zh": "新增 `showTurnDuration` 设置，用于隐藏轮次耗时消息（例如“Cooked for 1m 6s”）",
+          "hash": "41d8550a47707c67c85859793fd6320f8a330c9583322800eaf19810b112a5b0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.7-added-2",
+          "en": "Added ability to provide feedback when accepting permission prompts",
+          "zh": "新增在接受权限提示时提供反馈的功能",
+          "hash": "42ce4d1fc397d198907d62da828f02d8e5cd0b91a8701335b104244cdcf6a33f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.7-added-3",
+          "en": "Added inline display of agent's final response in task notifications, making it easier to see results without reading the full transcript file",
+          "zh": "新增在任务通知中内联显示 agent 的最终响应，无需读取完整记录文件即可更轻松地查看结果",
+          "hash": "d09201da0ebe7be90dad6638d3352f984c86836860e2b7e44dcd30dbbb33bc52",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.7-changed-4",
+          "en": "Enabled MCP tool search auto mode by default for all users. When MCP tool descriptions exceed 10% of the context window, they are automatically deferred and discovered via the MCPSearch tool instead of being loaded upfront. This reduces context usage for users with many MCP tools configured. Users can disable this by adding `MCPSearch` to `disallowedTools` in their settings.",
+          "zh": "为所有用户默认启用 MCP 工具搜索自动模式。当 MCP 工具描述超过上下文窗口的 10% 时，将自动延迟加载，改为通过 MCPSearch 工具发现，而非预先加载。这为配置了大量 MCP 工具的用户减少了上下文占用。用户可在设置中将 `MCPSearch` 添加到 `disallowedTools` 来禁用此功能。",
+          "hash": "c661783d4137b7e512278cd6b1cb6b3c5d64e1260f73c6f9c29278f961f7b6c6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.7-changed-5",
+          "en": "Changed OAuth and API Console URLs from console.anthropic.com to platform.claude.com",
+          "zh": "将 OAuth 和 API Console URL 从 console.anthropic.com 变更为 platform.claude.com",
+          "hash": "1d61568efb1ded7fd491e01c3dc7af81c7f07fcbd7c3980721ab03b35208f8c5",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.7-improvements-6",
+          "en": "Improved typing responsiveness by reducing memory allocation overhead in terminal rendering",
+          "zh": "通过减少终端渲染中的内存分配开销，改进输入响应速度",
+          "hash": "3047fa3ca8ee61dcf00408062961ff66d8487c9078119122413c5253e751563d",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "9 bug fixes",
+      "heading_zh": "9 项修复",
+      "items": [
+        {
+          "id": "2.1.7-fixes-7",
+          "en": "Fixed security vulnerability where wildcard permission rules could match compound commands containing shell operators",
+          "zh": "修复安全漏洞：通配符权限规则可能匹配包含 shell 操作符的复合命令",
+          "hash": "12f6d37438d976f6aa15dd384ec325c772949718669d2feb91522e23cd5e5c30",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.7-fixes-8",
+          "en": "Fixed false \"file modified\" errors on Windows when cloud sync tools, antivirus scanners, or Git touch file timestamps without changing content",
+          "zh": "修复 Windows 上云同步工具、杀毒软件扫描器或 Git 在未更改内容的情况下触碰文件时间戳时误报“文件已修改”错误的问题",
+          "hash": "10185676e1b7e1687983aea3730d2614477960644dd29a8bdf7406186dbd3e1b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.7-fixes-9",
+          "en": "Fixed orphaned tool\\_result errors when sibling tools fail during streaming execution",
+          "zh": "修复流式执行期间同级工具失败时出现的孤立 tool\\_result 错误",
+          "hash": "5c3195489bab74f273c6275e0081919c4cec765bd8f34c007059a1d32a3c0ece",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.7-fixes-10",
+          "en": "Fixed context window blocking limit being calculated using the full context window instead of the effective context window (which reserves space for max output tokens)",
+          "zh": "修复上下文窗口阻塞限制使用完整上下文窗口而非有效上下文窗口（为最大输出 tokens 预留空间）计算的问题",
+          "hash": "950d8201382156382ace2cab8e63549eec8b0b608353026d1104107a159deac3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.7-fixes-11",
+          "en": "Fixed spinner briefly flashing when running local slash commands like `/model` or `/theme`",
+          "zh": "修复运行 `/model` 或 `/theme` 等本地斜杠命令时加载指示器短暂闪烁的问题",
+          "hash": "13336d41119857dcded35374609b98c95281210759d7dd7a2f022b26a564c684",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.7-fixes-12",
+          "en": "Fixed terminal title animation jitter by using fixed-width braille characters",
+          "zh": "通过使用固定宽度的盲文字符，修复终端标题动画抖动的问题",
+          "hash": "152d102cddbdd86ef4a23448eed319e8b5741f36079f17086890d9c7a6a4e8a7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.7-fixes-13",
+          "en": "Fixed plugins with git submodules not being fully initialized when installed",
+          "zh": "修复带 git 子模块的 plugins 在安装时未完全初始化的问题",
+          "hash": "ef6eee8e7650e75bec8693f41c45f749c096a2f1c8d69af7b7834f42e7414e8c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.7-fixes-14",
+          "en": "Fixed bash commands failing on Windows when temp directory paths contained characters like `t` or `n` that were misinterpreted as escape sequences",
+          "zh": "修复 Windows 上临时目录路径包含 `t` 或 `n` 等被误判为转义序列的字符时 bash 命令失败的问题",
+          "hash": "895e1571eba47ddc541e74a319664ee0c17e7da3af846e8c496d9157aae2bce6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.7-fixes-15",
+          "en": "\\[VSCode] Fixed `claudeProcessWrapper` setting passing the wrapper path instead of the Claude binary path",
+          "zh": "\\[VSCode] 修复 `claudeProcessWrapper` 设置传递包装器路径而非 Claude 二进制文件路径的问题",
+          "hash": "407756664e94bb11d66fc5c89db1780e8e88533c67cac3cc035b0ca84a3e63f3",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "默认启用 MCP 工具搜索自动模式，修复通配符权限安全漏洞及多项问题。",
+    "highlights": [
+      {
+        "title": "MCP 工具搜索默认启用",
+        "category": "改进",
+        "detail": "当 MCP 工具描述超过上下文窗口 10% 时自动延迟加载，改由 MCPSearch 发现，减少上下文占用。",
+        "action": "如需禁用，可在设置中将 MCPSearch 加入 disallowedTools。",
+        "example": null,
+        "item_ids": [
+          "2.1.7-changed-4"
+        ]
+      },
+      {
+        "title": "修复通配符权限安全漏洞",
+        "category": "安全",
+        "detail": "此前通配符权限规则可能匹配包含 shell 操作符的复合命令，存在越权执行风险，现已修复。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.7-fixes-7"
+        ]
+      },
+      {
+        "title": "新增隐藏轮次耗时设置",
+        "category": "新功能",
+        "detail": "新增 showTurnDuration 设置，可隐藏“Cooked for 1m 6s”这类轮次耗时提示。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.7-added-1"
+        ]
+      },
+      {
+        "title": "任务通知内联显示结果",
+        "category": "新功能",
+        "detail": "任务通知中直接展示 agent 最终响应，无需打开完整记录文件即可查看结果。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.7-added-3"
+        ]
+      },
+      {
+        "title": "OAuth 与 API 控制台迁移",
+        "category": "改进",
+        "detail": "OAuth 和 API Console 地址由 console.anthropic.com 改为 platform.claude.com。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.7-changed-5"
+        ]
+      },
+      {
+        "title": "多项稳定性修复",
+        "category": "修复",
+        "detail": "修复 Windows 文件时间戳误报、孤立 tool_result、上下文窗口阻塞计算、插件子模块初始化及 VSCode 包装器路径等问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.7-fixes-8",
+          "2.1.7-fixes-9",
+          "2.1.7-fixes-10",
+          "2.1.7-fixes-13",
+          "2.1.7-fixes-15"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

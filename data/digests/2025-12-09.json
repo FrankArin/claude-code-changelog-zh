@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "date": "2025-12-09",
+  "versions": [
+    "2.0.62"
+  ],
+  "tldr": "新增 attribution 署名设置并弃用 includeCoAuthoredBy，修复多项斜杠命令与符号链接问题。",
+  "highlights": [
+    {
+      "title": "新增 attribution 署名设置",
+      "category": "破坏性变更",
+      "detail": "可用 attribution 自定义提交和 PR 的署名，includeCoAuthoredBy 已弃用，仍依赖旧设置的用户需迁移。",
+      "action": "将 includeCoAuthoredBy 配置迁移到新的 attribution 设置",
+      "example": null,
+      "item_ids": [
+        "2.0.62-other-2"
+      ],
+      "version": "2.0.62"
+    },
+    {
+      "title": "多选题推荐选项置顶",
+      "category": "新功能",
+      "detail": "多选题新增“(Recommended)”标记，推荐选项自动移到列表顶部，便于快速选择。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.0.62-other-1"
+      ],
+      "version": "2.0.62"
+    },
+    {
+      "title": "修复斜杠命令重复与同名问题",
+      "category": "修复",
+      "detail": "修复 ~/.claude 符号链接到项目目录时出现重复斜杠命令，以及多个同名命令无法选择的问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.0.62-other-3",
+        "2.0.62-other-4"
+      ],
+      "version": "2.0.62"
+    },
+    {
+      "title": "修复 skill 符号链接循环",
+      "category": "修复",
+      "detail": "符号链接的 skill 目录内文件不再可能变成循环符号链接，避免加载异常。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.0.62-other-5"
+      ],
+      "version": "2.0.62"
+    },
+    {
+      "title": "修复锁文件过期误删版本",
+      "category": "修复",
+      "detail": "锁文件不再错误过期，避免正在运行的版本被移除。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.0.62-other-6"
+      ],
+      "version": "2.0.62"
+    },
+    {
+      "title": "修复 IDE 差异标签未关闭",
+      "category": "修复",
+      "detail": "拒绝文件变更后，IDE 中的差异标签页会正确关闭。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.0.62-other-7"
+      ],
+      "version": "2.0.62"
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "31bf0ee03d54d80698c089ebbab40d6e70101cbe98fff42db84d76ed9d28a6ba"
+}

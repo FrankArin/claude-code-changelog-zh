@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "date": "2026-01-17",
+  "versions": [
+    "2.1.12",
+    "2.1.11",
+    "2.1.10"
+  ],
+  "tldr": "2026-01-17 共发布 3 个版本（2.1.10–2.1.12），均为修复与体验改进，无破坏性变更；重点为新增 Setup hook、OAuth URL 复制快捷键，以及 MCP 连接与 heredoc 崩溃修复。",
+  "highlights": [
+    {
+      "title": "新增 Setup hook 事件",
+      "category": "新功能",
+      "detail": "可通过 --init、--init-only 或 --maintenance 触发，用于仓库初始化与维护操作。",
+      "action": null,
+      "example": null,
+      "version": "2.1.10",
+      "item_ids": [
+        "2.1.10-other-1"
+      ]
+    },
+    {
+      "title": "OAuth URL 复制快捷键",
+      "category": "新功能",
+      "detail": "登录时若浏览器未自动打开，可按 'c' 复制 OAuth URL 手动完成登录。",
+      "action": null,
+      "example": null,
+      "version": "2.1.10",
+      "item_ids": [
+        "2.1.10-other-2"
+      ]
+    },
+    {
+      "title": "修复 heredoc 崩溃",
+      "category": "修复",
+      "detail": "运行含 heredoc 且带 JavaScript 模板字面量的 bash 命令时不再崩溃。",
+      "action": null,
+      "example": null,
+      "version": "2.1.10",
+      "item_ids": [
+        "2.1.10-other-3"
+      ]
+    },
+    {
+      "title": "修复 MCP 连接请求过多",
+      "category": "修复",
+      "detail": "使用 HTTP/SSE 传输时，MCP 会发起过多连接请求；本次修复后连接数量恢复正常，减少不必要的网络开销。",
+      "action": null,
+      "example": null,
+      "version": "2.1.11",
+      "item_ids": [
+        "2.1.11-other-1"
+      ]
+    },
+    {
+      "title": "修复消息渲染问题",
+      "category": "修复",
+      "detail": "修正消息渲染异常，避免内容显示错乱，提升对话界面稳定性。",
+      "action": null,
+      "example": null,
+      "version": "2.1.12",
+      "item_ids": [
+        "2.1.12-other-1"
+      ]
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "77321c3fca1155948b0871dd42908f63aeabcc50e3da5f4d7aa238e9e66619c1"
+}

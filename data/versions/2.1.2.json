@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "version": "2.1.2",
+  "date": "2026-01-09",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "5f6ef30d9f618bb1bfc395150dc2323f124f1a11cc8457dace8e7c3b45983b63",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:30:51+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.2-added-1",
+          "en": "Added source path metadata to images dragged onto the terminal, helping Claude understand where images originated",
+          "zh": "为拖拽到终端中的图片新增源路径元数据，帮助 Claude 了解图片的来源",
+          "hash": "180ccb85bc116950dd529d4c1a129af411183eb8ac9fad74fa0b691f59d3423b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.2-added-2",
+          "en": "Added clickable hyperlinks for file paths in tool output in terminals that support OSC 8 (like iTerm)",
+          "zh": "在支持 OSC 8 的终端（如 iTerm）中，为工具输出中的文件路径新增可点击的超链接",
+          "hash": "a3480f776d253e20c579cb5e800ca08ce39045c0c4e810b82b0c2d18175f18af",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.2-added-3",
+          "en": "Added support for Windows Package Manager (winget) installations with automatic detection and update instructions",
+          "zh": "新增对 Windows Package Manager（winget）安装方式的支持，可自动检测并提供更新说明",
+          "hash": "28253e6258230ff7fc7581ec65e018401232464252080f277198e80bb60fdbb1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.2-added-4",
+          "en": "Added Shift+Tab keyboard shortcut in plan mode to quickly select \"auto-accept edits\" option",
+          "zh": "在计划模式中新增 Shift+Tab 键盘快捷键，可快速选择“自动接受编辑”选项",
+          "hash": "d422ff552ae8c3f63665fbc0191a3de1a67914de7e691c9de60edc26c4366812",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.2-added-5",
+          "en": "Added `FORCE_AUTOUPDATE_PLUGINS` environment variable to allow plugin autoupdate even when the main auto-updater is disabled",
+          "zh": "新增 `FORCE_AUTOUPDATE_PLUGINS` 环境变量，即使主自动更新器已禁用，也允许 plugin 自动更新",
+          "hash": "e361f13177db952d9b5763b54ba91d3462245df354655b25db74b5ae46fbf04d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.2-added-6",
+          "en": "Added `agent_type` to SessionStart hook input, populated if `--agent` is specified",
+          "zh": "在 SessionStart hook 输入中新增 `agent_type`，指定 `--agent` 时会填充该字段",
+          "hash": "9071382ba10b5caa77f1f4358ddecca865ee07c488300409e506f25ec0b6cd68",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.2-changed-7",
+          "en": "Changed large bash command outputs to be saved to disk instead of truncated, allowing Claude to read the full content",
+          "zh": "变更：大型 bash 命令输出不再被截断，而是保存到磁盘，使 Claude 能读取完整内容",
+          "hash": "56f433148eb9447eb9229f816894343768cab5b461f49a391753af479daf8a8e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.2-changed-8",
+          "en": "Changed large tool outputs to be persisted to disk instead of truncated, providing full output access via file references",
+          "zh": "变更：大型工具输出不再被截断，而是持久化到磁盘，可通过文件引用访问完整输出",
+          "hash": "52ff913a31a46e93bfa7f1e8afb73573b2632808530a24e25e7ce7d6d1f73db9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.2-changed-9",
+          "en": "Changed `/plugins` installed tab to unify plugins and MCPs with scope-based grouping",
+          "zh": "变更：`/plugins` 的已安装标签页统一展示 plugins 和 MCP，并按作用域分组",
+          "hash": "29f8e543d3b7af9bc8af01df942e1180894b7466050b77b4f939622b1dadaa50",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.2-changed-10",
+          "en": "Deprecated Windows managed settings path `C:\\ProgramData\\ClaudeCode\\managed-settings.json` - administrators should migrate to `C:\\Program Files\\ClaudeCode\\managed-settings.json`",
+          "zh": "弃用 Windows 托管设置路径 `C:\\ProgramData\\ClaudeCode\\managed-settings.json`——管理员应迁移到 `C:\\Program Files\\ClaudeCode\\managed-settings.json`",
+          "hash": "d8002aaffcac353d63fd98c6bc98aa10215849a72d9af2ab18a2d3a52ad7ac84",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.2-changed-11",
+          "en": "\\[SDK] Changed minimum zod peer dependency to ^4.0.0",
+          "zh": "\\[SDK] 将最低 zod 对等依赖变更为 ^4.0.0",
+          "hash": "2efbea504fdf4a54d9ff23ff8bee8858852c28033de341273294507c1f3d4659",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.2-improvements-12",
+          "en": "Improved Option-as-Meta hint on macOS to show terminal-specific instructions for native CSIu terminals like iTerm2, Kitty, and WezTerm",
+          "zh": "改进 macOS 上的 Option-as-Meta 提示，为 iTerm2、Kitty、WezTerm 等原生 CSIu 终端显示针对性的说明",
+          "hash": "eac907f6525f4d64bae21aaee578c201f9f2024b9484f1c439345caea167e421",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.2-improvements-13",
+          "en": "Improved error message when pasting images over SSH to suggest using `scp` instead of the unhelpful clipboard shortcut hint",
+          "zh": "改进通过 SSH 粘贴图片时的错误信息，建议改用 `scp`，而不是给出无用的剪贴板快捷键提示",
+          "hash": "07c7b3d026e5ff5ecd824711ae1f2024db3421bb22a770621dbe0b01f9112094",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.2-improvements-14",
+          "en": "Improved permission explainer to not flag routine dev workflows (git fetch/rebase, npm install, tests, PRs) as medium risk",
+          "zh": "改进权限说明器，不再将常规开发工作流（git fetch/rebase、npm install、测试、PR）标记为中风险",
+          "hash": "35c78a865c7dd90c8d704a5ca235ac2cd0946d792ab47880be771b4326fa1c92",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "8 bug fixes",
+      "heading_zh": "8 项修复",
+      "items": [
+        {
+          "id": "2.1.2-fixes-15",
+          "en": "Fixed a command injection vulnerability in bash command processing where malformed input could execute arbitrary commands",
+          "zh": "修复 bash 命令处理中的命令注入漏洞，畸形输入可能借此执行任意命令",
+          "hash": "f62c5c662962bf807f1497976f68ec352d0f6eac3765f6fe8e74e9e2f2c3b0d3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.2-fixes-16",
+          "en": "Fixed a memory leak where tree-sitter parse trees were not being freed, causing WASM memory to grow unbounded over long sessions",
+          "zh": "修复内存泄漏：tree-sitter 解析树未被释放，导致长时间 session 中 WASM 内存无限增长",
+          "hash": "20c10fdd75fd0ff7f26ae4b3c782dbf6610a72bcb0390df92bb15aba95807826",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.2-fixes-17",
+          "en": "Fixed binary files (images, PDFs, etc.) being accidentally included in memory when using `@include` directives in CLAUDE.md files",
+          "zh": "修复在 CLAUDE.md 文件中使用 `@include` 指令时，二进制文件（图片、PDF 等）被意外纳入 memory 的问题",
+          "hash": "a0cdf252febeba992431386ff762b3d94415dd1f36bc0956283c7b4a4906a5ab",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.2-fixes-18",
+          "en": "Fixed updates incorrectly claiming another installation is in progress",
+          "zh": "修复更新时错误地声称另一个安装正在进行的问题",
+          "hash": "6f678c173027720db58197fef7ee12ecbb3ac8c8202ce0799599667322a0b576",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.2-fixes-19",
+          "en": "Fixed crash when socket files exist in watched directories (defense-in-depth for EOPNOTSUPP errors)",
+          "zh": "修复被监视目录中存在 socket 文件时导致的崩溃（针对 EOPNOTSUPP 错误的纵深防御）",
+          "hash": "287c55d88ce6c3b3374fcd4c76b88b10bd667243381f29be93b4f2e1f6507178",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.2-fixes-20",
+          "en": "Fixed remote session URL and teleport being broken when using `/tasks` command",
+          "zh": "修复使用 `/tasks` 命令时远程 session URL 和 teleport 失效的问题",
+          "hash": "37be9ed5737be6faf78c8513d37294ba7a9394cda49f45ce1db587752936fb2a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.2-fixes-21",
+          "en": "Fixed MCP tool names being exposed in analytics events by sanitizing user-specific server configurations",
+          "zh": "修复 MCP 工具名称暴露在分析事件中的问题：对用户专属服务器配置进行脱敏处理",
+          "hash": "bb8152498f745a17c50a1f347aaa17343415cfd6c658b5162349e10a746853c6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.2-fixes-22",
+          "en": "\\[VSCode] Fixed usage display not updating after manual compact",
+          "zh": "\\[VSCode] 修复手动执行上下文压缩后用量显示不更新的问题",
+          "hash": "5df1013a2818b6ef4b0bd5d30938f1d39cfb6920fd9955f7ab461ee4f7cb17a5",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "修复命令注入漏洞与内存泄漏，新增 winget 支持及可点击路径链接。",
+    "highlights": [
+      {
+        "title": "修复命令注入漏洞",
+        "category": "安全",
+        "detail": "bash 命令处理中的注入漏洞已修复，此前畸形输入可能借此执行任意命令，建议尽快升级。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.2-fixes-15"
+        ]
+      },
+      {
+        "title": "Windows 托管设置路径迁移",
+        "category": "破坏性变更",
+        "detail": "旧路径 C:\\ProgramData\\ClaudeCode\\managed-settings.json 已弃用，管理员需将配置迁移到新路径才能继续生效。",
+        "action": "将托管设置文件从 C:\\ProgramData\\ClaudeCode\\ 迁移到 C:\\Program Files\\ClaudeCode\\",
+        "example": null,
+        "item_ids": [
+          "2.1.2-changed-10"
+        ]
+      },
+      {
+        "title": "SDK zod 依赖升至 v4",
+        "category": "破坏性变更",
+        "detail": "SDK 最低 zod 对等依赖改为 ^4.0.0，使用旧版 zod 的集成方需升级依赖。",
+        "action": "将项目中的 zod 升级到 ^4.0.0",
+        "example": null,
+        "item_ids": [
+          "2.1.2-changed-11"
+        ]
+      },
+      {
+        "title": "大型输出改为落盘保存",
+        "category": "改进",
+        "detail": "bash 命令与工具的大型输出不再被截断，而是持久化到磁盘，Claude 可读取完整内容。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.2-changed-7",
+          "2.1.2-changed-8"
+        ]
+      },
+      {
+        "title": "新增 winget 安装支持",
+        "category": "新功能",
+        "detail": "支持通过 Windows Package Manager 安装，可自动检测并提供更新说明。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.2-added-3"
+        ]
+      },
+      {
+        "title": "修复内存泄漏与崩溃",
+        "category": "修复",
+        "detail": "释放未回收的 tree-sitter 解析树，避免长会话 WASM 内存无限增长；同时修复监视目录含 socket 文件时的崩溃。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.2-fixes-16",
+          "2.1.2-fixes-19"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

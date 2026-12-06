@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "version": "2.1.9",
+  "date": "2026-01-16",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "6f462bd3b9218870e9dbab7aba772407d8b1890941f536c244f7f2b2f92c80a9",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:30:15+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.9-other-1",
+          "en": "Added `auto:N` syntax for configuring the MCP tool search auto-enable threshold, where N is the context window percentage (0-100)",
+          "zh": "新增 `auto:N` 语法，用于配置 MCP 工具搜索自动启用的阈值，其中 N 为上下文窗口百分比（0-100）",
+          "hash": "ed9f4fa28da8eb45567bc8fd8881721bd61bf21ae5d247d938f9ec27188fbf44",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.9-other-2",
+          "en": "Added `plansDirectory` setting to customize where plan files are stored",
+          "zh": "新增 `plansDirectory` 设置，用于自定义计划文件的存储位置",
+          "hash": "5c4aabe42444673daef45e6b49ab08839d9b8ccc5bf6986731ef1f6b74feb366",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.9-other-3",
+          "en": "Added external editor support (Ctrl+G) in AskUserQuestion \"Other\" input field",
+          "zh": "AskUserQuestion 的“Other”输入框新增外部编辑器支持（Ctrl+G）",
+          "hash": "332a8beca7d932f5234e13d7b11ac7c4ab5de5e516e061591135cd675981a524",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.9-other-4",
+          "en": "Added session URL attribution to commits and PRs created from web sessions",
+          "zh": "从网页版 session 创建的提交和 PR 新增 session URL 归属信息",
+          "hash": "f70a9792b0ff7ae74c1c46ca1013fd0e0d8761f9c1fd5ae831eb71ac0a1e4183",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.9-other-5",
+          "en": "Added support for `PreToolUse` hooks to return `additionalContext` to the model",
+          "zh": "新增支持 `PreToolUse` hook 向模型返回 `additionalContext`",
+          "hash": "b39d95288ac4f9adb77cf3e8cdfde8b375d837f677f20e6a3d2d04c43d54419b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.9-other-6",
+          "en": "Added `${CLAUDE_SESSION_ID}` string substitution for skills to access the current session ID",
+          "zh": "新增 `${CLAUDE_SESSION_ID}` 字符串替换，供 skill 访问当前 session ID",
+          "hash": "539588d9dadf419f5414281412bfe8ed6bd3febfe299d1b8b2f8c60c09185d5c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.9-other-7",
+          "en": "Fixed long sessions with parallel tool calls failing with an API error about orphan tool\\_result blocks",
+          "zh": "修复长时间 session 中并行工具调用因孤立 tool\\_result 块而报 API 错误的问题",
+          "hash": "a1d02d930fcafade8205872a50dae459567bf3af60eea93800678684361021f0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.9-other-8",
+          "en": "Fixed MCP server reconnection hanging when cached connection promise never resolves",
+          "zh": "修复缓存的连接 promise 始终无法 resolve 时 MCP 服务器重连卡住的问题",
+          "hash": "2e72818e4bbe9b48431e784dfc3432039139c13e9d5e73bbc60e3a525f9ecb24",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.9-other-9",
+          "en": "Fixed Ctrl+Z suspend not working in terminals using Kitty keyboard protocol (Ghostty, iTerm2, kitty, WezTerm)",
+          "zh": "修复在使用 Kitty 键盘协议的终端（Ghostty、iTerm2、kitty、WezTerm）中 Ctrl+Z 挂起不生效的问题",
+          "hash": "b99f822ca3034d5bd5f6230dbec444bd916dfbec7b8830cb9a0ee2feaf38552c",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 MCP 自动搜索阈值、plansDirectory 等配置，并修复并行工具调用与 MCP 重连问题。",
+    "highlights": [
+      {
+        "title": "MCP 自动搜索阈值",
+        "category": "新功能",
+        "detail": "新增 auto:N 语法，按上下文窗口百分比（0-100）设定 MCP 工具搜索自动启用的阈值。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.9-other-1"
+        ]
+      },
+      {
+        "title": "自定义计划文件目录",
+        "category": "新功能",
+        "detail": "新增 plansDirectory 设置，可将计划文件存放到自定义位置，便于集中管理。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.9-other-2"
+        ]
+      },
+      {
+        "title": "Hook 与 Skill 扩展",
+        "category": "新功能",
+        "detail": "PreToolUse hook 可向模型返回 additionalContext；skill 可用 ${CLAUDE_SESSION_ID} 获取当前 session ID。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.9-other-5",
+          "2.1.9-other-6"
+        ]
+      },
+      {
+        "title": "修复并行工具调用报错",
+        "category": "修复",
+        "detail": "解决长时间 session 中孤立 tool_result 块导致并行工具调用触发 API 错误的问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.9-other-7"
+        ]
+      },
+      {
+        "title": "修复 MCP 重连卡住",
+        "category": "修复",
+        "detail": "缓存的连接 promise 永不 resolve 时，MCP 服务器重连不再卡死。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.9-other-8"
+        ]
+      },
+      {
+        "title": "修复 Ctrl+Z 挂起",
+        "category": "修复",
+        "detail": "在使用 Kitty 键盘协议的终端（Ghostty、iTerm2、kitty、WezTerm）中 Ctrl+Z 挂起恢复生效。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.9-other-9"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

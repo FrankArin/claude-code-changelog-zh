@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "date": "2026-01-07",
+  "versions": [
+    "2.1.0",
+    "2.0.76",
+    "2.0.75"
+  ],
+  "tldr": "2.1.0 大版本带来 skill 热重载、Bash 权限通配符与 Ctrl+B 统一后台化，并修复调试日志敏感数据泄露；SDK 最低 zod 升至 ^4 属破坏性变更，需升级依赖。2.0.76 修复 macOS 签名警告，2.0.75 仅小幅修复。",
+  "highlights": [
+    {
+      "title": "SDK 最低 zod 升至 ^4",
+      "category": "破坏性变更",
+      "detail": "SDK 的 zod 对等依赖最低版本改为 ^4.0.0，仍使用 zod 3 的集成方需升级依赖。",
+      "action": "将项目中的 zod 升级到 4.x",
+      "example": null,
+      "version": "2.1.0",
+      "item_ids": [
+        "2.1.0-changed-36"
+      ]
+    },
+    {
+      "title": "调试日志敏感数据泄露修复",
+      "category": "安全",
+      "detail": "修复 OAuth token、API key、密码可能写入调试日志的问题。若曾开启调试日志，建议检查并清理历史日志文件。",
+      "action": "检查并清理可能包含凭据的旧调试日志",
+      "example": null,
+      "version": "2.1.0",
+      "item_ids": [
+        "2.1.0-fixes-56"
+      ]
+    },
+    {
+      "title": "Skill 自动热重载",
+      "category": "新功能",
+      "detail": "在 ~/.claude/skills 或 .claude/skills 中新建或修改 skill 后立即生效，无需重启 session，显著加快 skill 迭代。",
+      "action": null,
+      "example": null,
+      "version": "2.1.0",
+      "item_ids": [
+        "2.1.0-added-1"
+      ]
+    },
+    {
+      "title": "Bash 权限通配符匹配",
+      "category": "新功能",
+      "detail": "权限规则任意位置可用 *，如 Bash(npm *)、Bash(* install)、Bash(git * main)，减少重复配置与权限提示。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "Bash(git * main)",
+        "caption": "在权限规则中使用通配符"
+      },
+      "version": "2.1.0",
+      "item_ids": [
+        "2.1.0-added-7"
+      ]
+    },
+    {
+      "title": "Ctrl+B 统一后台化",
+      "category": "新功能",
+      "detail": "按下 Ctrl+B 会同时把所有正在运行的前台 bash 命令和 agent 转入后台，交互更一致。",
+      "action": null,
+      "example": null,
+      "version": "2.1.0",
+      "item_ids": [
+        "2.1.0-added-8"
+      ]
+    },
+    {
+      "title": "恢复 session 时文件与 skill 发现修复",
+      "category": "修复",
+      "detail": "使用 -c 或 --resume 恢复会话时，文件和 skills 现在能被正确发现，避免恢复后上下文缺失。",
+      "action": null,
+      "example": null,
+      "version": "2.1.0",
+      "item_ids": [
+        "2.1.0-fixes-57"
+      ]
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "0db9cf7bb97cca2848a0c39da82fc39203fff6f644d69de607f7dfa012aa7e4b"
+}

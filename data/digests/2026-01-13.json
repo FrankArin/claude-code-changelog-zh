@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "date": "2026-01-13",
+  "versions": [
+    "2.1.6"
+  ],
+  "tldr": "新增配置搜索、技能自动发现与上下文窗口状态字段，并修复权限绕过等多项问题。",
+  "highlights": [
+    {
+      "title": "修复 shell 续行权限绕过",
+      "category": "安全",
+      "detail": "此前可通过 shell 续行绕过权限检查，导致被阻止的命令仍可能执行；现已修复，建议升级。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.6-fixes-14"
+      ],
+      "version": "2.1.6"
+    },
+    {
+      "title": "移除 @ 提及启停 MCP",
+      "category": "破坏性变更",
+      "detail": "不再支持通过 @ 提及 MCP 服务器来启用或禁用，需改用新的斜杠命令。",
+      "action": "改用 `/mcp enable <name>` 启用 MCP 服务器",
+      "example": {
+        "lang": "bash",
+        "code": "/mcp enable <name>",
+        "caption": "启用 MCP 服务器"
+      },
+      "item_ids": [
+        "2.1.6-changed-10"
+      ],
+      "version": "2.1.6"
+    },
+    {
+      "title": "配置与统计增强",
+      "category": "新功能",
+      "detail": "`/config` 支持搜索筛选设置；`/stats` 可按 `r` 在最近 7 天、30 天与全部时间间切换日期范围。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/config",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.6-added-1",
+        "2.1.6-added-3"
+      ],
+      "version": "2.1.6"
+    },
+    {
+      "title": "嵌套 skills 自动发现",
+      "category": "新功能",
+      "detail": "处理子目录文件时会自动发现嵌套的 `.claude/skills` 目录，无需额外配置。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.6-added-4"
+      ],
+      "version": "2.1.6"
+    },
+    {
+      "title": "状态栏上下文窗口字段",
+      "category": "新功能",
+      "detail": "状态栏输入新增 `context_window.used_percentage` 与 `remaining_percentage`，便于展示上下文用量。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.6-added-5"
+      ],
+      "version": "2.1.6"
+    },
+    {
+      "title": "多项交互与稳定性修复",
+      "category": "修复",
+      "detail": "修复文件监视误报、多行样式错位、反馈面板误关闭、速率限制误报、备份文件堆积及 MCP 进程残留等问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.6-fixes-15",
+        "2.1.6-fixes-16",
+        "2.1.6-fixes-17",
+        "2.1.6-fixes-18",
+        "2.1.6-fixes-22",
+        "2.1.6-fixes-23"
+      ],
+      "version": "2.1.6"
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "1a72d6f55005a6e335ecb4f7e6ed319e8f99f9ccf2b5f89a6f1a3cf4f2881001"
+}

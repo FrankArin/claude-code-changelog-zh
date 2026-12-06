@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "version": "2.0.52",
+  "date": "2025-11-24",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "44f355406c86a16f7d6ac81f1355d19e393bf95a6e2f862b31b6919bd15583a5",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:32:43+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.0.52-other-1",
+          "en": "Fixed duplicate message display when starting Claude with a command line argument",
+          "zh": "修复使用命令行参数启动 Claude 时消息重复显示的问题",
+          "hash": "c1fd34b819c60973268309b3d9c5f6aa824917e9f892d42dc1a1018d4cac429e",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.52-other-2",
+          "en": "Fixed `/usage` command progress bars to fill up as usage increases (instead of showing remaining percentage)",
+          "zh": "修复 `/usage` 命令的进度条，使其随用量增加而填充（不再显示剩余百分比）",
+          "hash": "6d10cb8a83910ec3769e5022e0e0f73d0ecc26c44b450fc934b18194bb6b2341",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.52-other-3",
+          "en": "Fixed image pasting not working on Linux systems running Wayland (now falls back to wl-paste when xclip is unavailable)",
+          "zh": "修复在运行 Wayland 的 Linux 系统上粘贴图片失效的问题（现在当 xclip 不可用时会回退到 wl-paste）",
+          "hash": "0c5701a28002c22ab042bf3e278ad4bb751b64f901716633880a18eefe6094cc",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.52-other-4",
+          "en": "Permit some uses of `$!` in bash commands",
+          "zh": "允许在 bash 命令中使用 `$!` 的部分场景",
+          "hash": "c79ca17309c261d70ebfcb9c247e9b7789be6995e1c9d7829d0612cdbbadca17",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "修复消息重复、/usage 进度条、Wayland 粘贴图片等问题，并放宽 bash 中 $! 的使用限制。",
+    "highlights": [
+      {
+        "title": "修复启动时消息重复",
+        "category": "修复",
+        "detail": "使用命令行参数启动 Claude 时，消息不再重复显示，输出更干净。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.52-other-1"
+        ]
+      },
+      {
+        "title": "修正 /usage 进度条方向",
+        "category": "修复",
+        "detail": "进度条现在随用量增加而填充，不再显示剩余百分比，读数更直观。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/usage",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.0.52-other-2"
+        ]
+      },
+      {
+        "title": "修复 Wayland 粘贴图片",
+        "category": "修复",
+        "detail": "在运行 Wayland 的 Linux 上粘贴图片恢复可用，xclip 不可用时自动回退到 wl-paste。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.52-other-3"
+        ]
+      },
+      {
+        "title": "放宽 bash 中 $! 限制",
+        "category": "改进",
+        "detail": "部分场景下 bash 命令现在可以使用 $!，方便编写后台进程相关脚本。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.52-other-4"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

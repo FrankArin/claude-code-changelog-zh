@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "version": "2.0.55",
+  "date": "2025-11-26",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "4154a95d294f7d810e2b74626589c613664b38d8fa968bf98b8e3269fc2981e6",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:32:37+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.0.55-other-1",
+          "en": "Fixed proxy DNS resolution being forced on by default. Now opt-in via `CLAUDE_CODE_PROXY_RESOLVES_HOSTS=true` environment variable",
+          "zh": "修复代理 DNS 解析被默认强制开启的问题。现在需通过 `CLAUDE_CODE_PROXY_RESOLVES_HOSTS=true` 环境变量主动启用",
+          "hash": "7fcea11e7f329b02dcb6709fd21368b621e85ea0fe043f810f3c096e8776a8c3",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.55-other-2",
+          "en": "Fixed keyboard navigation becoming unresponsive when holding down arrow keys in memory location selector",
+          "zh": "修复在记忆位置选择器中按住方向键时键盘导航无响应的问题",
+          "hash": "2cf62950aa6a7be5b82c041a3f480aed59fd8d91787c6cf34bd8a57000f7ca60",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.55-other-3",
+          "en": "Improved AskUserQuestion tool to auto-submit single-select questions on the last question, eliminating the extra review screen for simple question flows",
+          "zh": "改进 AskUserQuestion 工具，在最后一个问题上自动提交单选问题，省去简单问题流程中多余的确认界面",
+          "hash": "ae89f6272751544035222d317fc4f0eb410b58bb978af37c24f7ba2f698c8a3f",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.55-other-4",
+          "en": "Improved fuzzy matching for `@` file suggestions with faster, more accurate results",
+          "zh": "改进 `@` 文件建议的模糊匹配，结果更快、更准确",
+          "hash": "71fefbbf9f12faf1468375ef26edb2bdd996b4018c48f83a9429fe38dd69ed88",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "修复代理 DNS 解析默认开启与选择器键盘导航问题，并优化提问流程和 @ 文件匹配。",
+    "highlights": [
+      {
+        "title": "代理 DNS 解析改为按需开启",
+        "category": "破坏性变更",
+        "detail": "此前代理 DNS 解析被默认强制开启，现已修复为默认关闭；依赖该行为的用户需手动设置环境变量才能恢复。",
+        "action": "如需代理解析主机名，请设置环境变量 CLAUDE_CODE_PROXY_RESOLVES_HOSTS=true",
+        "example": {
+          "lang": "bash",
+          "code": "CLAUDE_CODE_PROXY_RESOLVES_HOSTS=true",
+          "caption": "启用代理 DNS 解析"
+        },
+        "item_ids": [
+          "2.0.55-other-1"
+        ]
+      },
+      {
+        "title": "修复记忆选择器键盘导航",
+        "category": "修复",
+        "detail": "在记忆位置选择器中按住方向键不再无响应，长按连续导航恢复正常。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.55-other-2"
+        ]
+      },
+      {
+        "title": "单选问题自动提交",
+        "category": "改进",
+        "detail": "AskUserQuestion 在最后一个问题上自动提交单选答案，简单问答流程不再出现多余确认界面。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.55-other-3"
+        ]
+      },
+      {
+        "title": "@ 文件建议匹配更快更准",
+        "category": "改进",
+        "detail": "优化 @ 文件建议的模糊匹配算法，结果返回更快且相关性更高。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.55-other-4"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "version": "2.0.47",
+  "date": "2025-11-19",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "76e5f30760636ea68fd1051e15dfcef33fd59cbec6b6b9fae350cd3f1df0c82e",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:32:56+00:00"
+  },
+  "groups": [
+    {
+      "kind": "other",
+      "heading_en": "Changes",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.0.47-other-1",
+          "en": "Improved error messages and validation for `claude --teleport`",
+          "zh": "改进 `claude --teleport` 的错误消息和校验",
+          "hash": "e60982599e14f1650bceecc1aa0a1d2ef10bb805f57a1c3146d7b1d879b9cdef",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.47-other-2",
+          "en": "Improved error handling in `/usage`",
+          "zh": "改进 `/usage` 的错误处理",
+          "hash": "c98818aad0a40b27e2a0b259732d1dd0fb32e899ae6fb0e65db1dbd942daa79c",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.47-other-3",
+          "en": "Fixed race condition with history entry not getting logged at exit",
+          "zh": "修复退出时历史记录条目未被记录的竞态条件",
+          "hash": "007643a64ec337c8483543e0495ac4265aee461550c1fff874b74a2d77e81f34",
+          "status": "translated"
+        },
+        {
+          "id": "2.0.47-other-4",
+          "en": "Fixed Vertex AI configuration not being applied from `settings.json`",
+          "zh": "修复 Vertex AI 配置未从 `settings.json` 应用的问题",
+          "hash": "a67be259055865ac696372050e247e5f334eb6374e7ac30ffb57ffbf7021dde4",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "修复历史记录与 Vertex AI 配置问题，并改进 teleport 和 /usage 的错误处理。",
+    "highlights": [
+      {
+        "title": "修复 Vertex AI 配置未生效",
+        "category": "修复",
+        "detail": "此前 settings.json 中的 Vertex AI 配置不会被应用，现在可正常读取并生效。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.47-other-4"
+        ]
+      },
+      {
+        "title": "修复退出时历史丢失",
+        "category": "修复",
+        "detail": "解决了退出时历史记录条目可能未被写入的竞态条件，避免会话记录缺失。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.0.47-other-3"
+        ]
+      },
+      {
+        "title": "改进 teleport 校验与报错",
+        "category": "改进",
+        "detail": "claude --teleport 的错误消息更清晰，参数校验更完善，便于排查失败原因。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude --teleport",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.0.47-other-1"
+        ]
+      },
+      {
+        "title": "改进 /usage 错误处理",
+        "category": "改进",
+        "detail": "/usage 命令在异常情况下给出更明确的错误提示，减少无反馈的失败。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/usage",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.0.47-other-2"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

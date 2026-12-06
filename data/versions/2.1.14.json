@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "version": "2.1.14",
+  "date": "2026-01-20",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "1003cbadc3c6335274e437a9ec70f8556973fb8dd5bd3e753b62bb574d856065",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:30:01+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.14-added-1",
+          "en": "Added history-based autocomplete in bash mode (`!`) - type a partial command and press Tab to complete from your bash command history",
+          "zh": "新增 bash 模式（`!`）下基于历史的自动补全——输入部分命令后按 Tab，即可从 bash 命令历史中补全",
+          "hash": "b5cbc3a348dc68740e819b758add337e6a749c42a16c57c31adb2b98f062a0b1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.14-added-2",
+          "en": "Added search to installed plugins list - type to filter by name or description",
+          "zh": "新增已安装 plugins 列表搜索——输入内容即可按名称或描述筛选",
+          "hash": "56877ba78c688b7b4db968b970cc326e713fdf0b4b421c19c90dd442d877ad48",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.14-added-3",
+          "en": "Added support for pinning plugins to specific git commit SHAs, allowing marketplace entries to install exact versions",
+          "zh": "新增将 plugins 固定到特定 git commit SHA 的支持，使 marketplace 条目可以安装精确版本",
+          "hash": "706977bb8bf7ae507a03aedbd9ddf60b5a43f6d1ed8dddcb8b368e145554f182",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.14-added-4",
+          "en": "\\[VSCode] Added `/usage` command to display current plan usage",
+          "zh": "\\[VSCode] 新增 `/usage` 命令，用于显示当前套餐用量",
+          "hash": "a77251ed8ceecc6df6d7f9697e3984243af4ee816ea6948fb291cff273dfb9d3",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.14-improvements-5",
+          "en": "Improved backspace to delete pasted text as a single token instead of one character at a time",
+          "zh": "改进退格键行为：粘贴的文本会作为单个 token 整体删除，而不是逐字符删除",
+          "hash": "57df8b656e98b09978faf166ad16179d424b06d8081a60e7ff089a152cab7ad5",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "11 bug fixes",
+      "heading_zh": "11 项修复",
+      "items": [
+        {
+          "id": "2.1.14-fixes-6",
+          "en": "Fixed a regression where the context window blocking limit was calculated too aggressively, blocking users at \\~65% context usage instead of the intended \\~98%",
+          "zh": "修复一个回归问题：上下文窗口的阻断阈值计算过于激进，导致用户在上下文用量约 65% 时就被阻断，而非预期的约 98%",
+          "hash": "885fe15fc86f753c71bb56dc22181db26c7c17eaf66c17342bec54738445180f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.14-fixes-7",
+          "en": "Fixed memory issues that could cause crashes when running parallel subagents",
+          "zh": "修复运行并行 subagents 时可能导致崩溃的内存问题",
+          "hash": "983d2afda3096dae1bca4587f6ce7efaf4b547215d5fa2caee6399ca5657e324",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.14-fixes-8",
+          "en": "Fixed memory leak in long-running sessions where stream resources were not cleaned up after shell commands completed",
+          "zh": "修复长时间运行的 sessions 中的内存泄漏：shell 命令完成后流资源未被清理",
+          "hash": "fa4caff3ba49a6d7eeec3087581cc8d7f7ee62a7dc43cf1ac8ecd4a29cd799fe",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.14-fixes-9",
+          "en": "Fixed `@` symbol incorrectly triggering file autocomplete suggestions in bash mode",
+          "zh": "修复 bash 模式下 `@` 符号错误触发文件自动补全建议的问题",
+          "hash": "d4082b23c2b01b34fc457a9652308f4881ecadeab7e5bfd047c186c8ca0c9cd4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.14-fixes-10",
+          "en": "Fixed `@`-mention menu folder click behavior to navigate into directories instead of selecting them",
+          "zh": "修复 `@` 提及菜单中点击文件夹的行为：现在会进入目录，而不是选中该目录",
+          "hash": "c07f926a6658861fe012c8d44723c7f39d4923ed46b0d468ecc41798dd758123",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.14-fixes-11",
+          "en": "Fixed `/feedback` command generating invalid GitHub issue URLs when description is very long",
+          "zh": "修复描述非常长时 `/feedback` 命令生成无效 GitHub issue URL 的问题",
+          "hash": "f52c71e8a68705086eaf01c4a9065e913c1301afc06e45901c12164da06b02da",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.14-fixes-12",
+          "en": "Fixed `/context` command to show the same token count and percentage as the status line in verbose mode",
+          "zh": "修复 `/context` 命令在详细模式下显示的 token 数量和百分比与状态栏不一致的问题",
+          "hash": "23b5dfb63c6a1a392e01947689088de7df3f864d5f565202a9c41ce048bd6a62",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.14-fixes-13",
+          "en": "Fixed an issue where `/config`, `/context`, `/model`, and `/todos` command overlays could close unexpectedly",
+          "zh": "修复 `/config`、`/context`、`/model` 和 `/todos` 命令浮层可能意外关闭的问题",
+          "hash": "2d516de7c80845a7021dacf49a651b88528e0b2c9c0977290d9cd545c8c04cab",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.14-fixes-14",
+          "en": "Fixed slash command autocomplete selecting wrong command when typing similar commands (e.g., `/context` vs `/compact`)",
+          "zh": "修复输入相似命令时斜杠命令自动补全选中错误命令的问题（例如 `/context` 与 `/compact`）",
+          "hash": "8e44b532221ebdde407557f9699a03689cd5f7b6a898c186f6a6af183d804fcc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.14-fixes-15",
+          "en": "Fixed inconsistent back navigation in plugin marketplace when only one marketplace is configured",
+          "zh": "修复仅配置一个 marketplace 时 plugin marketplace 中返回导航不一致的问题",
+          "hash": "916f8291ccffb285521e4d63e7c2d796ace94ebfffb52379c7c773ef754cf463",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.14-fixes-16",
+          "en": "Fixed iTerm2 progress bar not clearing properly on exit, preventing lingering indicators and bell sounds",
+          "zh": "修复 iTerm2 进度条在退出时未正确清除的问题，避免残留指示器和提示音",
+          "hash": "3d8e5df33510769aed47bf3fb6b952a3e0985acbb79a68f51620d50b406457f7",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 bash 历史补全、插件搜索与固定 SHA，并修复上下文阈值误阻断等多项问题。",
+    "highlights": [
+      {
+        "title": "上下文阻断阈值回归修复",
+        "category": "修复",
+        "detail": "此前上下文用量约 65% 就被阻断，现已恢复到预期的约 98%，长会话不再被过早打断。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.14-fixes-6"
+        ]
+      },
+      {
+        "title": "bash 模式历史自动补全",
+        "category": "新功能",
+        "detail": "在 `!` 模式输入部分命令后按 Tab，可从 bash 命令历史中补全，减少重复输入。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.14-added-1"
+        ]
+      },
+      {
+        "title": "插件固定到 git commit",
+        "category": "新功能",
+        "detail": "marketplace 条目可固定到特定 commit SHA，从而安装精确版本，避免上游变动带来的不确定性。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.14-added-3"
+        ]
+      },
+      {
+        "title": "插件列表搜索与 VSCode 用量",
+        "category": "新功能",
+        "detail": "已安装插件列表支持按名称或描述筛选；VSCode 新增 `/usage` 命令查看当前套餐用量。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/usage",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.14-added-2",
+          "2.1.14-added-4"
+        ]
+      },
+      {
+        "title": "内存与崩溃问题修复",
+        "category": "修复",
+        "detail": "修复并行 subagents 崩溃的内存问题，以及长会话中 shell 命令流资源未清理导致的内存泄漏。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.14-fixes-7",
+          "2.1.14-fixes-8"
+        ]
+      },
+      {
+        "title": "交互与命令修复",
+        "category": "改进",
+        "detail": "粘贴文本按整体删除；修复 `@` 补全误触发、文件夹点击、斜杠命令补全选错及浮层意外关闭等问题。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/context",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.14-improvements-5",
+          "2.1.14-fixes-9",
+          "2.1.14-fixes-10",
+          "2.1.14-fixes-14",
+          "2.1.14-fixes-13"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

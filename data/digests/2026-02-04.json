@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "date": "2026-02-04",
+  "versions": [
+    "2.1.31"
+  ],
+  "tldr": "修复 PDF 锁死、沙箱误报等多项问题，并优化工具引导与提示信息。",
+  "highlights": [
+    {
+      "title": "退出时显示会话恢复提示",
+      "category": "新功能",
+      "detail": "退出时提示如何继续之前的对话，方便用户恢复 session。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.31-added-1"
+      ],
+      "version": "2.1.31"
+    },
+    {
+      "title": "复选框支持全角空格",
+      "category": "新功能",
+      "detail": "日语 IME 输入的全角空格现在可用于复选框选择，改善日文输入体验。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.31-added-2"
+      ],
+      "version": "2.1.31"
+    },
+    {
+      "title": "引导模型优先用专用工具",
+      "category": "改进",
+      "detail": "系统 prompt 更明确引导使用 Read/Edit/Glob/Grep 而非 cat/sed/grep/find，减少多余 bash 调用。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.31-improvements-5"
+      ],
+      "version": "2.1.31"
+    },
+    {
+      "title": "修复 PDF 过大锁死会话",
+      "category": "修复",
+      "detail": "PDF 过大报错不再永久锁死 session，无需被迫新开对话；错误信息同时显示实际限制（100 页、20MB）。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.31-fixes-7",
+        "2.1.31-improvements-6"
+      ],
+      "version": "2.1.31"
+    },
+    {
+      "title": "修复沙箱下 bash 误报失败",
+      "category": "修复",
+      "detail": "启用沙箱模式时，bash 命令不再因“Read-only file system”错误被误判为失败。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.31-fixes-8"
+      ],
+      "version": "2.1.31"
+    },
+    {
+      "title": "修复 temperatureOverride 被忽略",
+      "category": "修复",
+      "detail": "流式 API 路径不再静默忽略 temperatureOverride，配置的覆盖值会正确生效。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.31-fixes-10"
+      ],
+      "version": "2.1.31"
+    }
+  ],
+  "breaking": false,
+  "summary_hash": "8e5175ab5e1d7dbc550a6b91f59e5a47c680ea2263507c5907c0af7fd0c47c45"
+}

@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "version": "2.1.30",
+  "date": "2026-02-03",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "c453eaa2e0f473dd1cbf71f6bf78895688d9bd5ed046cc3ea954a8b8cadf3d93",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-06T03:29:07+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.30-added-1",
+          "en": "Added `pages` parameter to the Read tool for PDFs, allowing specific page ranges to be read (e.g., `pages: \"1-5\"`). Large PDFs (>10 pages) now return a lightweight reference when `@` mentioned instead of being inlined into context.",
+          "zh": "为 Read 工具新增 `pages` 参数以读取 PDF，可指定页码范围（例如 `pages: \"1-5\"`）。大型 PDF（超过 10 页）在通过 `@` 提及时现在返回轻量引用，而不再内联到上下文中。",
+          "hash": "2adfb515f5455a41de9b18d12914318eda4529b7d480f663b75f3078e181de87",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.30-added-2",
+          "en": "Added pre-configured OAuth client credentials for MCP servers that don't support Dynamic Client Registration (e.g., Slack). Use `--client-id` and `--client-secret` with `claude mcp add`.",
+          "zh": "为不支持动态客户端注册的 MCP 服务器（例如 Slack）新增预配置的 OAuth 客户端凭据。可在 `claude mcp add` 中使用 `--client-id` 和 `--client-secret`。",
+          "hash": "4515223d8ed4ea296d07f2978d1ef230c50343fa640422ce454b6d1da8b878b8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.30-added-3",
+          "en": "Added `/debug` for Claude to help troubleshoot the current session",
+          "zh": "新增 `/debug`，让 Claude 帮助排查当前 session 的问题",
+          "hash": "6b946a07ba900252a189be2bd0307de9dcc86e7c955156729f34a482c9581e7b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.30-added-4",
+          "en": "Added support for additional `git log` and `git show` flags in read-only mode (e.g., `--topo-order`, `--cherry-pick`, `--format`, `--raw`)",
+          "zh": "在只读模式下新增对更多 `git log` 和 `git show` 标志的支持（例如 `--topo-order`、`--cherry-pick`、`--format`、`--raw`）",
+          "hash": "2a99ce62749a160e0cab95c0cebbfefd9033f8f92df5c63b5083b76219b9b81f",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.30-added-5",
+          "en": "Added token count, tool uses, and duration metrics to Task tool results",
+          "zh": "在 Task 工具结果中新增 token 数量、工具使用次数和耗时指标",
+          "hash": "8b6a8e1c07d0010863bb33b2ffd4d2a17b7ef6f4d324c8389d471a22158c9d78",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.30-added-6",
+          "en": "Added reduced motion mode to the config",
+          "zh": "在配置中新增减弱动态效果模式",
+          "hash": "a4025dccb64d5227939a1c573953e3555c3ead7c1ac0bb5815ca4c55043135df",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.30-added-7",
+          "en": "\\[VSCode] Added multiline input support to the \"Other\" text input in question dialogs (use Shift+Enter for new lines)",
+          "zh": "\\[VSCode] 为问题对话框中的“Other”文本输入新增多行输入支持（使用 Shift+Enter 换行）",
+          "hash": "4833019967c2bedd8997efd7edc7a9e70a707b34f699dd67d06f15891bb5dcd3",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.30-changed-8",
+          "en": "Changed `/model` to execute immediately instead of being queued",
+          "zh": "将 `/model` 改为立即执行，而不再排队",
+          "hash": "7bb81e7b868f8c1395a528e8e0c82163e82157d75e9c835e04ddc111a14bb9db",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "Improved",
+      "heading_zh": "改进",
+      "items": [
+        {
+          "id": "2.1.30-improvements-9",
+          "en": "Improved memory usage for `--resume` (68% reduction for users with many sessions) by replacing the session index with lightweight stat-based loading and progressive enrichment",
+          "zh": "改进 `--resume` 的内存占用（对 session 较多的用户减少 68%），用基于 stat 的轻量加载和渐进式补充替代 session 索引",
+          "hash": "5cf5b91f8ec63af57e9830db75d71ca5ba4e58fa9320a73c5e184674f3f0f42c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.30-improvements-10",
+          "en": "Improved `TaskStop` tool to display the stopped command/task description in the result line instead of a generic \"Task stopped\" message",
+          "zh": "改进 `TaskStop` 工具，在结果行中显示被停止的命令/任务描述，而不再显示通用的“Task stopped”消息",
+          "hash": "51071b6142af84e3930e630cc886bae8b0ffbca1bd2f006c663727352e3866b2",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "9 bug fixes",
+      "heading_zh": "9 项修复",
+      "items": [
+        {
+          "id": "2.1.30-fixes-11",
+          "en": "Fixed phantom \"(no content)\" text blocks appearing in API conversation history, reducing token waste and potential model confusion",
+          "zh": "修复 API 对话历史中出现虚假“(no content)”文本块的问题，减少 token 浪费和潜在的模型混淆",
+          "hash": "959fab76de67cb584b74a211995ce217e7816cef94fdb2fdb72ce3a3a660de9c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.30-fixes-12",
+          "en": "Fixed prompt cache not correctly invalidating when tool descriptions or input schemas changed, only when tool names changed",
+          "zh": "修复工具描述或输入 schema 变更时 prompt 缓存未正确失效的问题（此前仅在工具名称变更时才失效）",
+          "hash": "83a767efc618350683ad6413e08ada11e2c421b27c91bf18ceeda5cb9b132d97",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.30-fixes-13",
+          "en": "Fixed 400 errors that could occur after running `/login` when the conversation contained thinking blocks",
+          "zh": "修复当对话包含 thinking 块时，运行 `/login` 后可能出现 400 错误的问题",
+          "hash": "63cdda3f7c187adcaa2f592fb58f52787b3a9c36c383b9a9fcc9f8ced91cb09e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.30-fixes-14",
+          "en": "Fixed a hang when resuming sessions with corrupted transcript files containing `parentUuid` cycles",
+          "zh": "修复恢复包含 `parentUuid` 循环的损坏转录文件的 session 时发生卡死的问题",
+          "hash": "6a47273ee5371b1fc01a4df43d524c293ccf79c4dc01e09819137cc4ff303833",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.30-fixes-15",
+          "en": "Fixed rate limit message showing incorrect \"/upgrade\" suggestion for Max 20x users when extra-usage is unavailable",
+          "zh": "修复当额外用量不可用时，Max 20x 用户的速率限制消息错误显示“/upgrade”建议的问题",
+          "hash": "bb37bc895e0df3698c69de0d31c65570b8ae8579d44c3d51757caed776ba24d3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.30-fixes-16",
+          "en": "Fixed permission dialogs stealing focus while actively typing",
+          "zh": "修复正在输入时权限对话框抢占焦点的问题",
+          "hash": "890f12874737c9c3b574ff1d95cadc56e7d167c936b702886ef1a9cd81d761d0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.30-fixes-17",
+          "en": "Fixed subagents not being able to access SDK-provided MCP tools because they were not synced to the shared application state",
+          "zh": "修复 subagents 因未同步到共享应用状态而无法访问 SDK 提供的 MCP 工具的问题",
+          "hash": "32ba6f3b25fc953cad2e1e9e2f4b3ffccdf2cfa97c71b095928d97f54a822f87",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.30-fixes-18",
+          "en": "Fixed a regression where Windows users with a `.bashrc` file could not run bash commands",
+          "zh": "修复拥有 `.bashrc` 文件的 Windows 用户无法运行 bash 命令的回归问题",
+          "hash": "28b5badde9293e4871ba1259e8481d3dbce939e6c8d2d2ef070bc354abd5f920",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.30-fixes-19",
+          "en": "\\[VSCode] Fixed duplicate sessions appearing in the session list when starting a new conversation",
+          "zh": "\\[VSCode] 修复开始新对话时 session 列表中出现重复 session 的问题",
+          "hash": "fc4d6ed7691c2c5c4f6bc8096242d3cd69f98379c338b7c789eb202085fbb0f0",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增 PDF 分页读取、MCP OAuth 凭据与 /debug，并修复多项缓存与稳定性问题。",
+    "highlights": [
+      {
+        "title": "Read 支持 PDF 分页",
+        "category": "新功能",
+        "detail": "Read 工具新增 pages 参数，可按页码范围读取 PDF；超过 10 页的 PDF 通过 @ 提及时只返回轻量引用，不再整体内联进上下文，节省 token。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "pages: \"1-5\"",
+          "caption": "指定 PDF 页码范围"
+        },
+        "item_ids": [
+          "2.1.30-added-1"
+        ]
+      },
+      {
+        "title": "MCP 支持预配置 OAuth 凭据",
+        "category": "新功能",
+        "detail": "对于不支持动态客户端注册的 MCP 服务器（如 Slack），可在添加时直接提供客户端凭据完成 OAuth 授权。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude mcp add",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.30-added-2"
+        ]
+      },
+      {
+        "title": "新增 /debug 与只读 git 标志",
+        "category": "新功能",
+        "detail": "/debug 可让 Claude 协助排查当前 session 问题；只读模式新增支持 --topo-order、--cherry-pick、--format、--raw 等 git log/show 标志。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/debug",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.30-added-3",
+          "2.1.30-added-4"
+        ]
+      },
+      {
+        "title": "--resume 内存占用大幅降低",
+        "category": "改进",
+        "detail": "改用基于 stat 的轻量加载与渐进式补充，session 较多的用户恢复时内存占用减少约 68%。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.30-improvements-9"
+        ]
+      },
+      {
+        "title": "修复缓存失效与 400 错误",
+        "category": "修复",
+        "detail": "工具描述或输入 schema 变更时 prompt 缓存现在会正确失效；同时修复含 thinking 块时 /login 后可能出现的 400 错误，以及虚假“(no content)”文本块造成的 token 浪费。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/login",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.30-fixes-11",
+          "2.1.30-fixes-12",
+          "2.1.30-fixes-13"
+        ]
+      },
+      {
+        "title": "修复 Windows bash 与 subagent MCP",
+        "category": "修复",
+        "detail": "修复拥有 .bashrc 的 Windows 用户无法运行 bash 命令的回归问题，以及 subagents 无法访问 SDK 提供的 MCP 工具的问题。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.30-fixes-17",
+          "2.1.30-fixes-18"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}
