@@ -4,32 +4,17 @@
   "versions": [
     "2.1.337"
   ],
-  "tldr": "2.1.337 共 120 项更新",
+  "tldr": "新增 /plugin install 支持 git 地址安装，并修复大量问题、改进内存占用",
   "highlights": [
     {
-      "title": "Added `overflowY=\"sc",
+      "title": "支持从 git 地址安装 plugin",
       "category": "新功能",
-      "detail": "Added `overflowY=\"scroll\"` for a mod's pane, unbound chords in `ui.key`, a spinner for a running `Progress`, and clickab",
-      "action": null,
-      "example": {
-        "lang": "bash",
-        "code": "overflowY=\"scroll\"",
-        "caption": null
-      },
-      "item_ids": [
-        "2.1.337-added-1"
-      ],
-      "version": "2.1.337"
-    },
-    {
-      "title": "Added `/plugin insta",
-      "category": "新功能",
-      "detail": "Added `/plugin install <git address>` in the terminal: type or paste a `git@`, `https://` or `owner/repo` address to ins",
+      "detail": "在终端输入或粘贴 git@、https:// 或 owner/repo 地址即可安装 plugin 并立即使用，无需先配置 marketplace。",
       "action": null,
       "example": {
         "lang": "bash",
         "code": "/plugin install <git address>",
-        "caption": null
+        "caption": "命令示例"
       },
       "item_ids": [
         "2.1.337-added-2"
@@ -37,36 +22,75 @@
       "version": "2.1.337"
     },
     {
-      "title": "Added picture cards ",
-      "category": "新功能",
-      "detail": "Added picture cards for mods: in the terminal, a `Button` can hold `Box` and `Image` elements as one control",
-      "action": null,
+      "title": "自动模式无法检查时改为报错",
+      "category": "破坏性变更",
+      "detail": "claude -p 和 SDK 在自动模式无法检查某操作时，现在以 is_error: true 结束并退出码 1，可能影响依赖退出码的脚本。",
+      "action": "如需保留旧行为，设置环境变量 CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1。",
       "example": {
         "lang": "bash",
-        "code": "Button",
-        "caption": null
+        "code": "CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1",
+        "caption": "退出新的报错行为"
       },
       "item_ids": [
-        "2.1.337-added-3"
+        "2.1.337-changed-13"
       ],
       "version": "2.1.337"
     },
     {
-      "title": "Added `built_in` to ",
-      "category": "新功能",
-      "detail": "Added `built_in` to the MCP server details that hooks receive: Claude Desktop sets it on its own servers, some of which ",
+      "title": "组织阻止的 plugin 不再提供选项",
+      "category": "改进",
+      "detail": "claude plugin configure、claude plugin install --config 和 /plugin install 会拒绝为组织已阻止的 plugin 提供配置选项。",
       "action": null,
       "example": {
         "lang": "bash",
-        "code": "built_in",
-        "caption": null
+        "code": "claude plugin configure",
+        "caption": "命令示例"
       },
       "item_ids": [
-        "2.1.337-added-4"
+        "2.1.337-changed-9"
+      ],
+      "version": "2.1.337"
+    },
+    {
+      "title": "降低内存占用",
+      "category": "改进",
+      "detail": "终端、桌面应用、VS Code session 及 claude -p 的内存占用下降，长时间全屏 Code Mode 大量 MCP 调用也更省内存。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude -p",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.337-improvements-24",
+        "2.1.337-improvements-34"
+      ],
+      "version": "2.1.337"
+    },
+    {
+      "title": "修复 --allowedTools 启动失败",
+      "category": "修复",
+      "detail": "修复 2.1.333 回归：--allowedTools 或 --tools 含旧工具名或裸 * 时启动停止，退出时打印的恢复命令也会被拒绝。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.337-fixes-51"
+      ],
+      "version": "2.1.337"
+    },
+    {
+      "title": "修复多行命令粘贴缩进",
+      "category": "修复",
+      "detail": "从回复中复制的多行命令在 shell 模式粘贴时不再因左侧缩进而执行失败，长 ! 命令也不会重复执行。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.337-fixes-38",
+        "2.1.337-fixes-39"
       ],
       "version": "2.1.337"
     }
   ],
-  "breaking": false,
-  "summary_hash": "02240f899152572f712afa810699b66f30c85cc1c65f5e58b2a0afd6cc43a77b"
+  "breaking": true,
+  "summary_hash": "c1322a5815524b0973b51ac48515e318c42a4531ca6758d8560a2335cc2e8f5f"
 }

@@ -5,8 +5,46 @@
     "2.1.335",
     "2.1.336"
   ],
-  "tldr": "今日共 2 个版本更新",
+  "tldr": "2026-12-03 发布 2.1.335 与 2.1.336：新增远程 MCP、/access、/desktop 及企业控制台托管设置，同时收紧本地 MCP 策略、托管连接基础 URL 继承与自托管运行器要求，需按提示确认配置。",
   "highlights": [
+    {
+      "title": "组织 MCP 策略收紧",
+      "category": "破坏性变更",
+      "detail": "Enterprise Admin Console 中关闭 Allow local MCP servers 后，本地 MCP 服务器将被停止，除非管理员允许列表明确列出。",
+      "action": "确认管理员允许列表已包含所需本地 MCP 服务器",
+      "example": null,
+      "version": "2.1.335",
+      "item_ids": [
+        "2.1.335-changed-20"
+      ]
+    },
+    {
+      "title": "自托管运行器需先更新",
+      "category": "破坏性变更",
+      "detail": "--git-ssh-rewrite 对 ssh.bitbucket.org 的覆盖范围变化，运行器密钥需能访问 bitbucket.org 仓库，否则会改用 https 克隆。",
+      "action": "在用户更新 CLI 前先更新自托管运行器",
+      "example": null,
+      "version": "2.1.335",
+      "item_ids": [
+        "2.1.335-changed-25",
+        "2.1.335-changed-29"
+      ]
+    },
+    {
+      "title": "托管连接不再继承基础 URL",
+      "category": "破坏性变更",
+      "detail": "托管 hook、托管 MCP server 和凭据辅助程序不再获取企业控制台组织设置的 ANTHROPIC_BASE_URL，依赖该继承的连接需自行配置。",
+      "action": "检查托管 hook/MCP/凭据辅助程序，显式设置所需的基础 URL。",
+      "example": {
+        "lang": "bash",
+        "code": "ANTHROPIC_BASE_URL",
+        "caption": "相关环境变量"
+      },
+      "version": "2.1.336",
+      "item_ids": [
+        "2.1.336-changed-22"
+      ]
+    },
     {
       "title": "远程 MCP 与 Tab 补全",
       "category": "新功能",
@@ -17,77 +55,47 @@
         "code": "claude mcp add --web",
         "caption": "添加远程 MCP 服务器"
       },
+      "version": "2.1.335",
       "item_ids": [
         "2.1.335-added-1",
         "2.1.335-added-2"
-      ],
-      "version": "2.1.335"
+      ]
     },
     {
-      "title": "Linux 桌面与 /access",
+      "title": "企业控制台设置与登录",
       "category": "新功能",
-      "detail": "Linux 桌面新增 /desktop 和 claude --desktop；/access 可查看账户加入的验证计划。",
+      "detail": "托管组织可下发 hooks、状态栏与 Bedrock 等基础 URL，并支持身份提供商登录；新增 allowedAdminConsoleOrgUUIDs 托管设置。",
       "action": null,
       "example": {
         "lang": "bash",
-        "code": "/desktop",
+        "code": "/login",
         "caption": "命令示例"
       },
+      "version": "2.1.336",
       "item_ids": [
-        "2.1.335-added-6",
-        "2.1.335-added-12"
-      ],
-      "version": "2.1.335"
+        "2.1.336-added-1",
+        "2.1.336-added-2",
+        "2.1.336-added-3",
+        "2.1.336-added-14"
+      ]
     },
     {
-      "title": "组织 MCP 策略收紧",
-      "category": "破坏性变更",
-      "detail": "Enterprise Admin Console 中关闭 Allow local MCP servers 后，本地 MCP 服务器将被停止，除非管理员允许列表明确列出。",
-      "action": "确认管理员允许列表已包含所需本地 MCP 服务器",
-      "example": null,
-      "item_ids": [
-        "2.1.335-changed-20"
-      ],
-      "version": "2.1.335"
-    },
-    {
-      "title": "自托管运行器需先更新",
-      "category": "破坏性变更",
-      "detail": "--git-ssh-rewrite 对 ssh.bitbucket.org 的覆盖范围变化，运行器密钥需能访问 bitbucket.org 仓库，否则会改用 https 克隆。",
-      "action": "在用户更新 CLI 前先更新自托管运行器",
-      "example": null,
-      "item_ids": [
-        "2.1.335-changed-25",
-        "2.1.335-changed-29"
-      ],
-      "version": "2.1.335"
-    },
-    {
-      "title": "macOS 计算机使用更严格",
-      "category": "改进",
-      "detail": "采用更新的安全规则，更多操作被拒绝、更多应用可访问权限减少；审批结束规则也调整为无操作 2 小时后结束。",
-      "action": null,
-      "example": null,
-      "item_ids": [
-        "2.1.335-changed-17",
-        "2.1.335-changed-22"
-      ],
-      "version": "2.1.335"
-    },
-    {
-      "title": "关键修复",
+      "title": "关键修复：配置重置与卡死",
       "category": "修复",
-      "detail": "修复 ~/.claude.json 在磁盘 I/O 错误时被重置、VS Code 中 settings.json 被清空、以及恢复 session 后权限提示回复重复执行等问题。",
+      "detail": "修复 ~/.claude.json 在磁盘 I/O 错误时被重置、VS Code 中 settings.json 被清空、恢复 session 后权限提示回复重复执行，以及编辑数千行时卡死与 /clear 后旧工具结果滞留内存等问题。",
       "action": null,
       "example": null,
+      "version": "2.1.336",
       "item_ids": [
         "2.1.335-fixes-71",
         "2.1.335-fixes-105",
-        "2.1.335-fixes-62"
-      ],
-      "version": "2.1.335"
+        "2.1.335-fixes-62",
+        "2.1.336-fixes-69",
+        "2.1.336-fixes-85",
+        "2.1.336-improvements-39"
+      ]
     }
   ],
   "breaking": true,
-  "summary_hash": "fa70eb1117e74834db79640c8100148ce268edc1a2f1a26bac3515beaf35de9b"
+  "summary_hash": "83c6d431628e6905df42b86486c5c7925dccee05ff8349a056eb4249454e9a3d"
 }
