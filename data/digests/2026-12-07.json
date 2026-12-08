@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-07",
+  "versions": [
+    "2.1.339"
+  ],
+  "tldr": "新增 Haiku 5.5、账户切换提示与 VSCode 新界面功能，并含多项破坏性变更",
+  "highlights": [
+    {
+      "title": "新增 Haiku 5.5 模型",
+      "category": "新功能",
+      "detail": "Bedrock、Vertex 和 Foundry 上的 /model 现可选择 Haiku 5.5，便于在这些平台上使用更轻量的模型。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/model",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.339-added-1"
+      ],
+      "version": "2.1.339"
+    },
+    {
+      "title": "账户不一致时提示",
+      "category": "新功能",
+      "detail": "对话在另一账户或组织上继续时会提示退出、切换登录或在副本中继续，并可用环境变量关闭该对话框。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1",
+        "caption": "关闭账户对话框"
+      },
+      "item_ids": [
+        "2.1.339-added-2",
+        "2.1.339-added-3"
+      ],
+      "version": "2.1.339"
+    },
+    {
+      "title": "二进制改为提前编译",
+      "category": "破坏性变更",
+      "detail": "所有平台二进制改为提前编译，忽略 BUN_INSPECT 和多数 BUN_OPTIONS，Linux/macOS 需至少 540 KB 栈限制。",
+      "action": "检查依赖 BUN_OPTIONS 的脚本，并确认栈限制不低于 540 KB。",
+      "example": null,
+      "item_ids": [
+        "2.1.339-changed-18"
+      ],
+      "version": "2.1.339"
+    },
+    {
+      "title": "Linux 启动条件收紧",
+      "category": "破坏性变更",
+      "detail": "在 vm.overcommit_memory=2、部分低于 7 GB 的 ulimit -d 或 Rosetta 下启用缓存时，可能无法启动。",
+      "action": "调整内存与 ulimit 配置，或避免在 Rosetta 下启用缓存。",
+      "example": null,
+      "item_ids": [
+        "2.1.339-changed-19"
+      ],
+      "version": "2.1.339"
+    },
+    {
+      "title": "自托管运行器配置变更",
+      "category": "破坏性变更",
+      "detail": "--trust-workspace false、K8s 挂载配置读取及包装脚本必需变量均有变化，需在更新前迁移设置。",
+      "action": "将允许规则、文件夹、沙箱主机和模型移入主机 settings.json，并传递新增的必需变量。",
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_RUNNER_API_BASE_URL",
+        "caption": "相关环境变量"
+      },
+      "item_ids": [
+        "2.1.339-changed-33",
+        "2.1.339-changed-34",
+        "2.1.339-changed-37"
+      ],
+      "version": "2.1.339"
+    },
+    {
+      "title": "远程控制默认行为调整",
+      "category": "破坏性变更",
+      "detail": "远程控制默认开启前会先询问；disableRemoteControl 读取方式改变，已关闭环境需移除该设置才能恢复。",
+      "action": "如需恢复远程控制，从设置文件中移除 disableRemoteControl: true。",
+      "example": null,
+      "item_ids": [
+        "2.1.339-changed-21",
+        "2.1.339-changed-22"
+      ],
+      "version": "2.1.339"
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "dcb8ef8a263b5de31ebad6f6a07b7c5acc01d9f999a9f6b5f488128ba2c888ba"
+}
