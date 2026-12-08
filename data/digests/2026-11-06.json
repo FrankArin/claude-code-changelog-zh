@@ -4,93 +4,65 @@
   "versions": [
     "2.1.319"
   ],
-  "tldr": "新增 MCP 任务后台化、权限拒绝替代提示等多项功能，并修复大量安全与稳定性问题。",
+  "tldr": "2.1.319 共 146 项更新",
   "highlights": [
     {
-      "title": "MCP 任务支持后台运行",
+      "title": "新增终端中对 MCP 任务的支持：当 M",
       "category": "新功能",
-      "detail": "MCP 服务器以任务方式运行工具调用时，Claude Code 会立即将其移至后台，并在完成时告知 Claude 结果；可用 CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND 改为等待。",
+      "detail": "新增终端中对 MCP 任务的支持：当 MCP 服务器以任务方式运行工具调用时，Claude Code 会立即将其移至后台，并在完成时告知 Claude 结果",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.319-added-1"
+      ],
+      "version": "2.1.319"
+    },
+    {
+      "title": "新增 `CLAUDE_CODE_DISA",
+      "category": "新功能",
+      "detail": "新增 `CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND` 环境变量，使 Claude Code 在其工具调用内等待 MCP 任务，而不是立即将其移至后台",
       "action": null,
       "example": {
         "lang": "bash",
         "code": "CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND",
-        "caption": "相关环境变量"
+        "caption": null
       },
       "item_ids": [
-        "2.1.319-added-1",
         "2.1.319-added-2"
       ],
       "version": "2.1.319"
     },
     {
-      "title": "新增权限拒绝替代提示设置",
+      "title": "新增 `permissions.deny",
       "category": "新功能",
-      "detail": "permissions.denyInsteadOfPrompting 让本会等待权限提示的工具调用被直接拒绝，且该轮次继续执行，适用于终端 session、subagent 和队友。",
+      "detail": "新增 `permissions.denyInsteadOfPrompting` 设置：在终端 session、subagent 和队友中，本会等待权限提示的工具调用将被拒绝，且该轮次继续执行",
       "action": null,
-      "example": null,
+      "example": {
+        "lang": "bash",
+        "code": "permissions.denyInsteadOfPrompting",
+        "caption": null
+      },
       "item_ids": [
         "2.1.319-added-3"
       ],
       "version": "2.1.319"
     },
     {
-      "title": "自动模式在网关后行为变更",
-      "category": "破坏性变更",
-      "detail": "关闭遥测或功能开关（含 LLM 网关后）时，服务器无法检查的调用会被询问或拒绝，不再回退内置分类器；需设置 CLAUDE_CODE_AUTO_MODE_SERVER=0 保留旧行为。",
-      "action": "如需继续使用内置分类器回退，请设置 CLAUDE_CODE_AUTO_MODE_SERVER=0；若托管设置已开启服务端检查，还需同时设置 CLAUDE_CODE_AUTO_MODE_SERVER=1。",
+      "title": "新增 `/claude-api late",
+      "category": "新功能",
+      "detail": "新增 `/claude-api latency-optimize`，用于找出你的 Claude API 代码中让人等待的地方，并针对你的评估尝试更快的设置",
+      "action": null,
       "example": {
         "lang": "bash",
-        "code": "CLAUDE_CODE_AUTO_MODE_SERVER=0",
-        "caption": "配置示例"
+        "code": "/claude-api latency-optimize",
+        "caption": null
       },
       "item_ids": [
-        "2.1.319-changed-19",
-        "2.1.319-changed-20"
-      ],
-      "version": "2.1.319"
-    },
-    {
-      "title": "代理与设置变量限制",
-      "category": "破坏性变更",
-      "detail": "CLAUDE_CODE_PROXY_RESOLVES_HOSTS 不能再由设置文件设置，须在进程环境中设置；TLS 检查代理的自动证书修复在仅设置 ALL_PROXY 时不再运行。",
-      "action": "将 CLAUDE_CODE_PROXY_RESOLVES_HOSTS 移到进程环境；若仅用 ALL_PROXY，请改为设置 HTTPS_PROXY 为该代理的 http:// URL。",
-      "example": {
-        "lang": "bash",
-        "code": "CLAUDE_CODE_PROXY_RESOLVES_HOSTS",
-        "caption": "相关环境变量"
-      },
-      "item_ids": [
-        "2.1.319-changed-24",
-        "2.1.319-changed-33"
-      ],
-      "version": "2.1.319"
-    },
-    {
-      "title": "修复多项权限绕过漏洞",
-      "category": "安全",
-      "detail": "修复了 sed 在 accept-edits 和自动模式下可能跳过权限检查、构造环境变量前缀隐藏命令绕过 Bash 权限、以及创建 worktree 时的沙箱逃逸问题。",
-      "action": null,
-      "example": null,
-      "item_ids": [
-        "2.1.319-fixes-117",
-        "2.1.319-fixes-119",
-        "2.1.319-fixes-121"
-      ],
-      "version": "2.1.319"
-    },
-    {
-      "title": "修复磁盘写满导致配置损坏",
-      "category": "修复",
-      "detail": "修复只读文件夹或 bind 挂载保存时磁盘写满导致 ~/.claude.json、设置和已编辑文件变空或被截断的问题；Windows 上保存也更不易被中断损坏。",
-      "action": null,
-      "example": null,
-      "item_ids": [
-        "2.1.319-fixes-80",
-        "2.1.319-improvements-41"
+        "2.1.319-added-4"
       ],
       "version": "2.1.319"
     }
   ],
-  "breaking": true,
-  "summary_hash": "8a34c1e7a89a9416a6cd508a6fe9db700ecba25b1aa29a0a7b2597dd802db355"
+  "breaking": false,
+  "summary_hash": "8d44193ee9f0eb11a308f81f270ae6e1b6ca8e39e2eae2e14256083e7b4bce5b"
 }

@@ -1,0 +1,631 @@
+{
+  "schema_version": 1,
+  "version": "2.1.340",
+  "date": "2026-12-08",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "87c847a0cfd1192f352863040ea50552a36040cea067d4d241392e210a25e42e",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-08T23:55:50+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.340-added-1",
+          "en": "Added `lockedEffortLevel` to managed settings, so admins can lock the effort level for their organization",
+          "zh": "",
+          "hash": "c843368443ea97fc3afaf6a15b567372529d5264be2532786de1ac627d046588",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-added-2",
+          "en": "Added Google sign-in in `/login` for organizations that use Vertex AI and are managed in Anthropic's Enterprise Admin Console; it's used instead of your own gcloud credentials",
+          "zh": "",
+          "hash": "696ba9a1964c403b3c5201ed7fd4f6479ae5e8e0af65c989d36ae523181fa44c",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-added-3",
+          "en": "Added warnings when a plugin that your organization set up can't be installed, and when `claude -p` can't save its transcript",
+          "zh": "",
+          "hash": "0f9970d27f54c23f0f7b130aa3304f72d715b99cfb54cff218b32eeae008d1e4",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-added-4",
+          "en": "Gateway: Added `managed.require_loaded_settings`, which refuses requests from people whose Claude Code hasn't loaded your organization's settings",
+          "zh": "",
+          "hash": "30c1d2c44370f86d6b6d8f9e19593541b388c07708af1f958475ad15ef42ad09",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-added-5",
+          "en": "Gateway: Added sign-ins, and each request's IP address and user agent, to the audit events",
+          "zh": "",
+          "hash": "6b690a3f501405689b181b98785603d2846415a04a1cbbec92ab8fb499031de0",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-added-6",
+          "en": "Gateway: Added startup warnings for four settings that Claude Desktop stops accepting on December 17, 2026, such as `chatTabEnabled`",
+          "zh": "",
+          "hash": "d77e358d2161197ba147a1d2c2657f00c96dd79d82b54459d4e62fc7360d021f",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-added-7",
+          "en": "\\[Claude Code on the web] Added live output for more commands in some cloud sessions, so you can follow them while they run",
+          "zh": "",
+          "hash": "640da8a3f542339d1542846563ae69e6022012d8016728a8e6e770ed28a8cc36",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-added-8",
+          "en": "\\[Claude Tag] Added a record in the Compliance API, on Enterprise plans and with Slack IDs, when Claude is first added to or used in a Slack channel",
+          "zh": "",
+          "hash": "af3b85cd75ea8e5e727d061f1c447aca5638bfd56f450a6382d4033b92ffb914",
+          "status": "fallback"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.340-changed-9",
+          "en": "Changed accept edits mode to ask before every `mv`; headless, background and scheduled runs in that mode now need an allow rule such as `Bash(mv *)`",
+          "zh": "",
+          "hash": "19986e116460a5e287a3893afd751a5374301040d8ad36afb2baddff47d94313",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-changed-10",
+          "en": "Changed auto mode to block browser and simulator actions from MCP servers, such as Playwright clicks, when its safety check flags them, even if a rule allows them",
+          "zh": "",
+          "hash": "5c17ea6af780296e948f37e053fcb0cd91f7fa208729ffabc6a32158827ce6cc",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-changed-11",
+          "en": "Changed computer use on macOS 15 or later to work in the background, so you can keep using your Mac; to go back, change \"How Claude uses the apps you allow\" in `/config`",
+          "zh": "",
+          "hash": "16b86102e699ff01cb6bc427775abe9564f29a57fa16fe77e1414ac4aa1df4e3",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-changed-12",
+          "en": "Changed Claude Code to usually stop when a Team or Enterprise login expires, instead of continuing on a saved Console sign-in",
+          "zh": "",
+          "hash": "e8875515c390eeec08cc6190b1e1b2e803bdd8371710ab21f72dcaa3dbffdd60",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-changed-13",
+          "en": "Changed Remote Control to stop when the computer signs in to a different account, and in the desktop app to start without earlier messages that belong to another account",
+          "zh": "",
+          "hash": "2a8af1b37b9041cc0b7c12e22b2019a0a277a9246a6998095e946a6e193fbd6f",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-changed-14",
+          "en": "Changed plugins from third-party marketplaces: most edits to a plugin's marketplace listing now reach you only with a new version or a reinstall",
+          "zh": "",
+          "hash": "a95ee99ccbabd7442a31b0aa1b10f9824ba866bcf229a8b3211364417cb06792",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-changed-15",
+          "en": "Changed plugin downloads to fail when git can't apply an address rewrite (`insteadOf`) from your git template",
+          "zh": "",
+          "hash": "ab6c6ab697bd40e6c0df955c9188d37236dbac78c51a7966f368ee91073dadbe",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-changed-16",
+          "en": "Changed skills, commands, and agents from a project or plugin to not load if the frontmatter at the top of their file is over 64 KB; `/status` names the file",
+          "zh": "",
+          "hash": "bed86e7882a818ddb309f664da808704a1a4ff8700ef08685711e661e19a35af",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-changed-17",
+          "en": "Changed Esc to also cancel a workflow that you asked to resume while Claude was working",
+          "zh": "",
+          "hash": "87baebbb7fee53d043dd593f0f3a7739fdebc9fadcdb56cb04e791df0e058ad0",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-changed-18",
+          "en": "Changed the \"You should know\" plugin to ask why you dismissed a note only about one time in five",
+          "zh": "",
+          "hash": "47560ba4c404729337aefef217d1a248c9b3382d50bcd6131a24198485c503a9",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-changed-19",
+          "en": "Windows: Changed how Bash commands treat backslashes, to match Git Bash; check skills and instructions for commands with two backslashes in a row",
+          "zh": "",
+          "hash": "a6215f02acc410f8b8b1e3430c0251f1e69eb3340211a919dc564f8cdda1cbc3",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-changed-20",
+          "en": "Self-hosted runner: Changed (breaking) sessions to use the cloud provider and sign-in command in `managed-settings.json`, on your cloud bill; before you update, delete any there that you don't want",
+          "zh": "",
+          "hash": "fa87f0187a2da12c3ededc620dd333c16deeaa7e2de27ecdbed5d08dfbd87f9e",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-changed-21",
+          "en": "Self-hosted runner: Changed the orchestrator to delete the files it wrote to `--debug-dir` when it exits",
+          "zh": "",
+          "hash": "c6646d77ba1a1b02e24f20972b70ecdb272f96b0a77785b8bd5d885dd9e7b8fe",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-changed-22",
+          "en": "\\[Claude Code on the web] Changed archiving an idle cloud session to usually skip the confirmation when background tasks are running; archiving can stop them",
+          "zh": "",
+          "hash": "58a162f06bfeba8061e70fead7a7097a684e1f624708f786b3c6e550bf0db486",
+          "status": "fallback"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "9 improvements",
+      "heading_zh": "9 项改进",
+      "items": [
+        {
+          "id": "2.1.340-improvements-23",
+          "en": "Improved the speed of diffs for small edits in very large files",
+          "zh": "",
+          "hash": "2be3313aea7105ac189af514bf49453dc3f0c27365551a4a26b975823af30d88",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-improvements-24",
+          "en": "Improved cloud scheduled tasks: if nobody answers when Claude asks to open a web page, it now searches for the page instead",
+          "zh": "",
+          "hash": "12686e0764e2cfc922edce93635520db5a1bab03fffb734ab245521569417a52",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-improvements-25",
+          "en": "Windows: Improved memory use, by about a quarter for each session, and how quickly hooks start on Bedrock, Vertex and Foundry",
+          "zh": "",
+          "hash": "8240be3867e3a6a093fd866acf5240acfd863737e87d2e7d62b6c367df8c7be3",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-improvements-26",
+          "en": "\\[VSCode] Improved memory use, mostly in long sessions, and fixed a short freeze when a very long session opens",
+          "zh": "",
+          "hash": "8d13aa03522d4acf5482146c3f89e8c194607f6c135847ec29a62f8218cdc268",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-improvements-27",
+          "en": "\\[VSCode] Improved how quickly Claude Code first starts after you install the extension, on macOS 14 or later",
+          "zh": "",
+          "hash": "ddfbb1c0f3cfe1c98835d11ca23e2cf1fc5c8460fe56adb3e3b99ad821915618",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-improvements-28",
+          "en": "\\[VSCode] Improved the start screen in the new look: recent sessions now show which one needs your input",
+          "zh": "",
+          "hash": "53f7aaa3ae4db2582b1ef2a267aafb9d5439b12001a1e259752ac048e43b4606",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-improvements-29",
+          "en": "\\[Claude Code on the web] Improved files you have open: they now usually update while Claude edits them, not only when it finishes",
+          "zh": "",
+          "hash": "41b022554eb4563b1bb45acdf019381fed532aee363c74e820f61f9894d346f9",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-improvements-30",
+          "en": "\\[Claude Code on the web] Improved cloud sessions to accept more images in one message",
+          "zh": "",
+          "hash": "13439c98758c19a652ee8077e48240fe9be638eefa12771f66ea4e54b6bc3814",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-improvements-31",
+          "en": "\\[Claude Code on the web] Improved scheduled tasks that can't run because GitHub isn't connected: their page now usually says so",
+          "zh": "",
+          "hash": "e8a0b03e81b7a5cabd1200b744b90f0f8cbeb47ca8f5027a05cd824f97ad61e1",
+          "status": "fallback"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "44 bug fixes",
+      "heading_zh": "44 项修复",
+      "items": [
+        {
+          "id": "2.1.340-fixes-32",
+          "en": "Fixed Claude Code crashing in Intel (x64) Linux containers on Macs with Apple silicon",
+          "zh": "",
+          "hash": "c55c78f02c2b6832ce377e87dfd6ea88cafcefa2e4eb15471806d043540bf052",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-33",
+          "en": "Fixed messages sometimes missing from a resumed conversation after Claude Code was killed in the middle of a response",
+          "zh": "",
+          "hash": "36e81fc4e9e1258c6d5fabcb02406f4c44778cf7a224a3986d6b85ed19658099",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-34",
+          "en": "Fixed Claude Code hanging when git doesn't respond, such as when you quit, resume a session or use a worktree",
+          "zh": "",
+          "hash": "48d2fe10a6ef60963d7169c59b21f717fd9a136fe8402ce51311726d6c9d0738",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-35",
+          "en": "Fixed pasted text being lost when you paste twice in quick succession, and some garbled non-English characters",
+          "zh": "",
+          "hash": "7aecf4c306f82967ae0695da09ec340c8452678fc2619026e2e89d10b1032354",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-36",
+          "en": "Fixed a message you type at startup being taken as your answer to the question about Remote Control",
+          "zh": "",
+          "hash": "ee2357a5786c04a0684700e0a070431b35be43957eee38b607a0df1b3c021319",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-37",
+          "en": "Fixed computer use not being available after you sign in until you restart Claude Code",
+          "zh": "",
+          "hash": "3b316eafb608526a9bd561212c717556565536472ec1eae46ffbfda8c337bf4f",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-38",
+          "en": "Fixed Code Mode sometimes closing questions and permission prompts before you could answer, and holding back your messages while a background agent was busy",
+          "zh": "",
+          "hash": "0b35fdc1c8c547fc798978d38401c74e553cbd490662766f97e2c50154a25be9",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-39",
+          "en": "Fixed Code Mode stopping when it took over 20 seconds to read or edit a file; it now waits up to 5 minutes",
+          "zh": "",
+          "hash": "d3d40c4fbfe516d2c37e9eb8ab14656bae61f66fc89ef56770b7a76f96cac8be",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-40",
+          "en": "Fixed long waits with nothing on screen after an API error when telemetry is turned off",
+          "zh": "",
+          "hash": "5a124a6b1a47a69dc74091586a8d41194fb5705516477f517c340fa9daf0d57b",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-41",
+          "en": "Fixed auto mode refusing many actions that one of your hooks had changed",
+          "zh": "",
+          "hash": "32420d486b9c59c1fbe3edd892f078da0f48c5061431fe6a078420029f9e2fc2",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-42",
+          "en": "Fixed MCP tools staying unavailable after a slow reply from a remote server, calls hanging after a bad reply, and results with many images being cut short",
+          "zh": "",
+          "hash": "711eff6d569825c86dd7ff8a95ccf2920141a98151739b17d1c14f14b7560493",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-43",
+          "en": "Fixed HTTP hooks at `localhost` being refused on some computers, and SessionStart hooks' output not reaching Claude after you edit an earlier message in the desktop app",
+          "zh": "",
+          "hash": "4c1b7df60398bd7399207cf1c5ab75dc0353dd3eaf35759f71f73fe28bbbd471",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-44",
+          "en": "Fixed artifacts that couldn't be published after `/clear`, a rewind or a fork, couldn't be opened after switching accounts, or were wrongly reported as missing",
+          "zh": "",
+          "hash": "cb5ee321f6f1a84e5e3bc7e787eec232001de0eb75cd67f2372a0dd7c101f1f3",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-45",
+          "en": "Fixed `pkill` and `kill` commands that Claude runs sometimes crashing the desktop app or ending their own session",
+          "zh": "",
+          "hash": "efaa1f8b99b6502340faf4d53b7594a215904e19bc93ad696795759315086d36",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-46",
+          "en": "Fixed Claude being told, in side chats and forks in the desktop app, that running background commands had stopped",
+          "zh": "",
+          "hash": "f3eddf69c07834178b75d2a36e8911ec4c4feb2cdfa8e4bb47ed17075b42adac",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-47",
+          "en": "Fixed `/goal clear` doing nothing in the desktop app while Claude is working",
+          "zh": "",
+          "hash": "fbcc57bc16875611aa468a23a4ec772bf474dc5aad596758c84c20a769bc15c4",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-48",
+          "en": "Fixed a `grep` or `diff` that was killed being reported as \"No matches found\" or \"Files differ\"",
+          "zh": "",
+          "hash": "70d142f490e6d51f12f27ae872a392d35d73da571d1fa4e7195c928c78f74039",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-49",
+          "en": "Fixed pressing Esc in a cloud session sometimes stopping background agents too",
+          "zh": "",
+          "hash": "e119dec3dd32e1af814aa8407e00b24101f681ae490295848a146fc8e70a57ad",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-50",
+          "en": "Fixed messages to a running subagent being refused in organizations that turn on the security-guidance plugin",
+          "zh": "",
+          "hash": "f5567667b98decd1a4f3a5982ee348de17dfbdc0a29e64147b5d8ab6b9da9372",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-51",
+          "en": "Fixed some plugins being turned off by an update (regression in 2.1.339)",
+          "zh": "",
+          "hash": "fbcfce3f1346a61cba51f506f31d473b5bad15f58cfcb4b4b21ef52be8b2d1ee",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-52",
+          "en": "Fixed `claude respawn --all` repeating shell commands that had already run, and leaving finished background sessions on the old version after an update",
+          "zh": "",
+          "hash": "77bb6f3f902d695951cf833657ab06e51b59b676a6cbb6c4f39f1c9d00016581",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-53",
+          "en": "Fixed Ctrl+C and Ctrl+D doing nothing at some prompts, such as the ones about Chrome and Remote Control",
+          "zh": "",
+          "hash": "4bfa414e403fb8cee89916d0da58da73aa9901e4d11213e63c14cb3c78004879",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-54",
+          "en": "Fixed a mistyped `maxEffortLevel` or `forceLoginMethod` in managed settings being ignored without a warning",
+          "zh": "",
+          "hash": "12849e86db2e12a0bf6c32b82a43ed193f1000b8e1edfe3f9fd62eb8f9474dfc",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-55",
+          "en": "Fixed `/logout` not being available on Bedrock, Vertex and Foundry in organizations managed in Anthropic's Enterprise Admin Console",
+          "zh": "",
+          "hash": "3e03d84b1e4572f462854146eb7deb4d096d348b2bd3b73a667e079e485b9c82",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-56",
+          "en": "Fixed Claude Code crashing when `~/.claude.json` contains an invalid value",
+          "zh": "",
+          "hash": "8879d0e7b49b6d5ea028204c44326380eca0c2355295af6672663a0fb33bc0d5",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-57",
+          "en": "Fixed Claude Code not starting when `NODE_OPTIONS` has `--inspect` in it",
+          "zh": "",
+          "hash": "56d80908f924d004e0b8017d89cbab97eab8062356ea6fd80da66fafd4a0279d",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-58",
+          "en": "Fixed workflows sometimes stopping with a \"bad file descriptor\" error",
+          "zh": "",
+          "hash": "9d299836aabff53b81637830224eca7921bc34c8bb8af2f9f0bcd380fec1f327",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-59",
+          "en": "Fixed a freeze when a long file or notebook cell is shown in a very narrow window",
+          "zh": "",
+          "hash": "79c04395f35748b6d0b3a663db3b2a9cb095107e7c876762ef9fedea62989ebf",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-60",
+          "en": "Fixed descriptions of running commands not showing in Hindi, Thai and some other languages",
+          "zh": "",
+          "hash": "1771975522f3fb0edfd86c2375e4b1eee8591b9285c267b76f7fbf4bebd46a6f",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-61",
+          "en": "Remote Control: Fixed messages being lost when Claude Code closed or restarted before Claude had read them",
+          "zh": "",
+          "hash": "6f5dd4d267891af663dca1e3b1fa40b0f8f66cc57e8df7226993140eeef8c015",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-62",
+          "en": "Windows: Fixed tools of local Python MCP servers hanging when they start another program, such as Git",
+          "zh": "",
+          "hash": "73213c34bde7f72a44cf1ea7f820221ce4c19cfe1e7e4dc2725b34506b192737",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-63",
+          "en": "Windows: Fixed commands that hang or keep running after you stop them, on an unreachable network drive or over SSH",
+          "zh": "",
+          "hash": "010687810998fc310d98293de7e7e2477db6c08cd8bab4084ee75f2e64a5c138",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-64",
+          "en": "\\[VSCode] Fixed typed text being lost and clicks being ignored in the chat panel, and keyboard shortcuts acting on the open file after you answer a prompt",
+          "zh": "",
+          "hash": "2092ca8fcb4a5be6ca737fb93fa0e6a5224aee0cb8fdb595d344ab5fa19ba135",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-65",
+          "en": "\\[VSCode] Fixed the session list showing deleted sessions, and sometimes failing to load Web sessions",
+          "zh": "",
+          "hash": "5d20c7c1e77abf4eee141bf9ecec40a6b75545e763e9417c69a9526a7553fa8b",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-66",
+          "en": "\\[VSCode] Fixed suggested tasks starting in your default mode instead of the one their session uses",
+          "zh": "",
+          "hash": "6bc3750c8507bd77473debc9cdde9cca34e9614816ef65f7303f10d80317c783",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-67",
+          "en": "\\[Claude Code on the web] Fixed Claude sometimes starting again just after you press Stop in a cloud session",
+          "zh": "",
+          "hash": "067ecc09ff795a99ee7bcf40111499d6a0c6b382be988f3cb9d45ba015a227b3",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-68",
+          "en": "\\[Claude Code on the web] Fixed scheduled tasks for draft pull requests often not running, and one-time tasks missing from the Scheduled tasks page while they run",
+          "zh": "",
+          "hash": "9492f71dca83e9c805e4b65ac9806b0fcbecc0fe019ff42ba524d0c5bce3a921",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-69",
+          "en": "\\[Claude Code on the web] Fixed the full output of long commands, and files in sessions without a repository, often not opening",
+          "zh": "",
+          "hash": "0a20f514b25ac1fafe6c45ae61d060eede8a8299db0ca410f602fa1d96eb999e",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-70",
+          "en": "\\[Claude Code on the web] Fixed `/output-style` being refused in cloud and Remote Control sessions",
+          "zh": "",
+          "hash": "28b0658378a8a4346fcdcb8c298714d2b3879f941c71260b70bee611a0abe2a8",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-71",
+          "en": "\\[Remote Control] Fixed sessions seeming stuck while they wait for an answer that you can only give on your computer; they now say so (requires Claude Code v2.1.326 or later)",
+          "zh": "",
+          "hash": "3e7b4e970f57101bb64dadbc7cdb54dcbe46880b3e5195f024a44d4c0e504711",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-72",
+          "en": "\\[Remote Control] Fixed Open in Terminal and `/teleport` sometimes giving you a command that opens an empty session",
+          "zh": "",
+          "hash": "8bce1ca8d285427c6e96f18021bb1e115de7577e1dc9384faa5574daa3b301dd",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-73",
+          "en": "\\[Remote Control] Fixed claude.ai/code showing a cost of \\$0.00 for terminal sessions, and hiding unchanged lines with no way to show them",
+          "zh": "",
+          "hash": "28b75b1047d7c61be12bb7a55fa134ca9f4d7fa666f30e9908d4e5fe802f8e3c",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-74",
+          "en": "\\[Claude Tag] Fixed an environment's setup script running again for most new Slack threads, so Claude can often start sooner",
+          "zh": "",
+          "hash": "8c12765b503b4d1da4121ba49672bdc93063110ef151b81b62391654c4d07842",
+          "status": "fallback"
+        },
+        {
+          "id": "2.1.340-fixes-75",
+          "en": "\\[Claude Tag] Fixed Claude sometimes being unable to use a channel's GitHub repositories when the environment has limited network access",
+          "zh": "",
+          "hash": "ed10fd63fb67e7b4cfe5cfcaccccd7849d0d32e83d290a3a050e7159041ebb14",
+          "status": "fallback"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "2.1.340 共 75 项更新",
+    "highlights": [
+      {
+        "title": "Added `lockedEffortL",
+        "category": "新功能",
+        "detail": "Added `lockedEffortLevel` to managed settings, so admins can lock the effort level for their organization",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "lockedEffortLevel",
+          "caption": null
+        },
+        "item_ids": [
+          "2.1.340-added-1"
+        ]
+      },
+      {
+        "title": "Added Google sign-in",
+        "category": "新功能",
+        "detail": "Added Google sign-in in `/login` for organizations that use Vertex AI and are managed in Anthropic's Enterprise Admin Co",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/login",
+          "caption": null
+        },
+        "item_ids": [
+          "2.1.340-added-2"
+        ]
+      },
+      {
+        "title": "Added warnings when ",
+        "category": "新功能",
+        "detail": "Added warnings when a plugin that your organization set up can't be installed, and when `claude -p` can't save its trans",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "claude -p",
+          "caption": null
+        },
+        "item_ids": [
+          "2.1.340-added-3"
+        ]
+      },
+      {
+        "title": "Gateway: Added `mana",
+        "category": "新功能",
+        "detail": "Gateway: Added `managed.require_loaded_settings`, which refuses requests from people whose Claude Code hasn't loaded you",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "managed.require_loaded_settings",
+          "caption": null
+        },
+        "item_ids": [
+          "2.1.340-added-4"
+        ]
+      }
+    ],
+    "breaking": false
+  }
+}

@@ -3,13 +3,13 @@
   "version": "2.1.319",
   "date": "2026-11-06",
   "source_url": "https://code.claude.com/docs/en/changelog",
-  "source_hash": "800baf773a3d61f694139640d6132dd60a6e28d3a6a942c49e19b4e581de4702",
+  "source_hash": "e8c2752017a7f4ac33670d03c82a1cf78f677683b616c755cdfd79446ae36f52",
   "translation": {
     "provider": "api.deepseek.com",
     "model": "deepseek-chat",
     "prompt_version": "v1",
     "glossary_version": "v2",
-    "translated_at": "2026-11-06T23:42:45+00:00"
+    "translated_at": "2026-12-08T23:55:52+00:00"
   },
   "groups": [
     {
@@ -208,10 +208,10 @@
         },
         {
           "id": "2.1.319-changed-27",
-          "en": "Changed `--add-dir` directories to register plugin marketplaces only once that directory's own trust dialog has been accepted",
-          "zh": "变更 `--add-dir` 目录：只有在该目录自身的信任对话框被接受后，才会注册 plugin marketplace",
-          "hash": "a63bf20898c54332262e29bee1b3123e744391790b5d6341a35c68218a4746b3",
-          "status": "translated"
+          "en": "Changed `--add-dir` directories to contribute `extraKnownMarketplaces`, and in interactive sessions `enabledPlugins`, only once that directory's own trust dialog has been accepted",
+          "zh": "",
+          "hash": "bdb1939adfa34738057b5532568952bff9040ecb7ed0593cda775505f9b56444",
+          "status": "fallback"
         },
         {
           "id": "2.1.319-changed-28",
@@ -1064,87 +1064,61 @@
     }
   ],
   "summary": {
-    "tldr": "新增 MCP 任务后台化、权限拒绝替代提示等多项功能，并修复大量安全与稳定性问题。",
+    "tldr": "2.1.319 共 146 项更新",
     "highlights": [
       {
-        "title": "MCP 任务支持后台运行",
+        "title": "新增终端中对 MCP 任务的支持：当 M",
         "category": "新功能",
-        "detail": "MCP 服务器以任务方式运行工具调用时，Claude Code 会立即将其移至后台，并在完成时告知 Claude 结果；可用 CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND 改为等待。",
+        "detail": "新增终端中对 MCP 任务的支持：当 MCP 服务器以任务方式运行工具调用时，Claude Code 会立即将其移至后台，并在完成时告知 Claude 结果",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.319-added-1"
+        ]
+      },
+      {
+        "title": "新增 `CLAUDE_CODE_DISA",
+        "category": "新功能",
+        "detail": "新增 `CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND` 环境变量，使 Claude Code 在其工具调用内等待 MCP 任务，而不是立即将其移至后台",
         "action": null,
         "example": {
           "lang": "bash",
           "code": "CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND",
-          "caption": "相关环境变量"
+          "caption": null
         },
         "item_ids": [
-          "2.1.319-added-1",
           "2.1.319-added-2"
         ]
       },
       {
-        "title": "新增权限拒绝替代提示设置",
+        "title": "新增 `permissions.deny",
         "category": "新功能",
-        "detail": "permissions.denyInsteadOfPrompting 让本会等待权限提示的工具调用被直接拒绝，且该轮次继续执行，适用于终端 session、subagent 和队友。",
+        "detail": "新增 `permissions.denyInsteadOfPrompting` 设置：在终端 session、subagent 和队友中，本会等待权限提示的工具调用将被拒绝，且该轮次继续执行",
         "action": null,
-        "example": null,
+        "example": {
+          "lang": "bash",
+          "code": "permissions.denyInsteadOfPrompting",
+          "caption": null
+        },
         "item_ids": [
           "2.1.319-added-3"
         ]
       },
       {
-        "title": "自动模式在网关后行为变更",
-        "category": "破坏性变更",
-        "detail": "关闭遥测或功能开关（含 LLM 网关后）时，服务器无法检查的调用会被询问或拒绝，不再回退内置分类器；需设置 CLAUDE_CODE_AUTO_MODE_SERVER=0 保留旧行为。",
-        "action": "如需继续使用内置分类器回退，请设置 CLAUDE_CODE_AUTO_MODE_SERVER=0；若托管设置已开启服务端检查，还需同时设置 CLAUDE_CODE_AUTO_MODE_SERVER=1。",
+        "title": "新增 `/claude-api late",
+        "category": "新功能",
+        "detail": "新增 `/claude-api latency-optimize`，用于找出你的 Claude API 代码中让人等待的地方，并针对你的评估尝试更快的设置",
+        "action": null,
         "example": {
           "lang": "bash",
-          "code": "CLAUDE_CODE_AUTO_MODE_SERVER=0",
-          "caption": "配置示例"
+          "code": "/claude-api latency-optimize",
+          "caption": null
         },
         "item_ids": [
-          "2.1.319-changed-19",
-          "2.1.319-changed-20"
-        ]
-      },
-      {
-        "title": "代理与设置变量限制",
-        "category": "破坏性变更",
-        "detail": "CLAUDE_CODE_PROXY_RESOLVES_HOSTS 不能再由设置文件设置，须在进程环境中设置；TLS 检查代理的自动证书修复在仅设置 ALL_PROXY 时不再运行。",
-        "action": "将 CLAUDE_CODE_PROXY_RESOLVES_HOSTS 移到进程环境；若仅用 ALL_PROXY，请改为设置 HTTPS_PROXY 为该代理的 http:// URL。",
-        "example": {
-          "lang": "bash",
-          "code": "CLAUDE_CODE_PROXY_RESOLVES_HOSTS",
-          "caption": "相关环境变量"
-        },
-        "item_ids": [
-          "2.1.319-changed-24",
-          "2.1.319-changed-33"
-        ]
-      },
-      {
-        "title": "修复多项权限绕过漏洞",
-        "category": "安全",
-        "detail": "修复了 sed 在 accept-edits 和自动模式下可能跳过权限检查、构造环境变量前缀隐藏命令绕过 Bash 权限、以及创建 worktree 时的沙箱逃逸问题。",
-        "action": null,
-        "example": null,
-        "item_ids": [
-          "2.1.319-fixes-117",
-          "2.1.319-fixes-119",
-          "2.1.319-fixes-121"
-        ]
-      },
-      {
-        "title": "修复磁盘写满导致配置损坏",
-        "category": "修复",
-        "detail": "修复只读文件夹或 bind 挂载保存时磁盘写满导致 ~/.claude.json、设置和已编辑文件变空或被截断的问题；Windows 上保存也更不易被中断损坏。",
-        "action": null,
-        "example": null,
-        "item_ids": [
-          "2.1.319-fixes-80",
-          "2.1.319-improvements-41"
+          "2.1.319-added-4"
         ]
       }
     ],
-    "breaking": true
+    "breaking": false
   }
 }
