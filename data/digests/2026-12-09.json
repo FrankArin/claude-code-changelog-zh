@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-09",
+  "versions": [
+    "2.1.341"
+  ],
+  "tldr": "默认禁止沙箱读取已保存凭据，并新增 customHeadersHelper 与自托管运行器健康检查。",
+  "highlights": [
+    {
+      "title": "沙箱默认不读登录凭据",
+      "category": "破坏性变更",
+      "detail": "沙箱命令默认不再读取已保存的 SSH、云服务等登录凭据，依赖这些凭据的沙箱任务会失败，需显式放行。",
+      "action": "用 sandbox.filesystem.allowRead 放行单项，或将 sandbox.credentials.preset 设为 \"none\" 允许全部；Claude Desktop 管理员需在托管设置中配置。",
+      "example": null,
+      "item_ids": [
+        "2.1.341-changed-7",
+        "2.1.341-changed-8",
+        "2.1.341-changed-9"
+      ],
+      "version": "2.1.341"
+    },
+    {
+      "title": "新增 customHeadersHelper",
+      "category": "新功能",
+      "detail": "可指定一个命令为模型请求添加 HTTP 头，适合需要短期 token 的网关场景。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.341-added-1"
+      ],
+      "version": "2.1.341"
+    },
+    {
+      "title": "自托管运行器健康检查与指标",
+      "category": "新功能",
+      "detail": "新增 --health-host 127.0.0.1、/readyz 页面，以及被拒模型请求和 session 释放方式的指标，并增加启动警告。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "--health-host 127.0.0.1",
+        "caption": "限制健康检查监听地址"
+      },
+      "item_ids": [
+        "2.1.341-added-2",
+        "2.1.341-added-3"
+      ],
+      "version": "2.1.341"
+    },
+    {
+      "title": "claude -p 账户切换需确认",
+      "category": "破坏性变更",
+      "detail": "claude -p 继续其他账户或 API key 的 session 前会停止（逐步推出），自动化脚本可能因此中断。",
+      "action": "使用 --allow-account-switch 或设置 CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1 让其继续。",
+      "example": {
+        "lang": "bash",
+        "code": "claude -p",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.341-changed-12"
+      ],
+      "version": "2.1.341"
+    },
+    {
+      "title": "Windows 需移除重复反斜杠 hook",
+      "category": "破坏性变更",
+      "detail": "Bash 会拒绝反斜杠被 PreToolUse hook 重复的命令；该 hook 自 2.1.340 起已不需要，且可能导致 rm 删除错误文件。",
+      "action": "移除重复反斜杠的 PreToolUse hook。",
+      "example": null,
+      "item_ids": [
+        "2.1.341-changed-19"
+      ],
+      "version": "2.1.341"
+    },
+    {
+      "title": "自托管运行器启动方式变更",
+      "category": "破坏性变更",
+      "detail": "启动 session 的 git 命令和超长工具列表 session 的启动参数有变，旧包装脚本可能无法启动 session。",
+      "action": "放行 symbolic-ref、for-each-ref、version 等新 git 命令，并传递 --session-args-file、--sdk-url 和 CLAUDE_CONFIG_DIR，使用本版本或更新版本启动。",
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CONFIG_DIR",
+        "caption": "相关环境变量"
+      },
+      "item_ids": [
+        "2.1.341-changed-21",
+        "2.1.341-changed-22"
+      ],
+      "version": "2.1.341"
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "5cea2689e629b64c2e92d4be475c03eb209bee30d83e62ac5ac4301b8d4663ed"
+}
