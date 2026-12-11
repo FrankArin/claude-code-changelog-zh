@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-10",
+  "versions": [
+    "2.1.345"
+  ],
+  "tldr": "新增工作流恢复、Shift 点击选文本、企业登录与多项托管设置，并修复大量问题。",
+  "highlights": [
+    {
+      "title": "工作流可恢复",
+      "category": "新功能",
+      "detail": "在 /workflows 中按 p 可恢复失败或被停止的工作流，已完成的 agent 不会重复运行。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/workflows",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.345-added-1"
+      ],
+      "version": "2.1.345"
+    },
+    {
+      "title": "企业身份登录",
+      "category": "新功能",
+      "detail": "/login 支持 Workforce Identity (Vertex AI) 与 Microsoft Entra ID (Foundry)，取代 gcloud 或 az。",
+      "action": "管理员需先在身份提供商注册以 /gateway-sign-in/callback 结尾的重定向地址，否则用户无法登录。",
+      "example": {
+        "lang": "bash",
+        "code": "/login",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.345-added-5",
+        "2.1.345-changed-29"
+      ],
+      "version": "2.1.345"
+    },
+    {
+      "title": "新增托管权限设置",
+      "category": "新功能",
+      "detail": "新增 permissions.webFetchAllowRulesSkipAsk 与 sandbox.allowManagedExcludedCommandsOnly，可减少抓取询问并限制沙箱排除权限。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.345-added-6",
+        "2.1.345-added-7"
+      ],
+      "version": "2.1.345"
+    },
+    {
+      "title": "无效沙箱设置不再忽略",
+      "category": "破坏性变更",
+      "detail": "托管 sandbox 设置值无效时不再被忽略，可能限制命令或导致启动失败；claude doctor 可列出多数此类值。",
+      "action": "运行 claude doctor 检查并修正托管 sandbox 设置中的无效值。",
+      "example": {
+        "lang": "bash",
+        "code": "claude doctor",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.345-changed-28"
+      ],
+      "version": "2.1.345"
+    },
+    {
+      "title": "自托管运行器多项破坏性变更",
+      "category": "破坏性变更",
+      "detail": "git 调用方式、--base-dir 编辑权限、--hooks-dir 超时、系统提示追加方式及 TLS 代理配置均有变更，可能导致启动或安装失败。",
+      "action": "检查自定义 git 脚本、调整 --base-dir 权限、为 TLS 代理设置 GIT_SSL_CAINFO，并改用 -file 形式替换系统提示。",
+      "example": null,
+      "item_ids": [
+        "2.1.345-changed-33",
+        "2.1.345-changed-34",
+        "2.1.345-changed-35",
+        "2.1.345-changed-36",
+        "2.1.345-changed-37"
+      ],
+      "version": "2.1.345"
+    },
+    {
+      "title": "MCP 与插件修复",
+      "category": "修复",
+      "detail": "修复超大 MCP 工具导致对话卡死、修正设置后仍被跳过、插件重命名后被卸载及官方插件安装失败等问题。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude plugin install",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.345-fixes-55",
+        "2.1.345-fixes-56",
+        "2.1.345-fixes-58",
+        "2.1.345-fixes-59"
+      ],
+      "version": "2.1.345"
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "620fbfa8c1265cff4e4b7ab24e53fd025308a8b7f29c7ce04bb06be02a5a9324"
+}
