@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-11",
+  "versions": [
+    "2.1.346"
+  ],
+  "tldr": "新增沙箱仓库克隆与 OTEL 系统 prompt 记录，修复大量会话与编辑问题，Linux 沙箱改用系统 bwrap/socat。",
+  "highlights": [
+    {
+      "title": "Linux 沙箱改用系统 bwrap/socat",
+      "category": "破坏性变更",
+      "detail": "Linux 沙箱现在启动系统的 bwrap 和 socat，即使 PATH 中其他同名程序排在前面；依赖自定义二进制的环境需改用托管配置指定路径。",
+      "action": "如需使用非系统路径的 bwrap/socat，请通过托管的 sandbox.bwrapPath 和 sandbox.socatPath 指定。",
+      "example": null,
+      "item_ids": [
+        "2.1.346-changed-18"
+      ],
+      "version": "2.1.346"
+    },
+    {
+      "title": "沙箱内可克隆 git 仓库",
+      "category": "新功能",
+      "detail": "macOS 新增 sandbox.allowNewRepositories，开启后沙箱内命令可在项目中克隆或创建 git 仓库。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.346-added-1"
+      ],
+      "version": "2.1.346"
+    },
+    {
+      "title": "OTEL 可记录系统 prompt",
+      "category": "新功能",
+      "detail": "新增 OTEL_LOG_SYSTEM_PROMPTS，可将自定义及追加的系统 prompt 写入终端和 SDK session 的 trace span，默认关闭。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.346-added-3"
+      ],
+      "version": "2.1.346"
+    },
+    {
+      "title": "MCP 密钥输出被脱敏",
+      "category": "安全",
+      "detail": "claude mcp get 改为隐藏密钥类 header 和环境变量值，读取这些值的脚本现在会得到 [REDACTED]。",
+      "action": "若脚本依赖 claude mcp get 输出中的密钥值，请改为从配置源直接读取。",
+      "example": {
+        "lang": "bash",
+        "code": "claude mcp get",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.346-changed-12"
+      ],
+      "version": "2.1.346"
+    },
+    {
+      "title": "沙箱内 Claude Code 只读",
+      "category": "改进",
+      "detail": "macOS 和 Linux 沙箱将 Claude Code 自身程序保持只读，防止沙箱内命令修改安装。",
+      "action": "若项目会安装 Claude Code 或 Agent SDK，请在沙箱外运行 npm ci 或更新该包。",
+      "example": {
+        "lang": "bash",
+        "code": "npm ci",
+        "caption": "在沙箱外安装依赖"
+      },
+      "item_ids": [
+        "2.1.346-changed-14"
+      ],
+      "version": "2.1.346"
+    },
+    {
+      "title": "修复 Esc 后忽略下一条消息",
+      "category": "修复",
+      "detail": "修复在 /compact 或 ! 命令上按 Esc、或通过 /rewind 回退后，Claude 经常忽略下一条消息的问题。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/compact",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.346-fixes-26"
+      ],
+      "version": "2.1.346"
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "973d2e038a3724fadf3aa4e7a7da85dc5b53652ad9c393908b9c427dfd746df0"
+}

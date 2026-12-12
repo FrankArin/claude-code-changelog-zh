@@ -1,0 +1,703 @@
+{
+  "schema_version": 1,
+  "version": "2.1.346",
+  "date": "2026-12-11",
+  "source_url": "https://code.claude.com/docs/en/changelog",
+  "source_hash": "3e76d9f849887a01ecbe44c155ae593773a3c0362d00cd1df2c90b016aa93115",
+  "translation": {
+    "provider": "api.deepseek.com",
+    "model": "deepseek-chat",
+    "prompt_version": "v1",
+    "glossary_version": "v2",
+    "translated_at": "2026-12-12T02:13:13+00:00"
+  },
+  "groups": [
+    {
+      "kind": "added",
+      "heading_en": "Added",
+      "heading_zh": "新增",
+      "items": [
+        {
+          "id": "2.1.346-added-1",
+          "en": "Added `sandbox.allowNewRepositories` for macOS: with it on, sandboxed commands can clone or create git repositories inside your project",
+          "zh": "新增 macOS 的 `sandbox.allowNewRepositories`：开启后，沙箱内命令可在项目中克隆或创建 git 仓库",
+          "hash": "1d8f4cf89a287aad17c80a99ea417e31c589c3711324f66d15570d47ee05fce8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-added-2",
+          "en": "Added a warning to `claude plugin uninstall` and `/plugin` when a plugin's saved options or secrets may not have been deleted, with what to do next",
+          "zh": "`claude plugin uninstall` 和 `/plugin` 新增警告：当 plugin 保存的选项或密钥可能未被删除时提示，并说明后续操作",
+          "hash": "24af4b8379e6fe5e16c779135686cbd0afccd4a9d50760084ce513f0c802a67d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-added-3",
+          "en": "Added `OTEL_LOG_SYSTEM_PROMPTS`, which puts custom and appended system prompts on OpenTelemetry trace spans in terminal and SDK sessions; off by default",
+          "zh": "新增 `OTEL_LOG_SYSTEM_PROMPTS`，可将自定义及追加的系统 prompt 写入终端和 SDK session 的 OpenTelemetry trace span；默认关闭",
+          "hash": "084849155ba077ef7289952b350e522448be5450810412c0b0a54c6cd012ab25",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-added-4",
+          "en": "Added `error.type`, request settings and tool names to OpenTelemetry spans. Failed turns now have the status error, so check dashboards and alerts that count it",
+          "zh": "OpenTelemetry span 新增 `error.type`、请求设置和工具名称。失败的轮次现在状态为 error，请检查统计该状态的仪表盘和告警",
+          "hash": "cc319acbc1b0dc00d7c76bd65236b7cc8b478ee5f7c722342790e083d32bacc0",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-added-5",
+          "en": "Added `cc_entrypoint`, the name of the Claude Code app in use, to `metadata.user_id` in requests through an LLM gateway; `CLAUDE_CODE_ATTRIBUTION_HEADER=0` leaves it out",
+          "zh": "经 LLM 网关的请求中，`metadata.user_id` 新增 `cc_entrypoint`（当前使用的 Claude Code 应用名称）；设置 `CLAUDE_CODE_ATTRIBUTION_HEADER=0` 可省略",
+          "hash": "d841c22eba2a0e2970ade75150d905da0dc5995d83bd8fe570c0f6dd7add79b1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-added-6",
+          "en": "Self-hosted runner: Added a daily log warning, from 30 days before the environment secret expires, and a metric with its expiry time",
+          "zh": "自托管运行器：新增每日日志警告，从环境密钥过期前 30 天开始提示，并新增包含过期时间的指标",
+          "hash": "8fa4d1975eeedf079c313ad5e460966f66b08927bb9f8a15e8905035fad8b976",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-added-7",
+          "en": "Self-hosted runner: Added `claude_code_self_hosted_runner_session_queue_wait_seconds`, how long sessions waited for a runner, to each runner's `/metrics`",
+          "zh": "自托管运行器：每个运行器的 `/metrics` 新增 `claude_code_self_hosted_runner_session_queue_wait_seconds`，表示 session 等待运行器的时长",
+          "hash": "569d9f3abcb65150523460e0055329857455f2d2d4ff0450a5339ab0dd47868e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-added-8",
+          "en": "Self-hosted runner: Added a log line that says what to do when a session can't start because git has no credentials",
+          "zh": "自托管运行器：新增日志行，说明 session 因 git 无凭据而无法启动时应如何处理",
+          "hash": "27538932a0a3386c8ae4dd3bd4ae51694f9f759de14d9cfa7cef3738b8645105",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-added-9",
+          "en": "\\[VSCode] Added support for MCP servers that ask you to open a link, such as a sign-in page, and for their forms in the panel's old look",
+          "zh": "\\[VSCode] 新增支持要求打开链接（如登录页）的 MCP server，以及面板旧版外观下的相关表单",
+          "hash": "6df738a947a1cd40898bd3b78afbd1166aa9e26566300ba20b2dfdd1bceab094",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "changed",
+      "heading_en": "Changed",
+      "heading_zh": "变更",
+      "items": [
+        {
+          "id": "2.1.346-changed-10",
+          "en": "Changed auto mode to check Claude's edits to scripts that your `PreToolUse` and `PermissionRequest` hooks run",
+          "zh": "自动模式改为检查 Claude 对 `PreToolUse` 和 `PermissionRequest` hook 所运行脚本的编辑",
+          "hash": "0cf22bf19a38fc685c137e0b0b673d025959ec6b348ce0d9987ae385d5f287c9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-changed-11",
+          "en": "Changed `claude -p` with text or JSON output to exit with status 1, not 0, when a skill or custom command can't build its prompt, such as when its shell command fails",
+          "zh": "`claude -p` 使用文本或 JSON 输出时，若 skill 或自定义命令无法构建其 prompt（如 shell 命令失败），改为以状态码 1 退出，而非 0",
+          "hash": "9cd3e247232279b9382798c80a773a68ba754c0e979ab6ecf0ca483164aa186b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-changed-12",
+          "en": "Changed `claude mcp get` to hide secret header and environment values, such as `Authorization` tokens; scripts that read them now get `[REDACTED]`",
+          "zh": "`claude mcp get` 改为隐藏密钥类 header 和环境变量值（如 `Authorization` token）；读取这些值的脚本现在会得到 `[REDACTED]`",
+          "hash": "5bb774dc40ea1c6f5dcc035a58d48fbf2d76c2d549f005fa77458e070ad83037",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-changed-13",
+          "en": "Changed results of background MCP tools over 50,000 characters to be saved to a file, to use less context; a tool can raise this with `anthropic/maxResultSizeChars`",
+          "zh": "后台 MCP 工具超过 50,000 字符的结果改为保存到文件，以减少上下文占用；工具可通过 `anthropic/maxResultSizeChars` 提高该上限",
+          "hash": "c315ba56e4f7c3ddce2de69631ef652020494e7e5a9676e8b03d59c76888b4b9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-changed-14",
+          "en": "Changed the sandbox on macOS and Linux to keep Claude Code's own program read-only; if your project installs Claude Code or the Agent SDK, run `npm ci` or update that package outside the sandbox",
+          "zh": "macOS 和 Linux 的沙箱改为将 Claude Code 自身程序保持只读；若项目会安装 Claude Code 或 Agent SDK，请在沙箱外运行 `npm ci` 或更新该包",
+          "hash": "94c8a533fc60f5143dd3a44f24a6f100e86e1e5da3b87e6d5e075bac85e586fe",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-changed-15",
+          "en": "Changed `OTEL_LOG_TOOL_DETAILS` to also put the names of the tools offered to the model on OpenTelemetry trace spans",
+          "zh": "`OTEL_LOG_TOOL_DETAILS` 改为同时将提供给模型的工具名称写入 OpenTelemetry trace span",
+          "hash": "27de9c02c5fc09debe817bf794decb202563ee7de862a4d7d18daec5dd1eb8d4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-changed-16",
+          "en": "Changed `claude plugin validate` to report files in a plugin's `bin/` folder as a note, not a warning, so `--strict` no longer fails on them",
+          "zh": "`claude plugin validate` 改为将 plugin 的 `bin/` 文件夹中的文件报告为提示而非警告，`--strict` 不再因此失败",
+          "hash": "628de8bee2754d34f9fc5fc924090c9491ff232aa4442a6032fd8bdfa2148d43",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-changed-17",
+          "en": "Changed Bedrock on AWS GovCloud, where `ANTHROPIC_BEDROCK_BASE_URL` names its host, to show long file writes as they're made; `CLAUDE_CODE_ENABLE_FINE_GRAINED_TOOL_STREAMING=0` turns it off",
+          "zh": "AWS GovCloud 上的 Bedrock（由 `ANTHROPIC_BEDROCK_BASE_URL` 指定主机）改为在写入长文件时实时显示；设置 `CLAUDE_CODE_ENABLE_FINE_GRAINED_TOOL_STREAMING=0` 可关闭",
+          "hash": "0d3e46a7795f8189540ccfdfbe150520aa02c5dc66e3956e95e246c1c1e08a47",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-changed-18",
+          "en": "Linux: Changed (breaking) the sandbox to start your system's `bwrap` and `socat` even if others come first on `PATH`; managed `sandbox.bwrapPath` and `sandbox.socatPath` pick others",
+          "zh": "Linux：变更（破坏性变更）沙箱改为启动系统的 `bwrap` 和 `socat`，即使 `PATH` 中其他同名程序排在前面；可通过托管的 `sandbox.bwrapPath` 和 `sandbox.socatPath` 指定其他程序",
+          "hash": "7f0915283bea7e51989c3ae0491293159df0ecf040bcad2e0324734df755a202",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-changed-19",
+          "en": "\\[VSCode] Changed a turn that a window reload interrupts to go on in the mode you sent it in, instead of in Manual",
+          "zh": "\\[VSCode] 窗口重载中断的轮次改为按发送时的模式继续，而非在 Manual 模式下继续",
+          "hash": "b0b63dcdf3c528bfa50f04da55cf456bc6e260f9a9cc5d04749a9580a237d6b6",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-changed-20",
+          "en": "\\[VSCode] Changed the usage bars to warn at the same percentages as claude.ai",
+          "zh": "\\[VSCode] 用量条改为在与 claude.ai 相同的百分比处发出警告",
+          "hash": "6d2c52fb0de9c54c8566ecc9de68e46d3f87028a3c97c7d3e4bb44ec83033f53",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "improvements",
+      "heading_en": "5 improvements",
+      "heading_zh": "5 项改进",
+      "items": [
+        {
+          "id": "2.1.346-improvements-21",
+          "en": "Improved npm 12 installs: when npm skips Claude Code's install script, the error now gives the command that fixes it, and `claude` exits with status 126",
+          "zh": "改进 npm 12 安装：当 npm 跳过 Claude Code 的安装脚本时，错误信息现在会给出修复命令，且 `claude` 以状态码 126 退出",
+          "hash": "60153408d9f4713a90352927a7924edf7a106c6719b59268198920f5ba36db0e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-improvements-22",
+          "en": "Improved cloud sessions: when your network settings block a site, Claude can now use an allowed official source for the same thing, or ask you to allow the site",
+          "zh": "改进云 session：当网络设置屏蔽某个站点时，Claude 现在可以使用同一内容的允许的官方来源，或请求你允许该站点",
+          "hash": "86962b760fe585832588431fab4b345c522f2e7bfb1561a9830571303716e9d9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-improvements-23",
+          "en": "macOS: Improved home-folder searches to cause fewer \"access data from other apps\" prompts: Claude's built-in `rg` now skips `~/Library/Containers` and `~/Library/Group Containers`",
+          "zh": "macOS：改进主目录搜索，减少“访问其他应用数据”提示：Claude 内置的 `rg` 现在会跳过 `~/Library/Containers` 和 `~/Library/Group Containers`",
+          "hash": "dd0a54dff5a61cf095aa62d8fd1a4831cdaadd151b4cd8cbffd4b000ce733e73",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-improvements-24",
+          "en": "Windows: Improved how soon PowerShell commands start on Bedrock, Vertex and Foundry, and with telemetry off; `CLAUDE_CODE_DISABLE_SHELL_HEAD_START=1` turns this off",
+          "zh": "Windows：改进在 Bedrock、Vertex 和 Foundry 上以及关闭遥测时 PowerShell 命令的启动速度；`CLAUDE_CODE_DISABLE_SHELL_HEAD_START=1` 可关闭此功能",
+          "hash": "7cb918e2d59a7e7b6dc125b32a83e4b1bb0c8b5811c2388bf9e1911a5bb07da3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-improvements-25",
+          "en": "\\[VSCode] Improved how quickly chats open when git is slow to start",
+          "zh": "\\[VSCode] 改进 git 启动缓慢时聊天打开的速度",
+          "hash": "1fd1a2e2b971cb55f2cc49f40998037942b959985a054d409f4463e0f5561686",
+          "status": "translated"
+        }
+      ]
+    },
+    {
+      "kind": "fixes",
+      "heading_en": "58 bug fixes",
+      "heading_zh": "58 项修复",
+      "items": [
+        {
+          "id": "2.1.346-fixes-26",
+          "en": "Fixed Claude often ignoring your next message after you press Esc on `/compact` or a `!` command, or `/rewind` to a command",
+          "zh": "修复在 `/compact` 或 `!` 命令上按 Esc，或通过 `/rewind` 回退到某条命令后，Claude 经常忽略你下一条消息的问题",
+          "hash": "1704492bc0498e3d5a38c6ed346e4a55deab761277696a731db50d1f0dc5ac84",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-27",
+          "en": "Fixed \"Summarize from here\" in `/rewind` losing part of the conversation when you pick a message that comes before an earlier summary",
+          "zh": "修复 `/rewind` 中的“Summarize from here”在你选择早于先前摘要的消息时丢失部分对话的问题",
+          "hash": "491699ad8d303566dd5667af243b14cacbe3110a7ce3ff111311c3b66a7e0759",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-28",
+          "en": "Fixed long conversations failing with \"Prompt is too long\" after a large `CLAUDE.md` changes, and summaries being cut off at the end when the model reaches its output limit",
+          "zh": "修复大型 `CLAUDE.md` 变更后长对话因“Prompt is too long”失败的问题，以及模型达到输出上限时摘要末尾被截断的问题",
+          "hash": "8c944f8306d0cf3e5cb378b3ad5eecc754a2d5e94f18cdd823ab3e66063a97d1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-29",
+          "en": "Fixed deleting a background session in `claude agents` also deleting a worktree that another session uses, with its uncommitted changes",
+          "zh": "修复在 `claude agents` 中删除后台 session 时，同时删除另一个 session 正在使用的 worktree 及其未提交更改的问题",
+          "hash": "5763562edd85684035f9eedbda5448bfb7622c5b4d224d98e8f270d6c73a750a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-30",
+          "en": "Fixed cloud and self-hosted sessions sometimes running an old message again after you press Stop, and Stop not ending a `/loop` that sets its own pace",
+          "zh": "修复云 session 和自托管 session 在你按 Stop 后有时重新运行旧消息的问题，以及 Stop 无法结束自行设定节奏的 `/loop` 的问题",
+          "hash": "1817d4c9e7a8051d36a58dea479499fc85f2a3ffe58d020b456feefd86e593a5",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-31",
+          "en": "Fixed subagents ending early, without a result, after they start a Monitor, and sometimes losing their task when they're resumed",
+          "zh": "修复 subagent 在启动 Monitor 后提前结束且没有结果的问题，以及恢复时有时丢失任务的问题",
+          "hash": "4e33cc087308d97a3975e75559b0f04fff45f34b6f2d7848c953801dec1f0ea8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-32",
+          "en": "Fixed commands with a `timeout` over 10 minutes being stopped early in `claude -p`, the Agent SDK and cloud sessions",
+          "zh": "修复 `timeout` 超过 10 分钟的命令在 `claude -p`、Agent SDK 和云 session 中被提前停止的问题",
+          "hash": "307fbdd44867f08126247b668059680cda1f6056afd200e0aa5d691e6352eb82",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-33",
+          "en": "Fixed Claude sometimes undoing your edits to a file it wrote, after you mention only some lines of that file",
+          "zh": "修复在你只提及某文件的部分行时，Claude 有时撤销你对它写入文件的编辑的问题",
+          "hash": "85acfa4bc37ab4d62831aa80c768e71abd74e2595ae3052818df092e67260fbc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-34",
+          "en": "Fixed changes you make in VS Code's diff being dropped when you answer Yes in the terminal, and an edit that waits for your approval being rejected when another agent finishes",
+          "zh": "修复在终端回答 Yes 时 VS Code diff 中的更改被丢弃的问题，以及等待你批准的编辑在另一个 agent 完成时被拒绝的问题",
+          "hash": "4a67afef6fcdd7a38cb16e9a5419a41eed4abe5f2f3f1ac4c492d841c6fa00da",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-35",
+          "en": "Fixed the `@` list attaching the wrong file, or none, for some names with non-English letters, symbols or spaces",
+          "zh": "修复 `@` 列表对某些含非英文字母、符号或空格的名称附加错误文件或未附加文件的问题",
+          "hash": "2726368605d6c47993462fe6779e8662ca332123d68603069fc5d221fa0749df",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-36",
+          "en": "Fixed Grep missing matches at the end of a line in files with Windows (CRLF) line endings",
+          "zh": "修复 Grep 在 Windows（CRLF）换行文件中漏掉行尾匹配的问题",
+          "hash": "e68d6d45d20a1f7169fe7410462d1dfdc7e82d2f0bb1c39d56377a6870740980",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-37",
+          "en": "Fixed Claude not being able to read part of a Jupyter notebook that's too large to read whole",
+          "zh": "修复 Claude 无法读取因过大而无法整体读取的 Jupyter notebook 的部分内容的问题",
+          "hash": "10c22295349876eb897180ec46346ac0e0d75d309f69fef9faa339d481fbdf0e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-38",
+          "en": "Fixed picking a built-in command such as `/login` in the `/` menu running a skill of the same name",
+          "zh": "修复在 `/` 菜单中选择 `/login` 等内置命令时运行同名 skill 的问题",
+          "hash": "2893ce084a6ec98a04f02ee8a4972a99f1e8da431182839de2646a4ed0d1aca4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-39",
+          "en": "Fixed built-in commands such as `/plan` and `/goal` running twice when a new message interrupts a `UserPromptSubmit` hook",
+          "zh": "修复新消息中断 `UserPromptSubmit` hook 时 `/plan` 和 `/goal` 等内置命令运行两次的问题",
+          "hash": "652a218194755d480759b7833e02d7bf6a4595664b923a3293f0c1ae2c6a9edd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-40",
+          "en": "Fixed Claude not getting a folder's `AGENTS.md` after you `/cd` into it, and `InstructionsLoaded` hooks not firing for a subfolder's `AGENTS.md` when Claude reads a file there",
+          "zh": "修复 `/cd` 进入文件夹后 Claude 未获取该文件夹的 `AGENTS.md` 的问题，以及 Claude 读取子文件夹中的文件时 `InstructionsLoaded` hook 未针对该子文件夹的 `AGENTS.md` 触发的问题",
+          "hash": "7ef9d48811cca009f0fb440641bd243224676069f906a1971e5239e175e4fe4c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-41",
+          "en": "Fixed skills with `context: fork` reporting only success when their agent hit `maxTurns`, or when `general-purpose` ran because their agent wasn't loaded",
+          "zh": "修复了使用 `context: fork` 的 skill 在其 agent 达到 `maxTurns` 时，或因其 agent 未加载而运行 `general-purpose` 时，只报告成功的问题",
+          "hash": "ec6136f90e6e953178a6240c061646f08218db8eecb0b78b3d4f47c068b98edd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-42",
+          "en": "Fixed Claude Code telling you to run `/login` when the API refuses a request for another reason, such as a blocked IP address",
+          "zh": "修复了当 API 因其他原因（例如 IP 地址被封锁）拒绝请求时，Claude Code 却提示你运行 `/login` 的问题",
+          "hash": "1f2df13651adf001fb9841974448a0792f48e25e8564ceffca4d01d811a39585",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-43",
+          "en": "Fixed earlier thinking and the prompt cache being lost when you resume a conversation behind a gateway that has its own names for models",
+          "zh": "修复了在模型名称由网关自行定义的网关后恢复对话时，此前的思考内容和 prompt 缓存丢失的问题",
+          "hash": "2550ad8d9e24b798f34fbff409de07e38bea4d6c8b8578754647936c53dd78ca",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-44",
+          "en": "Fixed Claude not seeing changes to an MCP server's tools until it reconnects, when the server doesn't declare `tools.listChanged`",
+          "zh": "修复了当 MCP 服务器未声明 `tools.listChanged` 时，Claude 在重新连接前看不到该服务器工具变更的问题",
+          "hash": "2f200aa1b9b99c965ef7fa4aedfe1feec474ad41ff14bede729a419047cb4f08",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-45",
+          "en": "Fixed an organization's effort cap of `low` or `medium` not applying when `CLAUDE_CODE_EFFORT_LEVEL` is `auto` or `unset`, or effort is a number",
+          "zh": "修复了当 `CLAUDE_CODE_EFFORT_LEVEL` 为 `auto` 或 `unset`，或 effort 为数字时，组织的 `low` 或 `medium` effort 上限不生效的问题",
+          "hash": "5e3004e2310e8992a0815c747bcb20c9a3ab066f86acdb5d19cd321187e56dcd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-46",
+          "en": "Fixed Claude still starting workflows after you turn Ultracode off in a conversation that was compacted",
+          "zh": "修复了在已压缩的对话中关闭 Ultracode 后，Claude 仍会启动工作流的问题",
+          "hash": "e2953e60a695e206b2a4381526165d870f52cb058a66f16ef6973e32f9d5afdf",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-47",
+          "en": "Fixed `/code-review` of a branch in a shallow clone reporting changes that the branch never made",
+          "zh": "修复了在浅克隆中对分支运行 `/code-review` 时，报告该分支从未做过的变更的问题",
+          "hash": "d6b9f0159fbfaceb3161b8dc44556899a6b5dde4c3e40e0e16e9069b9669bc74",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-48",
+          "en": "Fixed `claude plugin eval` in a terminal using an `ANTHROPIC_API_KEY` that you declined, instead of your claude.ai login",
+          "zh": "修复了在终端中运行 `claude plugin eval` 时，使用你已拒绝的 `ANTHROPIC_API_KEY` 而非你的 claude.ai 登录的问题",
+          "hash": "c9b3adb516cd2f2a505cce09b704e078aecfde36d461941276fe24eea6908797",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-49",
+          "en": "Fixed an extra billed request at startup when `ANTHROPIC_AUTH_TOKEN` holds a Claude apps gateway token outside gateway mode; spend warnings in those sessions now wait for the first reply",
+          "zh": "修复了在非网关模式下，当 `ANTHROPIC_AUTH_TOKEN` 保存的是 Claude 应用网关 token 时，启动时多出一次计费请求的问题；此类 session 中的费用警告现在会等到首次回复后再显示",
+          "hash": "9248fd43bd1fbb95325f5381a48433d8c8d3a7034669f26d629be577f848f6f7",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-50",
+          "en": "Fixed `/desktop` failing when you run it before your first message",
+          "zh": "修复了在发送首条消息前运行 `/desktop` 失败的问题",
+          "hash": "8314a52732d9b37e50edaed0dac725413020fae59e53a6390eba56e0a03032bb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-51",
+          "en": "Fixed forking a `/btw` side question with `f` asking the question a second time",
+          "zh": "修复了用 `f` 分叉 `/btw` 侧问题时，该问题被再次提问的问题",
+          "hash": "48e84ed149288c6df87cd9e11a67cca55d093b9b5f5ca5bd3a7facf61b25a512",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-52",
+          "en": "Fixed `cp` and `sed` asking for permission to edit files in skill, agent, command and `--plugin-dir` folders when they only read them",
+          "zh": "修复了 `cp` 和 `sed` 仅读取 skill、agent、command 和 `--plugin-dir` 文件夹中的文件时，却请求编辑权限的问题",
+          "hash": "e418f217053e23c3e759c070c5fc189fdb72c792c5a19d1d37bf3b3bec76e1ec",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-53",
+          "en": "Fixed `claude agents` showing a resumed background session twice, and the error for an outdated session not giving the `claude respawn` command that restarts it",
+          "zh": "修复了 `claude agents` 将恢复的后台 session 显示两次的问题，以及过期 session 的错误未给出用于重启它的 `claude respawn` 命令的问题",
+          "hash": "86ae0c4d9f8322feb7e7e0130291c6796ccffaeabf3cb085428d108a57cc407d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-54",
+          "en": "Fixed `claude purge` reporting success when it can't read a transcript folder; it now lists the folder and exits with status 1",
+          "zh": "修复了 `claude purge` 在无法读取 transcript 文件夹时仍报告成功的问题；现在它会列出该文件夹并以状态码 1 退出",
+          "hash": "8f555757e9923eb21255da071f33d52e59031ab61dca70df913240121248b097",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-55",
+          "en": "Fixed copied text missing or repeating lines in fullscreen mode when you scroll or drag past the edge while selecting, or make the window shorter",
+          "zh": "修复了全屏模式下选择文本时滚动或拖拽越过边缘，或缩短窗口高度时，复制的文本缺失或重复行的问题",
+          "hash": "4998f9cf318f8ce96c9e02a2fe6f195a3939f317d4041ac356f2817c5e5a25bd",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-56",
+          "en": "Fixed the cursor jumping out of the prompt while you type when an MCP server's form is waiting",
+          "zh": "修复了当 MCP 服务器的表单正在等待时，输入过程中光标跳出 prompt 的问题",
+          "hash": "60240e85742285d9b9a84e958a868b9e48b5c5c4e69959176a1d7ed4b2b48c0c",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-57",
+          "en": "Fixed mods' floating boxes covering warnings and queued messages, and clicks landing on the wrong row in fullscreen in VS Code's terminal while a mod shows a clickable element",
+          "zh": "修复了 mod 的浮动框遮挡警告和排队消息的问题，以及当 mod 显示可点击元素时，在 VS Code 终端全屏模式下点击落到错误行的问题",
+          "hash": "66025164ad29ab308dc7fdbfe168aeb3e0c78b4b599f5f4a174f61bdba796f50",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-58",
+          "en": "Fixed web search failing with a 400 error on Vertex AI when Claude Code doesn't recognize the model ID",
+          "zh": "修复了在 Vertex AI 上，当 Claude Code 无法识别模型 ID 时，web 搜索因 400 错误失败的问题",
+          "hash": "baadd55b92d0c8514423d7e6cff101fa846d702249a944bb8365ca4757c8e740",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-59",
+          "en": "Fixed requests with tools failing on Bedrock when the endpoint refuses the `eager_input_streaming` field",
+          "zh": "修复了在 Bedrock 上，当端点拒绝 `eager_input_streaming` 字段时，带工具的请求失败的问题",
+          "hash": "e700d0e203dd3085d8b0a461bab4dca025963381d27c201c04b17571845a4cc9",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-60",
+          "en": "Fixed plugin marketplaces on Bitbucket failing over SSH on a computer that trusts only one of `bitbucket.org` and `ssh.bitbucket.org`",
+          "zh": "修复了在仅信任 `bitbucket.org` 和 `ssh.bitbucket.org` 其中之一的计算机上，Bitbucket 上的 plugin marketplace 通过 SSH 失败的问题",
+          "hash": "319409276e7dd2b1ebf62a57c826a9d677d8e6456e82cc7b598517c62d119d19",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-61",
+          "en": "Fixed the error for adding an Anthropic web address as a plugin marketplace, which now names the official marketplace to add instead (anthropics/claude-code#64795)",
+          "zh": "修复了将 Anthropic 网址添加为 plugin marketplace 时报错的问题，现在会提示应改为添加官方 marketplace（anthropics/claude-code#64795）",
+          "hash": "d9e479452a2718d8385fdb6e2d062c260438255df2cf3b9fa235538aec75bb5a",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-62",
+          "en": "Fixed Git over SSH failing in the sandbox despite `allowRead` on your key, when `~/.ssh` or its files are symlinks or `allowRead` also lists `~`",
+          "zh": "修复了沙箱中通过 SSH 使用 Git 失败的问题：当 `~/.ssh` 或其文件是符号链接，或 `allowRead` 同时列出了 `~` 时，即使已对你的密钥设置 `allowRead` 也会失败",
+          "hash": "da72882c4c5f39dc811df8521ea96fd2f5995cecf35f2ec9423ef7967f2e65fe",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-63",
+          "en": "macOS: Fixed \"Not logged in\" at startup and remote MCP servers asking you to sign in again when the keychain is slow, and the keychain locking again after you enter its password",
+          "zh": "macOS：修复了钥匙串响应缓慢时启动显示“未登录”以及远程 MCP 服务器要求重新登录的问题，并修复了输入钥匙串密码后钥匙串再次锁定的问题",
+          "hash": "23422ca1b7d9ab038fc6b478188029d48b82a30c50ee6f313f0bc7c7b29f8da8",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-64",
+          "en": "macOS: Fixed `sysctl` failing in the sandbox for values that the sandbox allows, such as `hw.ncpu`; ones that it refuses are now left out of the output with no error",
+          "zh": "macOS：修复了沙箱中 `sysctl` 对沙箱允许的值（如 `hw.ncpu`）失败的问题；沙箱拒绝的值现在会从输出中省略且不报错",
+          "hash": "bbafded964953fa138e6a07d41138dd79b105b5966daf9b0ab060d1cf4a9948b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-65",
+          "en": "Linux: Fixed sandboxed commands silently losing what they write to a hidden `~/.ssh`, `~/.aws` or `~/.okta`; most such writes now fail with an error",
+          "zh": "Linux：修复了沙箱命令写入隐藏的 `~/.ssh`、`~/.aws` 或 `~/.okta` 的内容被静默丢失的问题；此类写入现在大多会报错失败",
+          "hash": "d736106708176feb098bdb99a5e02cac4856a359db78e21643e2eabf434e7254",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-66",
+          "en": "Remote Control: Fixed messages that you type in a terminal being lost when the Claude app opens the same conversation again",
+          "zh": "远程控制：修复了 Claude 应用再次打开同一对话时，你在终端中输入的消息丢失的问题",
+          "hash": "9f3180a108fdaa25382002ab7d781563ff30ee41f391e104e85bc00b91ee696d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-67",
+          "en": "Remote Control: Fixed each notification starting a turn that fails after your stored sign-in expires, in terminal and `claude -p` sessions",
+          "zh": "远程控制：修复了在终端和 `claude -p` session 中，存储的登录过期后每条通知都会启动一个失败回合的问题",
+          "hash": "0f7de496ccfe096e2834c54398afeb20fd8fcd9d65202b6a46d08850a1ba9742",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-68",
+          "en": "Windows: Fixed scripts that Claude pipes to another program in Windows PowerShell 5.1 losing their first command, and mouse hover in fullscreen in older versions of Windows Terminal",
+          "zh": "Windows：修复了 Claude 通过管道传给 Windows PowerShell 5.1 中另一程序的脚本丢失第一条命令的问题，以及旧版 Windows Terminal 中全屏模式下鼠标悬停的问题",
+          "hash": "795e3466a979ef87ae336998e8c1aa6e3e395127319c24c723c4533c00a5567e",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-69",
+          "en": "Windows: Fixed MCP servers added in a terminal missing in VS Code for the same folder, and the other way round",
+          "zh": "Windows：修复了在同一文件夹下，终端中添加的 MCP 服务器在 VS Code 中缺失（以及反向缺失）的问题",
+          "hash": "608dda8ddf603792658c03b7c635434e76a558c188d8652c3ebeea626b73035d",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-70",
+          "en": "Self-hosted runner: Fixed most cases of a session resumed on a kept disk undoing a teammate's work: if a file its branch added differs or uses a git filter, it starts from its original branch again",
+          "zh": "自托管 runner：修复了在保留磁盘上恢复的 session 撤销队友工作的大多数情况：如果其分支新增的文件存在差异或使用了 git filter，则会重新从其原始分支开始",
+          "hash": "1c6f1041f7bd20fe57ad9ee3d266ed06ca6c7b3532d1c719ec777febddfd17ea",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-71",
+          "en": "Self-hosted runner: Fixed a setup or Stop hook running twice at once when user settings list it in the background and project settings in the foreground",
+          "zh": "自托管 runner：修复了当用户设置将 setup 或 Stop hook 列在后台、项目设置列在前台时，该 hook 同时运行两次的问题",
+          "hash": "39f96fa7b0687b69f49897d78dcc1816fb4472fa4a5637561a04823132d15615",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-72",
+          "en": "\\[VSCode] Fixed Claude's edit missing from an open file, or lost at your next save, when you type in the file at the same time",
+          "zh": "\\[VSCode] 修复了同时编辑文件时，Claude 的编辑在已打开文件中缺失或在下一次保存时丢失的问题",
+          "hash": "ad4f6cd4ceca38fdd19637475d79eb9de4286652a2521ba4a8084d9d739c2321",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-73",
+          "en": "\\[VSCode] Fixed unsent text in a Claude tab being lost when VS Code restarts its extensions",
+          "zh": "\\[VSCode] 修复了 VS Code 重启扩展时 Claude 标签页中未发送文本丢失的问题",
+          "hash": "6826f102af3bd03e5d291e1100927ea0377e2f119a8d263affa039292ba14d0b",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-74",
+          "en": "\\[VSCode] Fixed chats missing from the session list, and blank after a reload, when their prompts begin with a tag such as `<task>` and no title was made",
+          "zh": "\\[VSCode] 修复了当 prompt 以 `<task>` 等标签开头且未生成标题时，聊天在 session 列表中缺失、重新加载后显示空白的问题",
+          "hash": "baf041cda19f9fce73b9ab68f1551d176c281e0eda61d8e407a4a6d2e5f675e3",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-75",
+          "en": "\\[VSCode] Fixed a double-click on a collapsed permission prompt's arrow pressing one of its answers",
+          "zh": "\\[VSCode] 修复了双击已折叠权限提示的箭头时会按下其中一个选项的问题",
+          "hash": "d7d66b283e5d1ac3bd63c06c6c30be9afd73ca9b28e2e71bc1050247624f5081",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-76",
+          "en": "\\[VSCode] Fixed typing `/review` or `/new` running a built-in command instead of your own command of that name",
+          "zh": "\\[VSCode] 修复了输入 `/review` 或 `/new` 时运行内置命令而非同名自定义命令的问题",
+          "hash": "cb43551110eb8da9034a33bb782eedef015aa7bbbf449671c47baff728701fcc",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-77",
+          "en": "\\[VSCode] Fixed Rewind code deleting or reverting files that only the original session edited, in a session forked at a message sent while Claude was working",
+          "zh": "\\[VSCode] 修复了在 Claude 工作期间发送的消息处 fork 的 session 中，Rewind 代码删除或还原仅由原始 session 编辑过的文件的问题",
+          "hash": "b6f407646851537b22088192b960e23063989f7f3e45136ce73810a797bca352",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-78",
+          "en": "\\[VSCode] Fixed session groups disappearing when you change groups in two windows of the same repository",
+          "zh": "\\[VSCode] 修复了在同一仓库的两个窗口中更改分组时 session 分组消失的问题",
+          "hash": "43b7bf6e22773bc7c9f5a6ef2c9e4215e778c322bd6c5e13534b4fe4d08910a4",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-79",
+          "en": "\\[VSCode] Fixed the extension being blocked as modified in Cursor when signature verification is on",
+          "zh": "\\[VSCode] 修复了开启签名验证时扩展在 Cursor 中被误判为已修改而遭阻止的问题",
+          "hash": "fe564eeee242a077dab49657b3bc310b2dd659deeeb1f99493c13894727f77fb",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-80",
+          "en": "\\[VSCode] Fixed selected lines staying attached to your next message in Claude Code's terminal after you close their file (anthropics/claude-code#58886)",
+          "zh": "\\[VSCode] 修复了关闭文件后，选中的行仍附加到 Claude Code 终端中下一条消息的问题（anthropics/claude-code#58886）",
+          "hash": "aa6298ec4c024943e6d388d2ec57b523bc2b690150102431f7b4b96448742446",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-81",
+          "en": "\\[VSCode] Fixed voice dictation being off while `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` is set, and its shortcut not working on Hindi, Bengali, Tamil and similar keyboards",
+          "zh": "\\[VSCode] 修复设置 `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` 时语音听写被关闭的问题，以及其快捷键在印地语、孟加拉语、泰米尔语等键盘上无法使用的问题",
+          "hash": "d48ffeddd141881b1e75fc584135ea4867dff87979195f0f53adfd480c1c97b1",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-82",
+          "en": "\\[VSCode] Fixed session search not finding two-character Chinese, Japanese and Korean words in messages",
+          "zh": "\\[VSCode] 修复 session 搜索无法在消息中找到两字中文、日文和韩文词语的问题",
+          "hash": "6951a6551a87cc6ab1cb713811639d4e70818a093200875018c7e3b1ac0a56db",
+          "status": "translated"
+        },
+        {
+          "id": "2.1.346-fixes-83",
+          "en": "\\[VSCode] Fixed file links such as `__init__.py` in Claude's replies losing their underscores",
+          "zh": "\\[VSCode] 修复 Claude 回复中 `__init__.py` 等文件链接丢失下划线的问题",
+          "hash": "7e12ab307b6866c907538bdf285bcc48cf8a0351e0f5b8e23fb7201bb2376c3d",
+          "status": "translated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tldr": "新增沙箱仓库克隆与 OTEL 系统 prompt 记录，修复大量会话与编辑问题，Linux 沙箱改用系统 bwrap/socat。",
+    "highlights": [
+      {
+        "title": "Linux 沙箱改用系统 bwrap/socat",
+        "category": "破坏性变更",
+        "detail": "Linux 沙箱现在启动系统的 bwrap 和 socat，即使 PATH 中其他同名程序排在前面；依赖自定义二进制的环境需改用托管配置指定路径。",
+        "action": "如需使用非系统路径的 bwrap/socat，请通过托管的 sandbox.bwrapPath 和 sandbox.socatPath 指定。",
+        "example": null,
+        "item_ids": [
+          "2.1.346-changed-18"
+        ]
+      },
+      {
+        "title": "沙箱内可克隆 git 仓库",
+        "category": "新功能",
+        "detail": "macOS 新增 sandbox.allowNewRepositories，开启后沙箱内命令可在项目中克隆或创建 git 仓库。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.346-added-1"
+        ]
+      },
+      {
+        "title": "OTEL 可记录系统 prompt",
+        "category": "新功能",
+        "detail": "新增 OTEL_LOG_SYSTEM_PROMPTS，可将自定义及追加的系统 prompt 写入终端和 SDK session 的 trace span，默认关闭。",
+        "action": null,
+        "example": null,
+        "item_ids": [
+          "2.1.346-added-3"
+        ]
+      },
+      {
+        "title": "MCP 密钥输出被脱敏",
+        "category": "安全",
+        "detail": "claude mcp get 改为隐藏密钥类 header 和环境变量值，读取这些值的脚本现在会得到 [REDACTED]。",
+        "action": "若脚本依赖 claude mcp get 输出中的密钥值，请改为从配置源直接读取。",
+        "example": {
+          "lang": "bash",
+          "code": "claude mcp get",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.346-changed-12"
+        ]
+      },
+      {
+        "title": "沙箱内 Claude Code 只读",
+        "category": "改进",
+        "detail": "macOS 和 Linux 沙箱将 Claude Code 自身程序保持只读，防止沙箱内命令修改安装。",
+        "action": "若项目会安装 Claude Code 或 Agent SDK，请在沙箱外运行 npm ci 或更新该包。",
+        "example": {
+          "lang": "bash",
+          "code": "npm ci",
+          "caption": "在沙箱外安装依赖"
+        },
+        "item_ids": [
+          "2.1.346-changed-14"
+        ]
+      },
+      {
+        "title": "修复 Esc 后忽略下一条消息",
+        "category": "修复",
+        "detail": "修复在 /compact 或 ! 命令上按 Esc、或通过 /rewind 回退后，Claude 经常忽略下一条消息的问题。",
+        "action": null,
+        "example": {
+          "lang": "bash",
+          "code": "/compact",
+          "caption": "命令示例"
+        },
+        "item_ids": [
+          "2.1.346-fixes-26"
+        ]
+      }
+    ],
+    "breaking": true
+  }
+}
