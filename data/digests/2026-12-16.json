@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-16",
+  "versions": [
+    "2.1.350",
+    "2.1.349"
+  ],
+  "tldr": "2.1.349 带来 MCP 事件订阅、Claude Platform 插件与网页搜索模型配置，并修复多项回归；同时沙箱与插件加载行为有破坏性变更，需手动安装插件或运行 /reload-plugins。2.1.350 仅修复缺陷并提升可靠性。",
+  "highlights": [
+    {
+      "title": "沙箱与插件加载行为变更",
+      "category": "破坏性变更",
+      "detail": "沙箱会话在空文件夹运行启动文件，项目内别名不再加载；未安装的 plugin 不再自动加载，需手动安装或运行 /reload-plugins。",
+      "action": "请安装所需 plugin 或运行 /reload-plugins，并在设置中配置 env 以替代启动文件变量。",
+      "example": {
+        "lang": "bash",
+        "code": "/reload-plugins",
+        "caption": "命令示例"
+      },
+      "version": "2.1.349",
+      "item_ids": [
+        "2.1.349-other-58",
+        "2.1.349-other-59",
+        "2.1.349-other-60"
+      ]
+    },
+    {
+      "title": "新增 MCP 事件订阅与登录提示",
+      "category": "新功能",
+      "detail": "Pro、Max、Ultra 用户可选用测试版订阅 MCP 服务器事件；工具调用期间服务器或 connector 要求认证时会显示登录提示。",
+      "action": null,
+      "example": null,
+      "version": "2.1.349",
+      "item_ids": [
+        "2.1.349-other-1",
+        "2.1.349-other-3"
+      ]
+    },
+    {
+      "title": "新增 Claude Platform 插件",
+      "category": "新功能",
+      "detail": "内置插件可在构建时搜索 Claude API 文档，适用于 Pro、Max、Ultra 的交互式终端会话，可在 /plugin 中关闭。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/plugin",
+        "caption": "命令示例"
+      },
+      "version": "2.1.349",
+      "item_ids": [
+        "2.1.349-other-2"
+      ]
+    },
+    {
+      "title": "新增网页搜索模型环境变量",
+      "category": "新功能",
+      "detail": "可通过 CLAUDE_CODE_WEB_SEARCH_MODEL 指定执行网页搜索并汇总结果的模型。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "CLAUDE_CODE_WEB_SEARCH_MODEL",
+        "caption": "相关环境变量"
+      },
+      "version": "2.1.349",
+      "item_ids": [
+        "2.1.349-other-4"
+      ]
+    },
+    {
+      "title": "修复多项回归问题",
+      "category": "修复",
+      "detail": "修复长 Bash 命令被误拦截、Bedrock/Vertex 消息发送失败、沙箱 $PWD 展开错误及 macOS 权限弹窗反复出现等回归。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "/",
+        "caption": "命令示例"
+      },
+      "version": "2.1.349",
+      "item_ids": [
+        "2.1.349-other-5",
+        "2.1.349-other-6",
+        "2.1.349-other-7",
+        "2.1.349-other-45"
+      ]
+    },
+    {
+      "title": "修复缺陷并提升可靠性",
+      "category": "修复",
+      "detail": "本次更新修复了若干缺陷，提升了 Claude Code 运行时的整体稳定性与可靠性。",
+      "action": null,
+      "example": null,
+      "version": "2.1.350",
+      "item_ids": [
+        "2.1.350-other-1"
+      ]
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "241e37c9a47236f0db91c0e537ea874ce30ac029b4bbe249776512aa24e6806d"
+}
