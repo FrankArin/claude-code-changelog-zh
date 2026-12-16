@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-15",
+  "versions": [
+    "2.1.348"
+  ],
+  "tldr": "新增 hook 附件与全屏选择，修复多项回归，并含自托管运行器破坏性变更。",
+  "highlights": [
+    {
+      "title": "自托管运行器 git 读取变更",
+      "category": "破坏性变更",
+      "detail": "无工作区信任时跳过更多 git 过滤器，diff 可能失败或显示虚假编辑；符号链接的 .git/index 或 objects 会失败，且要求 git 包装器支持 --exec-path、rev-parse、config 并传递 PATH 与 GIT_* 变量。",
+      "action": "检查自托管运行器的 git 包装器与部分克隆配置，必要时执行完整拉取。",
+      "example": {
+        "lang": "bash",
+        "code": "git ls-remote",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.348-changed-21",
+        "2.1.348-changed-22",
+        "2.1.348-changed-23"
+      ],
+      "version": "2.1.348"
+    },
+    {
+      "title": "嵌套模型访问行为回退",
+      "category": "破坏性变更",
+      "detail": "--nested-model-access 恢复为 2.1.346 的行为：在服务器管理的设置或 Anthropic 管理的 git 下不再提供嵌套模型访问。",
+      "action": "若依赖该标志在托管环境下启用嵌套模型，请调整配置。",
+      "example": null,
+      "item_ids": [
+        "2.1.348-changed-20"
+      ],
+      "version": "2.1.348"
+    },
+    {
+      "title": "套餐切换需显式继续",
+      "category": "破坏性变更",
+      "detail": "当 Claude 套餐对话将改用 Console API key 继续时不再自动继续，需在 VS Code 用 /fork，或在 claude -p 用 --fork-session 或 --allow-account-switch。",
+      "action": "在 VS Code 使用 /fork，或在 claude -p 中加上 --fork-session 或 --allow-account-switch。",
+      "example": {
+        "lang": "bash",
+        "code": "claude -p",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.348-changed-13"
+      ],
+      "version": "2.1.348"
+    },
+    {
+      "title": "自动记忆与管道参数变更",
+      "category": "破坏性变更",
+      "detail": "MEMORY.md 不再作为必须严格遵循的指令，严格规则应放入 CLAUDE.md；claude -p 与管道运行中，skills 和命令里超出单个单词的 ! shell 行将留给 Claude 执行。",
+      "action": "将严格规则迁移到 CLAUDE.md，并在 prompt 中只传入可信的管道参数。",
+      "example": {
+        "lang": "bash",
+        "code": "claude -p",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.348-changed-12",
+        "2.1.348-changed-16"
+      ],
+      "version": "2.1.348"
+    },
+    {
+      "title": "新增 hook 附件与全屏操作",
+      "category": "新功能",
+      "detail": "UserPromptSubmit hook 输入新增 attachments（图片与文档，图片附路径）；全屏模式下 Shift+Left 显示光标以选择文本，Ctrl+] 打开光标下链接。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.348-added-1",
+        "2.1.348-added-2"
+      ],
+      "version": "2.1.348"
+    },
+    {
+      "title": "修复多项回归与稳定性问题",
+      "category": "修复",
+      "detail": "修复 HTTP MCP 服务器断网后丢失工具、代理 403 导致每条消息失败、重启后重跑已停止的后台任务、用量限制消息重复显示，以及自动模式误拒编辑与删除命令等问题。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.348-fixes-33",
+        "2.1.348-fixes-34",
+        "2.1.348-fixes-35",
+        "2.1.348-fixes-40",
+        "2.1.348-fixes-41"
+      ],
+      "version": "2.1.348"
+    }
+  ],
+  "breaking": true,
+  "summary_hash": "fb36c01e4288af5318dd9c4122a5085b4271d039af4b9fe8186c303f6167be73"
+}
