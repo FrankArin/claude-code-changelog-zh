@@ -2,16 +2,17 @@
   "schema_version": 1,
   "date": "2026-12-16",
   "versions": [
+    "2.1.349",
     "2.1.350",
-    "2.1.349"
+    "2.1.351"
   ],
-  "tldr": "2.1.349 带来 MCP 事件订阅、Claude Platform 插件与网页搜索模型配置，并修复多项回归；同时沙箱与插件加载行为有破坏性变更，需手动安装插件或运行 /reload-plugins。2.1.350 仅修复缺陷并提升可靠性。",
+  "tldr": "2.1.349 引入 MCP 事件订阅与 Claude Platform 插件，但包含多项破坏性变更（插件加载、沙箱启动文件与路径匹配、自托管运行器），需用户采取操作；2.1.350 与 2.1.351 主要为缺陷修复与可靠性提升。",
   "highlights": [
     {
-      "title": "沙箱与插件加载行为变更",
+      "title": "插件加载行为变更",
       "category": "破坏性变更",
-      "detail": "沙箱会话在空文件夹运行启动文件，项目内别名不再加载；未安装的 plugin 不再自动加载，需手动安装或运行 /reload-plugins。",
-      "action": "请安装所需 plugin 或运行 /reload-plugins，并在设置中配置 env 以替代启动文件变量。",
+      "detail": "项目设置 extraKnownMarketplaces 时不再加载未安装的插件；仅项目声明 marketplace 或设置自定义环境变量时也不再自动下载插件。",
+      "action": "请安装所需插件，或运行 /reload-plugins 重新加载。",
       "example": {
         "lang": "bash",
         "code": "/reload-plugins",
@@ -19,27 +20,38 @@
       },
       "version": "2.1.349",
       "item_ids": [
-        "2.1.349-other-58",
-        "2.1.349-other-59",
-        "2.1.349-other-60"
+        "2.1.349-changed-11",
+        "2.1.349-changed-12"
       ]
     },
     {
-      "title": "新增 MCP 事件订阅与登录提示",
-      "category": "新功能",
-      "detail": "Pro、Max、Ultra 用户可选用测试版订阅 MCP 服务器事件；工具调用期间服务器或 connector 要求认证时会显示登录提示。",
-      "action": null,
+      "title": "沙箱启动文件与路径匹配变更",
+      "category": "破坏性变更",
+      "detail": "macOS/Linux 沙箱在空文件夹运行 shell 启动文件，项目内别名与函数不再加载；allowRead/allowWrite 中带尾随空格的路径只匹配确切名称。",
+      "action": "请在设置中配置 env，并移除沙箱路径中的多余空格。",
       "example": null,
       "version": "2.1.349",
       "item_ids": [
-        "2.1.349-other-1",
-        "2.1.349-other-3"
+        "2.1.349-changed-13",
+        "2.1.349-changed-15"
       ]
     },
     {
-      "title": "新增 Claude Platform 插件",
+      "title": "自托管运行器行为变更",
+      "category": "破坏性变更",
+      "detail": "无工作区信任的 session 会忽略仓库中与内置 agent 同名的 agent 及其工具和轮次限制；--release-idle-session-min 也会释放停在嵌套 subagent 权限提示处的 session。",
+      "action": "请重命名同名 agent，并在 post-session hook 中保存未提交的更改。",
+      "example": null,
+      "version": "2.1.349",
+      "item_ids": [
+        "2.1.349-changed-21",
+        "2.1.349-changed-22"
+      ]
+    },
+    {
+      "title": "新增 MCP 事件订阅与 Claude Platform",
       "category": "新功能",
-      "detail": "内置插件可在构建时搜索 Claude API 文档，适用于 Pro、Max、Ultra 的交互式终端会话，可在 /plugin 中关闭。",
+      "detail": "Pro、Max、Ultra 用户可选择性加入 MCP 服务器事件订阅；内置 Claude Platform 插件可在构建时搜索 API 文档，并可在 /plugin 中关闭。",
       "action": null,
       "example": {
         "lang": "bash",
@@ -48,28 +60,25 @@
       },
       "version": "2.1.349",
       "item_ids": [
-        "2.1.349-other-2"
+        "2.1.349-added-1",
+        "2.1.349-added-2"
       ]
     },
     {
-      "title": "新增网页搜索模型环境变量",
-      "category": "新功能",
-      "detail": "可通过 CLAUDE_CODE_WEB_SEARCH_MODEL 指定执行网页搜索并汇总结果的模型。",
+      "title": "沙箱网络提示改为立即失败",
+      "category": "改进",
+      "detail": "发往未允许站点的命令会立即失败，该轮结束后弹出卡片询问；Ctrl+X O 允许本次 session，Ctrl+X Y 始终允许，随后 Claude 重试。",
       "action": null,
-      "example": {
-        "lang": "bash",
-        "code": "CLAUDE_CODE_WEB_SEARCH_MODEL",
-        "caption": "相关环境变量"
-      },
+      "example": null,
       "version": "2.1.349",
       "item_ids": [
-        "2.1.349-other-4"
+        "2.1.349-changed-7"
       ]
     },
     {
-      "title": "修复多项回归问题",
+      "title": "修复多项回归与稳定性问题",
       "category": "修复",
-      "detail": "修复长 Bash 命令被误拦截、Bedrock/Vertex 消息发送失败、沙箱 $PWD 展开错误及 macOS 权限弹窗反复出现等回归。",
+      "detail": "修复长 Bash 命令被误拦截、Bedrock/Google Cloud 消息发送失败、沙箱 $PWD 展开错误，以及恢复 session 重复执行命令等问题；2.1.350 与 2.1.351 亦修复若干缺陷并提升可靠性。",
       "action": null,
       "example": {
         "lang": "bash",
@@ -78,24 +87,15 @@
       },
       "version": "2.1.349",
       "item_ids": [
-        "2.1.349-other-5",
-        "2.1.349-other-6",
-        "2.1.349-other-7",
-        "2.1.349-other-45"
-      ]
-    },
-    {
-      "title": "修复缺陷并提升可靠性",
-      "category": "修复",
-      "detail": "本次更新修复了若干缺陷，提升了 Claude Code 运行时的整体稳定性与可靠性。",
-      "action": null,
-      "example": null,
-      "version": "2.1.350",
-      "item_ids": [
-        "2.1.350-other-1"
+        "2.1.349-fixes-30",
+        "2.1.349-fixes-31",
+        "2.1.349-fixes-32",
+        "2.1.349-fixes-34",
+        "2.1.350-other-1",
+        "2.1.351-other-1"
       ]
     }
   ],
   "breaking": true,
-  "summary_hash": "241e37c9a47236f0db91c0e537ea874ce30ac029b4bbe249776512aa24e6806d"
+  "summary_hash": "bf631c2c88df566c6ab1a718798af7ffb252495303917a4a9e116d5c1e444897"
 }
