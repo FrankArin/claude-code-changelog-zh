@@ -4,10 +4,10 @@
   "versions": [
     "2.1.352"
   ],
-  "tldr": "新增堆叠分支审查、MCP 参数级规则与多项修复，含若干破坏性变更。",
+  "tldr": "新增堆叠分支审查、MCP 参数级规则与多项修复，含两处破坏性变更。",
   "highlights": [
     {
-      "title": "堆叠分支审查与参数级规则",
+      "title": "堆叠分支审查与 MCP 参数规则",
       "category": "新功能",
       "detail": "`/code-review --stack` 可一次审查分支及其堆叠分支并按分支分组；设置文件支持对 MCP 工具单个参数设置 deny/ask 规则。",
       "action": null,
@@ -17,60 +17,69 @@
         "caption": "命令示例"
       },
       "item_ids": [
-        "2.1.352-other-1",
-        "2.1.352-other-2"
+        "2.1.352-added-1",
+        "2.1.352-added-2"
       ],
       "version": "2.1.352"
     },
     {
-      "title": "移除 XAA 登录并调整网关默认模型",
+      "title": "自托管运行器日志文本变更",
       "category": "破坏性变更",
-      "detail": "实验性 `CLAUDE_CODE_ENABLE_XAA` 登录方式被移除，相关服务器改用常规 OAuth；Claude 应用网关默认改用最新 Opus/Sonnet，旧模型需显式指定。",
-      "action": "改用 `/mcp` 中的常规 OAuth 登录；如需旧模型，请设置 `ANTHROPIC_DEFAULT_OPUS_MODEL` 或 `ANTHROPIC_DEFAULT_SONNET_MODEL`。",
+      "detail": "告警日志中 `may be severed` 与 `NOT reaching the child` 已移除，依赖这些文本的告警规则将失效。",
+      "action": "更新告警规则，改为匹配包含 `NOT delivered` 或 `never acked` 的 `WARNING` 行。",
+      "example": null,
+      "item_ids": [
+        "2.1.352-changed-31"
+      ],
+      "version": "2.1.352"
+    },
+    {
+      "title": "工作区信任下 EnterWorktree 受限",
+      "category": "破坏性变更",
+      "detail": "启用工作区信任时，`EnterWorktree` 会拒绝子模块或 session 启动时不在其中的仓库。",
+      "action": "改用 `cd`，或在包装脚本中添加 `--add-dir <path>`。",
+      "example": null,
+      "item_ids": [
+        "2.1.352-changed-32"
+      ],
+      "version": "2.1.352"
+    },
+    {
+      "title": "网关默认模型与代理路径调整",
+      "category": "改进",
+      "detail": "Claude 应用网关默认模型更新；使用自定义证书或 TLS 的付费订阅部分请求改走 `/v1/messages/` 下路径。",
+      "action": "如需继续使用较旧的 Opus 或 Sonnet，请设置 `ANTHROPIC_DEFAULT_OPUS_MODEL` 或 `ANTHROPIC_DEFAULT_SONNET_MODEL`；代理规则应匹配 `/v1/messages` 前缀。",
+      "example": {
+        "lang": "bash",
+        "code": "ANTHROPIC_DEFAULT_OPUS_MODEL",
+        "caption": "相关环境变量"
+      },
+      "item_ids": [
+        "2.1.352-changed-17",
+        "2.1.352-changed-23",
+        "2.1.352-changed-24"
+      ],
+      "version": "2.1.352"
+    },
+    {
+      "title": "移除实验性 XAA 登录",
+      "category": "破坏性变更",
+      "detail": "`claude mcp xaa`、`--xaa`、`oauth.xaa`、`xaaIdp` 及 `CLAUDE_CODE_ENABLE_XAA` 已移除，相关服务器改用常规 OAuth。",
+      "action": "在 `/mcp` 中重新使用常规 OAuth 登录这些 MCP 服务器。",
       "example": {
         "lang": "bash",
         "code": "CLAUDE_CODE_ENABLE_XAA",
         "caption": "相关环境变量"
       },
       "item_ids": [
-        "2.1.352-other-90",
-        "2.1.352-other-77"
+        "2.1.352-changed-30"
       ],
       "version": "2.1.352"
     },
     {
-      "title": "自托管运行器日志与工作区信任变更",
-      "category": "破坏性变更",
-      "detail": "告警日志文本已变更，旧匹配字符串失效；启用工作区信任时 `EnterWorktree` 会拒绝子模块或 session 启动时不在其中的仓库。",
-      "action": "更新告警匹配为包含 `NOT delivered` 或 `never acked` 的 `WARNING` 行；改用 `cd` 或在包装脚本中添加 `--add-dir <path>`。",
-      "example": null,
-      "item_ids": [
-        "2.1.352-other-92",
-        "2.1.352-other-93"
-      ],
-      "version": "2.1.352"
-    },
-    {
-      "title": "代理路径与后台任务行为变更",
-      "category": "破坏性变更",
-      "detail": "部分模型请求改走 `/v1/messages/` 下的路径，代理规则需匹配前缀；超过一分钟的命令在 subagent 有消息时会移到后台，`PostToolUse` hook 将看到空成功。",
-      "action": "将代理规则改为匹配 `/v1/messages` 前缀；如需避免后台化可设置 `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1`。",
-      "example": {
-        "lang": "bash",
-        "code": "/v1/messages/",
-        "caption": "命令示例"
-      },
-      "item_ids": [
-        "2.1.352-other-83",
-        "2.1.352-other-81",
-        "2.1.352-other-82"
-      ],
-      "version": "2.1.352"
-    },
-    {
-      "title": "数据丢失与误删修复",
+      "title": "关键修复：数据丢失与误删",
       "category": "修复",
-      "detail": "修复移除 worktree 时删除挂载磁盘文件、`claude purge` 误删相似路径项目 session、后台化时丢失未保存对话，以及 npm 更新中断导致无法启动等问题。",
+      "detail": "修复移除 worktree 时删除挂载磁盘文件、`claude purge` 误删相似路径项目 session、后台化丢失未保存对话及 npm 更新中断导致无法启动等问题。",
       "action": null,
       "example": {
         "lang": "bash",
@@ -78,33 +87,14 @@
         "caption": "命令示例"
       },
       "item_ids": [
-        "2.1.352-other-21",
-        "2.1.352-other-22",
-        "2.1.352-other-23",
-        "2.1.352-other-15"
-      ],
-      "version": "2.1.352"
-    },
-    {
-      "title": "会话、模型与终端修复",
-      "category": "修复",
-      "detail": "修复 `claude -p` 结果截断或为空、超长消息后持续报 Prompt is too long、转录文件膨胀、网关模型回退失败，以及 tmux 与全屏渲染问题。",
-      "action": null,
-      "example": {
-        "lang": "bash",
-        "code": "claude -p",
-        "caption": "命令示例"
-      },
-      "item_ids": [
-        "2.1.352-other-20",
-        "2.1.352-other-25",
-        "2.1.352-other-26",
-        "2.1.352-other-35",
-        "2.1.352-other-54"
+        "2.1.352-fixes-50",
+        "2.1.352-fixes-51",
+        "2.1.352-fixes-52",
+        "2.1.352-fixes-44"
       ],
       "version": "2.1.352"
     }
   ],
   "breaking": true,
-  "summary_hash": "cd47865094bd5bf7b91e44eb497f97dfe3685199fe35e97141ba4140ba238507"
+  "summary_hash": "566564cb10a8489dd8733237a8b5fc5a1a36e59f1d641ce35e1c153f35566c29"
 }
