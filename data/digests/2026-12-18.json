@@ -4,65 +4,98 @@
   "versions": [
     "2.1.353"
   ],
-  "tldr": "2.1.353 共 137 项更新",
+  "tldr": "新增图片缩略图、earlier_results 与多项修复，含自托管 git 读取破坏性变更。",
   "highlights": [
     {
-      "title": "来自 MCP 服务器的 skill 现已",
-      "category": "改进",
-      "detail": "来自 MCP 服务器的 skill 现已正式可用",
-      "action": null,
-      "example": null,
-      "item_ids": [
-        "2.1.353-other-1"
-      ],
-      "version": "2.1.353"
-    },
-    {
-      "title": "为 `claude -p --outpu",
-      "category": "改进",
-      "detail": "为 `claude -p --output-format json` 新增 `earlier_results`：当后台工作开启新一轮时，包含此前各轮的答案",
-      "action": null,
+      "title": "自托管 git 读取变更",
+      "category": "破坏性变更",
+      "detail": "无工作区信任时，遇到拆分索引会失败，并拒绝搜索子模块；需先撤销拆分索引或调整流程。",
+      "action": "如遇失败，运行 git update-index --no-split-index 撤销拆分索引。",
       "example": {
         "lang": "bash",
-        "code": "claude -p --output-format json",
-        "caption": null
+        "code": "git update-index --no-split-index",
+        "caption": "撤销拆分索引"
       },
       "item_ids": [
-        "2.1.353-other-2"
+        "2.1.353-changed-34"
       ],
       "version": "2.1.353"
     },
     {
-      "title": "新增 `ctrl+x d`，用于拒绝被阻",
-      "category": "改进",
-      "detail": "新增 `ctrl+x d`，用于拒绝被阻止的站点或命令并继续处理下一个 prompt",
-      "action": null,
+      "title": "x-api-key 来源变更",
+      "category": "破坏性变更",
+      "detail": "同时使用 ANTHROPIC_AUTH_TOKEN 与自定义 ANTHROPIC_BASE_URL 时，x-api-key 不再由该 token 设置；代理返回 401 需改用其他来源。",
+      "action": "设置 ANTHROPIC_API_KEY、apiKeyHelper 或自定义请求头。",
       "example": {
         "lang": "bash",
-        "code": "ctrl+x d",
-        "caption": null
+        "code": "ANTHROPIC_AUTH_TOKEN",
+        "caption": "相关环境变量"
       },
       "item_ids": [
-        "2.1.353-other-3"
+        "2.1.353-changed-16"
       ],
       "version": "2.1.353"
     },
     {
-      "title": "在 Ghostty 和 kitty 的全",
-      "category": "改进",
-      "detail": "在 Ghostty 和 kitty 的全屏对话记录中新增图片缩略图（第三方提供商除外）；点击可放大，或设置 `CLAUDE_CODE_IMAGE_THUMBNAILS=0` 将其关闭",
+      "title": "内置 plugin 启用方式变更",
+      "category": "破坏性变更",
+      "detail": "claude plugin disable --all 不再影响默认开启的内置 plugin；此前被关闭的内置 plugin 需手动重新启用。",
+      "action": "对需要恢复的内置 plugin 运行 claude plugin enable cc-plugin-<name>@builtin。",
+      "example": {
+        "lang": "bash",
+        "code": "claude plugin enable cc-plugin-<name>@builtin",
+        "caption": "重新启用内置 plugin"
+      },
+      "item_ids": [
+        "2.1.353-changed-31"
+      ],
+      "version": "2.1.353"
+    },
+    {
+      "title": "全屏图片缩略图与链接提示",
+      "category": "新功能",
+      "detail": "Ghostty、kitty 全屏对话记录新增图片缩略图，点击可放大；悬停链接显示地址，按钮与链接显示手形指针。",
       "action": null,
       "example": {
         "lang": "bash",
         "code": "CLAUDE_CODE_IMAGE_THUMBNAILS=0",
-        "caption": null
+        "caption": "配置示例"
       },
       "item_ids": [
-        "2.1.353-other-4"
+        "2.1.353-added-3",
+        "2.1.353-added-4",
+        "2.1.353-added-5"
+      ],
+      "version": "2.1.353"
+    },
+    {
+      "title": "JSON 输出新增 earlier_results",
+      "category": "新功能",
+      "detail": "claude -p --output-format json 在后台工作开启新一轮时，会包含此前各轮的答案，便于汇总多轮结果。",
+      "action": null,
+      "example": {
+        "lang": "bash",
+        "code": "claude -p --output-format json",
+        "caption": "命令示例"
+      },
+      "item_ids": [
+        "2.1.353-added-1"
+      ],
+      "version": "2.1.353"
+    },
+    {
+      "title": "沙箱与 find 删除修复",
+      "category": "修复",
+      "detail": "修复无效受管理 sandbox 值在 macOS 上反而开启沙箱的问题；同时拒绝同时使用 -prune 与 -delete 的 find 命令，避免误删。",
+      "action": null,
+      "example": null,
+      "item_ids": [
+        "2.1.353-fixes-48",
+        "2.1.353-fixes-52"
       ],
       "version": "2.1.353"
     }
   ],
-  "breaking": false,
-  "summary_hash": "95df6e7965f5e424350963d20edc7e16f54fdd80387d98f8ff840f5513b8ffd9"
+  "breaking": true,
+  "summary_hash": "e821c30a0b186b832d13a5f3fa4f71fef461f410d45c5bcc6132ff80908be97d"
 }
